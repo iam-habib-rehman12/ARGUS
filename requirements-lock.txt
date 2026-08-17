@@ -1,0 +1,4 @@
+# PumpGuard Edge Day 1 environment lock
+# Verified interpreter: CPython 3.12.13
+# Third-party packages: none
+# Generated: 2026-08-17 (Asia/Karachi)
