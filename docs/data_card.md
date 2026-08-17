@@ -4,6 +4,10 @@
 
 Draft created before acquisition. Populate measured fields on Days 3–5. Published statements and locally measured observations must remain distinguishable.
 
+The Day 2 storage, immutability, lineage, redistribution, and incident rules
+are frozen in `docs/data_governance.md`. No local dataset observation has been
+added during repository design.
+
 ## Intended use
 
 - Normal-only acoustic anomaly-detection research

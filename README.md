@@ -16,10 +16,12 @@ failure prevention, or safety certification.
 
 ## Current status
 
-Day 1 governance is frozen. The canonical charter, decision log, issue scope
-labels, solo-execution amendment, and definition of done are committed and
-tested. Dataset verification is a Day 2 gate and dataset acquisition is a Day
-3 gate; neither is being advanced as part of Day 1.
+Day 2 repository and data governance is complete. The canonical charter and
+solo-execution model remain frozen, while repository boundaries are now
+enforced by a configuration-driven checker and deliberate contamination tests.
+The official MIMII DUE source record is registered, but no archive has been
+downloaded. Dataset acquisition and checksum verification remain the Day 3
+gate under the original mentor roadmap.
 
 ## Canonical governance
 
@@ -70,6 +72,19 @@ tests/               Unit, data, evaluation, and leakage tests
 Raw datasets, extracted audio, caches, model weights, and generated outputs
 must not be committed.
 
+## Repository acceptance
+
+Run the governance checker before every daily commit:
+
+```powershell
+python scripts/check_repository.py
+python -m unittest discover -s tests -v
+```
+
+The machine-readable boundary is `configs/repository_policy.toml`. Detailed
+rules are in `docs/data_governance.md`, `docs/repository_policy.md`, and
+`docs/configuration_policy.md`.
+
 ## Python environment
 
 The Day 1 smoke test was verified with Python 3.12.13. No third-party runtime
@@ -79,8 +94,8 @@ dependencies are currently approved.
 python -m unittest discover -s tests -v
 ```
 
-## Day 1 exit condition
+## Active gate
 
-Day 1 is complete only when the charter PDF is hash-verified, the issue tracker
-contains the four charter scope labels, the solo definition of done is frozen,
-the smoke tests pass, and the work is committed with a clean working tree.
+Day 3 may begin only from a clean commit where the repository checker and full
+test suite pass. Day 3 may download only the registered pump archive, must
+verify its published checksum, and must not train a model.

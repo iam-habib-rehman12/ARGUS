@@ -18,6 +18,16 @@ their meanings.
 
 Every issue has exactly one scope label. Status is independent of scope.
 
+## Daily roadmap records
+
+- `ARGUS-001`: Day 1 governance freeze — done.
+- `ARGUS-002`: official MIMII DUE record verification — done as part of the
+  initial governance/source-registration work.
+- `ARGUS-006`: Day 2 repository and data governance — done after tests and
+  commit.
+- `ARGUS-007`: Day 3 acquisition and archive checksum verification — not
+  started.
+
 ## Solo ownership rule
 
 All issues are owned by Habib. Reviewer fields may name an audit mechanism or

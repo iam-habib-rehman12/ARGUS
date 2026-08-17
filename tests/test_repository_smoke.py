@@ -60,13 +60,20 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertEqual(tracker["owner"], "Habib")
         self.assertEqual(tracker["execution_model"], "solo")
 
-    def test_day_one_issue_is_complete_and_future_work_is_not(self) -> None:
+    def test_day_one_issue_remains_complete(self) -> None:
         tracker = json.loads(
             (PROJECT_ROOT / "project/issues.json").read_text(encoding="utf-8")
         )
         issues = {issue["id"]: issue for issue in tracker["issues"]}
         self.assertEqual(issues["ARGUS-001"]["status"], "done")
-        self.assertNotEqual(issues["ARGUS-002"]["status"], "done")
+
+    def test_day_two_is_complete_and_day_three_is_not_started(self) -> None:
+        tracker = json.loads(
+            (PROJECT_ROOT / "project/issues.json").read_text(encoding="utf-8")
+        )
+        issues = {issue["id"]: issue for issue in tracker["issues"]}
+        self.assertEqual(issues["ARGUS-006"]["status"], "done")
+        self.assertEqual(issues["ARGUS-007"]["status"], "todo_day_3")
 
     def test_definition_of_done_is_accepted_for_solo_execution(self) -> None:
         definition = (PROJECT_ROOT / "docs/definition_of_done.md").read_text(

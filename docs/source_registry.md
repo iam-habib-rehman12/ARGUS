@@ -4,7 +4,8 @@
 
 - Initial verification date: 2026-08-17 (Asia/Karachi)
 - Verified by: Codex against the official Zenodo and DCASE pages
-- Required methodological review: **pending Day 2 Codex audit and later supervisor gate**
+- Codex source/provenance audit: **completed for the registered metadata on Day 2**
+- Required supervisor review: **pending before model-development decisions that depend on dataset interpretation**
 - Local archive acquired: **no — scheduled for Day 3**
 - Local checksum verified: **no — cannot occur before acquisition**
 

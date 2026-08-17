@@ -34,9 +34,19 @@
       "id": "ARGUS-002",
       "title": "Verify official MIMII DUE pump dataset record",
       "scope": "essential",
-      "status": "todo_day_2",
+      "status": "done",
       "owner": "Habib",
-      "evidence": []
+      "acceptance": [
+        "Official record and DOI documented",
+        "Published licence documented",
+        "Pump archive name and expected checksum documented",
+        "Unknown local properties remain explicit"
+      ],
+      "evidence": [
+        "docs/source_registry.md",
+        "configs/data/mimii_due_pump.yaml",
+        "THIRD_PARTY_DATA.md"
+      ]
     },
     {
       "id": "ARGUS-003",
@@ -60,6 +70,44 @@
       "scope": "stretch",
       "status": "deferred_until_mandatory_matrix_complete",
       "owner": "Habib",
+      "evidence": []
+    },
+    {
+      "id": "ARGUS-006",
+      "title": "Complete Day 2 repository and data governance",
+      "scope": "essential",
+      "status": "done",
+      "owner": "Habib",
+      "acceptance": [
+        "Repository and data classes documented",
+        "Raw and generated artifact boundaries are configuration-driven",
+        "Forbidden tracked paths fail deliberate contamination tests",
+        "Committed configurations contain no personal absolute paths",
+        "No dataset archive or model is acquired"
+      ],
+      "evidence": [
+        "docs/data_governance.md",
+        "docs/repository_policy.md",
+        "docs/configuration_policy.md",
+        "configs/repository_policy.toml",
+        "scripts/check_repository.py",
+        "tests/governance/test_repository_policy.py",
+        "docs/day2_review.md"
+      ]
+    },
+    {
+      "id": "ARGUS-007",
+      "title": "Acquire and verify the MIMII DUE pump archive",
+      "scope": "essential",
+      "status": "todo_day_3",
+      "owner": "Habib",
+      "acceptance": [
+        "Storage capacity checked",
+        "Official archive downloaded reproducibly",
+        "Published checksum verified",
+        "Extraction inventory recorded",
+        "Raw files remain untracked and unmodified"
+      ],
       "evidence": []
     }
   ]
