@@ -1,4 +1,4 @@
-# PumpGuard Edge weekly supervisor update
+# Argus weekly supervisor update
 
 - Week:
 - Git commit:

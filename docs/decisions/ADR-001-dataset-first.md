@@ -1,7 +1,7 @@
 # ADR-001: Dataset and evaluation gates precede model training
 
 - Date: 2026-08-17
-- Status: Accepted by project-owner direction; team acknowledgement pending
+- Status: Accepted by project owner
 
 ## Context
 

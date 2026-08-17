@@ -1,7 +1,7 @@
 # ADR-002: No meaningful dashboard or deployment work in month one
 
 - Date: 2026-08-17
-- Status: Accepted by project-owner direction; team acknowledgement pending
+- Status: Accepted by project owner
 
 ## Context
 
@@ -9,7 +9,7 @@ A polished interface does not answer whether an anomaly detector is valid under 
 
 ## Decision
 
-Until the month-one research foundation passes its checkpoint, the team will not spend meaningful effort on dashboard polish, mobile applications, cloud architecture, microservices, Kubernetes, Raspberry Pi optimization, or hardware purchases.
+Until the month-one research foundation passes its checkpoint, the project owner will not spend meaningful effort on dashboard polish, mobile applications, cloud architecture, microservices, Kubernetes, Raspberry Pi optimization, or hardware purchases.
 
 ## Consequences
 

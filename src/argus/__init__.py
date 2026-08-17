@@ -1,4 +1,4 @@
-"""PumpGuard Edge research package.
+"""Argus acoustic anomaly-detection research package.
 
 Day 1 intentionally exposes no modelling API. Dataset, split, preprocessing,
 and evaluation gates must be implemented and accepted first.

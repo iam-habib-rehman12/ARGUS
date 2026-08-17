@@ -23,6 +23,7 @@ __pycache__/
 htmlcov/
 .venv/
 venv/
+tmp/
 
 # Raw, interim, and processed datasets
 data/raw/*

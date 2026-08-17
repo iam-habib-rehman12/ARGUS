@@ -1,1 +1,1 @@
-"""PumpGuard Edge test suite."""
+"""Argus test suite."""

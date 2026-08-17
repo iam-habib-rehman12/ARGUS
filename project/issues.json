@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "project": "Argus",
+  "owner": "Habib",
+  "execution_model": "solo",
+  "labels": {
+    "essential": "Mandatory for a valid FYP or research/engineering pipeline.",
+    "research": "Controlled empirical work attempted after prerequisite baselines pass.",
+    "product": "Prototype support work that is not itself the thesis contribution.",
+    "stretch": "Attempt only after the mandatory experiment matrix is complete."
+  },
+  "issues": [
+    {
+      "id": "ARGUS-001",
+      "title": "Freeze Day 1 governance",
+      "scope": "essential",
+      "status": "done",
+      "owner": "Habib",
+      "acceptance": [
+        "Charter v1.0 committed with verified SHA-256",
+        "Decision log created",
+        "Four scope labels recorded",
+        "Solo definition of done accepted",
+        "Smoke tests pass"
+      ],
+      "evidence": [
+        "docs/charter/Argus_Project_Charter_v1.0.pdf",
+        "docs/decision_log.md",
+        "docs/definition_of_done.md",
+        "tests/test_repository_smoke.py"
+      ]
+    },
+    {
+      "id": "ARGUS-002",
+      "title": "Verify official MIMII DUE pump dataset record",
+      "scope": "essential",
+      "status": "todo_day_2",
+      "owner": "Habib",
+      "evidence": []
+    },
+    {
+      "id": "ARGUS-003",
+      "title": "Run controlled noise-augmentation comparison",
+      "scope": "research",
+      "status": "blocked_by_baselines",
+      "owner": "Habib",
+      "evidence": []
+    },
+    {
+      "id": "ARGUS-004",
+      "title": "Build minimal monitoring dashboard",
+      "scope": "product",
+      "status": "deferred_until_research_gate",
+      "owner": "Habib",
+      "evidence": []
+    },
+    {
+      "id": "ARGUS-005",
+      "title": "Consider mobile application",
+      "scope": "stretch",
+      "status": "deferred_until_mandatory_matrix_complete",
+      "owner": "Habib",
+      "evidence": []
+    }
+  ]
+}

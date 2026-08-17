@@ -4,7 +4,7 @@
 
 - Initial verification date: 2026-08-17 (Asia/Karachi)
 - Verified by: Codex against the official Zenodo and DCASE pages
-- Required independent student review: **pending**
+- Required methodological review: **pending Day 2 Codex audit and later supervisor gate**
 - Local archive acquired: **no — scheduled for Day 3**
 - Local checksum verified: **no — cannot occur before acquisition**
 

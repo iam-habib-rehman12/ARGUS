@@ -3,14 +3,14 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pumpguard-edge"
+name = "argus-fyp"
 version = "0.1.0"
-description = "Reproducible acoustic anomaly-detection research for low-cost edge machine monitoring"
+description = "Argus: reproducible acoustic anomaly-detection research for low-cost edge machine monitoring"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = { file = "LICENSE" }
 authors = [
-  { name = "PumpGuard Edge project team" }
+  { name = "Habib" }
 ]
 dependencies = []
 

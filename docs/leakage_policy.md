@@ -38,4 +38,4 @@ Hash checks can prove exact file identity but cannot by themselves detect excerp
 
 ## Failure policy
 
-A failed leakage invariant invalidates the affected result. The team must repair the pipeline and rerun the experiment; relabelling the failure as a minor software bug is not acceptable.
+A failed leakage invariant invalidates the affected result. The project owner must repair the pipeline and rerun the experiment; relabelling the failure as a minor software bug is not acceptable.

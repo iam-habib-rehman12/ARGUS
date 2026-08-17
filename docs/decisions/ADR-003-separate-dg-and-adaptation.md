@@ -1,7 +1,7 @@
 # ADR-003: Keep domain generalisation and target-assisted adaptation separate
 
 - Date: 2026-08-17
-- Status: Accepted by project-owner direction; team acknowledgement pending
+- Status: Accepted by project owner
 
 ## Context
 

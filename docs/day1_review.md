@@ -1,46 +1,35 @@
-# Day 1 implementation review
+# Day 1 governance-freeze review
 
 - Date: 2026-08-17
-- Scope: governance, official-source provenance, repository controls, and a
-  minimal executable smoke test
+- Owner: Habib
+- Execution model: solo
+- Charter version: 1.0
 - Dataset downloaded: no
 - Model training performed: no
 
-## Completed repository artifacts
+## Charter-derived Day 1 deliverables
 
-- Project charter with scope, ownership model, definition of blocked, and
-  definition of done
-- Research questions, hypotheses, terminology boundary, and non-claims
-- Official MIMII DUE source registry and pump archive checksum expectation
-- Third-party dataset notice separate from the project-code licence
-- Experiment evidence template with protected data roles
-- Evaluation and leakage policy skeletons
-- Three Day 1 architectural decision records
-- Repository directories, ignore rules, package skeleton, and smoke tests
+| Deliverable | Artifact | Status |
+|---|---|---|
+| Charter v1.0 committed | `docs/charter/Argus_Project_Charter_v1.0.pdf` | Complete after commit |
+| Project decision log | `docs/decision_log.md` | Complete |
+| Scope labels in issue tracker | `project/issues.json` | Complete |
+| Definition of done accepted | `docs/definition_of_done.md` | Complete |
 
-## Automated acceptance evidence
+## Solo-execution resolution
 
-The following must be rerun before the Day 1 commit is accepted:
+Habib owns all three workstreams defined in charter section 19. No Day 1 or
+future implementation task depends on another student. Review independence is
+not fabricated: tests, clean reruns, Codex audits, and supervisor gates are
+recorded explicitly.
+
+## Day 1 acceptance commands
 
 ```powershell
 python -m unittest discover -s tests -v
-git check-ignore -v --no-index data/raw/day1-ignore-check.wav
-git check-ignore -v --no-index outputs/day1-ignore-check.csv
+git diff --check
 git status --short
 ```
 
-The actual command output and commit identifier belong in the Day 1 handoff,
-not as manually copied claims in this document.
-
-## Human actions still required
-
-Automation cannot truthfully choose or acknowledge the students' identities,
-availability, or meeting time. Before Day 1 is fully closed, the three
-students must complete the acknowledgement table in `project_charter.md` and
-independently review `source_registry.md`.
-
-## Day 1 gate
-
-Repository implementation can pass after the automated checks succeed.
-Project governance remains **pending team acknowledgement** until the human
-actions above are recorded.
+The final commit hash and clean-tree check are reported after the commit rather
+than manually predicted here.

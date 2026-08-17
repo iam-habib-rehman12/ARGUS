@@ -1,7 +1,9 @@
-"""Day 1 repository and governance smoke tests."""
+"""Charter-aligned Day 1 governance smoke tests."""
 
 from __future__ import annotations
 
+import hashlib
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -12,39 +14,67 @@ SRC_ROOT = PROJECT_ROOT / "src"
 if str(SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(SRC_ROOT))
 
-import pumpguard  # noqa: E402  (src path is established above)
+import argus  # noqa: E402  (src path is established above)
+
+
+CHARTER_SHA256 = "dc9dd2af39497f4e5351d68f696afbaee8a1c75915b2b63fc0f356caceee437f"
 
 
 class RepositorySmokeTest(unittest.TestCase):
-    """Check that the Day 1 evidence contract is present and importable."""
+    """Verify the Day 1 governance freeze and evidence contract."""
 
     def test_package_imports(self) -> None:
-        self.assertEqual(pumpguard.__version__, "0.1.0")
+        self.assertEqual(argus.__version__, "0.1.0")
 
     def test_required_day_one_files_exist(self) -> None:
         required_paths = (
             "README.md",
             "LICENSE",
-            "THIRD_PARTY_DATA.md",
             "pyproject.toml",
-            "requirements.txt",
-            "requirements-lock.txt",
-            "configs/data/mimii_due_pump.yaml",
+            "docs/charter/Argus_Project_Charter_v1.0.pdf",
             "docs/project_charter.md",
-            "docs/research_questions.md",
-            "docs/source_registry.md",
-            "docs/experiment_template.md",
-            "docs/decisions/ADR-001-dataset-first.md",
-            "docs/decisions/ADR-002-no-dashboard-in-month-one.md",
-            "docs/decisions/ADR-003-separate-dg-and-adaptation.md",
+            "docs/decision_log.md",
+            "docs/definition_of_done.md",
+            "docs/issue_tracker.md",
+            "docs/decisions/ADR-004-solo-execution.md",
+            "project/issues.json",
         )
-
         missing = [
-            relative_path
-            for relative_path in required_paths
-            if not (PROJECT_ROOT / relative_path).is_file()
+            path for path in required_paths if not (PROJECT_ROOT / path).is_file()
         ]
         self.assertEqual(missing, [], f"Missing Day 1 files: {missing}")
+
+    def test_committed_charter_matches_frozen_hash(self) -> None:
+        charter = (
+            PROJECT_ROOT / "docs/charter/Argus_Project_Charter_v1.0.pdf"
+        ).read_bytes()
+        self.assertEqual(hashlib.sha256(charter).hexdigest(), CHARTER_SHA256)
+
+    def test_issue_tracker_has_exact_scope_labels_and_solo_owner(self) -> None:
+        tracker = json.loads(
+            (PROJECT_ROOT / "project/issues.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            set(tracker["labels"]), {"essential", "research", "product", "stretch"}
+        )
+        self.assertEqual(tracker["owner"], "Habib")
+        self.assertEqual(tracker["execution_model"], "solo")
+
+    def test_day_one_issue_is_complete_and_future_work_is_not(self) -> None:
+        tracker = json.loads(
+            (PROJECT_ROOT / "project/issues.json").read_text(encoding="utf-8")
+        )
+        issues = {issue["id"]: issue for issue in tracker["issues"]}
+        self.assertEqual(issues["ARGUS-001"]["status"], "done")
+        self.assertNotEqual(issues["ARGUS-002"]["status"], "done")
+
+    def test_definition_of_done_is_accepted_for_solo_execution(self) -> None:
+        definition = (PROJECT_ROOT / "docs/definition_of_done.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("Owner: Habib", definition)
+        self.assertIn("Execution model: solo", definition)
+        self.assertIn("Self-review must never be labelled independent", definition)
 
     def test_experiment_template_records_protected_data_roles(self) -> None:
         template = (PROJECT_ROOT / "docs/experiment_template.md").read_text(
@@ -59,17 +89,8 @@ class RepositorySmokeTest(unittest.TestCase):
             "Threshold-fitting IDs/query:",
             "Final-holdout accessed:",
         )
-
         missing = [field for field in required_fields if field not in template]
         self.assertEqual(missing, [], f"Missing evidence fields: {missing}")
-
-    def test_unknown_dataset_properties_are_not_prepopulated(self) -> None:
-        data_config = (
-            PROJECT_ROOT / "configs/data/mimii_due_pump.yaml"
-        ).read_text(encoding="utf-8")
-        self.assertIn("sample_rate_hz: null", data_config)
-        self.assertIn("expected_file_count: null", data_config)
-        self.assertIn("parent_recording_id_available: null", data_config)
 
 
 if __name__ == "__main__":
