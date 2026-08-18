@@ -6,8 +6,8 @@
 - Verified by: Codex against the official Zenodo and DCASE pages
 - Codex source/provenance audit: **completed for the registered metadata on Day 2**
 - Required supervisor review: **pending before model-development decisions that depend on dataset interpretation**
-- Local archive acquired: **no — scheduled for Day 3**
-- Local checksum verified: **no — cannot occur before acquisition**
+- Local archive acquired: **yes — Day 3**
+- Local checksum verified: **yes — published MD5 and local SHA-256 recorded**
 
 ## MIMII DUE pump development archive
 
@@ -20,20 +20,24 @@
 | DCASE release label | Development dataset version 1.0 |
 | Initial machine type | Pump |
 | Archive name | `dev_data_pump.zip` |
-| Published display size | `1.1 GB` — exact byte size not yet recorded |
+| Published exact size | `1,077,021,452` bytes (`1.1 GB` display value) |
 | Checksum algorithm | MD5 |
 | Expected archive checksum | `8c7090f0974336404070315a1e1445f4` |
 | Published dataset licence | CC BY-NC-SA 4.0 |
 | Licence URL | https://creativecommons.org/licenses/by-nc-sa/4.0/ |
 | Access date | 2026-08-17 |
-| Verification status | Official metadata verified; local archive verification pending |
+| Verification status | Official metadata and local Day 3 archive verified |
 
 ## Reproducible acquisition endpoint
 
-The Day 3 downloader should use the official record and verify the expected checksum. Candidate direct endpoint:
+The primary MIMII DUE record and the official DCASE 2021 Task 2 development
+record `https://zenodo.org/records/4562016` both publish
+`dev_data_pump.zip` with exact size `1,077,021,452` bytes and MD5
+`8c7090f0974336404070315a1e1445f4`. Day 3 uses the DCASE record's official API
+content endpoint because it was more reliable on the acquisition host:
 
 ```text
-https://zenodo.org/records/4740355/files/dev_data_pump.zip?download=1
+https://zenodo.org/api/records/4562016/files/dev_data_pump.zip/content
 ```
 
 The downloader must fail closed if the checksum does not match. A successful HTTP response alone is not acceptance.
@@ -52,8 +56,7 @@ These are published descriptions, not substitutes for inspecting the downloaded 
 
 ## Explicitly unknown until local audit
 
-- Exact archive byte size
-- Exact extracted file count
+- Per-recording manifest count and file semantics
 - Sample-rate distribution
 - Audio encoding/subtype and bit depth
 - Whether every file is exactly ten seconds after decoding
@@ -69,9 +72,10 @@ Unknown values must remain null or `unknown`; they must not be inferred from con
 ## Primary references
 
 1. Official dataset record: https://zenodo.org/records/4740355
-2. Official DCASE 2021 Task 2 description: https://dcase.community/challenge2021/task-unsupervised-detection-of-anomalous-sounds
-3. Dataset paper: R. Tanabe et al., “MIMII DUE: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection with Domain Shifts due to Changes in Operational and Environmental Conditions,” arXiv:2105.02702, 2021. https://arxiv.org/abs/2105.02702
-4. Official DCASE 2021 autoencoder baseline repository: https://github.com/y-kawagu/dcase2021_task2_baseline_ae
+2. Official DCASE development record: https://zenodo.org/records/4562016
+3. Official DCASE 2021 Task 2 description: https://dcase.community/challenge2021/task-unsupervised-detection-of-anomalous-sounds
+4. Dataset paper: R. Tanabe et al., “MIMII DUE: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection with Domain Shifts due to Changes in Operational and Environmental Conditions,” arXiv:2105.02702, 2021. https://arxiv.org/abs/2105.02702
+5. Official DCASE 2021 autoencoder baseline repository: https://github.com/y-kawagu/dcase2021_task2_baseline_ae
 
 ## Citation reminder
 

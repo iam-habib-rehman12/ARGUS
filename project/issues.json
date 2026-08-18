@@ -44,7 +44,7 @@
       ],
       "evidence": [
         "docs/source_registry.md",
-        "configs/data/mimii_due_pump.yaml",
+        "configs/data/mimii_due_pump.toml",
         "THIRD_PARTY_DATA.md"
       ]
     },
@@ -99,7 +99,7 @@
       "id": "ARGUS-007",
       "title": "Acquire and verify the MIMII DUE pump archive",
       "scope": "essential",
-      "status": "todo_day_3",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "Storage capacity checked",
@@ -107,6 +107,27 @@
         "Published checksum verified",
         "Extraction inventory recorded",
         "Raw files remain untracked and unmodified"
+      ],
+      "evidence": [
+        "configs/data/mimii_due_pump.toml",
+        "docs/acquisition_protocol.md",
+        "data/manifests/mimii_due_pump_acquisition.json",
+        "tests/data/test_acquisition.py",
+        "docs/day3_review.md"
+      ]
+    },
+    {
+      "id": "ARGUS-008",
+      "title": "Create the per-recording MIMII DUE pump manifest",
+      "scope": "essential",
+      "status": "todo_day_4",
+      "owner": "Habib",
+      "acceptance": [
+        "Source archive and acquisition-receipt identity recorded",
+        "Exactly one manifest row created per extracted file",
+        "Stable relative paths and per-file SHA-256 recorded",
+        "Filename parsing rules are explicit and unknown values remain unknown",
+        "No audio decode audit, split assignment, preprocessing, or model training performed"
       ],
       "evidence": []
     }

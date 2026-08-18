@@ -52,3 +52,15 @@ Self-review must never be labelled independent reproduction.
 - this definition of done is accepted by the solo owner;
 - smoke tests pass;
 - the Day 1 commit leaves a clean working tree.
+
+## Day 3 dataset acquisition is done when
+
+- available storage is measured before acquisition;
+- the official source object, exact size, and published checksum are pinned;
+- the final archive exists only after exact size and published MD5 pass;
+- a local SHA-256 is recorded;
+- ZIP safety, CRC, staged extraction, file count, and byte total checks pass;
+- a portable archive-level receipt exists without personal absolute paths;
+- raw archive and audio bytes remain untracked;
+- failure-path tests pass and acquisition incidents are documented;
+- no recording manifest, split, preprocessing, or model work is claimed.

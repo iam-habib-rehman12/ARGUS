@@ -15,3 +15,10 @@ Directory roles:
 `repository_policy.toml` is the executable Day 2 policy for what Git may
 track. Configuration-specific rules are documented in
 `docs/configuration_policy.md`.
+
+Dataset acquisition configurations use TOML so the standard-library
+`tomllib` parser can reproduce Day 3 without an unreviewed YAML dependency.
+`data/mimii_due_pump.toml` pins the official content endpoint, published exact
+byte size and checksum, local paths, storage floor, and bounded transfer
+settings. Transport changes may address host reliability but may not weaken
+the archive identity checks.

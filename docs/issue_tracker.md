@@ -25,8 +25,9 @@ Every issue has exactly one scope label. Status is independent of scope.
   initial governance/source-registration work.
 - `ARGUS-006`: Day 2 repository and data governance — done after tests and
   commit.
-- `ARGUS-007`: Day 3 acquisition and archive checksum verification — not
-  started.
+- `ARGUS-007`: Day 3 acquisition and archive checksum verification — done
+  after independent receipt reconciliation and tests.
+- `ARGUS-008`: Day 4 per-recording metadata manifest — not started.
 
 ## Solo ownership rule
 

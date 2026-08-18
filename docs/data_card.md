@@ -2,11 +2,13 @@
 
 ## Status
 
-Draft created before acquisition. Populate measured fields on Days 3–5. Published statements and locally measured observations must remain distinguishable.
+Day 3 archive acquisition and raw extraction are complete. Recording-level
+metadata remains for Days 4–5. Published statements and locally measured
+observations must remain distinguishable.
 
 The Day 2 storage, immutability, lineage, redistribution, and incident rules
-are frozen in `docs/data_governance.md`. No local dataset observation has been
-added during repository design.
+are frozen in `docs/data_governance.md`. Day 3 observations are limited to the
+verified archive and extraction inventory in the acquisition receipt.
 
 ## Intended use
 
@@ -30,8 +32,11 @@ See `docs/source_registry.md` and `THIRD_PARTY_DATA.md`.
 
 | Property | Value | Evidence |
 |---|---|---|
-| Archive checksum | Pending | Day 3 checksum log |
-| File count | Unknown | Day 4 manifest |
+| Archive size | `1,077,021,452` bytes | Day 3 acquisition receipt |
+| Archive MD5 | `8c7090f0974336404070315a1e1445f4` | Published value and independent local recheck |
+| Archive SHA-256 | `2f542dbd32e4ee046a73255e7783c40c7cdf6dc7db0af39505db0c1543367177` | Day 3 acquisition receipt |
+| Archive-level extracted files | `4,209` (not yet manifested or decoded) | Day 3 acquisition receipt |
+| Recording-manifest row count | Unknown | Day 4 manifest |
 | Sections | Unknown locally | Day 4 manifest |
 | Domains | Unknown locally | Day 4 manifest |
 | Label distribution | Unknown | Day 5 audit |

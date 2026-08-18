@@ -16,12 +16,12 @@ failure prevention, or safety certification.
 
 ## Current status
 
-Day 2 repository and data governance is complete. The canonical charter and
-solo-execution model remain frozen, while repository boundaries are now
-enforced by a configuration-driven checker and deliberate contamination tests.
-The official MIMII DUE source record is registered, but no archive has been
-downloaded. Dataset acquisition and checksum verification remain the Day 3
-gate under the original mentor roadmap.
+Day 3 dataset acquisition is complete. The MIMII DUE pump archive was acquired
+from the byte-identical official DCASE 2021 development record, matched the
+published exact size and MD5, received a local SHA-256 identity, passed ZIP
+safety/CRC checks, and was extracted through staging. The archive-level
+receipt is versioned; raw archive and audio bytes remain outside Git. No
+recording manifest, split, preprocessing, or model has been created.
 
 ## Canonical governance
 
@@ -96,6 +96,7 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 3 may begin only from a clean commit where the repository checker and full
-test suite pass. Day 3 may download only the registered pump archive, must
-verify its published checksum, and must not train a model.
+Day 4 is the per-recording metadata-manifest gate. It may inventory the
+extracted tree using the verified Day 3 receipt, but it must not infer unknown
+filename semantics, assign experimental splits, audit decoded audio, or train
+a model.

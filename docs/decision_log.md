@@ -15,6 +15,9 @@ also receive an ADR under `docs/decisions/`.
 | D-008 | 2026-08-17 | Keep raw, interim, processed, generated-output, and model artifacts outside Git by default. | Prevent leakage, accidental redistribution, repository bloat, and machine-specific results. | ADR-006 and executable repository policy. |
 | D-009 | 2026-08-17 | Commit only portable configuration paths and versioned metadata. | Personal paths break clean reproduction and can disclose local information. | Configuration policy and negative tests. |
 | D-010 | 2026-08-17 | Defer dataset acquisition to Day 3. | Day 2 is complete only when governance is enforceable before data arrives. | Day 2 review and `ARGUS-007`. |
+| D-011 | 2026-08-17 | Require Zenodo's exact API byte size in addition to its published MD5. | A checksum is the identity authority; the independent size gate also rejects truncated transfers before acceptance. | `configs/data/mimii_due_pump.toml` and acquisition tests. |
+| D-012 | 2026-08-17 | Use isolated exact-range downloads on this Windows host while preserving transport-independent integrity gates. | Python TLS failed, BITS closed prematurely, and single curl streams stalled; unique temporary ranges prevent orphan children or interruptions from publishing canonical data. | `docs/acquisition_protocol.md` and negative tests. |
+| D-013 | 2026-08-17 | Acquire from the official DCASE 2021 development record while retaining the MIMII DUE record as primary provenance. | Zenodo records `4562016` and `4740355` publish `dev_data_pump.zip` with identical exact size and MD5, while the DCASE object completed the bounded range probe more reliably. | Official API metadata, configuration, and final MD5 gate. |
 
 ## Change rule
 
