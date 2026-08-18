@@ -11,6 +11,17 @@ from .acquisition import (
     load_archive_spec,
     verify_archive,
 )
+from .manifest import (
+    MANIFEST_COLUMNS,
+    ManifestRow,
+    ManifestSpec,
+    build_manifest_rows,
+    generate_manifest,
+    load_manifest_spec,
+    parse_filename,
+    sha256_text_lf,
+    validate_manifest_rows,
+)
 
 __all__ = [
     "ArchiveSpec",
@@ -22,4 +33,13 @@ __all__ = [
     "hash_file",
     "load_archive_spec",
     "verify_archive",
+    "MANIFEST_COLUMNS",
+    "ManifestRow",
+    "ManifestSpec",
+    "build_manifest_rows",
+    "generate_manifest",
+    "load_manifest_spec",
+    "parse_filename",
+    "sha256_text_lf",
+    "validate_manifest_rows",
 ]

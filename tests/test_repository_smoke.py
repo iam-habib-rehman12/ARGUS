@@ -36,7 +36,10 @@ class RepositorySmokeTest(unittest.TestCase):
             "docs/decision_log.md",
             "docs/definition_of_done.md",
             "docs/issue_tracker.md",
+            "docs/manifest_protocol.md",
             "docs/decisions/ADR-004-solo-execution.md",
+            "data/manifests/mimii_due_pump_recordings_v1.csv",
+            "data/manifests/mimii_due_pump_recordings_v1.meta.json",
             "project/issues.json",
         )
         missing = [
@@ -67,14 +70,28 @@ class RepositorySmokeTest(unittest.TestCase):
         issues = {issue["id"]: issue for issue in tracker["issues"]}
         self.assertEqual(issues["ARGUS-001"]["status"], "done")
 
-    def test_days_two_and_three_are_complete_and_day_four_is_pending(self) -> None:
+    def test_days_two_through_four_are_complete_and_day_five_is_pending(self) -> None:
         tracker = json.loads(
             (PROJECT_ROOT / "project/issues.json").read_text(encoding="utf-8")
         )
         issues = {issue["id"]: issue for issue in tracker["issues"]}
         self.assertEqual(issues["ARGUS-006"]["status"], "done")
         self.assertEqual(issues["ARGUS-007"]["status"], "done")
-        self.assertEqual(issues["ARGUS-008"]["status"], "todo_day_4")
+        self.assertEqual(issues["ARGUS-008"]["status"], "done")
+        self.assertEqual(issues["ARGUS-009"]["status"], "todo_day_5")
+
+    def test_every_completed_issue_evidence_path_exists(self) -> None:
+        tracker = json.loads(
+            (PROJECT_ROOT / "project/issues.json").read_text(encoding="utf-8")
+        )
+        missing = [
+            path
+            for issue in tracker["issues"]
+            if issue["status"] == "done"
+            for path in issue["evidence"]
+            if not (PROJECT_ROOT / path).is_file()
+        ]
+        self.assertEqual(missing, [], f"Missing completed-issue evidence: {missing}")
 
     def test_day_three_receipt_is_portable_and_scope_limited(self) -> None:
         receipt_path = (
@@ -113,6 +130,47 @@ class RepositorySmokeTest(unittest.TestCase):
         )
 
         serialized = receipt_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\\\Users\\\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_four_manifest_identity_and_scope_are_frozen(self) -> None:
+        import csv
+
+        manifest_path = (
+            PROJECT_ROOT
+            / "data/manifests/mimii_due_pump_recordings_v1.csv"
+        )
+        metadata_path = (
+            PROJECT_ROOT
+            / "data/manifests/mimii_due_pump_recordings_v1.meta.json"
+        )
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        manifest_bytes = manifest_path.read_bytes()
+        with manifest_path.open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+
+        self.assertEqual(metadata["evidence_type"], "recording_manifest_metadata")
+        self.assertEqual(metadata["manifest"]["row_count"], 4_209)
+        self.assertEqual(metadata["manifest"]["total_file_bytes"], 1_347_065_196)
+        self.assertEqual(
+            hashlib.sha256(manifest_bytes).hexdigest(),
+            metadata["manifest"]["sha256"],
+        )
+        self.assertEqual(len(rows), 4_209)
+        self.assertEqual(len({row["relative_path"] for row in rows}), 4_209)
+        self.assertEqual(len({row["file_id"] for row in rows}), 4_209)
+        self.assertEqual(
+            metadata["scope_guard"],
+            {
+                "audio_decoded": False,
+                "audio_metadata_audited": False,
+                "duplicate_groups_assigned": False,
+                "model_trained": False,
+                "preprocessing_performed": False,
+                "split_created": False,
+            },
+        )
+        serialized = metadata_path.read_text(encoding="utf-8")
         self.assertNotIn("C:\\\\Users\\\\", serialized)
         self.assertNotIn("C:/Users/", serialized)
 

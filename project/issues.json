@@ -120,7 +120,7 @@
       "id": "ARGUS-008",
       "title": "Create the per-recording MIMII DUE pump manifest",
       "scope": "essential",
-      "status": "todo_day_4",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "Source archive and acquisition-receipt identity recorded",
@@ -128,6 +128,31 @@
         "Stable relative paths and per-file SHA-256 recorded",
         "Filename parsing rules are explicit and unknown values remain unknown",
         "No audio decode audit, split assignment, preprocessing, or model training performed"
+      ],
+      "evidence": [
+        "configs/data/mimii_due_pump_manifest.toml",
+        "data/manifests/mimii_due_pump_recordings_v1.csv",
+        "data/manifests/mimii_due_pump_recordings_v1.meta.json",
+        "docs/manifest_protocol.md",
+        "src/argus/data/manifest.py",
+        "scripts/build_manifest.py",
+        "tests/data/test_manifest.py",
+        "docs/day4_review.md"
+      ]
+    },
+    {
+      "id": "ARGUS-009",
+      "title": "Audit decoded audio and exact duplicate groups",
+      "scope": "essential",
+      "status": "todo_day_5",
+      "owner": "Habib",
+      "acceptance": [
+        "Every audit row is joined to the frozen Day 4 file ID and content hash",
+        "Readability, sample rate, channels, frames, duration, and subtype are measured",
+        "Peak, RMS, and clipping indicators are measured with explicit definitions",
+        "Exact byte-duplicate groups are reported without assuming recording lineage",
+        "Unreadable files and unknown values are preserved rather than silently dropped",
+        "No experimental split, preprocessing, or model training is performed"
       ],
       "evidence": []
     }

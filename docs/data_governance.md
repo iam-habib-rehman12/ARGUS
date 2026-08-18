@@ -41,6 +41,9 @@ unmeasured property of MIMII DUE.
 Progression to the next state requires evidence; a directory existing is not
 evidence that the state has been achieved.
 
+Current state after Day 4: **Manifested**. The decoded-audio **Audited** state,
+experimental **Split** state, and all later states remain incomplete.
+
 ## Raw-data immutability
 
 - `data/raw/` contains downloaded archives and untouched extraction trees.
@@ -118,3 +121,11 @@ artifacts are staged:
 - deliberate forbidden-file tests pass;
 - no archive or audio file is acquired;
 - the issue tracker records the evidence.
+
+## Day 4 acceptance
+
+- one deterministic row exists per extracted file;
+- file count and byte total reconcile with the acquisition receipt;
+- path identity, content SHA-256, and archive lineage are distinct;
+- unsupported filename semantics and parent lineage remain unknown;
+- no audio decoding, duplicate interpretation, or split assignment occurs.

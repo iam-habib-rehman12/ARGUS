@@ -27,7 +27,9 @@ Every issue has exactly one scope label. Status is independent of scope.
   commit.
 - `ARGUS-007`: Day 3 acquisition and archive checksum verification — done
   after independent receipt reconciliation and tests.
-- `ARGUS-008`: Day 4 per-recording metadata manifest — not started.
+- `ARGUS-008`: Day 4 per-recording metadata manifest — done after receipt
+  reconciliation, a deterministic rebuild, tests, and human spreadsheet QA.
+- `ARGUS-009`: Day 5 decoded-audio dataset audit — not started.
 
 ## Solo ownership rule
 

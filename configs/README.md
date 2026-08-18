@@ -22,3 +22,8 @@ Dataset acquisition configurations use TOML so the standard-library
 byte size and checksum, local paths, storage floor, and bounded transfer
 settings. Transport changes may address host reliability but may not weaken
 the archive identity checks.
+
+`data/mimii_due_pump_manifest.toml` controls the Day 4 raw-root, Day 3 receipt,
+archive lineage, outputs, official filename pattern, allowed sections and
+partitions, and SHA-256 chunk size. It deliberately has no audio-decoder,
+split, preprocessing, or model settings.

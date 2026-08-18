@@ -64,3 +64,19 @@ Self-review must never be labelled independent reproduction.
 - raw archive and audio bytes remain untracked;
 - failure-path tests pass and acquisition incidents are documented;
 - no recording manifest, split, preprocessing, or model work is claimed.
+
+## Day 4 per-recording manifest is done when
+
+- exactly one row exists for every file recorded by the Day 3 receipt;
+- total represented file bytes equal the receipt's extracted byte total;
+- every row has a stable path ID, relative path, raw filename, byte size,
+  content SHA-256, and archive SHA-256 lineage;
+- official core filename fields are validated and unsupported semantics remain
+  raw text or `unknown`;
+- relative paths and stable file IDs are unique and deterministic;
+- a second complete build produces an identical CSV SHA-256;
+- the portable metadata record pins builder/config hashes and scope guards;
+- negative tests reject malformed names, path/domain conflicts, receipt
+  mismatches, and archive-lineage mismatches;
+- no audio decode, duplicate interpretation, split, preprocessing, or model
+  work is claimed.

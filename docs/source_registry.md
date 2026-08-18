@@ -8,6 +8,8 @@
 - Required supervisor review: **pending before model-development decisions that depend on dataset interpretation**
 - Local archive acquired: **yes — Day 3**
 - Local checksum verified: **yes — published MD5 and local SHA-256 recorded**
+- Per-file manifest: **yes — 4,209 rows on Day 4**
+- Decoded-audio audit: **pending Day 5**
 
 ## MIMII DUE pump development archive
 
@@ -54,14 +56,24 @@ The DCASE page describes the pump development-section shifts as:
 
 These are published descriptions, not substitutes for inspecting the downloaded archive.
 
-## Explicitly unknown until local audit
+## Day 4 local filename/path observations
 
-- Per-recording manifest count and file semantics
+- `4,209` supplied files have one manifest row and per-file SHA-256.
+- Registered development sections `00`, `01`, and `02` all appear.
+- Official filename fields contain source/target, train/test, and
+  normal/anomaly values consistent with their supplied directories.
+- The manifest represents `1,347,065,196` raw file bytes.
+
+These observations do not prove audio readability or physical-machine
+independence.
+
+## Explicitly unknown until decoded-audio audit or official mapping
+
 - Sample-rate distribution
 - Audio encoding/subtype and bit depth
 - Whether every file is exactly ten seconds after decoding
 - Whether every file is readable
-- Duplicate and near-duplicate recordings
+- Exact-duplicate grouping and near-duplicate recordings
 - Clipping and amplitude distributions
 - Whether a recoverable parent-recording identifier exists
 - Whether section boundaries provide independent physical pump identities

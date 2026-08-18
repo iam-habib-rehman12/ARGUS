@@ -14,3 +14,14 @@ The first per-recording manifest is a Day 4 artifact. A Day 3
 record archive identity, transport, extraction inventory, and explicit scope
 guards, but it must not invent one row per recording or assign labels, domains,
 machine identities, or experimental splits.
+
+Day 4 produced the canonical pair:
+
+- `mimii_due_pump_recordings_v1.csv`: exactly one hash-based row per extracted
+  file;
+- `mimii_due_pump_recordings_v1.meta.json`: builder, source, schema, summary,
+  manifest hash, unknown fields, and scope guards.
+
+The CSV does not contain decoded audio properties or an experimental split.
+Its SHA-256 is
+`999a2072415fe29d4e8b5f92d863f40edee93148bce2595fd5fbe74b93fb2d39`.

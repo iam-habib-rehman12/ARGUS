@@ -15,7 +15,7 @@ Scripts must accept versioned configuration rather than relying on personal
 absolute paths. Commands that consume data must emit provenance and fail
 closed when an integrity or leakage check fails.
 
-Current Day 3 acquisition command:
+Day 3 acquisition command:
 
 ```powershell
 python scripts/download_dataset.py
@@ -27,7 +27,18 @@ validates ZIP safety and CRCs, extracts through staging, and writes a portable
 archive-level receipt. Use `--transport` only for a documented host-specific
 fallback; every transport passes the same integrity gates.
 
-Day 3 repository acceptance remains:
+Current Day 4 manifest command:
+
+```powershell
+python scripts/build_manifest.py
+```
+
+The manifest command hashes every extracted file without decoding audio,
+reconciles the Day 3 receipt, validates official core filename fields, and
+writes canonical CSV plus portable metadata atomically. Its output is not an
+experimental split.
+
+Repository acceptance remains:
 
 ```powershell
 python scripts/check_repository.py

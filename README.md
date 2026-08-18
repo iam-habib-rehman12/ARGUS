@@ -16,12 +16,13 @@ failure prevention, or safety certification.
 
 ## Current status
 
-Day 3 dataset acquisition is complete. The MIMII DUE pump archive was acquired
-from the byte-identical official DCASE 2021 development record, matched the
-published exact size and MD5, received a local SHA-256 identity, passed ZIP
-safety/CRC checks, and was extracted through staging. The archive-level
-receipt is versioned; raw archive and audio bytes remain outside Git. No
-recording manifest, split, preprocessing, or model has been created.
+Day 4 per-recording manifesting is complete. All `4,209` files in the verified
+MIMII DUE pump extraction have one deterministic row with a stable relative-
+path identity, raw byte size, per-file SHA-256, archive lineage, and only the
+officially supported filename fields. The manifest reconciles exactly with
+the Day 3 receipt and reproduces byte-for-byte on a second build. Audio has
+not been decoded, duplicate causes have not been interpreted, and no split,
+preprocessing, or model has been created.
 
 ## Canonical governance
 
@@ -96,7 +97,8 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 4 is the per-recording metadata-manifest gate. It may inventory the
-extracted tree using the verified Day 3 receipt, but it must not infer unknown
-filename semantics, assign experimental splits, audit decoded audio, or train
-a model.
+Day 5 is the decoded-audio dataset-audit gate. It may measure readability,
+sample rate, duration, channels, encoding, amplitude/clipping indicators, and
+exact duplicate groups from the frozen Day 4 manifest. It must not create an
+experimental split, preprocess model inputs, tune on test data, or train a
+model.

@@ -18,6 +18,9 @@ also receive an ADR under `docs/decisions/`.
 | D-011 | 2026-08-17 | Require Zenodo's exact API byte size in addition to its published MD5. | A checksum is the identity authority; the independent size gate also rejects truncated transfers before acceptance. | `configs/data/mimii_due_pump.toml` and acquisition tests. |
 | D-012 | 2026-08-17 | Use isolated exact-range downloads on this Windows host while preserving transport-independent integrity gates. | Python TLS failed, BITS closed prematurely, and single curl streams stalled; unique temporary ranges prevent orphan children or interruptions from publishing canonical data. | `docs/acquisition_protocol.md` and negative tests. |
 | D-013 | 2026-08-17 | Acquire from the official DCASE 2021 development record while retaining the MIMII DUE record as primary provenance. | Zenodo records `4562016` and `4740355` publish `dev_data_pump.zip` with identical exact size and MD5, while the DCASE object completed the bounded range probe more reliably. | Official API metadata, configuration, and final MD5 gate. |
+| D-014 | 2026-08-18 | Separate path identity (`file_id`) from byte identity (`file_sha256`). | Two paths may contain identical bytes; collapsing them would lose supplied dataset structure, while equal hashes do not prove recording-session lineage. | Manifest protocol and duplicate-content unit test. |
+| D-015 | 2026-08-18 | Parse only official core filename fields and retain attribute residue as raw text. | Filename indices and pump attribute tokens do not establish parent recordings or independent physical-machine identity. | Official DCASE task page, official baseline layout, parser failure tests. |
+| D-016 | 2026-08-18 | Keep audio decoding out of Day 4. | A file manifest must be reproducible before decoder behavior, waveform measurements, or audit-derived exclusions can affect later decisions. | Manifest metadata scope guards and Day 4 review. |
 
 ## Change rule
 
