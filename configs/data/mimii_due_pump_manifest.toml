@@ -1,0 +1,37 @@
+schema_version = 1
+manifest_id = "mimii-due-pump-recordings-v1"
+builder_id = "argus-recording-manifest-builder-v1"
+
+[dataset]
+config_id = "mimii-due-pump-development-v1"
+name = "MIMII DUE"
+machine_type = "pump"
+official_record_url = "https://zenodo.org/records/4740355"
+doi = "10.5281/zenodo.4740355"
+license = "CC-BY-NC-SA-4.0"
+
+[source]
+acquisition_receipt_path = "data/manifests/mimii_due_pump_acquisition.json"
+raw_root_path = "data/raw/mimii_due/pump"
+archive_relative_path = "data/raw/archives/dev_data_pump.zip"
+archive_sha256 = "2f542dbd32e4ee046a73255e7783c40c7cdf6dc7db0af39505db0c1543367177"
+
+[output]
+csv_path = "data/manifests/mimii_due_pump_recordings_v1.csv"
+metadata_path = "data/manifests/mimii_due_pump_recordings_v1.meta.json"
+
+[parsing]
+filename_pattern = '^section_(?P<section>[0-9]{2})_(?P<domain>source|target)_(?P<task_role>train|test)_(?P<condition_label>normal|anomaly)_(?P<filename_index>[0-9]{4})(?:_(?P<attribute_text>.*))?\.wav$'
+allowed_sections = ["00", "01", "02"]
+allowed_partitions = ["train", "source_test", "target_test"]
+require_training_attribute_text = true
+forbid_test_attribute_text = true
+
+[hashing]
+algorithm = "sha256"
+chunk_bytes = 8388608
+
+[official_semantics]
+task_page_url = "https://dcase.community/challenge2021/task-unsupervised-detection-of-anomalous-sounds"
+baseline_repository_url = "https://github.com/y-kawagu/dcase2021_task2_baseline_ae"
+notes = "Only official core filename fields and raw training attribute text are parsed. Filename indices are not recording-session or machine identities."

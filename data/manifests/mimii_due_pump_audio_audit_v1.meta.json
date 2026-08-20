@@ -1,0 +1,165 @@
+{
+  "audit": {
+    "columns": [
+      "file_id",
+      "relative_path",
+      "manifest_file_sha256",
+      "observed_file_sha256",
+      "file_size_bytes",
+      "observed_file_size_bytes",
+      "integrity_status",
+      "decode_status",
+      "error_code",
+      "error_detail",
+      "container",
+      "compression_type",
+      "compression_name",
+      "sample_width_bytes",
+      "bit_depth",
+      "pcm_subtype",
+      "sample_rate_hz",
+      "channel_count",
+      "frame_count",
+      "sample_count",
+      "duration_seconds",
+      "decoded_audio_bytes",
+      "peak_absolute",
+      "peak_fraction_full_scale",
+      "rms",
+      "rms_fraction_full_scale",
+      "digital_endpoint_hit",
+      "near_full_scale_candidate",
+      "silent_candidate",
+      "is_exact_duplicate",
+      "exact_duplicate_group_id",
+      "exact_duplicate_group_size",
+      "duplicate_cross_partition",
+      "duplicate_cross_domain",
+      "duplicate_cross_condition",
+      "provided_partition",
+      "section",
+      "domain",
+      "task_role",
+      "condition_label",
+      "parent_recording_lineage"
+    ],
+    "csv_path": "data/manifests/mimii_due_pump_audio_audit_v1.csv",
+    "csv_sha256": "49d22cd93c68444acb2dd16edb5d23bebfc0a1b326be3a2604225af0c90ee5f8",
+    "encoding": "utf-8",
+    "line_ending": "LF",
+    "ordering": "identical to Day 4 manifest relative-path order",
+    "row_count": 4209
+  },
+  "audit_id": "mimii-due-pump-audio-audit-v1",
+  "builder": {
+    "builder_id": "argus-pcm-wav-audio-auditor-v1",
+    "command": "python scripts/audit_audio.py",
+    "config_path": "configs/data/mimii_due_pump_audio_audit.toml",
+    "config_sha256": "ebaca670f6a98e88a5bcf69072537c5a94aebd95d46e8feb337fa88c3007d66e",
+    "decoder": "python-wave-pcm",
+    "module_path": "src/argus/data/audio_audit.py",
+    "module_sha256": "4472f63ca8ae5d2a2fd85c6b501ed37fc68d5af7578dcedf4b0f4c3be423e96a",
+    "python_constraint": ">=3.12,<3.13",
+    "text_hash_normalization": "UTF-8 text with CRLF and CR normalized to LF"
+  },
+  "created_at_utc": "2026-08-20T16:56:03.466142+00:00",
+  "evidence_type": "decoded_audio_audit_metadata",
+  "exact_duplicate_summary": {
+    "exact_duplicate_group_count": 0,
+    "files_in_exact_duplicate_groups": 0,
+    "group_size_distribution_by_file": {},
+    "groups_crossing_condition": 0,
+    "groups_crossing_domain": 0,
+    "groups_crossing_provided_partition": 0,
+    "interpretation": "Equal observed SHA-256 proves equal file bytes only; parent recording lineage remains unknown.",
+    "observed_content_hash_count": 4209
+  },
+  "measurement_definitions": {
+    "clipping_caution": "Endpoint and near-full-scale flags are candidates, not proof of physical clipping.",
+    "duration_seconds": "frame_count / sample_rate_hz",
+    "near_full_scale_fraction": 0.999,
+    "normalized_level_denominator": "2^(bit_depth-1)",
+    "peak_absolute": "maximum absolute integer PCM sample over all channels",
+    "rms": "integer root-mean-square over all PCM samples and channels"
+  },
+  "observed_summary": {
+    "bit_depth_counts": {
+      "16": 4209
+    },
+    "channel_count_counts": {
+      "1": 4209
+    },
+    "decode_status_counts": {
+      "ok": 4209
+    },
+    "digital_endpoint_hit_count": 0,
+    "duration_seconds_counts": {
+      "10.000000000": 4209
+    },
+    "duration_seconds_max": 10.0,
+    "duration_seconds_min": 10.0,
+    "error_code_counts": {
+      "none": 4209
+    },
+    "frame_count_counts": {
+      "160000": 4209
+    },
+    "integrity_status_counts": {
+      "verified": 4209
+    },
+    "near_full_scale_candidate_count": 0,
+    "pcm_subtype_counts": {
+      "PCM_S16LE": 4209
+    },
+    "peak_fraction_full_scale": {
+      "maximum": 0.4296875,
+      "mean": 0.08344062,
+      "minimum": 0.054840088
+    },
+    "rms_fraction_full_scale": {
+      "maximum": 0.04019165,
+      "mean": 0.017721041,
+      "minimum": 0.014160156
+    },
+    "row_count": 4209,
+    "sample_rate_hz_counts": {
+      "16000": 4209
+    },
+    "sample_width_bytes_counts": {
+      "2": 4209
+    },
+    "silent_candidate_count": 0,
+    "total_decoded_audio_bytes": 1346880000,
+    "total_frame_count": 673440000
+  },
+  "overall_status": "pass",
+  "schema_version": 1,
+  "scope_guard": {
+    "audio_decoded": true,
+    "audio_metadata_audited": true,
+    "augmentation_performed": false,
+    "exact_duplicate_groups_assigned": true,
+    "experimental_split_created": false,
+    "model_trained": false,
+    "normalization_fitted": false,
+    "parent_recording_lineage_inferred": false,
+    "preprocessing_performed": false
+  },
+  "source": {
+    "manifest_csv_path": "data/manifests/mimii_due_pump_recordings_v1.csv",
+    "manifest_csv_sha256": "999a2072415fe29d4e8b5f92d863f40edee93148bce2595fd5fbe74b93fb2d39",
+    "manifest_id": "mimii-due-pump-recordings-v1",
+    "manifest_metadata_path": "data/manifests/mimii_due_pump_recordings_v1.meta.json",
+    "manifest_metadata_sha256": "d781f13e87b749c4f82b2637fbbf3b9ce2bc1226938f461af4cbec551d6524db",
+    "manifest_row_count": 4209,
+    "raw_root_path": "data/raw/mimii_due/pump"
+  },
+  "unknown_or_deferred": [
+    "parent-recording lineage",
+    "physical-machine identity beyond supplied labels",
+    "cause of exact file duplication",
+    "experimental split assignment",
+    "waveform preprocessing and fixed-duration windowing",
+    "physical clipping confirmation"
+  ]
+}

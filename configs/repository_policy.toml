@@ -1,0 +1,100 @@
+schema_version = 1
+policy_id = "argus-repository-data-governance-v1"
+
+[structure]
+required_paths = [
+  "configs/data",
+  "configs/preprocessing",
+  "configs/models",
+  "configs/experiments",
+  "configs/splits",
+  "data/raw",
+  "data/interim",
+  "data/processed",
+  "data/manifests",
+  "data/splits",
+  "docs/decisions",
+  "outputs",
+  "scripts",
+  "src/argus/audio",
+  "src/argus/data",
+  "src/argus/evaluation",
+  "src/argus/features",
+  "src/argus/governance",
+  "src/argus/models",
+  "src/argus/utils",
+  "tests/audio",
+  "tests/data",
+  "tests/evaluation",
+  "tests/governance",
+  "tests/leakage",
+]
+
+[tracked_boundaries]
+restricted_directories = [
+  "data/raw",
+  "data/interim",
+  "data/processed",
+  "outputs",
+]
+allowed_restricted_files = [
+  "data/raw/.gitkeep",
+  "data/interim/.gitkeep",
+  "data/processed/.gitkeep",
+  "outputs/README.md",
+]
+
+[file_safety]
+forbidden_basenames = [
+  ".env",
+]
+forbidden_suffixes = [
+  ".zip",
+  ".7z",
+  ".tar",
+  ".tar.gz",
+  ".gz",
+  ".wav",
+  ".flac",
+  ".mp3",
+  ".npy",
+  ".npz",
+  ".pkl",
+  ".pickle",
+  ".joblib",
+  ".onnx",
+  ".pt",
+  ".pth",
+  ".ckpt",
+  ".pem",
+  ".key",
+]
+
+[[file_safety.allowed_suffix_rules]]
+prefix = "tests/fixtures/audio/"
+suffixes = [".wav", ".flac"]
+
+[config_safety]
+excluded_files = [
+  "configs/repository_policy.toml",
+]
+scan_globs = [
+  "configs/**/*.toml",
+  "configs/**/*.yaml",
+  "configs/**/*.yml",
+  "configs/**/*.json",
+  "data/manifests/**/*.csv",
+  "data/manifests/**/*.json",
+  "data/manifests/**/*.yaml",
+  "data/manifests/**/*.yml",
+  "data/splits/**/*.csv",
+  "data/splits/**/*.json",
+  "data/splits/**/*.yaml",
+  "data/splits/**/*.yml",
+]
+forbidden_path_fragments = [
+  "C:\\Users\\",
+  "C:/Users/",
+  "/Users/",
+  "/home/",
+]

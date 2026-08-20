@@ -1,0 +1,60 @@
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+tmp/
+
+# Raw, interim, and processed datasets
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Generated experiment artifacts
+outputs/*
+!outputs/README.md
+
+# Archives, audio, feature caches, model objects, and exports
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.wav
+*.flac
+*.mp3
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+*.pt
+*.pth
+*.ckpt
+
+# Narrow exception for intentionally small, synthetic test audio
+!tests/fixtures/audio/*.wav
+!tests/fixtures/audio/*.flac

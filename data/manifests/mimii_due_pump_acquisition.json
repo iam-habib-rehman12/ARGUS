@@ -1,0 +1,61 @@
+{
+  "archive": {
+    "expected_md5": "8c7090f0974336404070315a1e1445f4",
+    "expected_size_bytes": 1077021452,
+    "md5": "8c7090f0974336404070315a1e1445f4",
+    "name": "dev_data_pump.zip",
+    "relative_path": "data/raw/archives/dev_data_pump.zip",
+    "sha256": "2f542dbd32e4ee046a73255e7783c40c7cdf6dc7db0af39505db0c1543367177",
+    "size_bytes": 1077021452,
+    "source_record_url": "https://zenodo.org/records/4562016"
+  },
+  "config_id": "mimii-due-pump-development-v1",
+  "created_at_utc": "2026-08-17T16:18:01.327671+00:00",
+  "dataset": {
+    "doi": "10.5281/zenodo.4740355",
+    "license": "CC-BY-NC-SA-4.0",
+    "machine_type": "pump",
+    "name": "MIMII DUE",
+    "official_record_url": "https://zenodo.org/records/4740355"
+  },
+  "download": {
+    "accept_ranges": "bytes (observed HTTP 206)",
+    "content_length": "1077021452",
+    "content_range": "1028 validated byte ranges",
+    "content_type": "application/octet-stream",
+    "downloaded_bytes": 1077021452,
+    "etag": null,
+    "final_url": "https://zenodo.org/api/records/4562016/files/dev_data_pump.zip/content",
+    "last_modified": null,
+    "response_status": 206,
+    "resumed_from_bytes": 0,
+    "transport": "curl-segmented"
+  },
+  "evidence_type": "dataset_acquisition_receipt",
+  "extraction": {
+    "archive_directory_count": 4,
+    "archive_file_count": 4209,
+    "archive_member_count": 4213,
+    "extracted_file_count": 4209,
+    "extracted_total_bytes": 1347065196,
+    "relative_path": "data/raw/mimii_due/pump",
+    "suffix_counts": {
+      ".wav": 4209
+    },
+    "top_level_entries": [
+      "pump"
+    ],
+    "total_uncompressed_bytes": 1347065196
+  },
+  "schema_version": 1,
+  "scope_guard": {
+    "audio_metadata_audited": false,
+    "model_trained": false,
+    "recording_manifest_created": false,
+    "split_created": false
+  },
+  "storage": {
+    "free_bytes_after": 50516967424,
+    "free_bytes_before": 52437815296
+  }
+}

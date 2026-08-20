@@ -1,0 +1,5 @@
+# Day 1 runtime environment
+#
+# No third-party runtime dependencies have been approved yet. Dependencies for
+# dataset inspection and audio processing will be selected, justified, and
+# pinned before they are used.

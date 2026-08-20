@@ -1,0 +1,231 @@
+{
+  "builder": {
+    "builder_id": "argus-recording-manifest-builder-v1",
+    "command": "python scripts/build_manifest.py",
+    "config_path": "configs/data/mimii_due_pump_manifest.toml",
+    "config_sha256": "521d154e5b0a9ac518344b066a862cbcb4e2a99fe08a0357264a535763e1e26b",
+    "module_path": "src/argus/data/manifest.py",
+    "module_sha256": "77c226942cfb2376f63d644f66d77f2f525f28f7cfa2d79c376d62c96a267560",
+    "text_hash_normalization": "UTF-8 text with CRLF and CR normalized to LF"
+  },
+  "created_at_utc": "2026-08-18T11:37:47.247769+00:00",
+  "dataset": {
+    "config_id": "mimii-due-pump-development-v1",
+    "doi": "10.5281/zenodo.4740355",
+    "license": "CC-BY-NC-SA-4.0",
+    "machine_type": "pump",
+    "name": "MIMII DUE",
+    "official_record_url": "https://zenodo.org/records/4740355"
+  },
+  "evidence_type": "recording_manifest_metadata",
+  "manifest": {
+    "columns": [
+      "file_id",
+      "dataset_config_id",
+      "archive_sha256",
+      "relative_path",
+      "raw_filename",
+      "file_size_bytes",
+      "file_sha256",
+      "machine_type",
+      "section",
+      "domain",
+      "provided_partition",
+      "task_role",
+      "condition_label",
+      "filename_index",
+      "attribute_text",
+      "parser_status",
+      "parent_recording_lineage"
+    ],
+    "encoding": "utf-8",
+    "line_ending": "LF",
+    "ordering": "relative_path ascending by Unicode code point",
+    "relative_path": "data/manifests/mimii_due_pump_recordings_v1.csv",
+    "row_count": 4209,
+    "sha256": "999a2072415fe29d4e8b5f92d863f40edee93148bce2595fd5fbe74b93fb2d39",
+    "total_file_bytes": 1347065196
+  },
+  "manifest_id": "mimii-due-pump-recordings-v1",
+  "observed_summary": [
+    {
+      "condition_label": "anomaly",
+      "domain": "source",
+      "file_count": 100,
+      "provided_partition": "source_test",
+      "section": "00",
+      "task_role": "test"
+    },
+    {
+      "condition_label": "normal",
+      "domain": "source",
+      "file_count": 100,
+      "provided_partition": "source_test",
+      "section": "00",
+      "task_role": "test"
+    },
+    {
+      "condition_label": "anomaly",
+      "domain": "source",
+      "file_count": 100,
+      "provided_partition": "source_test",
+      "section": "01",
+      "task_role": "test"
+    },
+    {
+      "condition_label": "normal",
+      "domain": "source",
+      "file_count": 100,
+      "provided_partition": "source_test",
+      "section": "01",
+      "task_role": "test"
+    },
+    {
+      "condition_label": "anomaly",
+      "domain": "source",
+      "file_count": 100,
+      "provided_partition": "source_test",
+      "section": "02",
+      "task_role": "test"
+    },
+    {
+      "condition_label": "normal",
+      "domain": "source",
+      "file_count": 100,
+      "provided_partition": "source_test",
+      "section": "02",
+      "task_role": "test"
+    },
+    {
+      "condition_label": "anomaly",
+      "domain": "target",
+      "file_count": 100,
+      "provided_partition": "target_test",
+      "section": "00",
+      "task_role": "test"
+    },
+    {
+      "condition_label": "normal",
+      "domain": "target",
+      "file_count": 100,
+      "provided_partition": "target_test",
+      "section": "00",
+      "task_role": "test"
+    },
+    {
+      "condition_label": "anomaly",
+      "domain": "target",
+      "file_count": 100,
+      "provided_partition": "target_test",
+      "section": "01",
+      "task_role": "test"
+    },
+    {
+      "condition_label": "normal",
+      "domain": "target",
+      "file_count": 100,
+      "provided_partition": "target_test",
+      "section": "01",
+      "task_role": "test"
+    },
+    {
+      "condition_label": "anomaly",
+      "domain": "target",
+      "file_count": 100,
+      "provided_partition": "target_test",
+      "section": "02",
+      "task_role": "test"
+    },
+    {
+      "condition_label": "normal",
+      "domain": "target",
+      "file_count": 100,
+      "provided_partition": "target_test",
+      "section": "02",
+      "task_role": "test"
+    },
+    {
+      "condition_label": "normal",
+      "domain": "source",
+      "file_count": 1000,
+      "provided_partition": "train",
+      "section": "00",
+      "task_role": "train"
+    },
+    {
+      "condition_label": "normal",
+      "domain": "target",
+      "file_count": 3,
+      "provided_partition": "train",
+      "section": "00",
+      "task_role": "train"
+    },
+    {
+      "condition_label": "normal",
+      "domain": "source",
+      "file_count": 1000,
+      "provided_partition": "train",
+      "section": "01",
+      "task_role": "train"
+    },
+    {
+      "condition_label": "normal",
+      "domain": "target",
+      "file_count": 3,
+      "provided_partition": "train",
+      "section": "01",
+      "task_role": "train"
+    },
+    {
+      "condition_label": "normal",
+      "domain": "source",
+      "file_count": 1000,
+      "provided_partition": "train",
+      "section": "02",
+      "task_role": "train"
+    },
+    {
+      "condition_label": "normal",
+      "domain": "target",
+      "file_count": 3,
+      "provided_partition": "train",
+      "section": "02",
+      "task_role": "train"
+    }
+  ],
+  "parsing": {
+    "baseline_repository_url": "https://github.com/y-kawagu/dcase2021_task2_baseline_ae",
+    "filename_pattern": "^section_(?P<section>[0-9]{2})_(?P<domain>source|target)_(?P<task_role>train|test)_(?P<condition_label>normal|anomaly)_(?P<filename_index>[0-9]{4})(?:_(?P<attribute_text>.*))?\\.wav$",
+    "notes": "Only official core filename fields and raw training attribute text are parsed. Filename indices are not recording-session or machine identities.",
+    "task_page_url": "https://dcase.community/challenge2021/task-unsupervised-detection-of-anomalous-sounds"
+  },
+  "schema_version": 1,
+  "scope_guard": {
+    "audio_decoded": false,
+    "audio_metadata_audited": false,
+    "duplicate_groups_assigned": false,
+    "model_trained": false,
+    "preprocessing_performed": false,
+    "split_created": false
+  },
+  "source": {
+    "acquisition_receipt_hash_normalization": "UTF-8 text with CRLF and CR normalized to LF",
+    "acquisition_receipt_path": "data/manifests/mimii_due_pump_acquisition.json",
+    "acquisition_receipt_sha256": "1a3a342f969b6dfa2fa0269af71ae7d9ade2df1817d138f363029278b4480cab",
+    "archive_md5": "8c7090f0974336404070315a1e1445f4",
+    "archive_relative_path": "data/raw/archives/dev_data_pump.zip",
+    "archive_sha256": "2f542dbd32e4ee046a73255e7783c40c7cdf6dc7db0af39505db0c1543367177",
+    "archive_size_bytes": 1077021452
+  },
+  "unknown_or_deferred": [
+    "audio readability",
+    "sample rate",
+    "channel count",
+    "frame count and duration",
+    "encoding subtype and bit depth",
+    "amplitude, RMS, and clipping",
+    "parent-recording lineage",
+    "exact-duplicate interpretation",
+    "experimental split assignment"
+  ]
+}

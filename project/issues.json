@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "project": "Argus",
+  "official_title": "Argus: Noise-Robust and Domain-Generalised Acoustic Anomaly Detection for Low-Cost Edge Machine Monitoring",
+  "psd_version": "2.1",
+  "owner": "Habib",
+  "technical_lead": "Habib",
+  "execution_model": "registered_three_student_team_habib_primary_implementer",
+  "team_role_mapping_status": "manual_supervisor_confirmation_required",
+  "labels": {
+    "essential": "Mandatory for a valid FYP or research/engineering pipeline.",
+    "research": "Controlled empirical work attempted after prerequisite baselines pass.",
+    "product": "Prototype support work that is not itself the thesis contribution.",
+    "stretch": "Attempt only after the mandatory experiment matrix is complete."
+  },
+  "issues": [
+    {
+      "id": "ARGUS-001",
+      "title": "Freeze Day 1 governance",
+      "scope": "essential",
+      "status": "done",
+      "owner": "Habib",
+      "acceptance": [
+        "Charter v1.0 committed with verified SHA-256",
+        "Decision log created",
+        "Four scope labels recorded",
+        "PSD v2.1 exact submitted title and May 2027 horizon recorded",
+        "Three-student delivery model and Habib technical-lead contingency recorded",
+        "Team role-confirmation action remains explicit rather than fabricated",
+        "Team-aware definition of done accepted",
+        "Smoke tests pass"
+      ],
+      "evidence": [
+        "docs/charter/Argus_Project_Charter_v1.0.pdf",
+        "docs/decision_log.md",
+        "docs/definition_of_done.md",
+        "tests/test_repository_smoke.py",
+        "docs/decisions/ADR-007-psd-v2-team-and-title-alignment.md",
+        "docs/day1_review.md",
+        "docs/submissions/proposal_proforma_submission_2026-08-20.md"
+      ]
+    },
+    {
+      "id": "ARGUS-002",
+      "title": "Verify official MIMII DUE pump dataset record",
+      "scope": "essential",
+      "status": "done",
+      "owner": "Habib",
+      "acceptance": [
+        "Official record and DOI documented",
+        "Published licence documented",
+        "Pump archive name and expected checksum documented",
+        "Unknown local properties remain explicit"
+      ],
+      "evidence": [
+        "docs/source_registry.md",
+        "configs/data/mimii_due_pump.toml",
+        "THIRD_PARTY_DATA.md"
+      ]
+    },
+    {
+      "id": "ARGUS-003",
+      "title": "Run controlled noise-augmentation comparison",
+      "scope": "research",
+      "status": "blocked_by_baselines",
+      "owner": "Habib",
+      "evidence": []
+    },
+    {
+      "id": "ARGUS-004",
+      "title": "Build minimal monitoring dashboard",
+      "scope": "product",
+      "status": "deferred_until_research_gate",
+      "owner": "Habib",
+      "evidence": []
+    },
+    {
+      "id": "ARGUS-005",
+      "title": "Consider mobile application",
+      "scope": "stretch",
+      "status": "deferred_until_mandatory_matrix_complete",
+      "owner": "Habib",
+      "evidence": []
+    },
+    {
+      "id": "ARGUS-006",
+      "title": "Complete Day 2 repository and data governance",
+      "scope": "essential",
+      "status": "done",
+      "owner": "Habib",
+      "acceptance": [
+        "Repository and data classes documented",
+        "Raw and generated artifact boundaries are configuration-driven",
+        "Forbidden tracked paths fail deliberate contamination tests",
+        "Committed configurations contain no personal absolute paths",
+        "No dataset archive or model is acquired"
+      ],
+      "evidence": [
+        "docs/data_governance.md",
+        "docs/repository_policy.md",
+        "docs/configuration_policy.md",
+        "configs/repository_policy.toml",
+        "scripts/check_repository.py",
+        "tests/governance/test_repository_policy.py",
+        "docs/day2_review.md"
+      ]
+    },
+    {
+      "id": "ARGUS-007",
+      "title": "Acquire and verify the MIMII DUE pump archive",
+      "scope": "essential",
+      "status": "done",
+      "owner": "Habib",
+      "acceptance": [
+        "Storage capacity checked",
+        "Official archive downloaded reproducibly",
+        "Published checksum verified",
+        "Extraction inventory recorded",
+        "Raw files remain untracked and unmodified"
+      ],
+      "evidence": [
+        "configs/data/mimii_due_pump.toml",
+        "docs/acquisition_protocol.md",
+        "data/manifests/mimii_due_pump_acquisition.json",
+        "tests/data/test_acquisition.py",
+        "docs/day3_review.md"
+      ]
+    },
+    {
+      "id": "ARGUS-008",
+      "title": "Create the per-recording MIMII DUE pump manifest",
+      "scope": "essential",
+      "status": "done",
+      "owner": "Habib",
+      "acceptance": [
+        "Source archive and acquisition-receipt identity recorded",
+        "Exactly one manifest row created per extracted file",
+        "Stable relative paths and per-file SHA-256 recorded",
+        "Filename parsing rules are explicit and unknown values remain unknown",
+        "No audio decode audit, split assignment, preprocessing, or model training performed"
+      ],
+      "evidence": [
+        "configs/data/mimii_due_pump_manifest.toml",
+        "data/manifests/mimii_due_pump_recordings_v1.csv",
+        "data/manifests/mimii_due_pump_recordings_v1.meta.json",
+        "docs/manifest_protocol.md",
+        "src/argus/data/manifest.py",
+        "scripts/build_manifest.py",
+        "tests/data/test_manifest.py",
+        "docs/day4_review.md"
+      ]
+    },
+    {
+      "id": "ARGUS-009",
+      "title": "Audit decoded audio and exact duplicate groups",
+      "scope": "essential",
+      "status": "done",
+      "owner": "Habib",
+      "acceptance": [
+        "Every audit row is joined to the frozen Day 4 file ID and content hash",
+        "Readability, sample rate, channels, frames, duration, and subtype are measured",
+        "Peak, RMS, and clipping indicators are measured with explicit definitions",
+        "Exact byte-duplicate groups are reported without assuming recording lineage",
+        "Unreadable files and unknown values are preserved rather than silently dropped",
+        "No experimental split, preprocessing, or model training is performed",
+        "A second complete run produces the identical canonical audit CSV SHA-256"
+      ],
+      "evidence": [
+        "configs/data/mimii_due_pump_audio_audit.toml",
+        "data/manifests/mimii_due_pump_audio_audit_v1.csv",
+        "data/manifests/mimii_due_pump_audio_audit_v1.meta.json",
+        "docs/audio_audit_protocol.md",
+        "src/argus/data/audio_audit.py",
+        "scripts/audit_audio.py",
+        "tests/data/test_audio_audit.py",
+        "docs/day5_review.md"
+      ]
+    },
+    {
+      "id": "ARGUS-010",
+      "title": "Baseline project specification and milestone control",
+      "scope": "essential",
+      "status": "done",
+      "owner": "Habib",
+      "acceptance": [
+        "Calendar milestones cover August 2026 through May 2027",
+        "March 2027 is the core research and software MVP freeze",
+        "April and May cover edge validation, thesis hardening, reproducibility and defence",
+        "Initial, Semester 7, final Semester 8, and thesis gates have evidence-based readiness criteria",
+        "Current project standing is reconciled with committed repository evidence",
+        "The official project title is fixed exactly",
+        "Unknown university dates, rubrics, hardware facts, and recording permissions remain explicit"
+      ],
+      "evidence": [
+        "docs/project_specification.md",
+        "docs/submissions/proposal_proforma_submission_2026-08-20.md",
+        "docs/decision_log.md",
+        "README.md",
+        "docs/decisions/ADR-007-psd-v2-team-and-title-alignment.md"
+      ]
+    },
+    {
+      "id": "ARGUS-011",
+      "title": "Confirm registered team role mapping and assessment model",
+      "scope": "essential",
+      "status": "manual_action_required",
+      "owner": "Habib",
+      "acceptance": [
+        "Supervisor confirms how the registered three-student team will be assessed",
+        "Each registered student is mapped to a PSD responsibility role",
+        "Cross-review and principal-result reproduction expectations are confirmed",
+        "Any approved primary-implementer contingency is recorded without fabricating participation"
+      ],
+      "evidence": [
+        "docs/submissions/proposal_proforma_submission_2026-08-20.md"
+      ]
+    },
+    {
+      "id": "ARGUS-012",
+      "title": "Freeze the recording-level train, validation and final-test protocol",
+      "scope": "essential",
+      "status": "todo_day_6",
+      "owner": "Habib",
+      "acceptance": [
+        "Every recording receives exactly one declared data role before windowing",
+        "No recording or future window can cross train, validation, calibration or final-test boundaries",
+        "Normal-only training, source/target reporting and protected final-test rules are explicit",
+        "Normalization, augmentation, hyperparameter and threshold-fitting data roles are explicit",
+        "Protocol is configuration-driven, automatically checked and frozen before model training"
+      ],
+      "evidence": []
+    }
+  ]
+}

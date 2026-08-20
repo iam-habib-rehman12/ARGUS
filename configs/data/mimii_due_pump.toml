@@ -1,0 +1,45 @@
+schema_version = 1
+config_id = "mimii-due-pump-development-v1"
+
+[dataset]
+name = "MIMII DUE"
+machine_type = "pump"
+official_record_url = "https://zenodo.org/records/4740355"
+doi = "10.5281/zenodo.4740355"
+zenodo_record_id = "4740355"
+dcase_release_label = "development dataset version 1.0"
+license = "CC-BY-NC-SA-4.0"
+license_url = "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+
+[archive]
+name = "dev_data_pump.zip"
+source_record_url = "https://zenodo.org/records/4562016"
+source_record_title = "DCASE 2021 Challenge Task 2 Development Dataset"
+url = "https://zenodo.org/api/records/4562016/files/dev_data_pump.zip/content"
+published_size_bytes = 1077021452
+published_size_display = "1.1 GB"
+checksum_algorithm = "md5"
+expected_checksum = "8c7090f0974336404070315a1e1445f4"
+local_archive_path = "data/raw/archives/dev_data_pump.zip"
+extraction_path = "data/raw/mimii_due/pump"
+receipt_path = "data/manifests/mimii_due_pump_acquisition.json"
+
+[acquisition]
+transport = "curl-segmented"
+chunk_bytes = 8388608
+progress_bytes = 67108864
+segment_bytes = 1048576
+parallel_workers = 16
+timeout_seconds = 120
+low_speed_seconds = 30
+low_speed_bytes_per_second = 8192
+minimum_free_bytes = 5368709120
+user_agent = "Argus-FYP/0.1 dataset-acquisition"
+
+[verification]
+fail_on_checksum_mismatch = true
+record_http_metadata = true
+sample_rate_hz = "unknown_until_day_5_audit"
+expected_file_count = "unknown_until_day_4_manifest"
+parent_recording_id_available = "unknown"
+notes = "Unknown values must be populated only from the acquired archive or an official source."
