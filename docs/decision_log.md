@@ -21,6 +21,9 @@ also receive an ADR under `docs/decisions/`.
 | D-014 | 2026-08-18 | Separate path identity (`file_id`) from byte identity (`file_sha256`). | Two paths may contain identical bytes; collapsing them would lose supplied dataset structure, while equal hashes do not prove recording-session lineage. | Manifest protocol and duplicate-content unit test. |
 | D-015 | 2026-08-18 | Parse only official core filename fields and retain attribute residue as raw text. | Filename indices and pump attribute tokens do not establish parent recordings or independent physical-machine identity. | Official DCASE task page, official baseline layout, parser failure tests. |
 | D-016 | 2026-08-18 | Keep audio decoding out of Day 4. | A file manifest must be reproducible before decoder behavior, waveform measurements, or audit-derived exclusions can affect later decisions. | Manifest metadata scope guards and Day 4 review. |
+| D-017 | 2026-08-20 | Control progress through evidence-backed gates and monthly exit criteria rather than a subjective completion percentage. | Later work cannot be credited before its validity prerequisites pass, and presentation readiness must remain auditable. | `docs/project_specification.md`. |
+| D-018 | 2026-08-20 | Treat the initial, Semester 7, final Semester 8, and thesis milestones as planning gates with official names, dates, and rubrics marked `TBC`. | No university calendar or marking documents are yet governed in the repository, so dates and rules must not be invented. | PSD presentation gates and manual action register. |
+| D-019 | 2026-08-20 | Retain Argus as the frozen repository/code name and record PumpGuard Edge as the current public working name until the university-registered title is confirmed. | The charter and repository say Argus while the owner currently uses PumpGuard Edge; silent renaming would create inconsistent evidence. | PSD document control and manual action M-03. |
 
 ## Change rule
 

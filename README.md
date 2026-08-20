@@ -28,6 +28,7 @@ preprocessing, or model has been created.
 
 - [`docs/charter/Argus_Project_Charter_v1.0.pdf`](docs/charter/Argus_Project_Charter_v1.0.pdf)
 - [`docs/project_charter.md`](docs/project_charter.md)
+- [`docs/project_specification.md`](docs/project_specification.md)
 - [`docs/decision_log.md`](docs/decision_log.md)
 - [`docs/definition_of_done.md`](docs/definition_of_done.md)
 - [`docs/issue_tracker.md`](docs/issue_tracker.md)

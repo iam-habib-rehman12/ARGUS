@@ -155,6 +155,25 @@
         "No experimental split, preprocessing, or model training is performed"
       ],
       "evidence": []
+    },
+    {
+      "id": "ARGUS-010",
+      "title": "Baseline project specification and milestone control",
+      "scope": "essential",
+      "status": "done",
+      "owner": "Habib",
+      "acceptance": [
+        "Calendar milestones cover August 2026 through March 2027",
+        "Initial, Semester 7, final Semester 8, and thesis gates have evidence-based readiness criteria",
+        "Current project standing is reconciled with committed repository evidence",
+        "Unknown university dates, rubrics, and registered title remain explicitly TBC",
+        "Manual university, hardware, and recording actions are assigned to Habib"
+      ],
+      "evidence": [
+        "docs/project_specification.md",
+        "docs/decision_log.md",
+        "README.md"
+      ]
     }
   ]
 }
