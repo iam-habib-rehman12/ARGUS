@@ -20,30 +20,34 @@ from argus.governance.repository import (  # noqa: E402
 )
 
 
-def git_tracked_paths(repository_root: Path) -> tuple[str, ...]:
-    """Return repository paths currently present in Git's index."""
+def git_candidate_paths(repository_root: Path) -> tuple[str, ...]:
+    """Return tracked and non-ignored untracked paths considered for commit."""
 
     result = subprocess.run(
-        ["git", "ls-files", "-z"],
+        ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
         cwd=repository_root,
         check=True,
         capture_output=True,
     )
     return tuple(
-        item.decode("utf-8")
-        for item in result.stdout.split(b"\0")
-        if item
+        sorted(
+            {
+                item.decode("utf-8")
+                for item in result.stdout.split(b"\0")
+                if item
+            }
+        )
     )
 
 
 def main() -> int:
     policy_path = PROJECT_ROOT / "configs/repository_policy.toml"
     policy = load_policy(policy_path)
-    tracked_paths = git_tracked_paths(PROJECT_ROOT)
+    candidate_paths = git_candidate_paths(PROJECT_ROOT)
 
     violations = [
         *repository_structure_violations(PROJECT_ROOT, policy),
-        *tracked_path_violations(tracked_paths, policy),
+        *tracked_path_violations(candidate_paths, policy),
         *config_path_violations(PROJECT_ROOT, policy),
     ]
     if violations:
@@ -54,7 +58,7 @@ def main() -> int:
 
     print(
         f"repository policy: PASS ({policy.policy_id}; "
-        f"{len(tracked_paths)} tracked paths checked)"
+        f"{len(candidate_paths)} tracked/untracked candidate paths checked)"
     )
     return 0
 

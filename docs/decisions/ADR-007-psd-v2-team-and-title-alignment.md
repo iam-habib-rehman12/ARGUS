@@ -1,7 +1,7 @@
 # ADR-007: Align the official title, team model and completion horizon
 
 - Date: 2026-08-20
-- Status: Accepted
+- Status: Accepted; title portion superseded by D-024 on 2026-08-20
 - Supersedes: ADR-004 where it declares exclusive solo ownership; D-019's
   unresolved public-title state
 
@@ -34,3 +34,12 @@ Habib and used March as the final completion boundary.
 - Team participation and assessment expectations require supervisor
   confirmation; no acceptance or independent reproduction is fabricated.
 - Day 5 remains the next technical gate after Day 1 alignment.
+
+## Title amendment
+
+The completed department proposal later supplied on 2026-08-20 controls the
+exact registered wording. D-024 and PSD v2.1 replace item 1 with **Argus:
+Noise-Robust and Domain-Generalised Acoustic Anomaly Detection for Low-Cost
+Edge Machine Monitoring**. Items 2-6 remain accepted except that `Argus` is
+also the submitted title prefix, not merely a codename. No department approval
+is inferred without an acknowledgement or decision record.

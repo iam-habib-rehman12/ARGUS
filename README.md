@@ -1,6 +1,6 @@
 # Argus
 
-**Domain-Generalized and Noise-Robust Acoustic Anomaly Detection for Low-Cost Edge Machine Monitoring**
+**Argus: Noise-Robust and Domain-Generalised Acoustic Anomaly Detection for Low-Cost Edge Machine Monitoring**
 
 Argus is the repository codename for a MUET Computer Systems Engineering Final
 Year Project investigating whether noise augmentation, normal-only
@@ -18,13 +18,13 @@ failure prevention, or safety certification.
 
 ## Current status
 
-Day 4 per-recording manifesting is complete. All `4,209` files in the verified
-MIMII DUE pump extraction have one deterministic row with a stable relative-
-path identity, raw byte size, per-file SHA-256, archive lineage, and only the
-officially supported filename fields. The manifest reconciles exactly with
-the Day 3 receipt and reproduces byte-for-byte on a second build. Audio has
-not been decoded, duplicate causes have not been interpreted, and no split,
-preprocessing, or model has been created.
+Day 5 decoded-audio auditing is complete. All `4,209` Day 4 manifest entries
+still match their expected size and SHA-256 and decode successfully. The local
+audit observed `16 kHz`, mono, 16-bit PCM WAV audio with `160,000` frames and a
+`10`-second duration for every file. It found `4,209` distinct observed content
+hashes, so there are no exact byte-duplicate groups. Parent-recording lineage
+remains unknown, and no split, preprocessing, normalization or model has been
+created.
 
 ## Current governance
 
@@ -93,8 +93,8 @@ rules are in `docs/data_governance.md`, `docs/repository_policy.md`, and
 
 ## Python environment
 
-The Day 1 smoke test was verified with Python 3.12.13. No third-party runtime
-dependencies are currently approved.
+The student's Day 1 environment evidence records Python 3.12.10 and a passing
+53-test run. No third-party runtime dependencies are currently approved.
 
 ```powershell
 python -m unittest discover -s tests -v
@@ -102,8 +102,8 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 5 is the decoded-audio dataset-audit gate. It may measure readability,
-sample rate, duration, channels, encoding, amplitude/clipping indicators, and
-exact duplicate groups from the frozen Day 4 manifest. It must not create an
-experimental split, preprocess model inputs, tune on test data, or train a
-model.
+Day 6 is the immutable train/validation/final-test protocol gate. It must define
+recording-level grouping and protected-data roles before any windowing or model
+training. No recording, duplicate group or future window may cross a split;
+normalization, augmentation, threshold fitting and hyperparameter selection
+must be restricted to their declared non-final-test data roles.

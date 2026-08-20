@@ -29,11 +29,15 @@ Every issue has exactly one scope label. Status is independent of scope.
   after independent receipt reconciliation and tests.
 - `ARGUS-008`: Day 4 per-recording metadata manifest — done after receipt
   reconciliation, a deterministic rebuild, tests, and human spreadsheet QA.
-- `ARGUS-009`: Day 5 decoded-audio dataset audit — not started.
+- `ARGUS-009`: Day 5 decoded-audio dataset audit — done after complete size/hash
+  reconciliation, successful decoding of all 4,209 rows, exact-duplicate
+  analysis, a deterministic rerun, and deliberate-failure tests.
 
 - `ARGUS-010`: renewed PSD through May 2027 — done.
 - `ARGUS-011`: confirm registered team role mapping and assessment/review model
   with the supervisor — manual action required.
+- `ARGUS-012`: Day 6 immutable train/validation/final-test protocol — next
+  technical gate; no model or window-level split is permitted first.
 
 ## Team ownership and execution contingency
 

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project": "Argus",
-  "official_title": "Domain-Generalized and Noise-Robust Acoustic Anomaly Detection for Low-Cost Edge Machine Monitoring",
-  "psd_version": "2.0",
+  "official_title": "Argus: Noise-Robust and Domain-Generalised Acoustic Anomaly Detection for Low-Cost Edge Machine Monitoring",
+  "psd_version": "2.1",
   "owner": "Habib",
   "technical_lead": "Habib",
   "execution_model": "registered_three_student_team_habib_primary_implementer",
@@ -24,7 +24,7 @@
         "Charter v1.0 committed with verified SHA-256",
         "Decision log created",
         "Four scope labels recorded",
-        "PSD v2.0 official title and May 2027 horizon recorded",
+        "PSD v2.1 exact submitted title and May 2027 horizon recorded",
         "Three-student delivery model and Habib technical-lead contingency recorded",
         "Team role-confirmation action remains explicit rather than fabricated",
         "Team-aware definition of done accepted",
@@ -36,7 +36,8 @@
         "docs/definition_of_done.md",
         "tests/test_repository_smoke.py",
         "docs/decisions/ADR-007-psd-v2-team-and-title-alignment.md",
-        "docs/day1_review.md"
+        "docs/day1_review.md",
+        "docs/submissions/proposal_proforma_submission_2026-08-20.md"
       ]
     },
     {
@@ -153,7 +154,7 @@
       "id": "ARGUS-009",
       "title": "Audit decoded audio and exact duplicate groups",
       "scope": "essential",
-      "status": "todo_day_5",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "Every audit row is joined to the frozen Day 4 file ID and content hash",
@@ -161,9 +162,19 @@
         "Peak, RMS, and clipping indicators are measured with explicit definitions",
         "Exact byte-duplicate groups are reported without assuming recording lineage",
         "Unreadable files and unknown values are preserved rather than silently dropped",
-        "No experimental split, preprocessing, or model training is performed"
+        "No experimental split, preprocessing, or model training is performed",
+        "A second complete run produces the identical canonical audit CSV SHA-256"
       ],
-      "evidence": []
+      "evidence": [
+        "configs/data/mimii_due_pump_audio_audit.toml",
+        "data/manifests/mimii_due_pump_audio_audit_v1.csv",
+        "data/manifests/mimii_due_pump_audio_audit_v1.meta.json",
+        "docs/audio_audit_protocol.md",
+        "src/argus/data/audio_audit.py",
+        "scripts/audit_audio.py",
+        "tests/data/test_audio_audit.py",
+        "docs/day5_review.md"
+      ]
     },
     {
       "id": "ARGUS-010",
@@ -182,6 +193,7 @@
       ],
       "evidence": [
         "docs/project_specification.md",
+        "docs/submissions/proposal_proforma_submission_2026-08-20.md",
         "docs/decision_log.md",
         "README.md",
         "docs/decisions/ADR-007-psd-v2-team-and-title-alignment.md"
@@ -198,6 +210,23 @@
         "Each registered student is mapped to a PSD responsibility role",
         "Cross-review and principal-result reproduction expectations are confirmed",
         "Any approved primary-implementer contingency is recorded without fabricating participation"
+      ],
+      "evidence": [
+        "docs/submissions/proposal_proforma_submission_2026-08-20.md"
+      ]
+    },
+    {
+      "id": "ARGUS-012",
+      "title": "Freeze the recording-level train, validation and final-test protocol",
+      "scope": "essential",
+      "status": "todo_day_6",
+      "owner": "Habib",
+      "acceptance": [
+        "Every recording receives exactly one declared data role before windowing",
+        "No recording or future window can cross train, validation, calibration or final-test boundaries",
+        "Normal-only training, source/target reporting and protected final-test rules are explicit",
+        "Normalization, augmentation, hyperparameter and threshold-fitting data roles are explicit",
+        "Protocol is configuration-driven, automatically checked and frozen before model training"
       ],
       "evidence": []
     }

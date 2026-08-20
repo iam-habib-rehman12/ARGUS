@@ -1,4 +1,4 @@
-# Domain-Generalized and Noise-Robust Acoustic Anomaly Detection for Low-Cost Edge Machine Monitoring
+# Argus: Noise-Robust and Domain-Generalised Acoustic Anomaly Detection for Low-Cost Edge Machine Monitoring
 
 ## Document control
 
@@ -6,11 +6,11 @@
 |---|---|
 | Document | Project Specification Document (PSD) |
 | Document ID | `DGNR-AAD-PSD-001` |
-| Version | 2.0 |
+| Version | 2.1 |
 | Effective date | 2026-08-20 |
 | Planning horizon | August 2026 through May 2027 |
-| Official project title | **Domain-Generalized and Noise-Robust Acoustic Anomaly Detection for Low-Cost Edge Machine Monitoring** |
-| Repository codename | `Argus` (implementation identifier only; not a replacement for the official title) |
+| Current controlled title (department-submitted proposal) | **Argus: Noise-Robust and Domain-Generalised Acoustic Anomaly Detection for Low-Cost Edge Machine Monitoring** |
+| Repository/package identifier | `Argus` / `argus` |
 | Project type | Undergraduate Computer Systems Engineering Final Year Project |
 | Registered delivery model | Three-student team with explicit ownership and cross-review |
 | Core research/MVP freeze target | March 2027 |
@@ -30,8 +30,9 @@ records, `docs/source_registry.md`, acquisition receipts and versioned
 manifests. Executable experiment protocols MUST comply with this PSD and MUST
 be versioned before use.
 
-The top-level `README.md` already links to this file and therefore requires no
-change in this documentation-only revision.
+Version 2.1 aligns the title with the completed proposal proforma reported as
+submitted to the department on 2026-08-20. It does not change the research
+scope, evidence gates, team model or schedule established by version 2.0.
 
 ### Normative language
 
@@ -56,11 +57,11 @@ This status statement is an evidence pointer, not an experimental result.
 
 ## 1. Project identity
 
-The official and immutable title is:
+The current controlled title is:
 
-> **Domain-Generalized and Noise-Robust Acoustic Anomaly Detection for Low-Cost Edge Machine Monitoring**
+> **Argus: Noise-Robust and Domain-Generalised Acoustic Anomaly Detection for Low-Cost Edge Machine Monitoring**
 
-The title MUST NOT be narrowed to pumps, a particular dataset, a DCASE task, a
+The title MUST NOT be changed or narrowed to pumps, a particular dataset, a DCASE task, a
 model architecture, a Raspberry Pi model or a two-microphone system. Pump data
 may be the first controlled benchmark without changing the broader project
 identity.

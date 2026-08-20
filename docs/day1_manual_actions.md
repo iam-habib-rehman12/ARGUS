@@ -16,6 +16,9 @@ output or meeting note rather than reported as “done” without proof.
 
 ### A1. Make Python 3.12 available in the user's PowerShell
 
+**Evidence received 2026-08-20:** Python 3.12.10. This version satisfies the
+repository constraint. No Python upgrade is required.
+
 The Codex session found Git, VS Code and Node.js, but neither `python` nor `py`
 was available on the ordinary Windows PATH. Use the official
 [Python Windows downloads](https://www.python.org/downloads/windows/) page to
@@ -39,6 +42,11 @@ commands.
 
 ### A2. Create a repository-local virtual environment
 
+**Evidence received 2026-08-20:** the repository contains a `.venv` created
+from Python 3.12.10, and the student reported `Ran 53 tests` followed by `OK`.
+This is accepted for the Day 1 gate. Report the exact error if the environment
+later stops launching; do not recreate it during a dataset or experiment run.
+
 After Python works, from the repository root run:
 
 ```powershell
@@ -59,6 +67,10 @@ environment's Python can also be invoked directly as
 
 ### A3. Record available storage in the user's own PowerShell
 
+**Evidence received 2026-08-20:** C: has 34,084,585,472 bytes free (about
+31.7 GiB). This is adequate for the current decoded-audio audit, but storage
+must be rechecked before acquiring another dataset or creating large caches.
+
 Run:
 
 ```powershell
@@ -70,6 +82,11 @@ Do not delete the verified archive, extracted audio or manifest to make space
 without a reviewed backup/retention decision.
 
 ### A4. Confirm the registered team and assessment model with the supervisor
+
+**Partially evidenced 2026-08-20:** the completed proposal proforma identifies
+Group 04 and three listed students. It does not contain a supervisor
+field, assessment decision, responsibility mapping or reproduction rule.
+Questions 2-5 below therefore still require supervisor evidence.
 
 Ask the supervisor in writing:
 
@@ -86,6 +103,11 @@ implemented or reproduced work until it actually happened.
 
 ### A5. Obtain official academic administration evidence
 
+**Partial evidence received 2026-08-20:** the proposal proforma gives a
+submission deadline/date of 2026-08-20, and the student reports it was
+submitted. No portal receipt or department acknowledgement was supplied. The
+presentation, thesis and viva evidence below remains required.
+
 Request and save, when available:
 
 - official initial seminar date, time limit, slide/rubric rules and submission
@@ -99,7 +121,12 @@ guessed.
 
 ## B. Recommended backup action
 
-No Git remote is configured. Create a private empty GitHub repository only if
+**Repository verified 2026-08-20:** `iam-habib-rehman12/ARGUS` exists, is
+private, empty and owned by the student account. No local remote has been added
+and no commit has been pushed. Publication requires an explicit push request
+after the reviewed Day 1 alignment changes pass.
+
+Create a private empty GitHub repository only if
 the supervisor/university permits private cloud storage of the source and
 governance metadata. Do not upload raw MIMII audio, archives, generated feature
 caches or model binaries. Send Codex the remote URL before adding or pushing a
@@ -142,13 +169,11 @@ Hardware selection begins only after the PSD hardware-purchase gate: a laptop
 research MVP and portable exported model must exist and approximate compute and
 memory requirements must be measured.
 
-## E. Evidence to report to Codex
+## E. Evidence still required
 
-Return:
+Return when available:
 
-- `python --version` (or `py -3.12 --version`);
-- the final line of the unittest run and any failure text;
-- the storage command output;
 - supervisor response or “requested on DATE, awaiting response”;
 - available official presentation/thesis documents;
-- whether a private Git remote is permitted.
+- department/portal receipt for the proposal, if one exists; and
+- explicit authorization before Codex publishes the reviewed repository.

@@ -15,6 +15,7 @@ if str(SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(SRC_ROOT))
 
 import argus  # noqa: E402  (src path is established above)
+from argus.data.manifest import sha256_text_lf  # noqa: E402
 
 
 CHARTER_SHA256 = "dc9dd2af39497f4e5351d68f696afbaee8a1c75915b2b63fc0f356caceee437f"
@@ -36,8 +37,11 @@ class RepositorySmokeTest(unittest.TestCase):
             "docs/decision_log.md",
             "docs/definition_of_done.md",
             "docs/day1_manual_actions.md",
+            "docs/submissions/proposal_proforma_submission_2026-08-20.md",
             "docs/issue_tracker.md",
             "docs/manifest_protocol.md",
+            "docs/audio_audit_protocol.md",
+            "docs/day5_review.md",
             "docs/decisions/ADR-004-solo-execution.md",
             "docs/decisions/ADR-007-psd-v2-team-and-title-alignment.md",
             "data/manifests/mimii_due_pump_recordings_v1.csv",
@@ -66,8 +70,8 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertEqual(tracker["technical_lead"], "Habib")
         self.assertEqual(
             tracker["official_title"],
-            "Domain-Generalized and Noise-Robust Acoustic Anomaly Detection "
-            "for Low-Cost Edge Machine Monitoring",
+            "Argus: Noise-Robust and Domain-Generalised Acoustic Anomaly "
+            "Detection for Low-Cost Edge Machine Monitoring",
         )
         self.assertEqual(
             tracker["execution_model"],
@@ -81,7 +85,7 @@ class RepositorySmokeTest(unittest.TestCase):
         issues = {issue["id"]: issue for issue in tracker["issues"]}
         self.assertEqual(issues["ARGUS-001"]["status"], "done")
 
-    def test_days_two_through_four_are_complete_and_day_five_is_pending(self) -> None:
+    def test_days_two_through_five_are_complete_and_day_six_is_pending(self) -> None:
         tracker = json.loads(
             (PROJECT_ROOT / "project/issues.json").read_text(encoding="utf-8")
         )
@@ -89,7 +93,8 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertEqual(issues["ARGUS-006"]["status"], "done")
         self.assertEqual(issues["ARGUS-007"]["status"], "done")
         self.assertEqual(issues["ARGUS-008"]["status"], "done")
-        self.assertEqual(issues["ARGUS-009"]["status"], "todo_day_5")
+        self.assertEqual(issues["ARGUS-009"]["status"], "done")
+        self.assertEqual(issues["ARGUS-012"]["status"], "todo_day_6")
 
     def test_every_completed_issue_evidence_path_exists(self) -> None:
         tracker = json.loads(
@@ -183,6 +188,74 @@ class RepositorySmokeTest(unittest.TestCase):
         )
         serialized = metadata_path.read_text(encoding="utf-8")
         self.assertNotIn("C:\\\\Users\\\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_five_audio_audit_identity_and_scope_are_frozen(self) -> None:
+        audit_path = (
+            PROJECT_ROOT
+            / "data/manifests/mimii_due_pump_audio_audit_v1.csv"
+        )
+        metadata_path = (
+            PROJECT_ROOT
+            / "data/manifests/mimii_due_pump_audio_audit_v1.meta.json"
+        )
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+
+        self.assertEqual(metadata["evidence_type"], "decoded_audio_audit_metadata")
+        self.assertEqual(metadata["overall_status"], "pass")
+        self.assertEqual(metadata["audit"]["row_count"], 4_209)
+        self.assertEqual(
+            hashlib.sha256(audit_path.read_bytes()).hexdigest(),
+            metadata["audit"]["csv_sha256"],
+        )
+        self.assertEqual(
+            sha256_text_lf(PROJECT_ROOT / metadata["builder"]["config_path"]),
+            metadata["builder"]["config_sha256"],
+        )
+        self.assertEqual(
+            sha256_text_lf(PROJECT_ROOT / metadata["builder"]["module_path"]),
+            metadata["builder"]["module_sha256"],
+        )
+        self.assertEqual(
+            sha256_text_lf(
+                PROJECT_ROOT / metadata["source"]["manifest_metadata_path"]
+            ),
+            metadata["source"]["manifest_metadata_sha256"],
+        )
+        self.assertEqual(
+            metadata["observed_summary"]["integrity_status_counts"],
+            {"verified": 4_209},
+        )
+        self.assertEqual(
+            metadata["observed_summary"]["decode_status_counts"],
+            {"ok": 4_209},
+        )
+        self.assertEqual(
+            metadata["observed_summary"]["sample_rate_hz_counts"],
+            {"16000": 4_209},
+        )
+        self.assertEqual(
+            metadata["observed_summary"]["channel_count_counts"],
+            {"1": 4_209},
+        )
+        self.assertEqual(
+            metadata["observed_summary"]["pcm_subtype_counts"],
+            {"PCM_S16LE": 4_209},
+        )
+        self.assertEqual(
+            metadata["exact_duplicate_summary"]["exact_duplicate_group_count"],
+            0,
+        )
+        self.assertEqual(metadata["scope_guard"]["audio_decoded"], True)
+        self.assertEqual(
+            metadata["scope_guard"]["experimental_split_created"], False
+        )
+        self.assertEqual(
+            metadata["scope_guard"]["preprocessing_performed"], False
+        )
+        self.assertEqual(metadata["scope_guard"]["model_trained"], False)
+        serialized = metadata_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", serialized)
         self.assertNotIn("C:/Users/", serialized)
 
     def test_definition_of_done_has_team_review_and_honest_contingency(self) -> None:

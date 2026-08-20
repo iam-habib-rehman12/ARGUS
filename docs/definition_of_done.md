@@ -4,7 +4,7 @@
 - Technical lead and current primary implementer: Habib
 - Version: 2.0
 - Original acceptance: 2026-08-17
-- PSD v2.0 alignment: 2026-08-20
+- PSD v2.1 alignment: 2026-08-20
 
 ## Any task is done only when
 
@@ -57,7 +57,7 @@ review arrangement.
 ## Day 1 governance alignment is done when
 
 - charter v1.0 is committed with a matching SHA-256;
-- PSD v2.0 fixes the official title and August 2026-May 2027 horizon;
+- PSD v2.1 fixes the submitted official title and August 2026-May 2027 horizon;
 - the decision log exists;
 - `essential`, `research`, `product`, and `stretch` labels exist in the issue
   tracker;

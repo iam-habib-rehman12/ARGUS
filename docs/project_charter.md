@@ -11,20 +11,20 @@
 - SHA-256: `DC9DD2AF39497F4E5351D68F696AFBAEE8A1C75915B2B63FC0F356CACEEE437F`
 
 The committed PDF remains immutable historical governance evidence. From
-2026-08-20, `docs/project_specification.md` version 2.0 is the authoritative
+2026-08-20, `docs/project_specification.md` version 2.1 is the authoritative
 prospective contract for the fixed official title, scientific and engineering
 scope, evaluation, gates, team responsibilities, budget, and the August
 2026-May 2027 timeline. The PDF is not rewritten or presented as if it had
 always contained the later departmental decisions.
 
-## Official identity
+## Current submitted identity
 
-The department-approved title is:
+The exact proposed title on the department-submitted form is:
 
-> **Domain-Generalized and Noise-Robust Acoustic Anomaly Detection for Low-Cost Edge Machine Monitoring**
+> **Argus: Noise-Robust and Domain-Generalised Acoustic Anomaly Detection for Low-Cost Edge Machine Monitoring**
 
-`Argus` remains the repository codename only. `PumpGuard Edge` is not an
-alternative official title.
+`Argus` is both the submitted title prefix and the repository codename.
+`PumpGuard Edge` is not an alternative official title.
 
 ## Delivery-model alignment
 
@@ -57,7 +57,7 @@ manual confirmation.
 - Registered delivery model: three-student team
 - Current primary implementer: Habib
 - Charter version accepted: 1.0
-- Project Specification version: 2.0
+- Project Specification version: 2.1
 - Definition of done: `docs/definition_of_done.md`
 - Decision log: `docs/decision_log.md`
 - Issue tracker: `project/issues.json`

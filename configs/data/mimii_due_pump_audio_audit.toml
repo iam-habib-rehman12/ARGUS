@@ -1,0 +1,32 @@
+schema_version = 1
+audit_id = "mimii-due-pump-audio-audit-v1"
+builder_id = "argus-pcm-wav-audio-auditor-v1"
+
+[source]
+manifest_csv_path = "data/manifests/mimii_due_pump_recordings_v1.csv"
+manifest_metadata_path = "data/manifests/mimii_due_pump_recordings_v1.meta.json"
+raw_root_path = "data/raw/mimii_due/pump"
+
+[output]
+csv_path = "data/manifests/mimii_due_pump_audio_audit_v1.csv"
+metadata_path = "data/manifests/mimii_due_pump_audio_audit_v1.meta.json"
+
+[integrity]
+hash_algorithm = "sha256"
+hash_chunk_bytes = 8388608
+require_manifest_size_match = true
+require_manifest_sha256_match = true
+
+[measurement]
+decoder = "python-wave-pcm"
+near_full_scale_fraction = 0.999
+duration_decimal_places = 9
+level_decimal_places = 9
+
+[scope]
+assign_experimental_split = false
+perform_preprocessing = false
+normalize_audio = false
+resample_audio = false
+mix_channels = false
+train_model = false
