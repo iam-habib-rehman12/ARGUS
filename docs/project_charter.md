@@ -1,4 +1,4 @@
-# Argus charter index and execution amendment
+# Charter index and PSD authority alignment
 
 ## Canonical charter
 
@@ -10,46 +10,56 @@
 - Pages: 41
 - SHA-256: `DC9DD2AF39497F4E5351D68F696AFBAEE8A1C75915B2B63FC0F356CACEEE437F`
 
-The committed PDF is authoritative for scientific scope, hypotheses, success
-criteria, non-goals, research sequence, evaluation rules, and hardware gates.
-This Markdown file does not replace or paraphrase it as a second charter.
+The committed PDF remains immutable historical governance evidence. From
+2026-08-20, `docs/project_specification.md` version 2.0 is the authoritative
+prospective contract for the fixed official title, scientific and engineering
+scope, evaluation, gates, team responsibilities, budget, and the August
+2026-May 2027 timeline. The PDF is not rewritten or presented as if it had
+always contained the later departmental decisions.
 
-## Solo-execution amendment
+## Official identity
 
-The charter was written for three students. Habib has directed that all FYP
-implementation work be completed without dependency on the other students.
-Accordingly, Habib owns all three charter workstreams:
+The department-approved title is:
 
-1. data and evaluation;
-2. modelling and research;
-3. edge and systems engineering.
+> **Domain-Generalized and Noise-Robust Acoustic Anomaly Detection for Low-Cost Edge Machine Monitoring**
 
-No issue may be blocked merely because another student has not acted. This
-changes task ownership, not the scientific scope or validity standards.
+`Argus` remains the repository codename only. `PumpGuard Edge` is not an
+alternative official title.
 
-## Review replacement policy
+## Delivery-model alignment
 
-Self-review is not presented as independent review. The charter's quality
-intent is preserved through:
+The registered delivery model is a three-student team. The PSD assigns
+data/evaluation, modelling/research, and edge/systems roles and requires
+cross-review. Habib is the technical lead and current primary implementer; an
+implementation task does not remain silently blocked because another member
+is inactive. This contingency does not allow self-review to be labelled as
+independent reproduction.
+
+Until role acceptance and assessment expectations are confirmed, quality is
+supported through:
 
 - automated acceptance and deliberate failure tests;
 - recorded implementation provenance and decision logs;
 - time-separated review after leaving the implementation context;
 - clean-environment reproduction from committed configuration;
 - Codex review of repository artifacts;
-- supervisor review of split/metric design before model development;
+- supervisor review of split/metric design before model development; and
 - supervisor approval of the final experiment plan and hardware gate.
 
-If a formal departmental rule requires another enrolled team member's approval,
-that is an administrative requirement to escalate to the supervisor; it does
-not transfer implementation ownership away from Habib.
+Principal final results cannot satisfy PSD Definition of Done until a
+non-author team member reproduces them or the supervisor approves and records a
+different independent-review arrangement. `ARGUS-011` tracks the required
+manual confirmation.
 
 ## Day 1 governance acceptance
 
-- Owner: Habib
-- Execution model accepted: solo
+- Technical lead: Habib
+- Registered delivery model: three-student team
+- Current primary implementer: Habib
 - Charter version accepted: 1.0
+- Project Specification version: 2.0
 - Definition of done: `docs/definition_of_done.md`
 - Decision log: `docs/decision_log.md`
 - Issue tracker: `project/issues.json`
-- Accepted on: 2026-08-17
+- Original acceptance: 2026-08-17
+- Authority alignment: 2026-08-20

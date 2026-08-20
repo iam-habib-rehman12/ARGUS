@@ -1,11 +1,13 @@
 # Argus
 
-**Noise-Robust and Domain-Generalised Acoustic Anomaly Detection for Low-Cost Edge Machine Monitoring**
+**Domain-Generalized and Noise-Robust Acoustic Anomaly Detection for Low-Cost Edge Machine Monitoring**
 
-Argus is a MUET Computer Systems Engineering Final Year Project investigating
-whether noise augmentation, normal-only domain-generalised representation
-learning, and model compression can produce a useful pump acoustic-anomaly
-detector for low-cost edge monitoring.
+Argus is the repository codename for a MUET Computer Systems Engineering Final
+Year Project investigating whether noise augmentation, normal-only
+domain-generalized representation learning, and model compression can produce
+a useful acoustic anomaly detector for low-cost edge machine monitoring. The
+MIMII DUE pump data is the primary early benchmark, not the project title or
+the limit of its research scope.
 
 The permitted system claim is deliberately narrow:
 
@@ -24,11 +26,13 @@ the Day 3 receipt and reproduces byte-for-byte on a second build. Audio has
 not been decoded, duplicate causes have not been interpreted, and no split,
 preprocessing, or model has been created.
 
-## Canonical governance
+## Current governance
 
+- [`docs/project_specification.md`](docs/project_specification.md) — current
+  authoritative prospective specification through May 2027
 - [`docs/charter/Argus_Project_Charter_v1.0.pdf`](docs/charter/Argus_Project_Charter_v1.0.pdf)
+  — frozen historical charter evidence
 - [`docs/project_charter.md`](docs/project_charter.md)
-- [`docs/project_specification.md`](docs/project_specification.md)
 - [`docs/decision_log.md`](docs/decision_log.md)
 - [`docs/definition_of_done.md`](docs/definition_of_done.md)
 - [`docs/issue_tracker.md`](docs/issue_tracker.md)
@@ -36,14 +40,14 @@ preprocessing, or model has been created.
 
 ## Execution model
 
-Habib is the sole implementation owner. Work must not depend on other students
-writing code, reviewing pull requests, reproducing experiments, or completing
-assigned components. The data/evaluation, modelling/research, and edge/systems
-responsibilities in charter section 19 are all owned by Habib.
-
-Because self-review is not independent review, high-risk methodological gates
-use executable negative tests, time-separated clean reruns, Codex review, and
-supervisor approval where the charter requires it.
+The department-registered delivery model is a three-student team with the
+data/evaluation, modelling/research, and edge/systems roles defined in the PSD.
+Habib is the technical lead and current primary implementer, so technical work
+does not wait silently for an inactive contributor. Principal final results
+still require documented cross-review or reproduction by a non-author team
+member; no such review is claimed until evidence exists. Exact role acceptance
+and the department's assessment expectations are tracked as a manual
+supervisor-confirmation action.
 
 ## Research order
 

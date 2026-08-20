@@ -31,8 +31,14 @@ Every issue has exactly one scope label. Status is independent of scope.
   reconciliation, a deterministic rebuild, tests, and human spreadsheet QA.
 - `ARGUS-009`: Day 5 decoded-audio dataset audit — not started.
 
-## Solo ownership rule
+- `ARGUS-010`: renewed PSD through May 2027 — done.
+- `ARGUS-011`: confirm registered team role mapping and assessment/review model
+  with the supervisor — manual action required.
 
-All issues are owned by Habib. Reviewer fields may name an audit mechanism or
-the supervisor, but never transfer implementation responsibility to another
-student.
+## Team ownership and execution contingency
+
+The registered delivery model contains three student roles defined by the PSD.
+Habib is the technical lead and current primary implementer until role
+acceptance is confirmed, so open work does not silently stall. Principal final
+results still require non-author reproduction or a documented
+supervisor-approved alternative; neither is fabricated.

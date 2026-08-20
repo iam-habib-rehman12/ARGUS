@@ -1,8 +1,12 @@
 {
   "schema_version": 1,
   "project": "Argus",
+  "official_title": "Domain-Generalized and Noise-Robust Acoustic Anomaly Detection for Low-Cost Edge Machine Monitoring",
+  "psd_version": "2.0",
   "owner": "Habib",
-  "execution_model": "solo",
+  "technical_lead": "Habib",
+  "execution_model": "registered_three_student_team_habib_primary_implementer",
+  "team_role_mapping_status": "manual_supervisor_confirmation_required",
   "labels": {
     "essential": "Mandatory for a valid FYP or research/engineering pipeline.",
     "research": "Controlled empirical work attempted after prerequisite baselines pass.",
@@ -20,14 +24,19 @@
         "Charter v1.0 committed with verified SHA-256",
         "Decision log created",
         "Four scope labels recorded",
-        "Solo definition of done accepted",
+        "PSD v2.0 official title and May 2027 horizon recorded",
+        "Three-student delivery model and Habib technical-lead contingency recorded",
+        "Team role-confirmation action remains explicit rather than fabricated",
+        "Team-aware definition of done accepted",
         "Smoke tests pass"
       ],
       "evidence": [
         "docs/charter/Argus_Project_Charter_v1.0.pdf",
         "docs/decision_log.md",
         "docs/definition_of_done.md",
-        "tests/test_repository_smoke.py"
+        "tests/test_repository_smoke.py",
+        "docs/decisions/ADR-007-psd-v2-team-and-title-alignment.md",
+        "docs/day1_review.md"
       ]
     },
     {
@@ -163,17 +172,34 @@
       "status": "done",
       "owner": "Habib",
       "acceptance": [
-        "Calendar milestones cover August 2026 through March 2027",
+        "Calendar milestones cover August 2026 through May 2027",
+        "March 2027 is the core research and software MVP freeze",
+        "April and May cover edge validation, thesis hardening, reproducibility and defence",
         "Initial, Semester 7, final Semester 8, and thesis gates have evidence-based readiness criteria",
         "Current project standing is reconciled with committed repository evidence",
-        "Unknown university dates, rubrics, and registered title remain explicitly TBC",
-        "Manual university, hardware, and recording actions are assigned to Habib"
+        "The official project title is fixed exactly",
+        "Unknown university dates, rubrics, hardware facts, and recording permissions remain explicit"
       ],
       "evidence": [
         "docs/project_specification.md",
         "docs/decision_log.md",
-        "README.md"
+        "README.md",
+        "docs/decisions/ADR-007-psd-v2-team-and-title-alignment.md"
       ]
+    },
+    {
+      "id": "ARGUS-011",
+      "title": "Confirm registered team role mapping and assessment model",
+      "scope": "essential",
+      "status": "manual_action_required",
+      "owner": "Habib",
+      "acceptance": [
+        "Supervisor confirms how the registered three-student team will be assessed",
+        "Each registered student is mapped to a PSD responsibility role",
+        "Cross-review and principal-result reproduction expectations are confirmed",
+        "Any approved primary-implementer contingency is recorded without fabricating participation"
+      ],
+      "evidence": []
     }
   ]
 }

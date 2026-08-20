@@ -1,4 +1,5 @@
-# PumpGuard Edge Day 1 environment lock
-# Verified interpreter: CPython 3.12.13
+# Official FYP Day 1 environment lock (repository codename: Argus)
+# Verified Codex interpreter: CPython 3.12.13
+# Supported local interpreter: CPython >=3.12,<3.13 (see pyproject.toml)
 # Third-party packages: none
 # Generated: 2026-08-17 (Asia/Karachi)

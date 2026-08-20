@@ -1,19 +1,21 @@
-# Argus definition of done
+# Project definition of done
 
-- Owner: Habib
-- Execution model: solo
-- Version: 1.0
-- Accepted: 2026-08-17
+- Registered team: three students
+- Technical lead and current primary implementer: Habib
+- Version: 2.0
+- Original acceptance: 2026-08-17
+- PSD v2.0 alignment: 2026-08-20
 
 ## Any task is done only when
 
-1. The charter or issue tracker identifies its scope and acceptance condition.
+1. The PSD or issue tracker identifies its scope and acceptance condition.
 2. The required artifact exists at a stable repository path.
 3. Automated tests pass where the task is testable.
 4. At least one negative or failure-path check exists for validity-critical code.
 5. Assumptions, unknowns, failures, and exclusions are documented.
 6. The artifact records relevant source, configuration, and version provenance.
-7. The diff has been reviewed in a separate pass from implementation.
+7. The diff has been reviewed in a separate pass from implementation; a
+   non-author review is required where this document or the PSD requires it.
 8. The work is committed and the working tree is clean.
 9. The issue tracker records the evidence and resulting status.
 
@@ -30,26 +32,37 @@
 - failures and negative results are preserved;
 - a clean rerun reproduces the result within a declared tolerance.
 
-## Solo review protocol
+## Team review and implementation-contingency protocol
 
-Habib implements and owns every component. No implementation task waits for a
-teammate. For high-risk split, leakage, metric, final-test, and deployment
-decisions, completion additionally requires:
+The PSD assigns data/evaluation, modelling/research, and edge/systems roles
+across the registered three-student team. Habib is the technical lead and
+current primary implementer, so an inactive contributor does not silently stop
+technical progress. This contingency does not convert self-review into
+independent reproduction.
+
+For high-risk split, leakage, metric, final-test, and deployment decisions,
+completion additionally requires:
 
 1. automated invariants and deliberately contaminated fixtures;
 2. a time-separated self-audit using saved artifacts rather than memory;
 3. a Codex review record;
-4. supervisor review at the gates required by charter section 22.
+4. review by a non-author team member where available;
+5. supervisor review at the gates required by the PSD.
 
 Self-review must never be labelled independent reproduction.
+Every principal final result requires reproduction by a non-author team member
+unless the supervisor explicitly approves and records another independent
+review arrangement.
 
-## Day 1 is done when
+## Day 1 governance alignment is done when
 
 - charter v1.0 is committed with a matching SHA-256;
+- PSD v2.0 fixes the official title and August 2026-May 2027 horizon;
 - the decision log exists;
 - `essential`, `research`, `product`, and `stretch` labels exist in the issue
   tracker;
-- this definition of done is accepted by the solo owner;
+- the three-student delivery model, Habib's technical-lead contingency and the
+  unresolved supervisor-confirmation action are represented honestly;
 - smoke tests pass;
 - the Day 1 commit leaves a clean working tree.
 

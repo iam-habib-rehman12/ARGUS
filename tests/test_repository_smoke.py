@@ -35,9 +35,11 @@ class RepositorySmokeTest(unittest.TestCase):
             "docs/project_charter.md",
             "docs/decision_log.md",
             "docs/definition_of_done.md",
+            "docs/day1_manual_actions.md",
             "docs/issue_tracker.md",
             "docs/manifest_protocol.md",
             "docs/decisions/ADR-004-solo-execution.md",
+            "docs/decisions/ADR-007-psd-v2-team-and-title-alignment.md",
             "data/manifests/mimii_due_pump_recordings_v1.csv",
             "data/manifests/mimii_due_pump_recordings_v1.meta.json",
             "project/issues.json",
@@ -53,7 +55,7 @@ class RepositorySmokeTest(unittest.TestCase):
         ).read_bytes()
         self.assertEqual(hashlib.sha256(charter).hexdigest(), CHARTER_SHA256)
 
-    def test_issue_tracker_has_exact_scope_labels_and_solo_owner(self) -> None:
+    def test_issue_tracker_has_scope_labels_official_title_and_team_model(self) -> None:
         tracker = json.loads(
             (PROJECT_ROOT / "project/issues.json").read_text(encoding="utf-8")
         )
@@ -61,7 +63,16 @@ class RepositorySmokeTest(unittest.TestCase):
             set(tracker["labels"]), {"essential", "research", "product", "stretch"}
         )
         self.assertEqual(tracker["owner"], "Habib")
-        self.assertEqual(tracker["execution_model"], "solo")
+        self.assertEqual(tracker["technical_lead"], "Habib")
+        self.assertEqual(
+            tracker["official_title"],
+            "Domain-Generalized and Noise-Robust Acoustic Anomaly Detection "
+            "for Low-Cost Edge Machine Monitoring",
+        )
+        self.assertEqual(
+            tracker["execution_model"],
+            "registered_three_student_team_habib_primary_implementer",
+        )
 
     def test_day_one_issue_remains_complete(self) -> None:
         tracker = json.loads(
@@ -174,13 +185,14 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertNotIn("C:\\\\Users\\\\", serialized)
         self.assertNotIn("C:/Users/", serialized)
 
-    def test_definition_of_done_is_accepted_for_solo_execution(self) -> None:
+    def test_definition_of_done_has_team_review_and_honest_contingency(self) -> None:
         definition = (PROJECT_ROOT / "docs/definition_of_done.md").read_text(
             encoding="utf-8"
         )
-        self.assertIn("Owner: Habib", definition)
-        self.assertIn("Execution model: solo", definition)
+        self.assertIn("Registered team: three students", definition)
+        self.assertIn("Technical lead and current primary implementer: Habib", definition)
         self.assertIn("Self-review must never be labelled independent", definition)
+        self.assertIn("Every principal final result requires reproduction", definition)
 
     def test_experiment_template_records_protected_data_roles(self) -> None:
         template = (PROJECT_ROOT / "docs/experiment_template.md").read_text(
