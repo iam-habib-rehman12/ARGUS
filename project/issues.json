@@ -219,7 +219,7 @@
       "id": "ARGUS-012",
       "title": "Freeze the recording-level train, validation and final-test protocol",
       "scope": "essential",
-      "status": "todo_day_6",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "Every recording receives exactly one declared data role before windowing",
@@ -227,6 +227,32 @@
         "Normal-only training, source/target reporting and protected final-test rules are explicit",
         "Normalization, augmentation, hyperparameter and threshold-fitting data roles are explicit",
         "Protocol is configuration-driven, automatically checked and frozen before model training"
+      ],
+      "evidence": [
+        "configs/splits/mimii_due_pump_primary_v1.toml",
+        "data/splits/mimii_due_pump_primary_v1.csv",
+        "data/splits/mimii_due_pump_primary_v1.meta.json",
+        "docs/split_protocol.md",
+        "docs/evaluation_protocol.md",
+        "docs/leakage_policy.md",
+        "src/argus/data/split.py",
+        "scripts/build_split.py",
+        "tests/leakage/test_split_protocol.py",
+        "docs/day6_review.md"
+      ]
+    },
+    {
+      "id": "ARGUS-013",
+      "title": "Implement the executable leakage and provenance suite",
+      "scope": "essential",
+      "status": "todo_day_7",
+      "owner": "Habib",
+      "acceptance": [
+        "Future windows inherit the role of exactly one parent recording",
+        "Normalizer, augmentation, model-selection and threshold provenance are checked against permitted role IDs",
+        "Final-test IDs are rejected from development artifacts and caches",
+        "Manifest, split and preprocessing identities are required in experiment records",
+        "Deliberate leakage fixtures fail before waveform preprocessing or model training begins"
       ],
       "evidence": []
     }

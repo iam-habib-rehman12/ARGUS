@@ -9,7 +9,8 @@
 - Local archive acquired: **yes — Day 3**
 - Local checksum verified: **yes — published MD5 and local SHA-256 recorded**
 - Per-file manifest: **yes — 4,209 rows on Day 4**
-- Decoded-audio audit: **pending Day 5**
+- Decoded-audio audit: **yes — 4,209 verified/readable rows on Day 5**
+- Recording-level roles: **yes — 4,209 exclusive assignments frozen on Day 6**
 
 ## MIMII DUE pump development archive
 
@@ -67,19 +68,26 @@ These are published descriptions, not substitutes for inspecting the downloaded 
 These observations do not prove audio readability or physical-machine
 independence.
 
-## Explicitly unknown until decoded-audio audit or official mapping
+## Day 5 local decoded-audio observations
 
-- Sample-rate distribution
-- Audio encoding/subtype and bit depth
-- Whether every file is exactly ten seconds after decoding
-- Whether every file is readable
-- Exact-duplicate grouping and near-duplicate recordings
-- Clipping and amplitude distributions
+- All 4,209 manifested files retained their expected size and SHA-256 and
+  decoded successfully.
+- All 4,209 were observed as 16 kHz, mono, PCM S16LE WAV files with 160,000
+  frames and a 10-second duration.
+- All 4,209 observed file SHA-256 values were distinct; this proves only that
+  no exact byte-duplicate pair was observed.
+- The reviewed candidate rules found no digital endpoint hits, near-full-scale
+  candidates, or silent candidates. These are measured indicators, not a
+  general guarantee that every waveform is artifact-free.
+
+## Explicitly unknown after the Day 5/6 gates
+
+- Re-encoded, excerpted, or acoustically near-duplicate recordings
 - Whether a recoverable parent-recording identifier exists
 - Whether section boundaries provide independent physical pump identities
 - Any filename token not defined by an official source
 
-Unknown values must remain null or `unknown`; they must not be inferred from convenience.
+Unknown values must remain null or `unknown`; they must not be inferred from convenience. The Day 6 role allocation preserves these limitations rather than claiming that record-level separation proves session independence.
 
 ## Primary references
 

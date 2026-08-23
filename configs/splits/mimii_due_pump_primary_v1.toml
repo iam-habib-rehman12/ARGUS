@@ -1,0 +1,91 @@
+schema_version = 1
+split_id = "mimii-due-pump-primary-v1"
+builder_id = "argus-recording-role-builder-v1"
+protocol_family = "source_only_domain_generalisation"
+
+[dataset]
+config_id = "mimii-due-pump-development-v1"
+machine_type = "pump"
+sections = ["00", "01", "02"]
+
+[source]
+manifest_csv_path = "data/manifests/mimii_due_pump_recordings_v1.csv"
+manifest_metadata_path = "data/manifests/mimii_due_pump_recordings_v1.meta.json"
+audio_audit_csv_path = "data/manifests/mimii_due_pump_audio_audit_v1.csv"
+audio_audit_metadata_path = "data/manifests/mimii_due_pump_audio_audit_v1.meta.json"
+
+[output]
+csv_path = "data/splits/mimii_due_pump_primary_v1.csv"
+metadata_path = "data/splits/mimii_due_pump_primary_v1.meta.json"
+
+[assignment]
+hash_algorithm = "sha256"
+seed = "argus-mimii-due-pump-primary-v1-20260823"
+ordering = "sha256(seed + NUL + file_id), then file_id"
+require_zero_exact_byte_duplicates = true
+
+[assignment.source_train_per_section]
+expected_total = 1000
+model_train_source_normal = 900
+normal_validation_source = 100
+
+[assignment.source_test_per_section_condition]
+expected_total = 100
+model_selection_source = 20
+threshold_calibration_source = 20
+final_source_test = 60
+
+[assignment.target_train_per_section]
+expected_total = 3
+role = "reserved_target_adaptation_normal"
+
+[assignment.target_test_per_section_condition]
+expected_total = 100
+role = "final_target_test"
+
+[roles.model_train_source_normal]
+access_class = "fit"
+allowed_uses = ["model_fitting", "feature_transform_fitting", "normalization_fitting", "training_augmentation_input"]
+
+[roles.normal_validation_source]
+access_class = "development"
+allowed_uses = ["normal_only_early_stopping", "training_diagnostics"]
+
+[roles.model_selection_source]
+access_class = "development"
+allowed_uses = ["hyperparameter_selection", "feature_selection", "model_comparison"]
+
+[roles.threshold_calibration_source]
+access_class = "calibration"
+allowed_uses = ["supervised_threshold_fitting", "normal_only_threshold_fitting_when_condition_normal", "threshold_diagnostics"]
+
+[roles.final_source_test]
+access_class = "final_test"
+allowed_uses = ["frozen_source_metric_reporting"]
+
+[roles.reserved_target_adaptation_normal]
+access_class = "reserved"
+allowed_uses = ["separately_declared_target_assisted_experiment_only"]
+
+[roles.final_target_test]
+access_class = "final_test"
+allowed_uses = ["frozen_target_metric_reporting"]
+
+[protection]
+fit_only_roles = ["model_train_source_normal"]
+normalizer_only_roles = ["model_train_source_normal"]
+augmentation_input_only_roles = ["model_train_source_normal"]
+early_stopping_only_roles = ["normal_validation_source"]
+hyperparameter_selection_only_roles = ["model_selection_source"]
+threshold_fitting_only_roles = ["threshold_calibration_source"]
+strict_dg_prohibited_roles = ["reserved_target_adaptation_normal", "final_source_test", "final_target_test"]
+final_test_roles = ["final_source_test", "final_target_test"]
+
+[scope]
+window_audio = false
+extract_features = false
+fit_normalization = false
+perform_augmentation = false
+fit_threshold = false
+train_model = false
+calculate_model_scores = false

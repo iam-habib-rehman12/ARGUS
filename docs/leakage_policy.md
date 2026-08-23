@@ -2,7 +2,11 @@
 
 ## Status
 
-Day 1 policy skeleton. Executable tests are scheduled for Day 7.
+Day 6 recording roles are frozen in
+`data/splits/mimii_due_pump_primary_v1.csv`. The split builder already checks
+recording exclusivity, manifest/audit identity, exact duplicates, role counts,
+and final-role permissions. Day 7 must add reusable provenance and derivative
+checks before preprocessing begins.
 
 ## Protected information paths
 
@@ -31,6 +35,11 @@ Final-test recordings and their labels, features, scores, or distributions must 
 8. Threshold provenance points to validation/calibration data, never final test.
 9. Final-test IDs do not appear in training artifacts or caches.
 10. Manifest, split, and preprocessing hashes accompany every experiment.
+
+The Day 6 split contract satisfies invariants 1, 2, 4, and 5 at recording-role
+creation time. Invariant 3 becomes executable when window records exist;
+invariants 6 through 10 require the Day 7 provenance contract. A future test
+being inapplicable today must not be recorded as passed.
 
 ## Limits of verification
 

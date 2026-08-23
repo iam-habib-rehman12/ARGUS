@@ -36,8 +36,11 @@ Every issue has exactly one scope label. Status is independent of scope.
 - `ARGUS-010`: renewed PSD through May 2027 — done.
 - `ARGUS-011`: confirm registered team role mapping and assessment/review model
   with the supervisor — manual action required.
-- `ARGUS-012`: Day 6 immutable train/validation/final-test protocol — next
-  technical gate; no model or window-level split is permitted first.
+- `ARGUS-012`: Day 6 immutable train/validation/final-test protocol — done
+  after deterministic role generation, independent manifest/audit
+  reconciliation, repeat-hash verification, and focused failure tests.
+- `ARGUS-013`: Day 7 executable leakage-test suite — next technical gate; no
+  waveform preprocessing or model training is permitted first.
 
 ## Team ownership and execution contingency
 

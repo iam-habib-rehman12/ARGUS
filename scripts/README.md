@@ -7,8 +7,8 @@ defined and tested:
 - `download_dataset.py` on Day 3 (resumable download, checksum verification,
   safe ZIP extraction, and portable receipt);
 - `build_manifest.py` on Day 4;
-- `audit_dataset.py` on Day 5;
-- `create_splits.py` on Day 6;
+- `audit_audio.py` on Day 5;
+- `build_split.py` on Day 6;
 - `run_experiment.py` after the preprocessing and evaluation gates pass.
 
 Scripts must accept versioned configuration rather than relying on personal
@@ -37,6 +37,23 @@ The manifest command hashes every extracted file without decoding audio,
 reconciles the Day 3 receipt, validates official core filename fields, and
 writes canonical CSV plus portable metadata atomically. Its output is not an
 experimental split.
+
+Day 5 decoded-audio audit command:
+
+```powershell
+python scripts/audit_audio.py
+```
+
+Day 6 recording-role command:
+
+```powershell
+python scripts/build_split.py
+```
+
+The split command joins the frozen manifest and audit, checks their identities,
+assigns whole recordings according to the versioned protocol, and publishes a
+canonical CSV plus provenance metadata. It does not window audio, extract
+features, calculate scores, or train a model.
 
 Repository acceptance remains:
 

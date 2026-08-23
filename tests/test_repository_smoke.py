@@ -42,10 +42,15 @@ class RepositorySmokeTest(unittest.TestCase):
             "docs/manifest_protocol.md",
             "docs/audio_audit_protocol.md",
             "docs/day5_review.md",
+            "docs/split_protocol.md",
+            "docs/day6_review.md",
             "docs/decisions/ADR-004-solo-execution.md",
             "docs/decisions/ADR-007-psd-v2-team-and-title-alignment.md",
             "data/manifests/mimii_due_pump_recordings_v1.csv",
             "data/manifests/mimii_due_pump_recordings_v1.meta.json",
+            "configs/splits/mimii_due_pump_primary_v1.toml",
+            "data/splits/mimii_due_pump_primary_v1.csv",
+            "data/splits/mimii_due_pump_primary_v1.meta.json",
             "project/issues.json",
         )
         missing = [
@@ -85,7 +90,7 @@ class RepositorySmokeTest(unittest.TestCase):
         issues = {issue["id"]: issue for issue in tracker["issues"]}
         self.assertEqual(issues["ARGUS-001"]["status"], "done")
 
-    def test_days_two_through_five_are_complete_and_day_six_is_pending(self) -> None:
+    def test_days_two_through_six_are_complete_and_day_seven_is_pending(self) -> None:
         tracker = json.loads(
             (PROJECT_ROOT / "project/issues.json").read_text(encoding="utf-8")
         )
@@ -94,7 +99,8 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertEqual(issues["ARGUS-007"]["status"], "done")
         self.assertEqual(issues["ARGUS-008"]["status"], "done")
         self.assertEqual(issues["ARGUS-009"]["status"], "done")
-        self.assertEqual(issues["ARGUS-012"]["status"], "todo_day_6")
+        self.assertEqual(issues["ARGUS-012"]["status"], "done")
+        self.assertEqual(issues["ARGUS-013"]["status"], "todo_day_7")
 
     def test_every_completed_issue_evidence_path_exists(self) -> None:
         tracker = json.loads(
@@ -254,6 +260,87 @@ class RepositorySmokeTest(unittest.TestCase):
             metadata["scope_guard"]["preprocessing_performed"], False
         )
         self.assertEqual(metadata["scope_guard"]["model_trained"], False)
+        serialized = metadata_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_six_split_identity_permissions_and_scope_are_frozen(self) -> None:
+        import csv
+
+        split_path = PROJECT_ROOT / "data/splits/mimii_due_pump_primary_v1.csv"
+        metadata_path = (
+            PROJECT_ROOT / "data/splits/mimii_due_pump_primary_v1.meta.json"
+        )
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        with split_path.open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+
+        self.assertEqual(
+            metadata["evidence_type"], "recording_level_split_metadata"
+        )
+        self.assertEqual(metadata["split_id"], "mimii-due-pump-primary-v1")
+        self.assertEqual(metadata["protocol_family"], "source_only_domain_generalisation")
+        self.assertEqual(metadata["split"]["row_count"], 4_209)
+        self.assertEqual(len(rows), 4_209)
+        self.assertEqual(len({row["file_id"] for row in rows}), 4_209)
+        self.assertEqual(len({row["file_sha256"] for row in rows}), 4_209)
+        self.assertEqual(
+            hashlib.sha256(split_path.read_bytes()).hexdigest(),
+            metadata["split"]["csv_sha256"],
+        )
+        self.assertEqual(
+            metadata["role_counts"],
+            {
+                "final_source_test": 360,
+                "final_target_test": 600,
+                "model_selection_source": 120,
+                "model_train_source_normal": 2_700,
+                "normal_validation_source": 300,
+                "reserved_target_adaptation_normal": 9,
+                "threshold_calibration_source": 120,
+            },
+        )
+        self.assertEqual(metadata["final_test"]["file_count"], 960)
+        for permission in (
+            "may_fit_model",
+            "may_fit_normalization",
+            "may_source_augmentation",
+            "may_select_hyperparameters",
+            "may_fit_threshold",
+        ):
+            self.assertIs(metadata["final_test"][permission], False)
+        self.assertEqual(
+            sha256_text_lf(PROJECT_ROOT / metadata["builder"]["config_path"]),
+            metadata["builder"]["config_sha256"],
+        )
+        self.assertEqual(
+            sha256_text_lf(PROJECT_ROOT / metadata["builder"]["module_path"]),
+            metadata["builder"]["module_sha256"],
+        )
+        for source_name in (
+            "manifest_csv",
+            "manifest_metadata",
+            "audio_audit_csv",
+            "audio_audit_metadata",
+        ):
+            self.assertEqual(
+                sha256_text_lf(PROJECT_ROOT / metadata["source"][f"{source_name}_path"]),
+                metadata["source"][f"{source_name}_sha256"],
+            )
+        self.assertEqual(
+            metadata["scope_guard"],
+            {
+                "audio_windowed": False,
+                "augmentation_performed": False,
+                "features_extracted": False,
+                "final_test_used_for_development": False,
+                "model_scores_calculated": False,
+                "model_trained": False,
+                "normalization_fitted": False,
+                "recording_level_roles_created": True,
+                "threshold_fitted": False,
+            },
+        )
         serialized = metadata_path.read_text(encoding="utf-8")
         self.assertNotIn("C:\\Users\\", serialized)
         self.assertNotIn("C:/Users/", serialized)

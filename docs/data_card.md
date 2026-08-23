@@ -2,9 +2,10 @@
 
 ## Status
 
-Day 4 per-file manifesting is complete. Decoded audio properties remain for
-Day 5. Published statements, filename/path observations, byte measurements,
-and future decoder measurements must remain distinguishable.
+Day 4 per-file manifesting, Day 5 decoded-audio auditing, and Day 6
+recording-role assignment are complete. Published statements, filename/path
+observations, local decoder measurements, and project protocol decisions must
+remain distinguishable.
 
 The Day 2 storage, immutability, lineage, redistribution, and incident rules
 are frozen in `docs/data_governance.md`. Day 4 observations are limited to
@@ -42,13 +43,16 @@ See `docs/source_registry.md` and `THIRD_PARTY_DATA.md`.
 | Sections from official filename fields | `00`, `01`, `02` | Day 4 manifest |
 | Domains from official filename fields | `source`, `target` | Day 4 manifest |
 | Filename-label distribution | 3,609 normal; 600 anomaly | Day 4 manifest; not audio diagnosis |
-| Sample rates | Unknown | Day 5 audit |
-| Durations | Unknown | Day 5 audit |
-| Channels | Unknown | Day 5 audit |
-| Unreadable files | Unknown | Day 5 audit |
-| Exact duplicate groups and interpretation | Unknown | Day 5 audit using Day 4 SHA-256 |
-| Clipping indicators | Unknown | Day 5 waveform audit |
+| Sample rates | 4,209 at `16,000 Hz` | Day 5 complete decoded-audio audit |
+| Durations | 4,209 at `10.000000000` seconds | Day 5 complete decoded-audio audit |
+| Channels | 4,209 mono | Day 5 complete decoded-audio audit |
+| Encoding | 4,209 PCM S16LE, 16-bit | Day 5 complete decoded-audio audit |
+| Unreadable files | 0 observed | Day 5 complete decoded-audio audit |
+| Exact byte-duplicate groups | 0 observed; not proof of session independence | Day 5 observed SHA-256 grouping |
+| Candidate clipping/silence indicators | 0 digital endpoint hits; 0 near-full-scale candidates; 0 silent candidates | Day 5 reviewed indicator definitions |
 | Parent-recording lineage | Unknown | Official metadata and filename audit |
+| Frozen recording-role rows | 4,209 | Day 6 split metadata |
+| Protected final source/target rows | 360 / 600 | Day 6 split metadata |
 
 ## Manifest requirements
 
@@ -66,9 +70,10 @@ The Day 4 row contains:
 - unparsed attribute text;
 - parser status and explicit unknown parent-recording lineage.
 
-Day 5 may add measured sample rate, channels, frame count, duration, subtype,
-peak/RMS/clipping indicators, readable/error status, and exact-duplicate group.
-Assigned experimental split and split version remain a separate Day 6 artifact.
+Day 5 adds measured sample rate, channels, frame count, duration, subtype,
+peak/RMS/candidate clipping indicators, readable/error status, and exact-byte
+duplicate grouping. Day 6 adds a separate versioned recording-role artifact;
+it does not alter the manifest or audit.
 
 Uncertain parsed fields require a parser-status or confidence field and must not silently become labels.
 

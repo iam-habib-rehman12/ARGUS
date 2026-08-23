@@ -18,13 +18,16 @@ failure prevention, or safety certification.
 
 ## Current status
 
-Day 5 decoded-audio auditing is complete. All `4,209` Day 4 manifest entries
-still match their expected size and SHA-256 and decode successfully. The local
-audit observed `16 kHz`, mono, 16-bit PCM WAV audio with `160,000` frames and a
-`10`-second duration for every file. It found `4,209` distinct observed content
-hashes, so there are no exact byte-duplicate groups. Parent-recording lineage
-remains unknown, and no split, preprocessing, normalization or model has been
-created.
+Day 6 recording-level role assignment is complete. All `4,209` verified pump
+recordings have exactly one deterministic role in
+`mimii-due-pump-primary-v1`; `960` recordings are protected for final source
+or target reporting. The strict source-only track permits model and
+normalization fitting only on `2,700` normal source recordings. The `9`
+provided normal target-training recordings are reserved for a separately
+declared target-assisted experiment and are prohibited in strict
+domain-generalisation development. No audio has been windowed, no features or
+scores have been calculated, and no normalization, threshold, or model has
+been fitted. Parent-recording lineage remains unknown.
 
 ## Current governance
 
@@ -102,8 +105,9 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 6 is the immutable train/validation/final-test protocol gate. It must define
-recording-level grouping and protected-data roles before any windowing or model
-training. No recording, duplicate group or future window may cross a split;
-normalization, augmentation, threshold fitting and hyperparameter selection
-must be restricted to their declared non-final-test data roles.
+Day 7 is the executable leakage-prevention gate. It must enforce the frozen
+Day 6 recording roles through every later derivative: windows must inherit
+their parent recording's role, and provenance for normalization, augmentation,
+hyperparameter selection, threshold fitting, and final reporting must be
+checked automatically. No waveform preprocessing or model training is
+permitted before that suite passes.

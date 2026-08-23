@@ -1,0 +1,502 @@
+{
+  "builder": {
+    "assignment_ordering": "sha256(seed + NUL + file_id), then file_id",
+    "builder_id": "argus-recording-role-builder-v1",
+    "command": "python scripts/build_split.py",
+    "config_path": "configs/splits/mimii_due_pump_primary_v1.toml",
+    "config_sha256": "28aaeb1a3cf7d2c49233a511383e55009fb54c652b8476a38876fc055ba8d37b",
+    "hash_algorithm": "sha256",
+    "module_path": "src/argus/data/split.py",
+    "module_sha256": "63950d24ac0d788bce7f1574f0ee9314af7e7f71139fe82b94102710e84c593e",
+    "seed": "argus-mimii-due-pump-primary-v1-20260823",
+    "text_hash_normalization": "UTF-8 text with CRLF and CR normalized to LF"
+  },
+  "created_at_utc": "2026-08-23T07:43:39.606162+00:00",
+  "evidence_type": "recording_level_split_metadata",
+  "final_test": {
+    "file_count": 960,
+    "may_fit_model": false,
+    "may_fit_normalization": false,
+    "may_fit_threshold": false,
+    "may_select_hyperparameters": false,
+    "may_source_augmentation": false,
+    "roles": [
+      "final_source_test",
+      "final_target_test"
+    ],
+    "sorted_file_id_sha256": "39c80b6d69fd714019aa22c046fe5a3568fe756e6693c0b8daa882c524df109b"
+  },
+  "known_limitations": [
+    "parent-recording lineage is unknown",
+    "sections are not promoted to verified physical-machine identities",
+    "unequal file hashes do not prove independent recording sessions"
+  ],
+  "observed_summary": [
+    {
+      "access_class": "final_test",
+      "condition_label": "anomaly",
+      "domain": "source",
+      "file_count": 60,
+      "provided_partition": "source_test",
+      "section": "00",
+      "split_role": "final_source_test"
+    },
+    {
+      "access_class": "final_test",
+      "condition_label": "normal",
+      "domain": "source",
+      "file_count": 60,
+      "provided_partition": "source_test",
+      "section": "00",
+      "split_role": "final_source_test"
+    },
+    {
+      "access_class": "final_test",
+      "condition_label": "anomaly",
+      "domain": "source",
+      "file_count": 60,
+      "provided_partition": "source_test",
+      "section": "01",
+      "split_role": "final_source_test"
+    },
+    {
+      "access_class": "final_test",
+      "condition_label": "normal",
+      "domain": "source",
+      "file_count": 60,
+      "provided_partition": "source_test",
+      "section": "01",
+      "split_role": "final_source_test"
+    },
+    {
+      "access_class": "final_test",
+      "condition_label": "anomaly",
+      "domain": "source",
+      "file_count": 60,
+      "provided_partition": "source_test",
+      "section": "02",
+      "split_role": "final_source_test"
+    },
+    {
+      "access_class": "final_test",
+      "condition_label": "normal",
+      "domain": "source",
+      "file_count": 60,
+      "provided_partition": "source_test",
+      "section": "02",
+      "split_role": "final_source_test"
+    },
+    {
+      "access_class": "final_test",
+      "condition_label": "anomaly",
+      "domain": "target",
+      "file_count": 100,
+      "provided_partition": "target_test",
+      "section": "00",
+      "split_role": "final_target_test"
+    },
+    {
+      "access_class": "final_test",
+      "condition_label": "normal",
+      "domain": "target",
+      "file_count": 100,
+      "provided_partition": "target_test",
+      "section": "00",
+      "split_role": "final_target_test"
+    },
+    {
+      "access_class": "final_test",
+      "condition_label": "anomaly",
+      "domain": "target",
+      "file_count": 100,
+      "provided_partition": "target_test",
+      "section": "01",
+      "split_role": "final_target_test"
+    },
+    {
+      "access_class": "final_test",
+      "condition_label": "normal",
+      "domain": "target",
+      "file_count": 100,
+      "provided_partition": "target_test",
+      "section": "01",
+      "split_role": "final_target_test"
+    },
+    {
+      "access_class": "final_test",
+      "condition_label": "anomaly",
+      "domain": "target",
+      "file_count": 100,
+      "provided_partition": "target_test",
+      "section": "02",
+      "split_role": "final_target_test"
+    },
+    {
+      "access_class": "final_test",
+      "condition_label": "normal",
+      "domain": "target",
+      "file_count": 100,
+      "provided_partition": "target_test",
+      "section": "02",
+      "split_role": "final_target_test"
+    },
+    {
+      "access_class": "development",
+      "condition_label": "anomaly",
+      "domain": "source",
+      "file_count": 20,
+      "provided_partition": "source_test",
+      "section": "00",
+      "split_role": "model_selection_source"
+    },
+    {
+      "access_class": "development",
+      "condition_label": "normal",
+      "domain": "source",
+      "file_count": 20,
+      "provided_partition": "source_test",
+      "section": "00",
+      "split_role": "model_selection_source"
+    },
+    {
+      "access_class": "development",
+      "condition_label": "anomaly",
+      "domain": "source",
+      "file_count": 20,
+      "provided_partition": "source_test",
+      "section": "01",
+      "split_role": "model_selection_source"
+    },
+    {
+      "access_class": "development",
+      "condition_label": "normal",
+      "domain": "source",
+      "file_count": 20,
+      "provided_partition": "source_test",
+      "section": "01",
+      "split_role": "model_selection_source"
+    },
+    {
+      "access_class": "development",
+      "condition_label": "anomaly",
+      "domain": "source",
+      "file_count": 20,
+      "provided_partition": "source_test",
+      "section": "02",
+      "split_role": "model_selection_source"
+    },
+    {
+      "access_class": "development",
+      "condition_label": "normal",
+      "domain": "source",
+      "file_count": 20,
+      "provided_partition": "source_test",
+      "section": "02",
+      "split_role": "model_selection_source"
+    },
+    {
+      "access_class": "fit",
+      "condition_label": "normal",
+      "domain": "source",
+      "file_count": 900,
+      "provided_partition": "train",
+      "section": "00",
+      "split_role": "model_train_source_normal"
+    },
+    {
+      "access_class": "fit",
+      "condition_label": "normal",
+      "domain": "source",
+      "file_count": 900,
+      "provided_partition": "train",
+      "section": "01",
+      "split_role": "model_train_source_normal"
+    },
+    {
+      "access_class": "fit",
+      "condition_label": "normal",
+      "domain": "source",
+      "file_count": 900,
+      "provided_partition": "train",
+      "section": "02",
+      "split_role": "model_train_source_normal"
+    },
+    {
+      "access_class": "development",
+      "condition_label": "normal",
+      "domain": "source",
+      "file_count": 100,
+      "provided_partition": "train",
+      "section": "00",
+      "split_role": "normal_validation_source"
+    },
+    {
+      "access_class": "development",
+      "condition_label": "normal",
+      "domain": "source",
+      "file_count": 100,
+      "provided_partition": "train",
+      "section": "01",
+      "split_role": "normal_validation_source"
+    },
+    {
+      "access_class": "development",
+      "condition_label": "normal",
+      "domain": "source",
+      "file_count": 100,
+      "provided_partition": "train",
+      "section": "02",
+      "split_role": "normal_validation_source"
+    },
+    {
+      "access_class": "reserved",
+      "condition_label": "normal",
+      "domain": "target",
+      "file_count": 3,
+      "provided_partition": "train",
+      "section": "00",
+      "split_role": "reserved_target_adaptation_normal"
+    },
+    {
+      "access_class": "reserved",
+      "condition_label": "normal",
+      "domain": "target",
+      "file_count": 3,
+      "provided_partition": "train",
+      "section": "01",
+      "split_role": "reserved_target_adaptation_normal"
+    },
+    {
+      "access_class": "reserved",
+      "condition_label": "normal",
+      "domain": "target",
+      "file_count": 3,
+      "provided_partition": "train",
+      "section": "02",
+      "split_role": "reserved_target_adaptation_normal"
+    },
+    {
+      "access_class": "calibration",
+      "condition_label": "anomaly",
+      "domain": "source",
+      "file_count": 20,
+      "provided_partition": "source_test",
+      "section": "00",
+      "split_role": "threshold_calibration_source"
+    },
+    {
+      "access_class": "calibration",
+      "condition_label": "normal",
+      "domain": "source",
+      "file_count": 20,
+      "provided_partition": "source_test",
+      "section": "00",
+      "split_role": "threshold_calibration_source"
+    },
+    {
+      "access_class": "calibration",
+      "condition_label": "anomaly",
+      "domain": "source",
+      "file_count": 20,
+      "provided_partition": "source_test",
+      "section": "01",
+      "split_role": "threshold_calibration_source"
+    },
+    {
+      "access_class": "calibration",
+      "condition_label": "normal",
+      "domain": "source",
+      "file_count": 20,
+      "provided_partition": "source_test",
+      "section": "01",
+      "split_role": "threshold_calibration_source"
+    },
+    {
+      "access_class": "calibration",
+      "condition_label": "anomaly",
+      "domain": "source",
+      "file_count": 20,
+      "provided_partition": "source_test",
+      "section": "02",
+      "split_role": "threshold_calibration_source"
+    },
+    {
+      "access_class": "calibration",
+      "condition_label": "normal",
+      "domain": "source",
+      "file_count": 20,
+      "provided_partition": "source_test",
+      "section": "02",
+      "split_role": "threshold_calibration_source"
+    }
+  ],
+  "protection": {
+    "augmentation_input_only_roles": [
+      "model_train_source_normal"
+    ],
+    "early_stopping_only_roles": [
+      "normal_validation_source"
+    ],
+    "final_test_roles": [
+      "final_source_test",
+      "final_target_test"
+    ],
+    "fit_only_roles": [
+      "model_train_source_normal"
+    ],
+    "hyperparameter_selection_only_roles": [
+      "model_selection_source"
+    ],
+    "normalizer_only_roles": [
+      "model_train_source_normal"
+    ],
+    "strict_dg_prohibited_roles": [
+      "reserved_target_adaptation_normal",
+      "final_source_test",
+      "final_target_test"
+    ],
+    "threshold_fitting_only_roles": [
+      "threshold_calibration_source"
+    ]
+  },
+  "protocol_family": "source_only_domain_generalisation",
+  "role_counts": {
+    "final_source_test": 360,
+    "final_target_test": 600,
+    "model_selection_source": 120,
+    "model_train_source_normal": 2700,
+    "normal_validation_source": 300,
+    "reserved_target_adaptation_normal": 9,
+    "threshold_calibration_source": 120
+  },
+  "role_membership": {
+    "final_source_test": {
+      "file_count": 360,
+      "sorted_file_id_sha256": "40af80eb03ea8f230543b04ad1b60ec972b1a0edac8ade55aa457fa7fb3ce243"
+    },
+    "final_target_test": {
+      "file_count": 600,
+      "sorted_file_id_sha256": "7309c62bf9c889d98487fccd16ed16276b2e39dec1845d802e8998882ec82f26"
+    },
+    "model_selection_source": {
+      "file_count": 120,
+      "sorted_file_id_sha256": "7da07d215b3f3e41373adc9ed6db8c7ec1446c9bcf54b6213383e96e18704fb4"
+    },
+    "model_train_source_normal": {
+      "file_count": 2700,
+      "sorted_file_id_sha256": "999392015237441a5028fd0ce16fa4046f635c56c7c6807371ae080f38ef2e48"
+    },
+    "normal_validation_source": {
+      "file_count": 300,
+      "sorted_file_id_sha256": "3f2f316739d49a658e11a149be90b8ab649aa149c5c37fe2bd9805a6474cfdae"
+    },
+    "reserved_target_adaptation_normal": {
+      "file_count": 9,
+      "sorted_file_id_sha256": "318b35aaeb3e3b3f16a7bbfb7caf882cce47f9f7549026c2fbfb35b45024f6db"
+    },
+    "threshold_calibration_source": {
+      "file_count": 120,
+      "sorted_file_id_sha256": "bfa833ad6f661a6e812171605f0de18de59a19a7d5daeafdcd49f29338d4383c"
+    }
+  },
+  "role_policies": {
+    "final_source_test": {
+      "access_class": "final_test",
+      "allowed_uses": [
+        "frozen_source_metric_reporting"
+      ]
+    },
+    "final_target_test": {
+      "access_class": "final_test",
+      "allowed_uses": [
+        "frozen_target_metric_reporting"
+      ]
+    },
+    "model_selection_source": {
+      "access_class": "development",
+      "allowed_uses": [
+        "hyperparameter_selection",
+        "feature_selection",
+        "model_comparison"
+      ]
+    },
+    "model_train_source_normal": {
+      "access_class": "fit",
+      "allowed_uses": [
+        "model_fitting",
+        "feature_transform_fitting",
+        "normalization_fitting",
+        "training_augmentation_input"
+      ]
+    },
+    "normal_validation_source": {
+      "access_class": "development",
+      "allowed_uses": [
+        "normal_only_early_stopping",
+        "training_diagnostics"
+      ]
+    },
+    "reserved_target_adaptation_normal": {
+      "access_class": "reserved",
+      "allowed_uses": [
+        "separately_declared_target_assisted_experiment_only"
+      ]
+    },
+    "threshold_calibration_source": {
+      "access_class": "calibration",
+      "allowed_uses": [
+        "supervised_threshold_fitting",
+        "normal_only_threshold_fitting_when_condition_normal",
+        "threshold_diagnostics"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "scope_guard": {
+    "audio_windowed": false,
+    "augmentation_performed": false,
+    "features_extracted": false,
+    "final_test_used_for_development": false,
+    "model_scores_calculated": false,
+    "model_trained": false,
+    "normalization_fitted": false,
+    "recording_level_roles_created": true,
+    "threshold_fitted": false
+  },
+  "source": {
+    "audio_audit_csv_path": "data/manifests/mimii_due_pump_audio_audit_v1.csv",
+    "audio_audit_csv_sha256": "49d22cd93c68444acb2dd16edb5d23bebfc0a1b326be3a2604225af0c90ee5f8",
+    "audio_audit_metadata_path": "data/manifests/mimii_due_pump_audio_audit_v1.meta.json",
+    "audio_audit_metadata_sha256": "b7a0dfb1d1b5bd16c4547eaa972b98724780b87b6e896cef9cdc8805d0668395",
+    "manifest_csv_path": "data/manifests/mimii_due_pump_recordings_v1.csv",
+    "manifest_csv_sha256": "999a2072415fe29d4e8b5f92d863f40edee93148bce2595fd5fbe74b93fb2d39",
+    "manifest_metadata_path": "data/manifests/mimii_due_pump_recordings_v1.meta.json",
+    "manifest_metadata_sha256": "d781f13e87b749c4f82b2637fbbf3b9ce2bc1226938f461af4cbec551d6524db"
+  },
+  "split": {
+    "columns": [
+      "file_id",
+      "relative_path",
+      "file_sha256",
+      "section",
+      "domain",
+      "provided_partition",
+      "task_role",
+      "condition_label",
+      "parent_recording_lineage",
+      "exact_duplicate_group_id",
+      "split_role",
+      "access_class",
+      "assignment_stratum",
+      "assignment_rank",
+      "assignment_key"
+    ],
+    "csv_path": "data/splits/mimii_due_pump_primary_v1.csv",
+    "csv_sha256": "80325ac404ba4989bb526a8e48ccd172e175f2a867cbca44566a95aa2db2bb8e",
+    "encoding": "utf-8",
+    "line_ending": "LF",
+    "ordering": "relative_path ascending by Unicode code point",
+    "row_count": 4209
+  },
+  "split_id": "mimii-due-pump-primary-v1"
+}
