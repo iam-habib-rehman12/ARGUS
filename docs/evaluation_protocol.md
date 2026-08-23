@@ -8,6 +8,11 @@ Frozen at the recording-role level on Day 6. The authoritative assignment is
 threshold method, and final-test access must be declared prospectively in an
 experiment configuration without changing recording membership.
 
+Day 7 makes these permissions executable through
+`configs/leakage/mimii_due_pump_primary_v1.toml` and
+`scripts/check_leakage.py`. A later experiment is invalid if its operation,
+derivatives, or provenance record does not pass that guard.
+
 ## Non-negotiable rules
 
 1. Model fitting uses only recordings permitted by the named protocol.

@@ -39,8 +39,12 @@ Every issue has exactly one scope label. Status is independent of scope.
 - `ARGUS-012`: Day 6 immutable train/validation/final-test protocol — done
   after deterministic role generation, independent manifest/audit
   reconciliation, repeat-hash verification, and focused failure tests.
-- `ARGUS-013`: Day 7 executable leakage-test suite — next technical gate; no
-  waveform preprocessing or model training is permitted first.
+- `ARGUS-013`: Day 7 executable leakage-test suite — done after 15 focused
+  positive/failure tests, deterministic report regeneration, and independent
+  report reconciliation. No waveform preprocessing or model training was
+  performed.
+- `ARGUS-014`: Day 8 deterministic waveform preprocessing — next technical
+  gate; log-mel extraction and model training remain blocked.
 
 ## Team ownership and execution contingency
 

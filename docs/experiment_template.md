@@ -10,6 +10,7 @@ Copy this file into the experiment result directory. Do not fill unavailable val
 - Reviewer:
 - Git commit:
 - Working tree clean: yes/no
+- Machine-readable experiment-record path:
 
 ## Question and design
 
@@ -25,12 +26,15 @@ Copy this file into the experiment result directory. Do not fill unavailable val
 - Official dataset record/DOI:
 - Archive name and checksum:
 - Manifest path and SHA-256:
+- Decoded-audio audit path and SHA-256:
 - Split protocol/version:
 - Split-file path and SHA-256:
 
 ## Data roles
 
-- Named protocol (`source_only_dg` or `source_plus_target_fewshot`):
+- Named protocol (`source_only_domain_generalisation` or `source_plus_target_fewshot`):
+- Canonical guarded operation:
+- Exact input file-ID membership SHA-256:
 - Permitted model-fitting IDs/query:
 - Label rule for fitting data:
 - Normalization-fitting IDs/query:
@@ -38,7 +42,7 @@ Copy this file into the experiment result directory. Do not fill unavailable val
 - Hyperparameter-validation IDs/query:
 - Threshold-fitting IDs/query:
 - Evaluation IDs/query:
-- Final-holdout accessed: yes/no; if yes, authorization/decision record:
+- Final-holdout accessed: yes/no; if yes, existing authorization/decision-record path:
 
 ## Configuration
 

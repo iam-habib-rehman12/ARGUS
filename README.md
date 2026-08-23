@@ -18,16 +18,16 @@ failure prevention, or safety certification.
 
 ## Current status
 
-Day 6 recording-level role assignment is complete. All `4,209` verified pump
-recordings have exactly one deterministic role in
-`mimii-due-pump-primary-v1`; `960` recordings are protected for final source
-or target reporting. The strict source-only track permits model and
-normalization fitting only on `2,700` normal source recordings. The `9`
-provided normal target-training recordings are reserved for a separately
-declared target-assisted experiment and are prohibited in strict
-domain-generalisation development. No audio has been windowed, no features or
-scores have been calculated, and no normalization, threshold, or model has
-been fitted. Parent-recording lineage remains unknown.
+Day 7 executable leakage prevention is complete. The guard independently
+revalidates all `4,209` frozen recording identities and enforces an
+18-operation permission matrix for fitting, normalization, augmentation,
+model selection, threshold calibration, caches, target-assisted work, and
+final reporting. Fifteen focused positive/failure tests prove that future
+windows must inherit one parent role and that protected recordings cannot
+enter development provenance. The canonical report protects `960` final-test
+recordings and honestly records that parent-recording lineage remains
+unknown. No audio has been windowed, no features or scores have been
+calculated, and no normalization, threshold, or model has been fitted.
 
 ## Current governance
 
@@ -105,9 +105,8 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 7 is the executable leakage-prevention gate. It must enforce the frozen
-Day 6 recording roles through every later derivative: windows must inherit
-their parent recording's role, and provenance for normalization, augmentation,
-hyperparameter selection, threshold fitting, and final reporting must be
-checked automatically. No waveform preprocessing or model training is
-permitted before that suite passes.
+Day 8 is the waveform-preprocessing gate. Loading, channel handling,
+resampling policy, amplitude checks, and fixed-duration windows must be
+deterministic and tested. Every real window manifest must pass the Day 7
+parent-role guard. Log-mel features, model training, and final-test access
+remain prohibited.

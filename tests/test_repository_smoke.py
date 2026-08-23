@@ -19,6 +19,7 @@ from argus.data.manifest import sha256_text_lf  # noqa: E402
 
 
 CHARTER_SHA256 = "dc9dd2af39497f4e5351d68f696afbaee8a1c75915b2b63fc0f356caceee437f"
+DAY7_REPORT_SHA256 = "a96547812ccf4d35dbabed3a05643bc6352234f32c54d8f78c7db48a6677d0e5"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -44,6 +45,8 @@ class RepositorySmokeTest(unittest.TestCase):
             "docs/day5_review.md",
             "docs/split_protocol.md",
             "docs/day6_review.md",
+            "docs/leakage_policy.md",
+            "docs/day7_review.md",
             "docs/decisions/ADR-004-solo-execution.md",
             "docs/decisions/ADR-007-psd-v2-team-and-title-alignment.md",
             "data/manifests/mimii_due_pump_recordings_v1.csv",
@@ -51,6 +54,8 @@ class RepositorySmokeTest(unittest.TestCase):
             "configs/splits/mimii_due_pump_primary_v1.toml",
             "data/splits/mimii_due_pump_primary_v1.csv",
             "data/splits/mimii_due_pump_primary_v1.meta.json",
+            "configs/leakage/mimii_due_pump_primary_v1.toml",
+            "data/splits/mimii_due_pump_primary_v1.leakage.json",
             "project/issues.json",
         )
         missing = [
@@ -90,7 +95,7 @@ class RepositorySmokeTest(unittest.TestCase):
         issues = {issue["id"]: issue for issue in tracker["issues"]}
         self.assertEqual(issues["ARGUS-001"]["status"], "done")
 
-    def test_days_two_through_six_are_complete_and_day_seven_is_pending(self) -> None:
+    def test_days_two_through_seven_are_complete_and_day_eight_is_pending(self) -> None:
         tracker = json.loads(
             (PROJECT_ROOT / "project/issues.json").read_text(encoding="utf-8")
         )
@@ -100,7 +105,8 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertEqual(issues["ARGUS-008"]["status"], "done")
         self.assertEqual(issues["ARGUS-009"]["status"], "done")
         self.assertEqual(issues["ARGUS-012"]["status"], "done")
-        self.assertEqual(issues["ARGUS-013"]["status"], "todo_day_7")
+        self.assertEqual(issues["ARGUS-013"]["status"], "done")
+        self.assertEqual(issues["ARGUS-014"]["status"], "todo_day_8")
 
     def test_every_completed_issue_evidence_path_exists(self) -> None:
         tracker = json.loads(
@@ -342,6 +348,75 @@ class RepositorySmokeTest(unittest.TestCase):
             },
         )
         serialized = metadata_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_seven_leakage_report_and_scope_are_frozen(self) -> None:
+        report_path = (
+            PROJECT_ROOT
+            / "data/splits/mimii_due_pump_primary_v1.leakage.json"
+        )
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+
+        self.assertEqual(
+            hashlib.sha256(report_path.read_bytes()).hexdigest(),
+            DAY7_REPORT_SHA256,
+        )
+        self.assertEqual(report["evidence_type"], "leakage_guard_report")
+        self.assertEqual(report["guard_id"], "argus-leakage-guard-v1")
+        self.assertEqual(report["split_id"], "mimii-due-pump-primary-v1")
+        self.assertEqual(
+            report["overall_status"], "pass_with_known_lineage_limitation"
+        )
+        self.assertEqual(report["recording_checks"]["row_count"], 4_209)
+        self.assertEqual(
+            report["recording_checks"]["unique_file_id_count"], 4_209
+        )
+        self.assertEqual(
+            report["recording_checks"]["unique_file_sha256_count"], 4_209
+        )
+        self.assertEqual(
+            report["recording_checks"]["final_test_recording_count"], 960
+        )
+        self.assertEqual(
+            report["recording_checks"]["known_lineage"][
+                "known_lineage_group_count"
+            ],
+            0,
+        )
+        self.assertEqual(report["operation_policy"]["operation_count"], 18)
+        self.assertEqual(
+            report["operation_policy"]["final_access_operations"],
+            [
+                "frozen_source_metric_reporting",
+                "frozen_target_metric_reporting",
+            ],
+        )
+        self.assertEqual(
+            sha256_text_lf(PROJECT_ROOT / report["builder"]["config_path"]),
+            report["builder"]["config_sha256"],
+        )
+        self.assertEqual(
+            sha256_text_lf(PROJECT_ROOT / report["builder"]["module_path"]),
+            report["builder"]["module_sha256"],
+        )
+        split_path = PROJECT_ROOT / report["source"]["split_csv_path"]
+        self.assertEqual(
+            hashlib.sha256(split_path.read_bytes()).hexdigest(),
+            report["source"]["split_csv_sha256"],
+        )
+        self.assertEqual(
+            report["future_artifact_state"]["real_derivative_rows_checked"],
+            0,
+        )
+        self.assertEqual(
+            report["future_artifact_state"]["real_experiment_records_checked"],
+            0,
+        )
+        self.assertIs(report["scope_guard"]["audio_windowed"], False)
+        self.assertIs(report["scope_guard"]["model_trained"], False)
+        self.assertIs(report["scope_guard"]["final_test_accessed"], False)
+        serialized = report_path.read_text(encoding="utf-8")
         self.assertNotIn("C:\\Users\\", serialized)
         self.assertNotIn("C:/Users/", serialized)
 
