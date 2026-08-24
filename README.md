@@ -18,11 +18,12 @@ failure prevention, or safety certification.
 
 ## Current status
 
-Day 19 ran the unchanged B3 normal-only dense feature autoencoder against the
-frozen source-development features. It produced ROC-AUC 0.6186 on the ranking
-role and 0.5544 on the calibration role, but weak pAUC and calibration-threshold
-recall. This mixed result is retained without redesign or superiority claims;
-target-domain and final-test data remain untouched.
+Day 20 diagnosed the frozen B3 result without changing it. Paired recording
+intervals found no stable B3 ROC-AUC difference from B1, an inconclusive
+ranking-role difference from B2, but lower B3 calibration ROC-AUC than B2.
+Section 02 missed 19/20 calibration anomalies and showed widespread residual
+sign reversal. These reused source-development findings motivate the next 2D
+log-mel representation gate; target and final data remain untouched.
 
 ## Current governance
 
@@ -102,9 +103,8 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 19 is accepted after an unchanged rerun from builder commit
-`f203a5c71337c5ef1b9695905e553124a09b1daa`. B3 cannot be redesigned from its
-mixed result. The next analytical work must be prospectively scoped and may
-diagnose frozen B3 errors without selecting a replacement from the same
-scores. Normal-validation, target, final-test, augmentation, edge and dashboard
-work remain prohibited until their protocols are approved.
+Day 20 diagnostics are locally complete and await a committed-builder rerun.
+B3 remains frozen. After acceptance, the next gate is deterministic full 2D
+log-mel caching and parity validation—not CNN training. Normal-validation,
+target, final-test, augmentation, edge and dashboard work remain prohibited
+until their protocols are approved.

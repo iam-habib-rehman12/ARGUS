@@ -586,6 +586,38 @@
         "results/baselines/day19_autoencoder_development_v1/report.json",
         "docs/day19_review.md"
       ]
+    },
+    {
+      "id": "ARGUS-026",
+      "title": "Diagnose frozen B3 errors and paired uncertainty",
+      "scope": "essential",
+      "status": "in_progress",
+      "owner": "Habib",
+      "acceptance": [
+        "All Day 12/19 cache, model, report, score and metric inputs pass exact hash checks",
+        "B1, B2 and B3 scores align to the same 240 parent recordings",
+        "B3 replay reproduces every accepted section model fingerprint before residual analysis",
+        "Fixed-threshold TP, TN, FP and FN records remain traceable",
+        "Score distributions are retained by method, role, section and condition",
+        "All 166 feature residuals compare training, diagnostic normal and diagnostic anomaly windows",
+        "Paired recording bootstrap intervals cover B3 minus B1 and B3 minus B2 for all declared estimands",
+        "No model, feature, threshold, target, final or fault-type selection occurs"
+      ],
+      "evidence": [
+        "configs/evaluation/day20_b3_failure_analysis_v1.toml",
+        "docs/autoencoder_failure_analysis_protocol.md",
+        "src/argus/evaluation/autoencoder_failure.py",
+        "scripts/analyze_autoencoder_failures.py",
+        "tests/evaluation/test_autoencoder_failure.py",
+        "results/diagnostics/day20_b3_failure_analysis_v1/failure_records.csv",
+        "results/diagnostics/day20_b3_failure_analysis_v1/score_distributions.csv",
+        "results/diagnostics/day20_b3_failure_analysis_v1/feature_residuals.csv",
+        "results/diagnostics/day20_b3_failure_analysis_v1/method_intervals.csv",
+        "results/diagnostics/day20_b3_failure_analysis_v1/paired_differences.csv",
+        "results/diagnostics/day20_b3_failure_analysis_v1/score_distributions.svg",
+        "results/diagnostics/day20_b3_failure_analysis_v1/report.json",
+        "docs/day20_review.md"
+      ]
     }
   ]
 }

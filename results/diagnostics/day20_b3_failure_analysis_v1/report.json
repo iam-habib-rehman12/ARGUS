@@ -1,0 +1,684 @@
+{
+  "analysis_id": "day20-b3-failure-analysis-v1",
+  "artifacts": {
+    "distribution_svg": {
+      "path": "results/diagnostics/day20_b3_failure_analysis_v1/score_distributions.svg",
+      "sha256": "d3967fcc024c89e7e6bb17dd9be070875074f4d97959e11a4018e67d6771b683"
+    },
+    "failure_records_csv": {
+      "path": "results/diagnostics/day20_b3_failure_analysis_v1/failure_records.csv",
+      "sha256": "c48f58140e56d146c7ddb1a56209c3bfb138b8dcffe36192ff6d3108bf35bd1b"
+    },
+    "feature_residuals_csv": {
+      "path": "results/diagnostics/day20_b3_failure_analysis_v1/feature_residuals.csv",
+      "sha256": "3d8ebad4912b0b5323dee4d1de2534ccc0ddd60c58a219ed4bcbfd2d02c659e1"
+    },
+    "method_intervals_csv": {
+      "path": "results/diagnostics/day20_b3_failure_analysis_v1/method_intervals.csv",
+      "sha256": "559e572763769fa4ced196e415e57d71c5e4423199921adf9004a21a45032ed0"
+    },
+    "paired_differences_csv": {
+      "path": "results/diagnostics/day20_b3_failure_analysis_v1/paired_differences.csv",
+      "sha256": "74b14e72fa8be7c9c100efb5d49ecf8dcdb627513b3f54beb452164c9e0c7557"
+    },
+    "score_distributions_csv": {
+      "path": "results/diagnostics/day20_b3_failure_analysis_v1/score_distributions.csv",
+      "sha256": "6fef9380c18332bf0fc7f40e32b1bd545c2a9383eaa7cde6dfa1ad5e39dc5a14"
+    }
+  },
+  "builder": {
+    "accepted_committed_builder_rerun": false,
+    "builder_paths": [
+      "src/argus/evaluation/autoencoder_failure.py",
+      "scripts/analyze_autoencoder_failures.py",
+      "configs/evaluation/day20_b3_failure_analysis_v1.toml",
+      "docs/autoencoder_failure_analysis_protocol.md"
+    ],
+    "builder_sha256": {
+      "configs/evaluation/day20_b3_failure_analysis_v1.toml": "110d0bf50f46d09c686297281ebcbd2fabd1244cd7fb451f2e5e8c1381123d31",
+      "docs/autoencoder_failure_analysis_protocol.md": "b18367ee7b801e140897968fe232f47a95163457b88423659d7fdb0de9076b9e",
+      "scripts/analyze_autoencoder_failures.py": "ea48fa8a36047e9b7f5923ac5f8ff8246eab4131072a3a8f6ec702a692460c30",
+      "src/argus/evaluation/autoencoder_failure.py": "20a8156f71df991183ffebb5bfff92e6a7d86c7c4e1c49a12565cc4f30d124a7"
+    },
+    "day20_builders_match_git_commit": false,
+    "git_commit_at_run": "dc5e2c0bf3e39c53b35b9eee81fb0114ce2047f7",
+    "git_commit_contains_all_day20_builders": false,
+    "preserved_unrelated_dirty_paths": [
+      "LICENSE"
+    ],
+    "unexpected_dirty_paths_at_run": [
+      "README.md",
+      "configs/README.md",
+      "configs/evaluation/day20_b3_failure_analysis_v1.toml",
+      "docs/autoencoder_failure_analysis_protocol.md",
+      "docs/data_card.md",
+      "docs/day20_review.md",
+      "docs/decision_log.md",
+      "docs/definition_of_done.md",
+      "docs/issue_tracker.md",
+      "project/issues.json",
+      "results/diagnostics/day20_b3_failure_analysis_v1/failure_records.csv",
+      "results/diagnostics/day20_b3_failure_analysis_v1/feature_residuals.csv",
+      "results/diagnostics/day20_b3_failure_analysis_v1/method_intervals.csv",
+      "results/diagnostics/day20_b3_failure_analysis_v1/paired_differences.csv",
+      "results/diagnostics/day20_b3_failure_analysis_v1/report.json",
+      "results/diagnostics/day20_b3_failure_analysis_v1/score_distributions.csv",
+      "results/diagnostics/day20_b3_failure_analysis_v1/score_distributions.svg",
+      "scripts/README.md",
+      "scripts/analyze_autoencoder_failures.py",
+      "src/argus/evaluation/autoencoder_failure.py",
+      "tests/evaluation/test_autoencoder_failure.py",
+      "tests/test_repository_smoke.py"
+    ]
+  },
+  "configuration": {
+    "path": "configs/evaluation/day20_b3_failure_analysis_v1.toml",
+    "sha256": "110d0bf50f46d09c686297281ebcbd2fabd1244cd7fb451f2e5e8c1381123d31"
+  },
+  "date": "2026-08-24",
+  "evidence_type": "retrospective_frozen_b3_source_development_diagnostic",
+  "failure_summary": {
+    "model_selection_source": {
+      "00": {
+        "false_negative": 18,
+        "false_positive": 1,
+        "true_negative": 19,
+        "true_positive": 2
+      },
+      "01": {
+        "false_negative": 15,
+        "false_positive": 3,
+        "true_negative": 17,
+        "true_positive": 5
+      },
+      "02": {
+        "false_negative": 18,
+        "false_positive": 1,
+        "true_negative": 19,
+        "true_positive": 2
+      },
+      "overall": {
+        "false_negative": 51,
+        "false_positive": 5,
+        "true_negative": 55,
+        "true_positive": 9
+      }
+    },
+    "threshold_calibration_source": {
+      "00": {
+        "false_negative": 18,
+        "false_positive": 1,
+        "true_negative": 19,
+        "true_positive": 2
+      },
+      "01": {
+        "false_negative": 19,
+        "false_positive": 1,
+        "true_negative": 19,
+        "true_positive": 1
+      },
+      "02": {
+        "false_negative": 19,
+        "false_positive": 4,
+        "true_negative": 16,
+        "true_positive": 1
+      },
+      "overall": {
+        "false_negative": 56,
+        "false_positive": 6,
+        "true_negative": 54,
+        "true_positive": 4
+      }
+    }
+  },
+  "frozen_b3_replay": {
+    "00": {
+      "epochs_completed": 50,
+      "exact_identity_match": true,
+      "loss_curve_sha256": "2b9a92cb590bba0cd0222c1eb8fbb18a61dd73f9a552ddcab9a2b524eccd914d",
+      "model_fingerprint_sha256": "9d2831fdcd1874fb4078d3b7505673a851af7da438704eb620e23a73f65025b6",
+      "random_seed": 18082026
+    },
+    "01": {
+      "epochs_completed": 50,
+      "exact_identity_match": true,
+      "loss_curve_sha256": "48391c0ff2ffe8cd491a03c35eadb7fa1d762c592694817db56918d9fb39a9c4",
+      "model_fingerprint_sha256": "6082edd50d00155b6a395a395ed0aeca8469c8f82282715691b188eba6fc4385",
+      "random_seed": 18082027
+    },
+    "02": {
+      "epochs_completed": 50,
+      "exact_identity_match": true,
+      "loss_curve_sha256": "65a1e32415def789360f91f5a9e5c85e985210647c5308efa23e984bf093d7f7",
+      "model_fingerprint_sha256": "26701fd8fe414fa3fcc7c3bb5f944fd527ab26d98a7fe41b1e53ab2054eb5dae",
+      "random_seed": 18082028
+    }
+  },
+  "frozen_threshold": {
+    "comparison": "score_greater_than_or_equal",
+    "refitted": false,
+    "value": 0.5415476475698451
+  },
+  "input_validation": {
+    "all_frozen_hashes_passed": true,
+    "identical_recording_alignment": true,
+    "methods": [
+      "handcrafted_ocsvm",
+      "all_features_ledoit_wolf_mahalanobis_sq",
+      "dense_feature_autoencoder_reconstruction_mse"
+    ],
+    "published_metrics_reconciled": true,
+    "recordings_per_method": 240,
+    "recordings_per_role": 120,
+    "recordings_per_role_section_label": 20,
+    "source_sha256": {
+      "autoencoder_metric": "3f2ea3410225ec6ac3ec0f32ae3dacc4bdc86cb3b8ca4691e8431ebf6bd51f64",
+      "autoencoder_score": "8fd4033b2992ac63a1f9a1da116de475c290722524ddb5ecc9111d33c44519c8",
+      "day19_experiment_config": "940c09750c225037feaaf6d33800720970677750d37d71d683b49f2c6e8e65b1",
+      "day19_report": "e66aec3726ff911670e88669a8f6c1740310f07991d8b68eba373bca05bc3eec",
+      "feature_cache": "3cbb4a406e1776e3cbb855b1ffe16ffe6797b849327e36cbca298929ef27e8c2",
+      "feature_cache_metadata": "73fb526f24295910d99b1656ea22b91f31766d057cfeb554c41f80f312fc4f8a",
+      "mahalanobis_metric": "35b9aa70643f932dfd34b723439c62b1bdbd253bec6c39b8793ec0b9fb0cf815",
+      "mahalanobis_score": "210c70a649bb744e167c588d3a98f299b1ffa302c473de65f2e7033e530c987d",
+      "model_config": "9349db0dd6995fbe48915c106ea8e122af57e34959b0c7861f83ca62c2540ae8",
+      "ocsvm_metric": "06edcd5cbf26930d4e21ed7594adb91b9886fd08864a84c58aa9f50914cc6f1e",
+      "ocsvm_score": "4ebb1675db626ea872d3bd410286bfbcd50d98780b6066a90885b94b97a340e0"
+    }
+  },
+  "interpretation": "This diagnostic may motivate a prospectively designed representation, but cannot modify B3 or establish final, target-domain or fault evidence.",
+  "limitations": [
+    "Both scored roles are reused source-development samples.",
+    "Bootstrap intervals quantify recording resampling uncertainty only.",
+    "Training-seed, target-domain, new-machine and dataset variability remain unmeasured.",
+    "Physical fault type, severity and session lineage are unknown.",
+    "Residual associations do not establish a causal failure mechanism."
+  ],
+  "paired_interval_classification_counts": {
+    "inconclusive": 9,
+    "lower": 3
+  },
+  "point_estimates": [
+    {
+      "macro_section_roc_auc": 0.5925000000000001,
+      "method_id": "handcrafted_ocsvm",
+      "roc_auc": 0.5947222222222223,
+      "split_role": "model_selection_source",
+      "standardized_pauc_at_0_1": 0.5818713450292398
+    },
+    {
+      "macro_section_roc_auc": 0.5675,
+      "method_id": "handcrafted_ocsvm",
+      "roc_auc": 0.5505555555555557,
+      "split_role": "threshold_calibration_source",
+      "standardized_pauc_at_0_1": 0.5248538011695907
+    },
+    {
+      "macro_section_roc_auc": 0.6391666666666667,
+      "method_id": "all_features_ledoit_wolf_mahalanobis_sq",
+      "roc_auc": 0.6305555555555555,
+      "split_role": "model_selection_source",
+      "standardized_pauc_at_0_1": 0.5482456140350878
+    },
+    {
+      "macro_section_roc_auc": 0.6108333333333333,
+      "method_id": "all_features_ledoit_wolf_mahalanobis_sq",
+      "roc_auc": 0.5936111111111111,
+      "split_role": "threshold_calibration_source",
+      "standardized_pauc_at_0_1": 0.5073099415204678
+    },
+    {
+      "macro_section_roc_auc": 0.6258333333333334,
+      "method_id": "dense_feature_autoencoder_reconstruction_mse",
+      "roc_auc": 0.6186111111111111,
+      "split_role": "model_selection_source",
+      "standardized_pauc_at_0_1": 0.5102339181286549
+    },
+    {
+      "macro_section_roc_auc": 0.5633333333333334,
+      "method_id": "dense_feature_autoencoder_reconstruction_mse",
+      "roc_auc": 0.5544444444444445,
+      "split_role": "threshold_calibration_source",
+      "standardized_pauc_at_0_1": 0.4926900584795322
+    }
+  ],
+  "primary_paired_differences": [
+    {
+      "bootstrap_resamples": 5000,
+      "candidate_method_id": "dense_feature_autoencoder_reconstruction_mse",
+      "candidate_minus_reference": 0.02388888888888885,
+      "comparison_id": "autoencoder_minus_ocsvm",
+      "confidence_level": 0.95,
+      "estimand": "roc_auc",
+      "evidence_classification": "inconclusive",
+      "lower": -0.036388888888888804,
+      "reference_method_id": "handcrafted_ocsvm",
+      "split_role": "model_selection_source",
+      "upper": 0.08472222222222225
+    },
+    {
+      "bootstrap_resamples": 5000,
+      "candidate_method_id": "dense_feature_autoencoder_reconstruction_mse",
+      "candidate_minus_reference": 0.0038888888888888307,
+      "comparison_id": "autoencoder_minus_ocsvm",
+      "confidence_level": 0.95,
+      "estimand": "roc_auc",
+      "evidence_classification": "inconclusive",
+      "lower": -0.053611111111111054,
+      "reference_method_id": "handcrafted_ocsvm",
+      "split_role": "threshold_calibration_source",
+      "upper": 0.06361111111111106
+    },
+    {
+      "bootstrap_resamples": 5000,
+      "candidate_method_id": "dense_feature_autoencoder_reconstruction_mse",
+      "candidate_minus_reference": -0.011944444444444424,
+      "comparison_id": "autoencoder_minus_mahalanobis",
+      "confidence_level": 0.95,
+      "estimand": "roc_auc",
+      "evidence_classification": "inconclusive",
+      "lower": -0.04055555555555557,
+      "reference_method_id": "all_features_ledoit_wolf_mahalanobis_sq",
+      "split_role": "model_selection_source",
+      "upper": 0.018888888888888955
+    },
+    {
+      "bootstrap_resamples": 5000,
+      "candidate_method_id": "dense_feature_autoencoder_reconstruction_mse",
+      "candidate_minus_reference": -0.03916666666666657,
+      "comparison_id": "autoencoder_minus_mahalanobis",
+      "confidence_level": 0.95,
+      "estimand": "roc_auc",
+      "evidence_classification": "lower",
+      "lower": -0.07305555555555554,
+      "reference_method_id": "all_features_ledoit_wolf_mahalanobis_sq",
+      "split_role": "threshold_calibration_source",
+      "upper": -0.006388888888888887
+    }
+  ],
+  "question": "Where does frozen B3 fail, and do paired recording intervals support a difference from frozen B1 or B2 on reused source-development roles?",
+  "resampling_design": {
+    "bootstrap_resamples": 5000,
+    "confidence_level": 0.95,
+    "estimands": [
+      "roc_auc",
+      "standardized_pauc_at_0_1",
+      "macro_section_roc_auc"
+    ],
+    "interval_method": "percentile_linear",
+    "paired_across_methods": true,
+    "random_seed": 20082026,
+    "strata": [
+      "split_role",
+      "section",
+      "label"
+    ],
+    "unit": "recording"
+  },
+  "run_status": "complete_pending_committed_builder_rerun",
+  "runtime": {
+    "calculation_dtype": "float64",
+    "numpy": "2.3.5",
+    "python": "3.12.13",
+    "scikit_learn": "1.9.0"
+  },
+  "schema_version": 1,
+  "scope_guard": {
+    "b3_altered": false,
+    "exact_b3_regenerated_for_residuals": true,
+    "fault_type_inferred": false,
+    "features_selected": false,
+    "final_source_test_accessed": false,
+    "final_target_test_accessed": false,
+    "frozen_scores_reused": true,
+    "hyperparameters_fitted": false,
+    "independent_test_claimed": false,
+    "model_selected": false,
+    "normal_validation_accessed": false,
+    "raw_audio_accessed": false,
+    "statistical_superiority_claimed": false,
+    "target_adaptation_accessed": false,
+    "threshold_fitted": false
+  },
+  "top_residual_features": {
+    "model_selection_source": {
+      "00": {
+        "anomaly_higher_residual_features": [
+          {
+            "anomaly_minus_normal": 0.7431485132091479,
+            "feature_family": "transparent_mean",
+            "feature_name": "rms_mean"
+          },
+          {
+            "anomaly_minus_normal": 0.5373447218942166,
+            "feature_family": "logmel_mean",
+            "feature_name": "logmel_mean_band_05_db"
+          },
+          {
+            "anomaly_minus_normal": 0.5196287685855686,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_06_db"
+          },
+          {
+            "anomaly_minus_normal": 0.4951003762614445,
+            "feature_family": "logmel_mean",
+            "feature_name": "logmel_mean_band_09_db"
+          },
+          {
+            "anomaly_minus_normal": 0.45994597569671547,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_03_db"
+          }
+        ],
+        "anomaly_lower_residual_features": [
+          {
+            "anomaly_minus_normal": -1.1737788782037515,
+            "feature_family": "mfcc_std",
+            "feature_name": "mfcc_std_coefficient_09"
+          },
+          {
+            "anomaly_minus_normal": -0.5424111970802701,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_42_db"
+          },
+          {
+            "anomaly_minus_normal": -0.5369367076641649,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_43_db"
+          },
+          {
+            "anomaly_minus_normal": -0.4009802062431571,
+            "feature_family": "mfcc_std",
+            "feature_name": "mfcc_std_coefficient_05"
+          },
+          {
+            "anomaly_minus_normal": -0.3782510697687718,
+            "feature_family": "mfcc_std",
+            "feature_name": "mfcc_std_coefficient_10"
+          }
+        ]
+      },
+      "01": {
+        "anomaly_higher_residual_features": [
+          {
+            "anomaly_minus_normal": 3.0687109975635067,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_60_db"
+          },
+          {
+            "anomaly_minus_normal": 2.860212642041091,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_59_db"
+          },
+          {
+            "anomaly_minus_normal": 2.459357173766969,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_62_db"
+          },
+          {
+            "anomaly_minus_normal": 1.8321558578959598,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_23_db"
+          },
+          {
+            "anomaly_minus_normal": 1.5047323141576099,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_63_db"
+          }
+        ],
+        "anomaly_lower_residual_features": [
+          {
+            "anomaly_minus_normal": -0.4193579328430955,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_41_db"
+          },
+          {
+            "anomaly_minus_normal": -0.41121018676265597,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_31_db"
+          },
+          {
+            "anomaly_minus_normal": -0.2661225275484589,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_27_db"
+          },
+          {
+            "anomaly_minus_normal": -0.2651522459141691,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_26_db"
+          },
+          {
+            "anomaly_minus_normal": -0.235188317110892,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_53_db"
+          }
+        ]
+      },
+      "02": {
+        "anomaly_higher_residual_features": [
+          {
+            "anomaly_minus_normal": 0.9543893411455989,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_14_db"
+          },
+          {
+            "anomaly_minus_normal": 0.6540478069705252,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_15_db"
+          },
+          {
+            "anomaly_minus_normal": 0.6377986160231409,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_19_db"
+          },
+          {
+            "anomaly_minus_normal": 0.5584282159216474,
+            "feature_family": "mfcc_std",
+            "feature_name": "mfcc_std_coefficient_04"
+          },
+          {
+            "anomaly_minus_normal": 0.5476905321387674,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_35_db"
+          }
+        ],
+        "anomaly_lower_residual_features": [
+          {
+            "anomaly_minus_normal": -0.2513018072943237,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_43_db"
+          },
+          {
+            "anomaly_minus_normal": -0.2242981869493992,
+            "feature_family": "logmel_mean",
+            "feature_name": "logmel_mean_band_12_db"
+          },
+          {
+            "anomaly_minus_normal": -0.20630520431314198,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_61_db"
+          },
+          {
+            "anomaly_minus_normal": -0.20190018276278898,
+            "feature_family": "mfcc_std",
+            "feature_name": "mfcc_std_coefficient_08"
+          },
+          {
+            "anomaly_minus_normal": -0.13415031802300575,
+            "feature_family": "logmel_mean",
+            "feature_name": "logmel_mean_band_11_db"
+          }
+        ]
+      }
+    },
+    "threshold_calibration_source": {
+      "00": {
+        "anomaly_higher_residual_features": [
+          {
+            "anomaly_minus_normal": 0.9075430636792647,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_38_db"
+          },
+          {
+            "anomaly_minus_normal": 0.6872549365229036,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_06_db"
+          },
+          {
+            "anomaly_minus_normal": 0.5721926432679119,
+            "feature_family": "transparent_mean",
+            "feature_name": "rms_mean"
+          },
+          {
+            "anomaly_minus_normal": 0.48309163985255554,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_10_db"
+          },
+          {
+            "anomaly_minus_normal": 0.4735895463961965,
+            "feature_family": "logmel_mean",
+            "feature_name": "logmel_mean_band_08_db"
+          }
+        ],
+        "anomaly_lower_residual_features": [
+          {
+            "anomaly_minus_normal": -0.4822373908331677,
+            "feature_family": "mfcc_std",
+            "feature_name": "mfcc_std_coefficient_02"
+          },
+          {
+            "anomaly_minus_normal": -0.3604295489281275,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_13_db"
+          },
+          {
+            "anomaly_minus_normal": -0.3059975388300598,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_59_db"
+          },
+          {
+            "anomaly_minus_normal": -0.2128239132634717,
+            "feature_family": "mfcc_mean",
+            "feature_name": "mfcc_mean_coefficient_09"
+          },
+          {
+            "anomaly_minus_normal": -0.16030823736609817,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_17_db"
+          }
+        ]
+      },
+      "01": {
+        "anomaly_higher_residual_features": [
+          {
+            "anomaly_minus_normal": 2.2387568484100155,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_59_db"
+          },
+          {
+            "anomaly_minus_normal": 2.0058609206692695,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_60_db"
+          },
+          {
+            "anomaly_minus_normal": 1.335307628925827,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_63_db"
+          },
+          {
+            "anomaly_minus_normal": 0.9383033871462465,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_61_db"
+          },
+          {
+            "anomaly_minus_normal": 0.9016023450135286,
+            "feature_family": "logmel_mean",
+            "feature_name": "logmel_mean_band_38_db"
+          }
+        ],
+        "anomaly_lower_residual_features": [
+          {
+            "anomaly_minus_normal": -0.6341244970062714,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_52_db"
+          },
+          {
+            "anomaly_minus_normal": -0.6020179801424418,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_38_db"
+          },
+          {
+            "anomaly_minus_normal": -0.3251104456865928,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_37_db"
+          },
+          {
+            "anomaly_minus_normal": -0.23735629804896624,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_00_db"
+          },
+          {
+            "anomaly_minus_normal": -0.23628316585904185,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_10_db"
+          }
+        ]
+      },
+      "02": {
+        "anomaly_higher_residual_features": [
+          {
+            "anomaly_minus_normal": 1.4101568094024877,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_47_db"
+          },
+          {
+            "anomaly_minus_normal": 0.7176828197302337,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_19_db"
+          },
+          {
+            "anomaly_minus_normal": 0.6254018356642791,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_46_db"
+          },
+          {
+            "anomaly_minus_normal": 0.35311109358411796,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_18_db"
+          },
+          {
+            "anomaly_minus_normal": 0.3457548342213025,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_37_db"
+          }
+        ],
+        "anomaly_lower_residual_features": [
+          {
+            "anomaly_minus_normal": -1.3828423674781387,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_38_db"
+          },
+          {
+            "anomaly_minus_normal": -0.8299604118200303,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_20_db"
+          },
+          {
+            "anomaly_minus_normal": -0.6236777598978432,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_23_db"
+          },
+          {
+            "anomaly_minus_normal": -0.6152606788975616,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_32_db"
+          },
+          {
+            "anomaly_minus_normal": -0.5434221022590456,
+            "feature_family": "logmel_std",
+            "feature_name": "logmel_std_band_30_db"
+          }
+        ]
+      }
+    }
+  }
+}

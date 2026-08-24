@@ -1,0 +1,85 @@
+schema_version = 1
+analysis_id = "day20-b3-failure-analysis-v1"
+protocol_family = "source_only_retrospective_development_diagnostic"
+
+[sources]
+day19_experiment_config_path = "configs/experiments/day19_autoencoder_development_v1.toml"
+day19_experiment_config_sha256 = "940c09750c225037feaaf6d33800720970677750d37d71d683b49f2c6e8e65b1"
+model_config_path = "configs/models/dense_autoencoder_v1.toml"
+model_config_sha256 = "9349db0dd6995fbe48915c106ea8e122af57e34959b0c7861f83ca62c2540ae8"
+feature_cache_path = "outputs/experiments/day12_ocsvm_development_v1/development_features.npz"
+feature_cache_sha256 = "3cbb4a406e1776e3cbb855b1ffe16ffe6797b849327e36cbca298929ef27e8c2"
+feature_cache_metadata_path = "outputs/experiments/day12_ocsvm_development_v1/development_features.meta.json"
+feature_cache_metadata_sha256 = "73fb526f24295910d99b1656ea22b91f31766d057cfeb554c41f80f312fc4f8a"
+day19_report_path = "results/baselines/day19_autoencoder_development_v1/report.json"
+day19_report_sha256 = "e66aec3726ff911670e88669a8f6c1740310f07991d8b68eba373bca05bc3eec"
+ocsvm_score_path = "results/baselines/day12_ocsvm_development_v1/development_scores.csv"
+ocsvm_score_sha256 = "4ebb1675db626ea872d3bd410286bfbcd50d98780b6066a90885b94b97a340e0"
+ocsvm_metric_path = "results/baselines/day13_ocsvm_evaluation_v1/section_metrics.csv"
+ocsvm_metric_sha256 = "06edcd5cbf26930d4e21ed7594adb91b9886fd08864a84c58aa9f50914cc6f1e"
+mahalanobis_score_path = "results/baselines/day16_mahalanobis_development_v1/development_scores.csv"
+mahalanobis_score_sha256 = "210c70a649bb744e167c588d3a98f299b1ffa302c473de65f2e7033e530c987d"
+mahalanobis_metric_path = "results/baselines/day16_mahalanobis_development_v1/section_metrics.csv"
+mahalanobis_metric_sha256 = "35b9aa70643f932dfd34b723439c62b1bdbd253bec6c39b8793ec0b9fb0cf815"
+autoencoder_score_path = "results/baselines/day19_autoencoder_development_v1/development_scores.csv"
+autoencoder_score_sha256 = "8fd4033b2992ac63a1f9a1da116de475c290722524ddb5ecc9111d33c44519c8"
+autoencoder_metric_path = "results/baselines/day19_autoencoder_development_v1/section_metrics.csv"
+autoencoder_metric_sha256 = "3f2ea3410225ec6ac3ec0f32ae3dacc4bdc86cb3b8ca4691e8431ebf6bd51f64"
+
+[analysis]
+method_order = [
+  "handcrafted_ocsvm",
+  "all_features_ledoit_wolf_mahalanobis_sq",
+  "dense_feature_autoencoder_reconstruction_mse",
+]
+allowed_roles = ["model_selection_source", "threshold_calibration_source"]
+sections = ["00", "01", "02"]
+labels = [0, 1]
+expected_recordings_per_method = 240
+expected_recordings_per_role = 120
+expected_recordings_per_role_section_label = 20
+expected_windows_per_recording = 5
+expected_feature_count = 166
+expected_training_windows_per_section = 4500
+estimands = ["roc_auc", "standardized_pauc_at_0_1", "macro_section_roc_auc"]
+paired_comparisons = [
+  "autoencoder_minus_ocsvm",
+  "autoencoder_minus_mahalanobis",
+]
+maximum_false_positive_rate = 0.1
+bootstrap_resamples = 5000
+bootstrap_seed = 20082026
+confidence_level = 0.95
+interval_method = "percentile_linear"
+resampling_unit = "recording"
+stratification = ["split_role", "section", "label"]
+threshold_source = "frozen_day19_calibration_normal_threshold"
+threshold_comparison = "score_greater_than_or_equal"
+selection_status = "retrospective_diagnostic_no_model_change"
+
+[output]
+failure_records_csv_path = "results/diagnostics/day20_b3_failure_analysis_v1/failure_records.csv"
+score_distributions_csv_path = "results/diagnostics/day20_b3_failure_analysis_v1/score_distributions.csv"
+feature_residuals_csv_path = "results/diagnostics/day20_b3_failure_analysis_v1/feature_residuals.csv"
+method_intervals_csv_path = "results/diagnostics/day20_b3_failure_analysis_v1/method_intervals.csv"
+paired_differences_csv_path = "results/diagnostics/day20_b3_failure_analysis_v1/paired_differences.csv"
+distribution_svg_path = "results/diagnostics/day20_b3_failure_analysis_v1/score_distributions.svg"
+report_path = "results/diagnostics/day20_b3_failure_analysis_v1/report.json"
+
+[scope]
+reuse_frozen_recording_scores = true
+regenerate_exact_frozen_b3_for_residuals = true
+load_frozen_feature_cache = true
+alter_b3_model = false
+fit_hyperparameters = false
+fit_threshold = false
+select_features = false
+select_model = false
+load_raw_audio = false
+access_normal_validation = false
+access_target_adaptation = false
+access_final_source_test = false
+access_final_target_test = false
+claim_fault_type_analysis = false
+claim_independent_test = false
+claim_statistical_superiority = false

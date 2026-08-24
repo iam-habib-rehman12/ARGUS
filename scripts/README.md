@@ -217,6 +217,18 @@ and compares descriptively with frozen B1/B2. It saves fingerprints rather than
 model objects and cannot access raw audio, normal-validation, target or final
 roles.
 
+Day 20 frozen B3 failure-analysis command:
+
+```powershell
+python scripts/analyze_autoencoder_failures.py
+```
+
+The command hash-checks and aligns frozen B1/B2/B3 source-development scores,
+replays exact B3 fingerprints solely for feature residuals, retains all fixed-
+threshold errors and runs the fixed paired recording bootstrap. It cannot
+change B3, fit a threshold, select a method, infer fault types, load raw audio
+or access normal-validation, target or final roles.
+
 Repository acceptance remains:
 
 ```powershell

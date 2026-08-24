@@ -38,6 +38,12 @@ DAY19_SCORE_SHA256 = "8fd4033b2992ac63a1f9a1da116de475c290722524ddb5ecc9111d33c4
 DAY19_METRIC_SHA256 = "3f2ea3410225ec6ac3ec0f32ae3dacc4bdc86cb3b8ca4691e8431ebf6bd51f64"
 DAY19_COMPARISON_SHA256 = "533e582e73da9982c951116d59bb06ac5dff406b93e60e5d8956285af2178e8d"
 DAY19_REPORT_SHA256 = "e66aec3726ff911670e88669a8f6c1740310f07991d8b68eba373bca05bc3eec"
+DAY20_FAILURE_SHA256 = "c48f58140e56d146c7ddb1a56209c3bfb138b8dcffe36192ff6d3108bf35bd1b"
+DAY20_DISTRIBUTION_SHA256 = "6fef9380c18332bf0fc7f40e32b1bd545c2a9383eaa7cde6dfa1ad5e39dc5a14"
+DAY20_RESIDUAL_SHA256 = "3d8ebad4912b0b5323dee4d1de2534ccc0ddd60c58a219ed4bcbfd2d02c659e1"
+DAY20_INTERVAL_SHA256 = "559e572763769fa4ced196e415e57d71c5e4423199921adf9004a21a45032ed0"
+DAY20_DIFFERENCE_SHA256 = "74b14e72fa8be7c9c100efb5d49ecf8dcdb627513b3f54beb452164c9e0c7557"
+DAY20_SVG_SHA256 = "d3967fcc024c89e7e6bb17dd9be070875074f4d97959e11a4018e67d6771b683"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -84,6 +90,8 @@ class RepositorySmokeTest(unittest.TestCase):
             "docs/day17_review.md",
             "docs/autoencoder_development_protocol.md",
             "docs/day19_review.md",
+            "docs/autoencoder_failure_analysis_protocol.md",
+            "docs/day20_review.md",
             "docs/autoencoder_protocol.md",
             "docs/day18_review.md",
             "docs/reproducibility_protocol.md",
@@ -118,6 +126,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "configs/evaluation/day17_baseline_uncertainty_v1.toml",
             "configs/models/dense_autoencoder_v1.toml",
             "configs/experiments/day18_autoencoder_smoke_v1.toml",
+            "configs/evaluation/day20_b3_failure_analysis_v1.toml",
             "results/baselines/day12_ocsvm_development_v1/development_scores.csv",
             "results/baselines/day12_ocsvm_development_v1/report.json",
             "results/baselines/day13_ocsvm_evaluation_v1/report.json",
@@ -142,6 +151,13 @@ class RepositorySmokeTest(unittest.TestCase):
             "results/baselines/day17_baseline_uncertainty_v1/paired_differences.csv",
             "results/baselines/day17_baseline_uncertainty_v1/report.json",
             "results/checkpoints/day18_autoencoder_smoke_v1/report.json",
+            "results/diagnostics/day20_b3_failure_analysis_v1/failure_records.csv",
+            "results/diagnostics/day20_b3_failure_analysis_v1/score_distributions.csv",
+            "results/diagnostics/day20_b3_failure_analysis_v1/feature_residuals.csv",
+            "results/diagnostics/day20_b3_failure_analysis_v1/method_intervals.csv",
+            "results/diagnostics/day20_b3_failure_analysis_v1/paired_differences.csv",
+            "results/diagnostics/day20_b3_failure_analysis_v1/score_distributions.svg",
+            "results/diagnostics/day20_b3_failure_analysis_v1/report.json",
             "scripts/extract_features.py",
             "scripts/generate_visual_sanity.py",
             "scripts/evaluate_synthetic.py",
@@ -152,6 +168,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "scripts/run_mahalanobis_baseline.py",
             "scripts/compare_baseline_uncertainty.py",
             "scripts/validate_autoencoder.py",
+            "scripts/analyze_autoencoder_failures.py",
             "src/argus/features/logmel.py",
             "src/argus/audio/visualization.py",
             "src/argus/evaluation/metrics.py",
@@ -162,6 +179,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "src/argus/models/statistical_sanity.py",
             "src/argus/models/mahalanobis.py",
             "src/argus/models/autoencoder.py",
+            "src/argus/evaluation/autoencoder_failure.py",
             "tests/features/test_logmel.py",
             "tests/audio/test_visualization.py",
             "tests/evaluation/test_metrics.py",
@@ -172,6 +190,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "tests/models/test_statistical_sanity.py",
             "tests/models/test_mahalanobis.py",
             "tests/models/test_autoencoder.py",
+            "tests/evaluation/test_autoencoder_failure.py",
             "project/issues.json",
         )
         missing = [
@@ -1450,6 +1469,104 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertFalse(scope["final_target_test_accessed"])
         self.assertFalse(scope["model_or_threshold_selected"])
         self.assertFalse(scope["statistical_significance_claimed"])
+        serialized = report_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_twenty_failure_analysis_is_frozen_and_scope_limited(self) -> None:
+        import csv
+        import xml.etree.ElementTree as ET
+
+        root = PROJECT_ROOT / "results/diagnostics/day20_b3_failure_analysis_v1"
+        artifact_hashes = {
+            "failure_records.csv": DAY20_FAILURE_SHA256,
+            "score_distributions.csv": DAY20_DISTRIBUTION_SHA256,
+            "feature_residuals.csv": DAY20_RESIDUAL_SHA256,
+            "method_intervals.csv": DAY20_INTERVAL_SHA256,
+            "paired_differences.csv": DAY20_DIFFERENCE_SHA256,
+            "score_distributions.svg": DAY20_SVG_SHA256,
+        }
+        for name, expected_hash in artifact_hashes.items():
+            self.assertEqual(
+                hashlib.sha256((root / name).read_bytes()).hexdigest(),
+                expected_hash,
+                name,
+            )
+        row_expectations = {
+            "failure_records.csv": 240,
+            "score_distributions.csv": 48,
+            "feature_residuals.csv": 996,
+            "method_intervals.csv": 18,
+            "paired_differences.csv": 12,
+        }
+        for name, expected_rows in row_expectations.items():
+            with (root / name).open(encoding="utf-8", newline="") as stream:
+                self.assertEqual(len(list(csv.DictReader(stream))), expected_rows, name)
+        ET.parse(root / "score_distributions.svg")
+
+        report_path = root / "report.json"
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        self.assertEqual(
+            report["evidence_type"],
+            "retrospective_frozen_b3_source_development_diagnostic",
+        )
+        self.assertIn(
+            report["run_status"],
+            {
+                "complete_pending_committed_builder_rerun",
+                "accepted_committed_builder_rerun",
+            },
+        )
+        self.assertTrue(report["input_validation"]["all_frozen_hashes_passed"])
+        self.assertTrue(report["input_validation"]["identical_recording_alignment"])
+        self.assertTrue(report["input_validation"]["published_metrics_reconciled"])
+        self.assertEqual(report["input_validation"]["recordings_per_method"], 240)
+        self.assertEqual(
+            report["paired_interval_classification_counts"],
+            {"inconclusive": 9, "lower": 3},
+        )
+        self.assertEqual(
+            report["failure_summary"]["threshold_calibration_source"]["02"],
+            {
+                "false_negative": 19,
+                "false_positive": 4,
+                "true_negative": 16,
+                "true_positive": 1,
+            },
+        )
+        for evidence in report["frozen_b3_replay"].values():
+            self.assertTrue(evidence["exact_identity_match"])
+            self.assertEqual(evidence["epochs_completed"], 50)
+        for role in ("model_selection_source", "threshold_calibration_source"):
+            for section in ("00", "01", "02"):
+                top = report["top_residual_features"][role][section]
+                for direction in (
+                    "anomaly_lower_residual_features",
+                    "anomaly_higher_residual_features",
+                ):
+                    self.assertEqual(len(top[direction]), 5)
+                    self.assertTrue(
+                        all(item["feature_name"] for item in top[direction])
+                    )
+        scope = report["scope_guard"]
+        self.assertTrue(scope["frozen_scores_reused"])
+        self.assertTrue(scope["exact_b3_regenerated_for_residuals"])
+        for prohibited in (
+            "b3_altered",
+            "hyperparameters_fitted",
+            "threshold_fitted",
+            "features_selected",
+            "model_selected",
+            "raw_audio_accessed",
+            "normal_validation_accessed",
+            "target_adaptation_accessed",
+            "final_source_test_accessed",
+            "final_target_test_accessed",
+            "fault_type_inferred",
+            "statistical_superiority_claimed",
+            "independent_test_claimed",
+        ):
+            self.assertFalse(scope[prohibited], prohibited)
         serialized = report_path.read_text(encoding="utf-8")
         self.assertNotIn("C:\\Users\\", serialized)
         self.assertNotIn("C:/Users/", serialized)

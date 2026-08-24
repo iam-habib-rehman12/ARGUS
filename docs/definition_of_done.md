@@ -169,3 +169,15 @@ review arrangement.
 - each section records parameter count, epochs, losses and learned-array fingerprints;
 - no pickle, model object, target/final result or edge-readiness claim is committed;
 - a committed-builder deterministic rerun, full tests and repository policy pass.
+
+## Day 20 frozen B3 failure analysis is done when
+
+- B1/B2/B3 score and metric files and the accepted B3 report pass exact hashes;
+- every method aligns to the same recording-level role, section and label keys;
+- regenerated B3 section models reproduce all accepted learned-array identities;
+- the Day 19 threshold remains fixed and every TP/TN/FP/FN remains traceable;
+- score distributions and all 166 feature residuals are retained by declared groups;
+- paired recording intervals cover every declared method/role/estimand comparison;
+- negative and inconclusive results remain visible without selecting a method;
+- no raw, normal-validation, target, final or fault-type evidence is accessed or inferred;
+- a committed-builder deterministic rerun, full tests and repository policy pass.

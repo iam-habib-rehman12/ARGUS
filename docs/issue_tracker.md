@@ -94,6 +94,11 @@ Every issue has exactly one scope label. Status is independent of scope.
   source-development evidence (ROC-AUC 0.6186/0.5544 across the two roles),
   weak low-FPR recall and no superiority claim. Scores, metrics, comparison,
   model fingerprints, scope guards and final artifact identities are frozen.
+- `ARGUS-026`: Day 20 frozen B3 failure analysis — implementation complete;
+  committed-builder acceptance pending. All B3 identities reproduced; paired
+  evidence is mostly inconclusive but identifies lower B3 calibration ROC-AUC
+  than B2, lower ranking pAUC than B1 and a strong section-02 residual failure.
+  No retraining choice, fault inference or protected-data access occurred.
 
 ## Team ownership and execution contingency
 

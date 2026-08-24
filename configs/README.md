@@ -73,3 +73,8 @@ feature-autoencoder, training-only scaler, fixed 50-epoch Adam schedule, seeds
 and reconstruction-MSE score. `experiments/day18_autoencoder_smoke_v1.toml`
 hash-pins that model and permits only deterministic synthetic software
 verification; it cannot load project data or calculate benchmark metrics.
+
+`evaluation/day20_b3_failure_analysis_v1.toml` freezes retrospective B3 error
+analysis over hash-pinned B1/B2/B3 source-development evidence. Exact B3 replay
+is allowed only for per-feature residuals; model changes, selection, fault
+claims and normal-validation/target/final access are prohibited.
