@@ -1,0 +1,119 @@
+{
+  "acceptance_commands": {
+    "repository_policy": {
+      "candidate_path_count": 181,
+      "command": "python scripts/check_repository.py",
+      "status": "pass"
+    },
+    "tests": {
+      "command": "python -m unittest discover -s tests",
+      "status": "pass",
+      "test_count": 147
+    }
+  },
+  "answer": "Yes on the verified local Windows/Python environment: tracked evidence, full-data preprocessing, tests, metrics and baseline recording scores reproduced. This is not independent non-author reproduction and is not final-performance evidence.",
+  "artifact_verification": {
+    "inventory_path": "results/checkpoints/day14_reproducibility_v1/artifact_inventory.csv",
+    "inventory_sha256": "dfbf16c46030cb799841e3855eda17f76f3ec1e05620cdc45f8684f6ef2ff293",
+    "local_artifact_count": 2,
+    "status": "pass",
+    "tracked_artifact_count": 23,
+    "verified_byte_count": 1109014971
+  },
+  "baseline": {
+    "ancestor_of_head": true,
+    "ancestor_of_origin_main": true,
+    "commit": "2480b305b7e4c1e3efd41195793188629f2dbf95",
+    "commit_object_exists": true,
+    "status": "pass"
+  },
+  "builder": {
+    "config_path": "configs/reproducibility/day14_checkpoint_v1.toml",
+    "config_sha256": "747cf27ec3cb11af3560b1a2210c3a8c4ac0708e56cbca61d9c598c5bcd61dbd",
+    "deterministic_timestamp_omitted": true,
+    "module_path": "src/argus/governance/reproducibility.py",
+    "module_sha256": "9dbb53ca111a7cf19277f9bcce31990274e3f2aafe5958f79b94ea287f26f7b2"
+  },
+  "checkpoint_id": "argus-day14-reproducibility-v1",
+  "clean_replay": {
+    "independent_non_author_reproduction": false,
+    "phase_count": 6,
+    "receipt_path": "results/checkpoints/day14_reproducibility_v1/clean_replay_receipt.json",
+    "receipt_sha256": "033828d18843b4404cece5e524655e0e913ae54de6a6fd83b0ee688e7b1883aa",
+    "status": "pass_with_documented_non_independent_reproduction_limit"
+  },
+  "contribution_scope": {
+    "engineering_contribution": "clean-checkout replay, environment reconciliation and hash inventory",
+    "publication_quality": false,
+    "research_contribution": "no new model result; confidence that the weak baseline evidence is reproducible",
+    "software_application": "one-command checkpoint over the versioned repository evidence"
+  },
+  "environment": {
+    "artifact_path": "results/checkpoints/day14_reproducibility_v1/environment.json",
+    "artifact_sha256": "c7ce8945de0d5c534c6134bbad5ec5a9cb34ad2287e9b0e47a2c99d3a71c8121",
+    "installed_packages": {
+      "Pillow": "12.3.0",
+      "joblib": "1.5.3",
+      "narwhals": "2.25.0",
+      "numpy": "2.3.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.6.0"
+    },
+    "platform": {
+      "logical_cpu_count": 12,
+      "machine": "AMD64",
+      "system": "Windows"
+    },
+    "python": {
+      "constraint": ">=3.12,<3.13",
+      "implementation": "CPython",
+      "status": "pass",
+      "version": "3.12.13"
+    },
+    "requirements": {
+      "direct_dependency_count": 3,
+      "lock_sha256": "72d5394d31297d3be6c70510bf268c8e207a1273e6018952ffd2643248f95c93",
+      "locked_distribution_count": 7,
+      "pyproject_sha256": "e5e7c3ae74723cae8562ff2a361d312e21a08f45ac4f9644d374ef0ec2a7aaec",
+      "runtime_requirements_sha256": "870b3ea031c21602f1ff02eb051bfee1648ca6bbca8dde300300ea22a62c4341",
+      "status": "pass"
+    }
+  },
+  "evidence_type": "day14_reproducibility_checkpoint",
+  "known_limitations": [
+    "the replay was executed in the primary implementer's workspace with Codex and is not independent non-author reproduction",
+    "the full local checkpoint requires the ignored 1.08 GB archive, extracted audio and 19.8 MB feature cache",
+    "the verified interpreter is CPython 3.12.13 on Windows AMD64; cross-platform numerical identity is not yet demonstrated",
+    "the Day 12 report provenance hash changes when replayed at a later commit, while the accepted recording-score hash remains identical",
+    "no target-adaptation, final-source or final-target result was opened",
+    "the weak development baseline remains unsuitable for an effectiveness claim"
+  ],
+  "next_gate": "prospectively define and implement a simple statistical/energy sanity baseline before any deep model",
+  "question": "Can the committed Day 1-13 foundation be reproduced and audited without changing the protocol or accessing protected data?",
+  "reproduced_evidence": {
+    "archive_identity": "exact size, MD5 and SHA-256 pass",
+    "audio_audit": "4209 verified/readable recordings and zero exact duplicate groups reproduced",
+    "baseline_evaluation": "Day 13 report hash reproduced",
+    "binary_metrics": "Day 11 known-answer hash reproduced",
+    "ocsvm_baseline": "feature-cache and 240-score hashes, selected parameters and development metrics reproduced",
+    "recording_manifest": "4209 rows and frozen hash reproduced",
+    "split_and_leakage": "4209 exclusive roles, 960 protected final recordings and frozen leakage hash reproduced",
+    "waveform_features_visuals": "frozen Day 8-10 hashes reproduced"
+  },
+  "schema_version": 1,
+  "scope_guard": {
+    "access_final_source_test": false,
+    "access_final_target_test": false,
+    "access_target_adaptation": false,
+    "candidate_grid_expanded": false,
+    "download_data": false,
+    "existing_baseline_replayed": true,
+    "fit_new_threshold": false,
+    "modify_dataset_roles": false,
+    "select_hyperparameters": false,
+    "threshold_policy_changed": false,
+    "train_new_model": false
+  },
+  "status": "pass_with_documented_independence_and_final_data_limits"
+}

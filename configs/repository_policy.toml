@@ -5,6 +5,7 @@ policy_id = "argus-repository-data-governance-v1"
 required_paths = [
   "configs/data",
   "configs/preprocessing",
+  "configs/reproducibility",
   "configs/models",
   "configs/experiments",
   "configs/evaluation",
@@ -18,6 +19,7 @@ required_paths = [
   "docs/decisions",
   "outputs",
   "results/baselines",
+  "results/checkpoints",
   "scripts",
   "src/argus/audio",
   "src/argus/data",

@@ -1,0 +1,30 @@
+{
+  "installed_packages": {
+    "Pillow": "12.3.0",
+    "joblib": "1.5.3",
+    "narwhals": "2.25.0",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.9.0",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.6.0"
+  },
+  "platform": {
+    "logical_cpu_count": 12,
+    "machine": "AMD64",
+    "system": "Windows"
+  },
+  "python": {
+    "constraint": ">=3.12,<3.13",
+    "implementation": "CPython",
+    "status": "pass",
+    "version": "3.12.13"
+  },
+  "requirements": {
+    "direct_dependency_count": 3,
+    "lock_sha256": "72d5394d31297d3be6c70510bf268c8e207a1273e6018952ffd2643248f95c93",
+    "locked_distribution_count": 7,
+    "pyproject_sha256": "e5e7c3ae74723cae8562ff2a361d312e21a08f45ac4f9644d374ef0ec2a7aaec",
+    "runtime_requirements_sha256": "870b3ea031c21602f1ff02eb051bfee1648ca6bbca8dde300300ea22a62c4341",
+    "status": "pass"
+  }
+}

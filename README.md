@@ -18,12 +18,12 @@ failure prevention, or safety certification.
 
 ## Current status
 
-Day 13 froze and independently reconciled the first development-only
-handcrafted-feature One-Class SVM baseline. A clean rerun at commit `b70546b`
-reproduced all 240 recording scores. Calibration ROC-AUC was `0.5506`, with 6
-false positives and 48 false negatives at the normal-only threshold. This is
-a valid weak baseline, not evidence of effective detection. No target or
-final-test recording, feature, score, or metric was accessed.
+Day 14 completed the two-week reproducibility checkpoint. A clean checkout of
+the pushed Day 13 commit reproduced the complete local-data pipeline, frozen
+artifact hashes, Day 11 metrics, Day 12 recording scores, and Day 13 report.
+The weak OCSVM result remains the honest reference baseline. This is verified
+primary-workspace reproduction, not independent non-author reproduction, and
+no target/final data was accessed.
 
 ## Current governance
 
@@ -103,7 +103,7 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 14 is the reproducibility checkpoint: reproduce the completed Day 1–13
-gates from documented commands, verify hashes and environment declarations,
-and assemble a compact checkpoint record. Final-test access, target
-adaptation, deep models, augmentation, and dashboard work remain prohibited.
+Day 15 begins the next prospective baseline gate: define and implement a
+simple statistical/energy sanity baseline using the frozen split, recording
+aggregation and evaluator. Final-test access, target adaptation, deep models,
+augmentation, edge work, and dashboard work remain prohibited.

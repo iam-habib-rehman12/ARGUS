@@ -11,6 +11,8 @@ Directory roles:
 - `models/`: model and scoring parameters;
 - `experiments/`: complete experiment compositions and seeds;
 - `evaluation/`: metric, threshold, aggregation, and reporting conventions;
+- `reproducibility/`: checkpoint inventories, runtime expectations, and replay
+  scope;
 - `splits/`: split-policy settings and frozen split identifiers.
 
 `repository_policy.toml` is the executable Day 2 policy for what Git may

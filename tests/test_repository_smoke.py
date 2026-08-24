@@ -29,6 +29,7 @@ DAY11_REPORT_SHA256 = "70575d5cb2269f6469a6d1c62f90f036a5dc2567ab7b9d2ffe2c44c3f
 DAY12_REPORT_SHA256 = "e2044cc300e756567b1a1cee6e18a803dac2c38580ea7ebb7421e2bfa1f23f71"
 DAY12_SCORE_SHA256 = "4ebb1675db626ea872d3bd410286bfbcd50d98780b6066a90885b94b97a340e0"
 DAY13_REPORT_SHA256 = "2c31976c28387fe8344f20c78f85db21c0c5d50ff1160161b3ecc31573d318f8"
+DAY14_REPORT_SHA256 = "c25fb5c54a702ea67d66d00e2250c8c331fd6879a9facca8e2e7785c7ddad484"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -66,6 +67,8 @@ class RepositorySmokeTest(unittest.TestCase):
             "docs/ocsvm_baseline_protocol.md",
             "docs/day12_review.md",
             "docs/day13_review.md",
+            "docs/day14_review.md",
+            "docs/reproducibility_protocol.md",
             "docs/decisions/ADR-004-solo-execution.md",
             "docs/decisions/ADR-007-psd-v2-team-and-title-alignment.md",
             "data/manifests/mimii_due_pump_recordings_v1.csv",
@@ -89,6 +92,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "configs/models/handcrafted_ocsvm_v1.toml",
             "configs/experiments/day12_ocsvm_development_v1.toml",
             "configs/evaluation/day13_ocsvm_baseline_report_v1.toml",
+            "configs/reproducibility/day14_checkpoint_v1.toml",
             "results/baselines/day12_ocsvm_development_v1/development_scores.csv",
             "results/baselines/day12_ocsvm_development_v1/report.json",
             "results/baselines/day13_ocsvm_evaluation_v1/report.json",
@@ -96,20 +100,27 @@ class RepositorySmokeTest(unittest.TestCase):
             "results/baselines/day13_ocsvm_evaluation_v1/score_distributions.csv",
             "results/baselines/day13_ocsvm_evaluation_v1/representative_errors.csv",
             "results/baselines/day13_ocsvm_evaluation_v1/score_distributions.svg",
+            "results/checkpoints/day14_reproducibility_v1/clean_replay_receipt.json",
+            "results/checkpoints/day14_reproducibility_v1/artifact_inventory.csv",
+            "results/checkpoints/day14_reproducibility_v1/environment.json",
+            "results/checkpoints/day14_reproducibility_v1/report.json",
             "scripts/extract_features.py",
             "scripts/generate_visual_sanity.py",
             "scripts/evaluate_synthetic.py",
             "scripts/run_ocsvm_baseline.py",
             "scripts/report_ocsvm_baseline.py",
+            "scripts/run_reproducibility_checkpoint.py",
             "src/argus/features/logmel.py",
             "src/argus/audio/visualization.py",
             "src/argus/evaluation/metrics.py",
             "src/argus/evaluation/baseline_report.py",
+            "src/argus/governance/reproducibility.py",
             "src/argus/models/ocsvm.py",
             "tests/features/test_logmel.py",
             "tests/audio/test_visualization.py",
             "tests/evaluation/test_metrics.py",
             "tests/evaluation/test_baseline_report.py",
+            "tests/governance/test_reproducibility.py",
             "tests/models/test_ocsvm.py",
             "project/issues.json",
         )
@@ -150,7 +161,7 @@ class RepositorySmokeTest(unittest.TestCase):
         issues = {issue["id"]: issue for issue in tracker["issues"]}
         self.assertEqual(issues["ARGUS-001"]["status"], "done")
 
-    def test_days_two_through_thirteen_are_complete(self) -> None:
+    def test_days_two_through_fourteen_are_complete(self) -> None:
         tracker = json.loads(
             (PROJECT_ROOT / "project/issues.json").read_text(encoding="utf-8")
         )
@@ -167,6 +178,7 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertEqual(issues["ARGUS-017"]["status"], "done")
         self.assertEqual(issues["ARGUS-018"]["status"], "done")
         self.assertEqual(issues["ARGUS-019"]["status"], "done")
+        self.assertEqual(issues["ARGUS-020"]["status"], "done")
 
     def test_every_completed_issue_evidence_path_exists(self) -> None:
         tracker = json.loads(
@@ -993,6 +1005,47 @@ class RepositorySmokeTest(unittest.TestCase):
         for artifact in report["artifacts"].values():
             path = PROJECT_ROOT / artifact["path"]
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), artifact["sha256"])
+        serialized = report_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_fourteen_checkpoint_is_frozen_honest_and_scope_limited(self) -> None:
+        report_path = (
+            PROJECT_ROOT
+            / "results/checkpoints/day14_reproducibility_v1/report.json"
+        )
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        self.assertEqual(
+            hashlib.sha256(report_path.read_bytes()).hexdigest(),
+            DAY14_REPORT_SHA256,
+        )
+        self.assertEqual(report["evidence_type"], "day14_reproducibility_checkpoint")
+        self.assertEqual(
+            report["status"],
+            "pass_with_documented_independence_and_final_data_limits",
+        )
+        self.assertEqual(report["artifact_verification"]["tracked_artifact_count"], 23)
+        self.assertEqual(report["artifact_verification"]["local_artifact_count"], 2)
+        self.assertGreaterEqual(report["acceptance_commands"]["tests"]["test_count"], 139)
+        self.assertFalse(
+            report["clean_replay"]["independent_non_author_reproduction"]
+        )
+        self.assertTrue(report["baseline"]["ancestor_of_origin_main"])
+        scope = report["scope_guard"]
+        self.assertFalse(scope["train_new_model"])
+        self.assertFalse(scope["access_target_adaptation"])
+        self.assertFalse(scope["access_final_source_test"])
+        self.assertFalse(scope["access_final_target_test"])
+        inventory_path = PROJECT_ROOT / report["artifact_verification"]["inventory_path"]
+        environment_path = PROJECT_ROOT / report["environment"]["artifact_path"]
+        self.assertEqual(
+            hashlib.sha256(inventory_path.read_bytes()).hexdigest(),
+            report["artifact_verification"]["inventory_sha256"],
+        )
+        self.assertEqual(
+            hashlib.sha256(environment_path.read_bytes()).hexdigest(),
+            report["environment"]["artifact_sha256"],
+        )
         serialized = report_path.read_text(encoding="utf-8")
         self.assertNotIn("C:\\Users\\", serialized)
         self.assertNotIn("C:/Users/", serialized)

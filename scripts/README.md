@@ -142,6 +142,18 @@ metrics, and writes section metrics, score distributions, representative
 errors and an SVG. It cannot load audio/features, train a model, expand the
 grid, or access any final/target role.
 
+Day 14 reproducibility checkpoint command:
+
+```powershell
+python scripts/run_reproducibility_checkpoint.py
+```
+
+The command runs the full tests and repository policy, verifies the clean
+replay receipt, hashes 23 tracked and two required local artifacts, reconciles
+the Python/package locks, checks the pushed baseline commit's Git ancestry, and
+writes a portable checkpoint report. It does not redownload data, create a new
+split, select a new model/threshold, or access target/final roles.
+
 Repository acceptance remains:
 
 ```powershell

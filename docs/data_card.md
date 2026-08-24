@@ -65,6 +65,8 @@ See `docs/source_registry.md` and `THIRD_PARTY_DATA.md`.
 | Day 12 curated development scores | 240 recording scores | 120 model selection and 120 calibration; no target/final score |
 | Day 13 clean baseline rerun | 240 recording scores reproduced at committed code `b70546b` | Clean report and score hashes pinned; no protected role |
 | Day 13 calibration diagnostic | ROC-AUC 0.5506; TN 54, FP 6, FN 48, TP 12 | Threshold-fit role only; not final performance |
+| Day 14 clean replay | Days 1–13 tracked evidence plus archive/cache | 23 tracked and 2 local artifacts verified; primary workspace, not independent reproduction |
+| Day 14 full audio replay | 4,209 verified/readable recordings; 0 exact duplicate groups | Exact Day 5 audit hash reproduced |
 
 ## Manifest requirements
 

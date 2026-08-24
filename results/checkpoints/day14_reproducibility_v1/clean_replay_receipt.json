@@ -1,0 +1,118 @@
+{
+  "baseline_commit": "2480b305b7e4c1e3efd41195793188629f2dbf95",
+  "checkpoint_date": "2026-08-24",
+  "evidence_type": "clean_checkout_replay_receipt",
+  "execution": {
+    "executor": "Habib primary-implementer workspace with Codex",
+    "independent_non_author_reproduction": false,
+    "python": "3.12.13",
+    "temporary_clean_worktree_removed": true,
+    "worktree_initial_status": "clean"
+  },
+  "phases": [
+    {
+      "commands": [
+        "python scripts/check_repository.py",
+        "python -m unittest discover -s tests",
+        "python scripts/evaluate_synthetic.py",
+        "python scripts/report_ocsvm_baseline.py"
+      ],
+      "id": "repository_day11_day13",
+      "observed": {
+        "day11_report_sha256": "70575d5cb2269f6469a6d1c62f90f036a5dc2567ab7b9d2ffe2c44c3f04eef7c",
+        "day13_report_sha256": "2c31976c28387fe8344f20c78f85db21c0c5d50ff1160161b3ecc31573d318f8",
+        "repository_policy_candidate_paths": 171,
+        "test_count": 139,
+        "tracked_changes_after_phase": 0
+      },
+      "status": "pass"
+    },
+    {
+      "commands": [
+        "independent local archive size, MD5 and SHA-256 calculation"
+      ],
+      "id": "day3_archive_identity",
+      "observed": {
+        "archive_md5": "8c7090f0974336404070315a1e1445f4",
+        "archive_sha256": "2f542dbd32e4ee046a73255e7783c40c7cdf6dc7db0af39505db0c1543367177",
+        "archive_size_bytes": 1077021452
+      },
+      "status": "pass"
+    },
+    {
+      "commands": [
+        "python scripts/build_manifest.py --created-at-utc <frozen-value>",
+        "python scripts/audit_audio.py --created-at-utc <frozen-value>",
+        "python scripts/build_split.py --created-at-utc <frozen-value>",
+        "python scripts/check_leakage.py"
+      ],
+      "id": "days4_to_7_full_data_replay",
+      "observed": {
+        "audio_audit_csv_sha256": "49d22cd93c68444acb2dd16edb5d23bebfc0a1b326be3a2604225af0c90ee5f8",
+        "decoded_ok_count": 4209,
+        "exact_duplicate_group_count": 0,
+        "leakage_report_sha256": "a96547812ccf4d35dbabed3a05643bc6352234f32c54d8f78c7db48a6677d0e5",
+        "manifest_csv_sha256": "999a2072415fe29d4e8b5f92d863f40edee93148bce2595fd5fbe74b93fb2d39",
+        "split_csv_sha256": "80325ac404ba4989bb526a8e48ccd172e175f2a867cbca44566a95aa2db2bb8e",
+        "tracked_changes_after_phase": 0
+      },
+      "status": "pass"
+    },
+    {
+      "id": "replay_path_guard_incident",
+      "observed": {
+        "initial_dataset_mount": "repository-ignored directory junction",
+        "initial_result": "rejected because resolved raw path was outside the clean worktree",
+        "remediation": "4209 same-volume hard links under the temporary repository-relative raw root",
+        "validation_weakened": false
+      },
+      "status": "resolved_without_policy_exception"
+    },
+    {
+      "commands": [
+        "python scripts/validate_waveforms.py",
+        "python scripts/extract_features.py",
+        "python scripts/generate_visual_sanity.py"
+      ],
+      "id": "days8_to_10_preprocessing_replay",
+      "observed": {
+        "feature_csv_sha256": "2f97fba99681a53ed6429e772b7d65219300ee338bd9a373ca2dabfd2762b163",
+        "feature_metadata_sha256": "654f2e9a75843cef62558ebc38bf0255a54775eb95c637ef01c74cd874f0386a",
+        "tracked_changes_after_phase": 0,
+        "visual_metadata_sha256": "1d2996c6fe725bf6f887519ae9cb0f19ebbeb17d30db8eed19379af133088599",
+        "waveform_csv_sha256": "d0c2f8eba52d6d5b3affc2734f1558f81ccb09f5d3dfe2781a76b7639a69c716",
+        "waveform_metadata_sha256": "a16bcf5bed617c2b38f6cd96bad0b171c752fdcd2338a57c03a46d15cea00072"
+      },
+      "status": "pass"
+    },
+    {
+      "commands": [
+        "python scripts/run_ocsvm_baseline.py"
+      ],
+      "id": "day12_model_replay",
+      "observed": {
+        "calibration_diagnostic_roc_auc": 0.550555556,
+        "feature_cache_sha256": "3cbb4a406e1776e3cbb855b1ffe16ffe6797b849327e36cbca298929ef27e8c2",
+        "final_source_test_accessed": false,
+        "final_target_test_accessed": false,
+        "model_selection_macro_section_roc_auc": 0.5925,
+        "report_provenance_changed_for_replay_commit": true,
+        "score_csv_sha256": "4ebb1675db626ea872d3bd410286bfbcd50d98780b6066a90885b94b97a340e0",
+        "selected_gamma_multiplier": 2.0,
+        "selected_nu": 0.1,
+        "target_adaptation_accessed": false
+      },
+      "status": "pass"
+    }
+  ],
+  "schema_version": 1,
+  "scope_guard": {
+    "candidate_grid_expanded": false,
+    "final_source_test_accessed": false,
+    "final_target_test_accessed": false,
+    "new_model_selected": false,
+    "target_adaptation_accessed": false,
+    "threshold_policy_changed": false
+  },
+  "status": "pass_with_documented_non_independent_reproduction_limit"
+}

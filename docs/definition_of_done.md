@@ -93,3 +93,15 @@ review arrangement.
   mismatches, and archive-lineage mismatches;
 - no audio decode, duplicate interpretation, split, preprocessing, or model
   work is claimed.
+
+## Day 14 reproducibility checkpoint is done when
+
+- the pushed Day 13 commit is replayed from an isolated clean checkout;
+- archive, manifest, audit, split, leakage, preprocessing, metric and baseline
+  evidence is reconciled to frozen hashes;
+- the exact runtime and three environment declarations agree;
+- the complete test suite and repository policy pass;
+- large local artifacts remain ignored but have verified size/hash evidence;
+- any replay incident is recorded without weakening validation;
+- target-adaptation and final roles remain inaccessible;
+- primary-workspace replay is not mislabelled independent reproduction.

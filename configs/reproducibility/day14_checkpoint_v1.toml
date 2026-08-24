@@ -1,0 +1,195 @@
+schema_version = 1
+checkpoint_id = "argus-day14-reproducibility-v1"
+baseline_commit = "2480b305b7e4c1e3efd41195793188629f2dbf95"
+protocol_family = "source_only_domain_generalisation"
+
+[replay]
+receipt_path = "results/checkpoints/day14_reproducibility_v1/clean_replay_receipt.json"
+receipt_sha256 = "033828d18843b4404cece5e524655e0e913ae54de6a6fd83b0ee688e7b1883aa"
+minimum_test_count = 139
+minimum_repository_candidate_paths = 171
+
+[runtime]
+python_major_minor = "3.12"
+python_constraint = ">=3.12,<3.13"
+
+[runtime.packages]
+numpy = "2.3.5"
+Pillow = "12.3.0"
+scikit-learn = "1.9.0"
+scipy = "1.18.1"
+joblib = "1.5.3"
+threadpoolctl = "3.6.0"
+narwhals = "2.25.0"
+
+[requirements]
+pyproject_path = "pyproject.toml"
+runtime_requirements_path = "requirements.txt"
+lock_path = "requirements-lock.txt"
+
+[output]
+report_path = "results/checkpoints/day14_reproducibility_v1/report.json"
+artifact_inventory_path = "results/checkpoints/day14_reproducibility_v1/artifact_inventory.csv"
+environment_path = "results/checkpoints/day14_reproducibility_v1/environment.json"
+
+[scope]
+download_data = false
+modify_dataset_roles = false
+train_new_model = false
+select_hyperparameters = false
+fit_new_threshold = false
+access_target_adaptation = false
+access_final_source_test = false
+access_final_target_test = false
+
+[[local_artifacts]]
+id = "day3_archive"
+path = "data/raw/archives/dev_data_pump.zip"
+sha256 = "2f542dbd32e4ee046a73255e7783c40c7cdf6dc7db0af39505db0c1543367177"
+size_bytes = 1077021452
+required_for_full_checkpoint = true
+
+[[local_artifacts]]
+id = "day12_feature_cache"
+path = "outputs/experiments/day12_ocsvm_development_v1/development_features.npz"
+sha256 = "3cbb4a406e1776e3cbb855b1ffe16ffe6797b849327e36cbca298929ef27e8c2"
+size_bytes = 19785896
+required_for_full_checkpoint = true
+
+[[tracked_artifacts]]
+day = 1
+id = "frozen_charter"
+path = "docs/charter/Argus_Project_Charter_v1.0.pdf"
+sha256 = "dc9dd2af39497f4e5351d68f696afbaee8a1c75915b2b63fc0f356caceee437f"
+
+[[tracked_artifacts]]
+day = 2
+id = "repository_policy"
+path = "configs/repository_policy.toml"
+sha256 = "80c35848bc731c41e7cb73bef0a92561e082c913c0d177797c0c7e5c0119e5c2"
+
+[[tracked_artifacts]]
+day = 3
+id = "acquisition_receipt"
+path = "data/manifests/mimii_due_pump_acquisition.json"
+sha256 = "4290c33ae59912bc7321c3830ae31cdb5a612685564c506493535847884d5491"
+
+[[tracked_artifacts]]
+day = 4
+id = "recording_manifest"
+path = "data/manifests/mimii_due_pump_recordings_v1.csv"
+sha256 = "999a2072415fe29d4e8b5f92d863f40edee93148bce2595fd5fbe74b93fb2d39"
+
+[[tracked_artifacts]]
+day = 4
+id = "recording_manifest_metadata"
+path = "data/manifests/mimii_due_pump_recordings_v1.meta.json"
+sha256 = "d781f13e87b749c4f82b2637fbbf3b9ce2bc1226938f461af4cbec551d6524db"
+
+[[tracked_artifacts]]
+day = 5
+id = "audio_audit"
+path = "data/manifests/mimii_due_pump_audio_audit_v1.csv"
+sha256 = "49d22cd93c68444acb2dd16edb5d23bebfc0a1b326be3a2604225af0c90ee5f8"
+
+[[tracked_artifacts]]
+day = 5
+id = "audio_audit_metadata"
+path = "data/manifests/mimii_due_pump_audio_audit_v1.meta.json"
+sha256 = "b7a0dfb1d1b5bd16c4547eaa972b98724780b87b6e896cef9cdc8805d0668395"
+
+[[tracked_artifacts]]
+day = 6
+id = "recording_split"
+path = "data/splits/mimii_due_pump_primary_v1.csv"
+sha256 = "80325ac404ba4989bb526a8e48ccd172e175f2a867cbca44566a95aa2db2bb8e"
+
+[[tracked_artifacts]]
+day = 6
+id = "recording_split_metadata"
+path = "data/splits/mimii_due_pump_primary_v1.meta.json"
+sha256 = "e26c0a273c20b1e8d9369a68d08ab58a2ab1eda46d9cb65ba77e6627ae20369d"
+
+[[tracked_artifacts]]
+day = 7
+id = "leakage_report"
+path = "data/splits/mimii_due_pump_primary_v1.leakage.json"
+sha256 = "a96547812ccf4d35dbabed3a05643bc6352234f32c54d8f78c7db48a6677d0e5"
+
+[[tracked_artifacts]]
+day = 8
+id = "waveform_windows"
+path = "data/manifests/mimii_due_pump_waveform_smoke_v1.csv"
+sha256 = "d0c2f8eba52d6d5b3affc2734f1558f81ccb09f5d3dfe2781a76b7639a69c716"
+
+[[tracked_artifacts]]
+day = 8
+id = "waveform_metadata"
+path = "data/manifests/mimii_due_pump_waveform_smoke_v1.meta.json"
+sha256 = "a16bcf5bed617c2b38f6cd96bad0b171c752fdcd2338a57c03a46d15cea00072"
+
+[[tracked_artifacts]]
+day = 9
+id = "feature_smoke"
+path = "data/manifests/mimii_due_pump_feature_smoke_v1.csv"
+sha256 = "2f97fba99681a53ed6429e772b7d65219300ee338bd9a373ca2dabfd2762b163"
+
+[[tracked_artifacts]]
+day = 9
+id = "feature_smoke_metadata"
+path = "data/manifests/mimii_due_pump_feature_smoke_v1.meta.json"
+sha256 = "654f2e9a75843cef62558ebc38bf0255a54775eb95c637ef01c74cd874f0386a"
+
+[[tracked_artifacts]]
+day = 10
+id = "visual_sanity_metadata"
+path = "data/manifests/mimii_due_pump_visual_smoke_v1.meta.json"
+sha256 = "1d2996c6fe725bf6f887519ae9cb0f19ebbeb17d30db8eed19379af133088599"
+
+[[tracked_artifacts]]
+day = 11
+id = "synthetic_evaluation"
+path = "data/manifests/day11_synthetic_evaluation_v1.json"
+sha256 = "70575d5cb2269f6469a6d1c62f90f036a5dc2567ab7b9d2ffe2c44c3f04eef7c"
+
+[[tracked_artifacts]]
+day = 12
+id = "ocsvm_recording_scores"
+path = "results/baselines/day12_ocsvm_development_v1/development_scores.csv"
+sha256 = "4ebb1675db626ea872d3bd410286bfbcd50d98780b6066a90885b94b97a340e0"
+
+[[tracked_artifacts]]
+day = 12
+id = "ocsvm_clean_report"
+path = "results/baselines/day12_ocsvm_development_v1/report.json"
+sha256 = "e2044cc300e756567b1a1cee6e18a803dac2c38580ea7ebb7421e2bfa1f23f71"
+
+[[tracked_artifacts]]
+day = 13
+id = "baseline_evaluation_report"
+path = "results/baselines/day13_ocsvm_evaluation_v1/report.json"
+sha256 = "2c31976c28387fe8344f20c78f85db21c0c5d50ff1160161b3ecc31573d318f8"
+
+[[tracked_artifacts]]
+day = 13
+id = "baseline_section_metrics"
+path = "results/baselines/day13_ocsvm_evaluation_v1/section_metrics.csv"
+sha256 = "06edcd5cbf26930d4e21ed7594adb91b9886fd08864a84c58aa9f50914cc6f1e"
+
+[[tracked_artifacts]]
+day = 13
+id = "baseline_score_distributions"
+path = "results/baselines/day13_ocsvm_evaluation_v1/score_distributions.csv"
+sha256 = "dc9c347ed9f366a5d31d4a02b3cbe619149f7b40a941d2e1977747df12807783"
+
+[[tracked_artifacts]]
+day = 13
+id = "baseline_representative_errors"
+path = "results/baselines/day13_ocsvm_evaluation_v1/representative_errors.csv"
+sha256 = "268b345a067bec1b51d2dea79152d63e456408b72f9fe340b222d9241f9e625f"
+
+[[tracked_artifacts]]
+day = 13
+id = "baseline_distribution_figure"
+path = "results/baselines/day13_ocsvm_evaluation_v1/score_distributions.svg"
+sha256 = "e53ffebf99f915d7913dc62654844e565f9f647c32a197d31c349dd2c9b41f10"

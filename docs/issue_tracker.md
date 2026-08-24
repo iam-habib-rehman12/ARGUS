@@ -64,6 +64,11 @@ Every issue has exactly one scope label. Status is independent of scope.
   reproduction, independent metric reconciliation, section/error analysis and
   an honest weak-baseline conclusion. No protected role was accessed and the
   candidate grid was not expanded.
+- `ARGUS-020`: Day 14 two-week reproducibility checkpoint — done after a
+  clean-checkout full-data replay, exact baseline-score reproduction, 23
+  tracked plus 2 local artifact checks, runtime-lock reconciliation and
+  fail-closed scope tests. It is explicitly primary-workspace rather than
+  independent non-author reproduction.
 
 ## Team ownership and execution contingency
 

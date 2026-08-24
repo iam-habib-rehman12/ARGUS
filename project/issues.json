@@ -413,6 +413,35 @@
         "results/baselines/day13_ocsvm_evaluation_v1/score_distributions.svg",
         "docs/day13_review.md"
       ]
+    },
+    {
+      "id": "ARGUS-020",
+      "title": "Complete the two-week reproducibility checkpoint",
+      "scope": "essential",
+      "status": "done",
+      "owner": "Habib",
+      "acceptance": [
+        "The pushed Day 13 commit is replayed from an isolated clean checkout",
+        "Archive, manifest, audit, split, leakage, preprocessing, metric and baseline evidence reconcile to frozen hashes",
+        "Python and package versions reconcile across pyproject, direct requirements and the full lock",
+        "The complete test suite and repository policy pass",
+        "Required large local artifacts remain ignored and are verified by exact size and SHA-256",
+        "Replay incidents are recorded without weakening path or leakage validation",
+        "No target-adaptation or final-test data is accessed and no new model, grid or threshold is selected",
+        "Primary-workspace replay is not mislabelled independent reproduction"
+      ],
+      "evidence": [
+        "configs/reproducibility/day14_checkpoint_v1.toml",
+        "src/argus/governance/reproducibility.py",
+        "scripts/run_reproducibility_checkpoint.py",
+        "tests/governance/test_reproducibility.py",
+        "results/checkpoints/day14_reproducibility_v1/clean_replay_receipt.json",
+        "results/checkpoints/day14_reproducibility_v1/artifact_inventory.csv",
+        "results/checkpoints/day14_reproducibility_v1/environment.json",
+        "results/checkpoints/day14_reproducibility_v1/report.json",
+        "docs/reproducibility_protocol.md",
+        "docs/day14_review.md"
+      ]
     }
   ]
 }
