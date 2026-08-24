@@ -89,12 +89,11 @@ Every issue has exactly one scope label. Status is independent of scope.
   accepted committed-builder rerun reproduced exact weights, losses and scores
   on the synthetic fixture; no dataset effectiveness or protected-role result
   is claimed.
-- `ARGUS-025`: Day 19 frozen B3 source-development baseline — implementation
-  complete; committed-builder acceptance pending. The unchanged B3 produced
-  mixed source-development evidence (ROC-AUC 0.6186/0.5544 across the two
-  roles), weak low-FPR recall and no superiority claim. All score, metric,
-  comparison, model-fingerprint and scope evidence exists; only the committed
-  rerun remains.
+- `ARGUS-025`: Day 19 frozen B3 source-development baseline — done. The
+  committed-builder rerun accepted the unchanged model and its mixed
+  source-development evidence (ROC-AUC 0.6186/0.5544 across the two roles),
+  weak low-FPR recall and no superiority claim. Scores, metrics, comparison,
+  model fingerprints, scope guards and final artifact identities are frozen.
 
 ## Team ownership and execution contingency
 

@@ -8,7 +8,7 @@
     "score_csv_sha256": "8fd4033b2992ac63a1f9a1da116de475c290722524ddb5ecc9111d33c44519c8"
   },
   "builder": {
-    "accepted_committed_builder_rerun": false,
+    "accepted_committed_builder_rerun": true,
     "builder_paths": [
       "src/argus/models/autoencoder_development.py",
       "scripts/run_autoencoder_baseline.py",
@@ -20,35 +20,16 @@
       "configs/experiments/day19_autoencoder_development_v1.toml": "940c09750c225037feaaf6d33800720970677750d37d71d683b49f2c6e8e65b1",
       "configs/models/dense_autoencoder_v1.toml": "9349db0dd6995fbe48915c106ea8e122af57e34959b0c7861f83ca62c2540ae8",
       "docs/autoencoder_development_protocol.md": "0fe62a104847f7d10b943a6961ead2c09491d76e5e0b193d81e56c98a9ee9ba8",
-      "scripts/run_autoencoder_baseline.py": "805812c489ddedc2181bf6b4ee136dd2bd1f1a02b03f401dbf11b97265044493",
+      "scripts/run_autoencoder_baseline.py": "97f07a984890b6697d3a79fcfb74e53d1f7fd3fe598b4984edf7ede9fe772fa2",
       "src/argus/models/autoencoder_development.py": "72dfbe00ec356ef88bdbb40d15be323415303c7ab3c77a990278c603fa8eaa71"
     },
-    "day19_builders_match_git_commit": false,
-    "git_commit_at_run": "954bc7c50a6f14efb6737e19c2ea5f5f8333fd07",
-    "git_commit_contains_all_day19_builders": false,
+    "day19_builders_match_git_commit": true,
+    "git_commit_at_run": "f203a5c71337c5ef1b9695905e553124a09b1daa",
+    "git_commit_contains_all_day19_builders": true,
     "preserved_unrelated_dirty_paths": [
       "LICENSE"
     ],
-    "unexpected_dirty_paths_at_run": [
-      "README.md",
-      "configs/experiments/day19_autoencoder_development_v1.toml",
-      "docs/autoencoder_development_protocol.md",
-      "docs/data_card.md",
-      "docs/day19_review.md",
-      "docs/decision_log.md",
-      "docs/definition_of_done.md",
-      "docs/issue_tracker.md",
-      "project/issues.json",
-      "results/baselines/day19_autoencoder_development_v1/development_scores.csv",
-      "results/baselines/day19_autoencoder_development_v1/frozen_baseline_comparison.csv",
-      "results/baselines/day19_autoencoder_development_v1/report.json",
-      "results/baselines/day19_autoencoder_development_v1/section_metrics.csv",
-      "scripts/README.md",
-      "scripts/run_autoencoder_baseline.py",
-      "src/argus/models/autoencoder_development.py",
-      "tests/models/test_autoencoder_development.py",
-      "tests/test_repository_smoke.py"
-    ]
+    "unexpected_dirty_paths_at_run": []
   },
   "cache_validation": {
     "domains_present": [
@@ -156,7 +137,7 @@
     "training_only_standardization": true
   },
   "question": "Does the frozen normal-only dense feature autoencoder provide useful source-development anomaly evidence relative to frozen B1 and B2?",
-  "run_status": "complete_pending_committed_builder_rerun",
+  "run_status": "accepted_committed_builder_rerun",
   "runtime": {
     "calculation_dtype": "float64",
     "numpy": "2.3.5",

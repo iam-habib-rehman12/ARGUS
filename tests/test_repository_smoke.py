@@ -37,6 +37,7 @@ DAY18_REPORT_SHA256 = "c4cfc721d26c97d89a31a3ca8f9facafa7228be1191769844d4205de1
 DAY19_SCORE_SHA256 = "8fd4033b2992ac63a1f9a1da116de475c290722524ddb5ecc9111d33c44519c8"
 DAY19_METRIC_SHA256 = "3f2ea3410225ec6ac3ec0f32ae3dacc4bdc86cb3b8ca4691e8431ebf6bd51f64"
 DAY19_COMPARISON_SHA256 = "533e582e73da9982c951116d59bb06ac5dff406b93e60e5d8956285af2178e8d"
+DAY19_REPORT_SHA256 = "e66aec3726ff911670e88669a8f6c1740310f07991d8b68eba373bca05bc3eec"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -210,7 +211,7 @@ class RepositorySmokeTest(unittest.TestCase):
         issues = {issue["id"]: issue for issue in tracker["issues"]}
         self.assertEqual(issues["ARGUS-001"]["status"], "done")
 
-    def test_days_two_through_eighteen_are_complete(self) -> None:
+    def test_days_two_through_nineteen_are_complete(self) -> None:
         tracker = json.loads(
             (PROJECT_ROOT / "project/issues.json").read_text(encoding="utf-8")
         )
@@ -232,6 +233,7 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertEqual(issues["ARGUS-022"]["status"], "done")
         self.assertEqual(issues["ARGUS-023"]["status"], "done")
         self.assertEqual(issues["ARGUS-024"]["status"], "done")
+        self.assertEqual(issues["ARGUS-025"]["status"], "done")
 
     def test_every_completed_issue_evidence_path_exists(self) -> None:
         tracker = json.loads(
@@ -482,7 +484,6 @@ class RepositorySmokeTest(unittest.TestCase):
             / "data/splits/mimii_due_pump_primary_v1.leakage.json"
         )
         report = json.loads(report_path.read_text(encoding="utf-8"))
-
         self.assertEqual(
             hashlib.sha256(report_path.read_bytes()).hexdigest(),
             DAY7_REPORT_SHA256,
@@ -1383,6 +1384,10 @@ class RepositorySmokeTest(unittest.TestCase):
         report_path = root / "report.json"
         report = json.loads(report_path.read_text(encoding="utf-8"))
         self.assertEqual(
+            hashlib.sha256(report_path.read_bytes()).hexdigest(),
+            DAY19_REPORT_SHA256,
+        )
+        self.assertEqual(
             hashlib.sha256(score_path.read_bytes()).hexdigest(), DAY19_SCORE_SHA256
         )
         self.assertEqual(
@@ -1408,12 +1413,17 @@ class RepositorySmokeTest(unittest.TestCase):
             report["evidence_type"],
             "source_development_dense_autoencoder_baseline",
         )
-        self.assertIn(
-            report["run_status"],
-            {
-                "complete_pending_committed_builder_rerun",
-                "accepted_committed_builder_rerun",
-            },
+        self.assertEqual(
+            report["run_status"], "accepted_committed_builder_rerun"
+        )
+        self.assertTrue(report["builder"]["accepted_committed_builder_rerun"])
+        self.assertEqual(
+            report["builder"]["git_commit_at_run"],
+            "f203a5c71337c5ef1b9695905e553124a09b1daa",
+        )
+        self.assertEqual(report["builder"]["unexpected_dirty_paths_at_run"], [])
+        self.assertEqual(
+            report["builder"]["preserved_unrelated_dirty_paths"], ["LICENSE"]
         )
         self.assertEqual(
             report["development_results"]["model_selection_source"]["roc_auc"],

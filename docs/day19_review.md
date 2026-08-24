@@ -1,7 +1,7 @@
 # Day 19 review — frozen B3 source-development baseline
 
 - Date: 2026-08-24 (Asia/Karachi)
-- Gate: implementation complete; committed-builder rerun pending
+- Gate: accepted after committed-builder rerun
 - Issue: `ARGUS-025`
 - Experiment: `day19-autoencoder-development-v1`
 
@@ -61,15 +61,16 @@ negative/mixed baseline result; B3 will not be redesigned from these scores.
 - [x] all overall and section metrics and all outcomes are retained;
 - [x] frozen B1/B2 point estimates are compared descriptively without selecting a winner;
 - [x] raw, normal-validation, target-adaptation and final data remained inaccessible;
-- [ ] committed-builder rerun, final report identity, full tests and repository policy pass.
+- [x] committed-builder rerun, final report identity, full tests and repository policy pass.
 
-## Pre-commit artifact identities
+## Final committed-run artifact identities
 
 | Artifact | SHA-256 |
 |---|---|
 | `development_scores.csv` | `8fd4033b2992ac63a1f9a1da116de475c290722524ddb5ecc9111d33c44519c8` |
 | `section_metrics.csv` | `3f2ea3410225ec6ac3ec0f32ae3dacc4bdc86cb3b8ca4691e8431ebf6bd51f64` |
 | `frozen_baseline_comparison.csv` | `533e582e73da9982c951116d59bb06ac5dff406b93e60e5d8956285af2178e8d` |
+| `report.json` | `e66aec3726ff911670e88669a8f6c1740310f07991d8b68eba373bca05bc3eec` |
 
 The section 00/01/02 model fingerprints are respectively
 `9d2831fdcd1874fb4078d3b7505673a851af7da438704eb620e23a73f65025b6`,
@@ -85,6 +86,8 @@ noise robustness, final performance, statistical superiority, physical fault
 type or edge readiness. The low recall must not be hidden by reporting only
 ROC-AUC.
 
-The remaining acceptance step is procedural: commit the Day 19 builders,
-rerun the unchanged command from that commit, verify its builder identity,
-then record the final report hash. Until then `ARGUS-025` remains in progress.
+The accepted report records builder commit
+`f203a5c71337c5ef1b9695905e553124a09b1daa`, verifies that all five Day 19
+builder files match that commit, and records no unexpected dirty path. The
+unrelated user `LICENSE` modification remained preserved and excluded. Any
+next error analysis must keep B3 frozen and cannot authorize protected data.

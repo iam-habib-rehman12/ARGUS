@@ -102,8 +102,9 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 19 implementation and development evidence are complete. Its remaining
-gate is a rerun from a commit containing the unchanged builders, followed by a
-final report hash. B3 cannot be redesigned from its mixed result.
-Normal-validation, target, final-test, augmentation, edge and dashboard work
-remain prohibited until their prospective protocols are approved.
+Day 19 is accepted after an unchanged rerun from builder commit
+`f203a5c71337c5ef1b9695905e553124a09b1daa`. B3 cannot be redesigned from its
+mixed result. The next analytical work must be prospectively scoped and may
+diagnose frozen B3 errors without selecting a replacement from the same
+scores. Normal-validation, target, final-test, augmentation, edge and dashboard
+work remain prohibited until their protocols are approved.

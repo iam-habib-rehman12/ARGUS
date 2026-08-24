@@ -562,7 +562,7 @@
       "id": "ARGUS-025",
       "title": "Run the frozen B3 autoencoder development baseline",
       "scope": "essential",
-      "status": "in_progress",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "The accepted Day 18 architecture, optimizer, epochs, features and seeds remain unchanged",
