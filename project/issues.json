@@ -506,7 +506,7 @@
       "id": "ARGUS-023",
       "title": "Audit uncertainty across frozen development baselines",
       "scope": "essential",
-      "status": "implementation_complete_pending_commit",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "All input score and metric files pass exact frozen hash checks",

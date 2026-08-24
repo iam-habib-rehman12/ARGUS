@@ -32,7 +32,7 @@ DAY13_REPORT_SHA256 = "2c31976c28387fe8344f20c78f85db21c0c5d50ff1160161b3ecc3157
 DAY14_REPORT_SHA256 = "c25fb5c54a702ea67d66d00e2250c8c331fd6879a9facca8e2e7785c7ddad484"
 DAY15_REPORT_SHA256 = "6cdac94b5f0534decd7ab67b9cc0ed669e8f8f8f22b6aba223123260df11ec50"
 DAY16_REPORT_SHA256 = "2259e560bd8f75c6ec2b1dba4cd1f9b6f1f0ebca4589ac32c9f477165da8a115"
-DAY17_REPORT_SHA256 = "a846f73f9939f71297b91827ea1a386560b7eebef7f40b6e4ead8fbe3c42798e"
+DAY17_REPORT_SHA256 = "f0a4bbb22b607fe00fa15e71a87b5f7f82518f1d7a294850f052347ebce983eb"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -196,7 +196,7 @@ class RepositorySmokeTest(unittest.TestCase):
         issues = {issue["id"]: issue for issue in tracker["issues"]}
         self.assertEqual(issues["ARGUS-001"]["status"], "done")
 
-    def test_days_two_through_sixteen_are_complete(self) -> None:
+    def test_days_two_through_seventeen_are_complete(self) -> None:
         tracker = json.loads(
             (PROJECT_ROOT / "project/issues.json").read_text(encoding="utf-8")
         )
@@ -216,10 +216,7 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertEqual(issues["ARGUS-020"]["status"], "done")
         self.assertEqual(issues["ARGUS-021"]["status"], "done")
         self.assertEqual(issues["ARGUS-022"]["status"], "done")
-        self.assertEqual(
-            issues["ARGUS-023"]["status"],
-            "implementation_complete_pending_commit",
-        )
+        self.assertEqual(issues["ARGUS-023"]["status"], "done")
 
     def test_every_completed_issue_evidence_path_exists(self) -> None:
         tracker = json.loads(
@@ -1273,7 +1270,15 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertEqual(
             report["comparison_summary"]["stable_primary_advantage_methods"], []
         )
-        self.assertFalse(report["builder"]["accepted_committed_builder_rerun"])
+        self.assertTrue(report["builder"]["accepted_committed_builder_rerun"])
+        self.assertEqual(
+            report["builder"]["git_commit_at_run"],
+            "f49d5455c0d22d917487a3fd88140f366bc090cc",
+        )
+        self.assertEqual(report["builder"]["unexpected_dirty_paths_at_run"], [])
+        self.assertEqual(
+            report["builder"]["preserved_unrelated_dirty_paths"], ["LICENSE"]
+        )
         for artifact in (
             "point_estimates_csv",
             "method_intervals_csv",

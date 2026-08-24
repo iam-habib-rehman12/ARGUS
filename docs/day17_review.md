@@ -1,7 +1,7 @@
 # Day 17 review — paired baseline uncertainty audit
 
 - Date: 2026-08-24 (Asia/Karachi)
-- Gate: implementation complete; pending commit and committed-builder rerun
+- Gate: accepted after committed-builder rerun
 - Issue: `ARGUS-023`
 - Comparison: `day17-baseline-uncertainty-v1`
 
@@ -62,14 +62,14 @@ Day 17 does not justify retuning any existing method.
 - [x] the inconclusive result is recorded without model selection or retuning;
 - [x] normal-validation, target-adaptation and final-test roles remain unused.
 
-## Pre-commit artifact identities
+## Final committed-run artifact identities
 
 | Artifact | SHA-256 |
 |---|---|
 | `point_estimates.csv` | `d3a66c97dffa9c43defd3c59ecf9d33549942b977e3c131dc197f5501d06e549` |
 | `method_intervals.csv` | `f0e21259ea305fee745a99037cc987d79fc4c892475b691a17c8c60c61043c17` |
 | `paired_differences.csv` | `0b3ee2933f9acc449435f42cf0a3188bd4e1cd33c18405449996bf908f742b43` |
-| `report.json` | `a846f73f9939f71297b91827ea1a386560b7eebef7f40b6e4ead8fbe3c42798e` |
+| `report.json` | `f0a4bbb22b607fe00fa15e71a87b5f7f82518f1d7a294850f052347ebce983eb` |
 
 ## Interpretation limits and next gate
 
@@ -82,7 +82,9 @@ superiority claim. Physical machine/session parent lineage is unknown, so
 recording independence cannot be proven and hidden dependence could make the
 intervals too narrow.
 
-The current Git commit predates the Day 17 builders. A deterministic rerun from
-committed builders is required before `ARGUS-023` becomes done. Day 18 may
-prospectively specify the normal-only B3 autoencoder, but cannot choose its
-architecture or loss from Day 17 resamples or protected data.
+The accepted report records builder commit
+`f49d5455c0d22d917487a3fd88140f366bc090cc`, verifies that the module, runner,
+configuration and protocol match that commit, and records no unexpected dirty
+paths. The unrelated user `LICENSE` modification remained preserved and
+excluded. Day 18 may prospectively specify the normal-only B3 autoencoder, but
+cannot choose its architecture or loss from Day 17 resamples or protected data.

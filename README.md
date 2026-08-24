@@ -103,8 +103,8 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 17 is implementation-complete pending commit and a committed-builder
-rerun. Day 18 may specify the normal-only B3 autoencoder prospectively, but it
-may not choose architecture or loss from Day 17 resamples. Final-test access,
-target adaptation, augmentation, edge work, and dashboard work remain
-prohibited.
+Day 17 is accepted after a deterministic rerun from committed builder commit
+`f49d5455c0d22d917487a3fd88140f366bc090cc`. Day 18 may specify the
+normal-only B3 autoencoder prospectively, but it may not choose architecture or
+loss from Day 17 resamples. Final-test access, target adaptation, augmentation,
+edge work, and dashboard work remain prohibited.

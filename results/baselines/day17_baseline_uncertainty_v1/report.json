@@ -8,7 +8,7 @@
     "point_estimates_csv_sha256": "d3a66c97dffa9c43defd3c59ecf9d33549942b977e3c131dc197f5501d06e549"
   },
   "builder": {
-    "accepted_committed_builder_rerun": false,
+    "accepted_committed_builder_rerun": true,
     "builder_paths": [
       "src/argus/evaluation/baseline_uncertainty.py",
       "scripts/compare_baseline_uncertainty.py",
@@ -21,33 +21,13 @@
       "scripts/compare_baseline_uncertainty.py": "0bfab4c5781b3d1be1b8cb8d21d5195faf582af3e46d93413e1c922be84bd804",
       "src/argus/evaluation/baseline_uncertainty.py": "3514338c5fa6be2e0fd16169822fd93f73ab481df9a84897dba5561ab9971e29"
     },
-    "day17_builders_match_git_commit": false,
-    "git_commit_at_run": "d7b018064ed5c510813b79be10f60ef65c6ee9c2",
-    "git_commit_contains_all_day17_builders": false,
+    "day17_builders_match_git_commit": true,
+    "git_commit_at_run": "f49d5455c0d22d917487a3fd88140f366bc090cc",
+    "git_commit_contains_all_day17_builders": true,
     "preserved_unrelated_dirty_paths": [
       "LICENSE"
     ],
-    "unexpected_dirty_paths_at_run": [
-      "README.md",
-      "configs/README.md",
-      "configs/evaluation/day17_baseline_uncertainty_v1.toml",
-      "docs/baseline_uncertainty_protocol.md",
-      "docs/data_card.md",
-      "docs/day17_review.md",
-      "docs/decision_log.md",
-      "docs/definition_of_done.md",
-      "docs/issue_tracker.md",
-      "project/issues.json",
-      "results/baselines/day17_baseline_uncertainty_v1/method_intervals.csv",
-      "results/baselines/day17_baseline_uncertainty_v1/paired_differences.csv",
-      "results/baselines/day17_baseline_uncertainty_v1/point_estimates.csv",
-      "results/baselines/day17_baseline_uncertainty_v1/report.json",
-      "scripts/README.md",
-      "scripts/compare_baseline_uncertainty.py",
-      "src/argus/evaluation/baseline_uncertainty.py",
-      "tests/evaluation/test_baseline_uncertainty.py",
-      "tests/test_repository_smoke.py"
-    ]
+    "unexpected_dirty_paths_at_run": []
   },
   "comparison_id": "day17-baseline-uncertainty-v1",
   "comparison_summary": {
