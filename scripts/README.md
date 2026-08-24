@@ -12,6 +12,7 @@ defined and tested:
 - `check_leakage.py` on Day 7;
 - `validate_waveforms.py` on Day 8;
 - `extract_features.py` on Day 9;
+- `generate_visual_sanity.py` on Day 10;
 - `run_experiment.py` after the preprocessing and evaluation gates pass.
 
 Scripts must accept versioned configuration rather than relying on personal
@@ -90,6 +91,18 @@ The command revalidates the Day 8 windows and their parent recordings, then
 writes one 166-value deterministic feature row per window. It does not fit
 dataset normalization, cache frame matrices, calculate anomaly scores, train a
 model, create plots, or access final data.
+
+Day 10 visual-sanity command:
+
+```powershell
+python scripts/generate_visual_sanity.py
+```
+
+The command selects one typical-energy approved training window per section,
+revalidates its full lineage and renders fixed-axis waveform, spectrum and
+log-mel PNGs alongside a 1 kHz known-answer reference. PNGs remain ignored;
+portable selection and hash evidence is committed. Human inspection findings
+are recorded separately because the renderer cannot certify itself.
 
 Repository acceptance remains:
 

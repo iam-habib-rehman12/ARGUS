@@ -1,6 +1,8 @@
-# Official FYP environment lock through Day 9 (repository codename: Argus)
+# Official FYP environment lock through Day 10 (repository codename: Argus)
 # Verified Codex interpreter: CPython 3.12.13
 # Supported local interpreter: CPython >=3.12,<3.13 (see pyproject.toml)
 # Verified runtime dependency: NumPy 2.3.5
+# Verified visualization dependency: Pillow 12.3.0
 # Updated: 2026-08-24 (Asia/Karachi)
 numpy==2.3.5
+Pillow==12.3.0

@@ -115,6 +115,11 @@ recording ID, hash, role, access class and unknown-lineage value. The builder
 revalidates both the reloaded window rows and the feature rows through the Day
 7 `development_cache_write` authorization. No final role is present.
 
+Day 10 revalidated the three selected feature rows through the same development
+authorization before decoding or plotting their parents. All are distinct
+`model_train_source_normal` recordings from the source domain. Diagnostic PNGs
+remain ignored outputs; no target or final role was accessed.
+
 ## Limits of verification
 
 Hash checks can prove exact file identity but cannot by themselves detect excerpts from the same longer recording, independently encoded duplicates, or acoustically near-identical recordings. If the dataset lacks parent-recording metadata, that uncertainty must be recorded rather than declared solved.

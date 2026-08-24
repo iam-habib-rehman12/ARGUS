@@ -24,6 +24,7 @@ DAY8_WINDOW_SHA256 = "d0c2f8eba52d6d5b3affc2734f1558f81ccb09f5d3dfe2781a76b7639a
 DAY8_METADATA_SHA256 = "a16bcf5bed617c2b38f6cd96bad0b171c752fdcd2338a57c03a46d15cea00072"
 DAY9_FEATURE_SHA256 = "2f97fba99681a53ed6429e772b7d65219300ee338bd9a373ca2dabfd2762b163"
 DAY9_METADATA_SHA256 = "654f2e9a75843cef62558ebc38bf0255a54775eb95c637ef01c74cd874f0386a"
+DAY10_METADATA_SHA256 = "1d2996c6fe725bf6f887519ae9cb0f19ebbeb17d30db8eed19379af133088599"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -55,6 +56,8 @@ class RepositorySmokeTest(unittest.TestCase):
             "docs/day8_review.md",
             "docs/feature_protocol.md",
             "docs/day9_review.md",
+            "docs/visual_sanity_protocol.md",
+            "docs/day10_review.md",
             "docs/decisions/ADR-004-solo-execution.md",
             "docs/decisions/ADR-007-psd-v2-team-and-title-alignment.md",
             "data/manifests/mimii_due_pump_recordings_v1.csv",
@@ -70,9 +73,14 @@ class RepositorySmokeTest(unittest.TestCase):
             "configs/preprocessing/mimii_due_pump_features_v1.toml",
             "data/manifests/mimii_due_pump_feature_smoke_v1.csv",
             "data/manifests/mimii_due_pump_feature_smoke_v1.meta.json",
+            "configs/preprocessing/mimii_due_pump_visual_v1.toml",
+            "data/manifests/mimii_due_pump_visual_smoke_v1.meta.json",
             "scripts/extract_features.py",
+            "scripts/generate_visual_sanity.py",
             "src/argus/features/logmel.py",
+            "src/argus/audio/visualization.py",
             "tests/features/test_logmel.py",
+            "tests/audio/test_visualization.py",
             "project/issues.json",
         )
         missing = [
@@ -112,7 +120,7 @@ class RepositorySmokeTest(unittest.TestCase):
         issues = {issue["id"]: issue for issue in tracker["issues"]}
         self.assertEqual(issues["ARGUS-001"]["status"], "done")
 
-    def test_days_two_through_nine_are_complete_and_day_ten_is_pending(self) -> None:
+    def test_days_two_through_ten_are_complete_and_day_eleven_is_pending(self) -> None:
         tracker = json.loads(
             (PROJECT_ROOT / "project/issues.json").read_text(encoding="utf-8")
         )
@@ -125,7 +133,8 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertEqual(issues["ARGUS-013"]["status"], "done")
         self.assertEqual(issues["ARGUS-014"]["status"], "done")
         self.assertEqual(issues["ARGUS-015"]["status"], "done")
-        self.assertEqual(issues["ARGUS-016"]["status"], "todo_day_10")
+        self.assertEqual(issues["ARGUS-016"]["status"], "done")
+        self.assertEqual(issues["ARGUS-017"]["status"], "todo_day_11")
 
     def test_every_completed_issue_evidence_path_exists(self) -> None:
         tracker = json.loads(
@@ -587,6 +596,80 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertFalse(metadata["scope_guard"]["model_trained"])
         self.assertFalse(metadata["scope_guard"]["plots_created"])
         self.assertFalse(metadata["scope_guard"]["final_test_accessed"])
+        serialized = metadata_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_ten_visual_metadata_identity_and_scope_are_frozen(self) -> None:
+        metadata_path = (
+            PROJECT_ROOT
+            / "data/manifests/mimii_due_pump_visual_smoke_v1.meta.json"
+        )
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+
+        self.assertEqual(
+            hashlib.sha256(metadata_path.read_bytes()).hexdigest(),
+            DAY10_METADATA_SHA256,
+        )
+        self.assertEqual(metadata["evidence_type"], "audio_visual_sanity_metadata")
+        self.assertEqual(metadata["visual_config_id"], "mimii-due-pump-visual-v1")
+        self.assertEqual(
+            metadata["builder"]["runtime_dependencies"],
+            ["numpy==2.3.5", "Pillow==12.3.0"],
+        )
+        self.assertEqual(
+            sha256_text_lf(PROJECT_ROOT / metadata["builder"]["config_path"]),
+            metadata["builder"]["config_sha256"],
+        )
+        self.assertEqual(
+            sha256_text_lf(PROJECT_ROOT / metadata["builder"]["module_path"]),
+            metadata["builder"]["module_sha256"],
+        )
+        records = metadata["selection"]["records"]
+        self.assertEqual(metadata["selection"]["eligible_feature_row_count"], 30)
+        self.assertEqual(metadata["selection"]["selected_real_window_count"], 3)
+        self.assertEqual({record["section"] for record in records}, {"00", "01", "02"})
+        self.assertEqual(len({record["parent_window_id"] for record in records}), 3)
+        self.assertEqual(len({record["parent_file_id"] for record in records}), 3)
+        self.assertEqual(
+            {record["inherited_split_role"] for record in records},
+            {"model_train_source_normal"},
+        )
+        self.assertEqual({record["domain"] for record in records}, {"source"})
+        self.assertEqual({record["condition_label"] for record in records}, {"normal"})
+        self.assertEqual(metadata["day7_derivative_guard"]["derivative_row_count"], 3)
+        artifacts = metadata["artifacts"]
+        self.assertEqual(len(artifacts), 4)
+        self.assertEqual(
+            {artifact["section"] for artifact in artifacts},
+            {"00", "01", "02", "synthetic"},
+        )
+        for artifact in artifacts:
+            self.assertTrue(artifact["path"].startswith("outputs/figures/day10/"))
+            self.assertEqual(len(artifact["sha256"]), 64)
+            self.assertEqual(artifact["width_pixels"], 1_600)
+            self.assertEqual(artifact["height_pixels"], 1_200)
+            self.assertEqual(artifact["metrics"]["log_mel_above_scale_fraction"], 0.0)
+            self.assertEqual(artifact["metrics"]["log_mel_below_scale_fraction"], 0.0)
+        synthetic = next(
+            artifact for artifact in artifacts if artifact["section"] == "synthetic"
+        )
+        self.assertEqual(
+            synthetic["metrics"]["dominant_mean_spectrum_frequency_hz"],
+            1_000.0,
+        )
+        self.assertAlmostEqual(
+            synthetic["metrics"]["waveform_rms"], 0.353553391, places=9
+        )
+        self.assertTrue(metadata["scope_guard"]["approved_training_smoke_only"])
+        self.assertFalse(metadata["scope_guard"]["dataset_normalization_fitted"])
+        self.assertFalse(metadata["scope_guard"]["anomaly_scores_calculated"])
+        self.assertFalse(metadata["scope_guard"]["model_trained"])
+        self.assertFalse(metadata["scope_guard"]["target_adaptation_accessed"])
+        self.assertFalse(metadata["scope_guard"]["final_test_accessed"])
+        review = (PROJECT_ROOT / "docs/day10_review.md").read_text(encoding="utf-8")
+        self.assertIn("All four images were opened", review)
+        self.assertIn("not a fault or", review)
         serialized = metadata_path.read_text(encoding="utf-8")
         self.assertNotIn("C:\\Users\\", serialized)
         self.assertNotIn("C:/Users/", serialized)

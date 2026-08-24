@@ -18,13 +18,12 @@ failure prevention, or safety certification.
 
 ## Current status
 
-Day 9 deterministic feature extraction is complete. The pipeline revalidates
-the 30 Day 8 source-normal window identities, computes fixed STFT/log-mel,
-13-MFCC and transparent audio statistics, and writes one lineage-preserving
-166-value vector per window. All 4,980 values are finite and two complete runs
-produced identical hashes. This is preprocessing evidence, not anomaly-
-detection performance. No dataset normalization, augmentation, score,
-threshold, model, plot, target adaptation, or final-test access exists.
+Day 10 visual sanity inspection is complete. One typical-energy, source-normal
+training window per section and a known 1 kHz reference were rendered with
+fixed waveform, spectrum and log-mel axes. Human inspection found coherent
+time/frequency orientation, no visible clipping or discontinuity, agreement
+between spectral peaks and log-mel bands, and no display-range saturation.
+This is diagnostic preprocessing evidence, not anomaly-detection performance.
 
 ## Current governance
 
@@ -94,8 +93,8 @@ rules are in `docs/data_governance.md`, `docs/repository_policy.md`, and
 ## Python environment
 
 The student's Day 1 environment evidence records Python 3.12.10 and a passing
-53-test run. Day 9 approves and exactly pins NumPy 2.3.5 as the first
-third-party runtime dependency.
+53-test run. NumPy 2.3.5 and Pillow 12.3.0 are now the only approved runtime
+dependencies; Pillow is used solely for deterministic diagnostic PNGs.
 
 ```powershell
 python -m unittest discover -s tests -v
@@ -103,8 +102,8 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 10 is the visual-sanity gate. It must create representative waveform,
-spectrum and log-mel plots from approved training windows and synthetic
-references, inspect them for numerical or audio-path mistakes, and record the
-selection/provenance of every plot. Model training and final-test access remain
-prohibited.
+Day 11 is the reusable-evaluation gate. It must implement ROC-AUC, partial AUC,
+precision, recall, F1, false-positive rate, confusion matrices and score-
+distribution evidence using known-answer synthetic fixtures first. Threshold
+fitting must remain separate from final-test evaluation; model training and
+final-test access remain prohibited.

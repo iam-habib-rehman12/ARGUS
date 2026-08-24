@@ -4,7 +4,8 @@
 
 Day 4 per-file manifesting, Day 5 decoded-audio auditing, Day 6 recording-role
 assignment, Day 7 leakage guards, a Day 8 six-recording waveform smoke
-validation, and Day 9 feature smoke extraction are complete. Published
+validation, Day 9 feature smoke extraction, and Day 10 visual sanity inspection
+are complete. Published
 statements, filename/path observations, local decoder measurements, and
 project protocol decisions must remain distinguishable.
 
@@ -57,6 +58,7 @@ See `docs/source_registry.md` and `THIRD_PARTY_DATA.md`.
 | Day 8 waveform smoke selection | 6 source-normal training recordings; 2 per section | Deterministic assignment-rank selection |
 | Day 8 window smoke manifest | 30 non-overlapping 2-second windows; 5 per recording | Guarded window manifest and metadata |
 | Day 9 feature smoke manifest | 30 lineage-preserving rows; 166 finite numeric features per window | Deterministic feature CSV and metadata |
+| Day 10 diagnostic selection | 3 source-normal windows; one median-frame-RMS candidate per section | Versioned selection and ignored plot hashes |
 
 ## Manifest requirements
 

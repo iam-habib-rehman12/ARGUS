@@ -317,7 +317,7 @@
       "id": "ARGUS-016",
       "title": "Perform representative waveform and spectrogram visual sanity inspection",
       "scope": "essential",
-      "status": "todo_day_10",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "Representative approved training windows and synthetic references are selected with recorded provenance",
@@ -325,6 +325,30 @@
         "Human inspection findings and any unexpected behavior are recorded",
         "Plot generation is deterministic and does not access final data",
         "No model training, threshold fitting or performance claim occurs"
+      ],
+      "evidence": [
+        "configs/preprocessing/mimii_due_pump_visual_v1.toml",
+        "data/manifests/mimii_due_pump_visual_smoke_v1.meta.json",
+        "docs/visual_sanity_protocol.md",
+        "src/argus/audio/visualization.py",
+        "scripts/generate_visual_sanity.py",
+        "tests/audio/test_visualization.py",
+        "docs/day10_review.md"
+      ]
+    },
+    {
+      "id": "ARGUS-017",
+      "title": "Implement reusable evaluation metrics and threshold separation",
+      "scope": "essential",
+      "status": "todo_day_11",
+      "owner": "Habib",
+      "acceptance": [
+        "ROC-AUC and partial AUC use known-answer synthetic fixtures",
+        "Precision, recall, F1, false-positive rate and confusion matrices are correct at a fixed threshold",
+        "Source and target domain reporting is structurally separate",
+        "Threshold fitting provenance is separated from final-test metric reporting",
+        "Score distributions retain recording and domain identities",
+        "No model training or final-test score calculation occurs"
       ],
       "evidence": []
     }

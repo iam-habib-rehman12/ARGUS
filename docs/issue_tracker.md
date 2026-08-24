@@ -48,8 +48,11 @@ Every issue has exactly one scope label. Status is independent of scope.
 - `ARGUS-015`: Day 9 deterministic log-mel and audio feature representation —
   done after synthetic known-answer tests, lineage checks, deterministic real
   smoke regeneration and independent finite-value/parent reconciliation.
-- `ARGUS-016`: Day 10 visual sanity inspection — next technical gate; model
-  training remains blocked.
+- `ARGUS-016`: Day 10 visual sanity inspection — done after guarded median-RMS
+  selection, synthetic known-answer rendering, repeat-hash verification and
+  human-visible review.
+- `ARGUS-017`: Day 11 reusable evaluation metrics and threshold separation —
+  next technical gate; no model or final-test scores are permitted.
 
 ## Team ownership and execution contingency
 

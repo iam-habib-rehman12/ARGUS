@@ -1,0 +1,59 @@
+schema_version = 1
+visual_config_id = "mimii-due-pump-visual-v1"
+builder_id = "argus-audio-visual-sanity-builder-v1"
+
+[runtime]
+numpy_version = "2.3.5"
+pillow_version = "12.3.0"
+
+[source]
+feature_config_path = "configs/preprocessing/mimii_due_pump_features_v1.toml"
+feature_csv_path = "data/manifests/mimii_due_pump_feature_smoke_v1.csv"
+feature_metadata_path = "data/manifests/mimii_due_pump_feature_smoke_v1.meta.json"
+
+[selection]
+method = "closest_to_section_median_rms"
+sections = ["00", "01", "02"]
+windows_per_section = 1
+tie_breaker = "parent_window_id_ascending"
+required_role = "model_train_source_normal"
+required_domain = "source"
+required_condition = "normal"
+
+[synthetic_reference]
+include = true
+kind = "sine"
+frequency_hz = 1000.0
+amplitude = 0.5
+duration_samples = 32000
+phase_radians = 0.0
+
+[plot]
+format = "PNG"
+width_pixels = 1600
+height_pixels = 1200
+waveform_minimum = -1.0
+waveform_maximum = 1.0
+spectrum_minimum_db = -100.0
+spectrum_maximum_db = 30.0
+log_mel_minimum_db = -100.0
+log_mel_maximum_db = 30.0
+heatmap_interpolation = "nearest"
+color_map = "viridis_fixed_v1"
+
+[output]
+directory = "outputs/figures/day10/mimii_due_pump_visual_v1"
+metadata_path = "data/manifests/mimii_due_pump_visual_smoke_v1.meta.json"
+
+[scope]
+create_visual_sanity_plots = true
+select_from_approved_training_smoke_only = true
+cache_waveforms = false
+cache_log_mel_matrices = false
+fit_dataset_normalization = false
+perform_augmentation = false
+calculate_anomaly_scores = false
+fit_threshold = false
+train_model = false
+access_target_adaptation = false
+access_final_test = false
