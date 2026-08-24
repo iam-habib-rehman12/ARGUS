@@ -129,6 +129,19 @@ settings and fits a normal-only recording threshold. Later reruns may omit
 `--rebuild-features` only when the cache's code/configuration/data hashes pass.
 Target-adaptation and final-test roles fail closed.
 
+Day 13 frozen baseline report command:
+
+```powershell
+python scripts/report_ocsvm_baseline.py
+```
+
+The command verifies the clean-run report, score table, feature-cache identity,
+Git commit and scope guards. It independently refits only the already frozen
+normal calibration threshold for reconciliation, recomputes development
+metrics, and writes section metrics, score distributions, representative
+errors and an SVG. It cannot load audio/features, train a model, expand the
+grid, or access any final/target role.
+
 Repository acceptance remains:
 
 ```powershell

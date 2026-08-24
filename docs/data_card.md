@@ -63,6 +63,8 @@ See `docs/source_registry.md` and `THIRD_PARTY_DATA.md`.
 | Day 11 metric verification | 34 synthetic rows; 10 threshold-calibration and 24 evaluation | Known-answer software verification only; no dataset measurement |
 | Day 12 development feature cache | 2,940 approved source recordings; 14,700 two-second windows; 166 features | 2,700 fit, 120 model selection, 120 calibration; no protected role |
 | Day 12 curated development scores | 240 recording scores | 120 model selection and 120 calibration; no target/final score |
+| Day 13 clean baseline rerun | 240 recording scores reproduced at committed code `b70546b` | Clean report and score hashes pinned; no protected role |
+| Day 13 calibration diagnostic | ROC-AUC 0.5506; TN 54, FP 6, FN 48, TP 12 | Threshold-fit role only; not final performance |
 
 ## Manifest requirements
 

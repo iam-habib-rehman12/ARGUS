@@ -71,3 +71,11 @@ hashes for its code, configurations, cache, score table, and local model files.
 Model-selection metrics are optimistic because that role selected the
 hyperparameters. Calibration metrics are threshold diagnostics, not final
 performance. Neither may be described as target-domain or final-test evidence.
+
+## Day 13 freeze
+
+The accepted development run is pinned to commit `b70546b` and clean report
+SHA-256 `e2044cc300e756567b1a1cee6e18a803dac2c38580ea7ebb7421e2bfa1f23f71`.
+The Day 13 analysis independently reconciles the threshold and metrics from
+the identical 240-row score table. It records the weak result without changing
+the representation, candidate grid, score aggregation, or threshold policy.

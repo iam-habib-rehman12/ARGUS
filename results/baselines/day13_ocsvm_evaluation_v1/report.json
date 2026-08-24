@@ -1,0 +1,1178 @@
+{
+  "artifacts": {
+    "representative_errors_csv": {
+      "path": "results/baselines/day13_ocsvm_evaluation_v1/representative_errors.csv",
+      "sha256": "268b345a067bec1b51d2dea79152d63e456408b72f9fe340b222d9241f9e625f"
+    },
+    "score_distribution_svg": {
+      "path": "results/baselines/day13_ocsvm_evaluation_v1/score_distributions.svg",
+      "sha256": "e53ffebf99f915d7913dc62654844e565f9f647c32a197d31c349dd2c9b41f10"
+    },
+    "score_distributions_csv": {
+      "path": "results/baselines/day13_ocsvm_evaluation_v1/score_distributions.csv",
+      "sha256": "dc9c347ed9f366a5d31d4a02b3cbe619149f7b40a941d2e1977747df12807783"
+    },
+    "section_metrics_csv": {
+      "path": "results/baselines/day13_ocsvm_evaluation_v1/section_metrics.csv",
+      "sha256": "06edcd5cbf26930d4e21ed7594adb91b9886fd08864a84c58aa9f50914cc6f1e"
+    }
+  },
+  "conclusion": {
+    "answer": "No. The frozen development evidence does not support a claim that this OCSVM is an effective anomaly detector.",
+    "candidate_grid_expanded_after_results": false,
+    "evidence": [
+      "model-selection macro section ROC-AUC is 0.5925 on the role used to select hyperparameters",
+      "threshold-calibration descriptive ROC-AUC is approximately 0.5506",
+      "the normal-only threshold produces 6 false positives and 48 false negatives among 120 calibration recordings",
+      "target-domain and final-test performance remain unknown"
+    ],
+    "negative_result_retained": true,
+    "permitted_claim": "The normal-only classical baseline pipeline is reproducible and leakage-guarded; its present development discrimination is weak.",
+    "prohibited_claims": [
+      "effective fault detection",
+      "fault diagnosis",
+      "domain generalisation",
+      "noise robustness",
+      "target-domain performance",
+      "final benchmark performance"
+    ],
+    "result_classification": "weak_development_baseline_not_effectiveness_evidence"
+  },
+  "development_results": {
+    "model_selection": {
+      "macro_section_roc_auc": 0.5925000000000001,
+      "macro_section_standardized_pauc_at_0_1": 0.5833333333333333,
+      "overall_descriptive": {
+        "raw_pauc": 0.020555555555555556,
+        "roc_auc": 0.5947222222222223,
+        "standardized_pauc": 0.5818713450292398,
+        "thresholded": {
+          "accuracy_non_headline": 0.6,
+          "comparison": "score_greater_than_or_equal",
+          "confusion_matrix": {
+            "false_negative": 46,
+            "false_positive": 2,
+            "true_negative": 58,
+            "true_positive": 14
+          },
+          "f1": 0.3684210526315789,
+          "false_positive_rate": 0.03333333333333333,
+          "precision": 0.875,
+          "recall": 0.23333333333333334,
+          "threshold": 0.7433749489507248,
+          "undefined_metrics": []
+        }
+      },
+      "sections": {
+        "00": {
+          "raw_pauc": 0.034999999999999996,
+          "roc_auc": 0.5750000000000001,
+          "standardized_pauc": 0.6578947368421052,
+          "thresholded": {
+            "accuracy_non_headline": 0.675,
+            "comparison": "score_greater_than_or_equal",
+            "confusion_matrix": {
+              "false_negative": 13,
+              "false_positive": 0,
+              "true_negative": 20,
+              "true_positive": 7
+            },
+            "f1": 0.5185185185185185,
+            "false_positive_rate": 0.0,
+            "precision": 1.0,
+            "recall": 0.35,
+            "threshold": 0.7433749489507248,
+            "undefined_metrics": []
+          }
+        },
+        "01": {
+          "raw_pauc": 0.015,
+          "roc_auc": 0.625,
+          "standardized_pauc": 0.5526315789473684,
+          "thresholded": {
+            "accuracy_non_headline": 0.55,
+            "comparison": "score_greater_than_or_equal",
+            "confusion_matrix": {
+              "false_negative": 17,
+              "false_positive": 1,
+              "true_negative": 19,
+              "true_positive": 3
+            },
+            "f1": 0.24999999999999997,
+            "false_positive_rate": 0.05,
+            "precision": 0.75,
+            "recall": 0.15,
+            "threshold": 0.7433749489507248,
+            "undefined_metrics": []
+          }
+        },
+        "02": {
+          "raw_pauc": 0.0125,
+          "roc_auc": 0.5775,
+          "standardized_pauc": 0.5394736842105263,
+          "thresholded": {
+            "accuracy_non_headline": 0.575,
+            "comparison": "score_greater_than_or_equal",
+            "confusion_matrix": {
+              "false_negative": 16,
+              "false_positive": 1,
+              "true_negative": 19,
+              "true_positive": 4
+            },
+            "f1": 0.32000000000000006,
+            "false_positive_rate": 0.05,
+            "precision": 0.8,
+            "recall": 0.2,
+            "threshold": 0.7433749489507248,
+            "undefined_metrics": []
+          }
+        }
+      },
+      "warning": "hyperparameters were selected on these recordings; this is not an unbiased performance estimate"
+    },
+    "target_domain": {
+      "reason": "strict target evaluation recordings remain protected final test",
+      "status": "not_calculated"
+    },
+    "threshold_calibration": {
+      "overall": {
+        "raw_pauc": 0.009722222222222222,
+        "roc_auc": 0.5505555555555557,
+        "standardized_pauc": 0.5248538011695907,
+        "thresholded": {
+          "accuracy_non_headline": 0.55,
+          "comparison": "score_greater_than_or_equal",
+          "confusion_matrix": {
+            "false_negative": 48,
+            "false_positive": 6,
+            "true_negative": 54,
+            "true_positive": 12
+          },
+          "f1": 0.30769230769230765,
+          "false_positive_rate": 0.1,
+          "precision": 0.6666666666666666,
+          "recall": 0.2,
+          "threshold": 0.7433749489507248,
+          "undefined_metrics": []
+        }
+      },
+      "sections": {
+        "00": {
+          "raw_pauc": 0.02,
+          "roc_auc": 0.5375,
+          "standardized_pauc": 0.5789473684210527,
+          "thresholded": {
+            "accuracy_non_headline": 0.625,
+            "comparison": "score_greater_than_or_equal",
+            "confusion_matrix": {
+              "false_negative": 13,
+              "false_positive": 2,
+              "true_negative": 18,
+              "true_positive": 7
+            },
+            "f1": 0.48275862068965514,
+            "false_positive_rate": 0.1,
+            "precision": 0.7777777777777778,
+            "recall": 0.35,
+            "threshold": 0.7433749489507248,
+            "undefined_metrics": []
+          }
+        },
+        "01": {
+          "raw_pauc": 0.0325,
+          "roc_auc": 0.76,
+          "standardized_pauc": 0.6447368421052632,
+          "thresholded": {
+            "accuracy_non_headline": 0.525,
+            "comparison": "score_greater_than_or_equal",
+            "confusion_matrix": {
+              "false_negative": 19,
+              "false_positive": 0,
+              "true_negative": 20,
+              "true_positive": 1
+            },
+            "f1": 0.09523809523809523,
+            "false_positive_rate": 0.0,
+            "precision": 1.0,
+            "recall": 0.05,
+            "threshold": 0.7433749489507248,
+            "undefined_metrics": []
+          }
+        },
+        "02": {
+          "raw_pauc": 0.0,
+          "roc_auc": 0.405,
+          "standardized_pauc": 0.47368421052631576,
+          "thresholded": {
+            "accuracy_non_headline": 0.5,
+            "comparison": "score_greater_than_or_equal",
+            "confusion_matrix": {
+              "false_negative": 16,
+              "false_positive": 4,
+              "true_negative": 16,
+              "true_positive": 4
+            },
+            "f1": 0.28571428571428575,
+            "false_positive_rate": 0.2,
+            "precision": 0.5,
+            "recall": 0.2,
+            "threshold": 0.7433749489507248,
+            "undefined_metrics": []
+          }
+        }
+      },
+      "warning": "the threshold was fitted on normal rows from this role; these diagnostics are not final performance"
+    }
+  },
+  "error_analysis": {
+    "counts_by_section": {
+      "00": {
+        "false_negative": 13,
+        "false_positive": 2
+      },
+      "01": {
+        "false_negative": 19,
+        "false_positive": 0
+      },
+      "02": {
+        "false_negative": 16,
+        "false_positive": 4
+      }
+    },
+    "interpretation": "The fixed threshold misses most calibration anomalies and section 02 shows reversed score tendency; inspect representation and domain/section effects prospectively rather than tuning on these errors.",
+    "representative_count": 14,
+    "role": "threshold_calibration_source",
+    "total_false_negative": 48,
+    "total_false_positive": 6
+  },
+  "evidence_type": "independent_development_baseline_evaluation",
+  "known_limitations": [
+    "both reported roles participated in model selection or threshold fitting",
+    "only one deterministic model run is available",
+    "no confidence interval or multiple-seed estimate is claimed",
+    "the representative errors are score-table cases, not verified physical fault explanations",
+    "target and final-source performance are intentionally unknown"
+  ],
+  "method": {
+    "analysis_only": true,
+    "maximum_false_positive_rate": 0.1,
+    "representative_error_selection": "per section: highest-score false positives and lowest-score false negatives",
+    "score_direction": "higher_is_more_anomalous",
+    "section_aggregation": "three-section macro for the model-selection summary; section cells retained",
+    "threshold": 0.7433749489507248,
+    "threshold_origin": "normal rows of threshold_calibration_source; independently refitted only to reconcile the already frozen value"
+  },
+  "question": "Does the frozen handcrafted OCSVM provide convincing development evidence of acoustic anomaly discrimination?",
+  "reconciliation": {
+    "clean_report_hash_verified": true,
+    "independent_values_checked": 87,
+    "numeric_tolerance": 1e-12,
+    "score_hash_verified": true,
+    "source_report_static_limitation_note": "The clean source report retains a legacy static dirty-run sentence in known_limitations; run_status and builder provenance are the authoritative clean-run fields.",
+    "status": "pass",
+    "threshold_refit_from_normal_calibration_only": true
+  },
+  "report_id": "day13-ocsvm-baseline-evaluation-v1",
+  "schema_version": 1,
+  "scope_guard": {
+    "audio_loaded": false,
+    "candidate_grid_expanded": false,
+    "feature_cache_loaded": false,
+    "final_metrics_calculated": false,
+    "final_source_test_accessed": false,
+    "final_target_test_accessed": false,
+    "hyperparameters_fitted": false,
+    "model_trained": false,
+    "normal_validation_accessed": false,
+    "score_table_only": true,
+    "target_adaptation_accessed": false,
+    "threshold_policy_changed": false
+  },
+  "score_distributions": {
+    "model_selection_source": {
+      "00": {
+        "anomaly": {
+          "count": 20,
+          "histogram_counts": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            1,
+            1,
+            3,
+            1,
+            1,
+            0,
+            0,
+            3,
+            4,
+            0,
+            0
+          ],
+          "histogram_edges": [
+            -5.0,
+            -4.5,
+            -4.0,
+            -3.5,
+            -3.0,
+            -2.5,
+            -2.0,
+            -1.5,
+            -1.0,
+            -0.5,
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ],
+          "maximum": 2.446934882053246,
+          "mean": -0.4166327808343356,
+          "minimum": -3.6336444524140843,
+          "quantiles": {
+            "0.00": -3.6336444524140843,
+            "0.25": -2.045547524050021,
+            "0.50": -0.8250558157149567,
+            "0.75": 1.757421959400212,
+            "1.00": 2.446934882053246
+          },
+          "standard_deviation_ddof_0": 2.05405479138085
+        },
+        "normal": {
+          "count": 20,
+          "histogram_counts": [
+            0,
+            0,
+            0,
+            2,
+            1,
+            1,
+            2,
+            4,
+            6,
+            2,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "histogram_edges": [
+            -5.0,
+            -4.5,
+            -4.0,
+            -3.5,
+            -3.0,
+            -2.5,
+            -2.0,
+            -1.5,
+            -1.0,
+            -0.5,
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ],
+          "maximum": 0.7038628960435167,
+          "mean": -1.1174105515464714,
+          "minimum": -3.425167758544763,
+          "quantiles": {
+            "0.00": -3.425167758544763,
+            "0.25": -1.5562617076215828,
+            "0.50": -0.9939313482314914,
+            "0.75": -0.5670181847638758,
+            "1.00": 0.7038628960435167
+          },
+          "standard_deviation_ddof_0": 1.055287797241746
+        }
+      },
+      "01": {
+        "anomaly": {
+          "count": 20,
+          "histogram_counts": [
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            1,
+            2,
+            3,
+            2,
+            5,
+            0,
+            1,
+            0,
+            0,
+            2,
+            0
+          ],
+          "histogram_edges": [
+            -5.0,
+            -4.5,
+            -4.0,
+            -3.5,
+            -3.0,
+            -2.5,
+            -2.0,
+            -1.5,
+            -1.0,
+            -0.5,
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ],
+          "maximum": 2.7683459052200234,
+          "mean": -0.48400263584737385,
+          "minimum": -3.0593705034822536,
+          "quantiles": {
+            "0.00": -3.0593705034822536,
+            "0.25": -1.2812936454894084,
+            "0.50": -0.47803683546322806,
+            "0.75": 0.42336160327352346,
+            "1.00": 2.7683459052200234
+          },
+          "standard_deviation_ddof_0": 1.603553719469365
+        },
+        "normal": {
+          "count": 20,
+          "histogram_counts": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            0,
+            3,
+            5,
+            3,
+            0,
+            3,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "histogram_edges": [
+            -5.0,
+            -4.5,
+            -4.0,
+            -3.5,
+            -3.0,
+            -2.5,
+            -2.0,
+            -1.5,
+            -1.0,
+            -0.5,
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ],
+          "maximum": 0.9855482259788795,
+          "mean": -1.172359893104498,
+          "minimum": -3.8941502698876205,
+          "quantiles": {
+            "0.00": -3.8941502698876205,
+            "0.25": -1.773431446826042,
+            "0.50": -1.2840025807830426,
+            "0.75": -0.33001980638787004,
+            "1.00": 0.9855482259788795
+          },
+          "standard_deviation_ddof_0": 1.2991091320237405
+        }
+      },
+      "02": {
+        "anomaly": {
+          "count": 20,
+          "histogram_counts": [
+            1,
+            0,
+            1,
+            1,
+            3,
+            3,
+            0,
+            2,
+            1,
+            0,
+            2,
+            3,
+            0,
+            2,
+            1,
+            0,
+            0
+          ],
+          "histogram_edges": [
+            -5.0,
+            -4.5,
+            -4.0,
+            -3.5,
+            -3.0,
+            -2.5,
+            -2.0,
+            -1.5,
+            -1.0,
+            -0.5,
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ],
+          "maximum": 2.085531915826824,
+          "mean": -1.108190970813038,
+          "minimum": -4.958840143775844,
+          "quantiles": {
+            "0.00": -4.958840143775844,
+            "0.25": -2.5796899708626713,
+            "0.50": -1.3718279141476395,
+            "0.75": 0.5523311990632994,
+            "1.00": 2.085531915826824
+          },
+          "standard_deviation_ddof_0": 1.9583827193984396
+        },
+        "normal": {
+          "count": 20,
+          "histogram_counts": [
+            0,
+            0,
+            0,
+            3,
+            4,
+            3,
+            3,
+            1,
+            3,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "histogram_edges": [
+            -5.0,
+            -4.5,
+            -4.0,
+            -3.5,
+            -3.0,
+            -2.5,
+            -2.0,
+            -1.5,
+            -1.0,
+            -0.5,
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ],
+          "maximum": 2.601059440615882,
+          "mean": -1.6062560789701656,
+          "minimum": -3.430806722883676,
+          "quantiles": {
+            "0.00": -3.430806722883676,
+            "0.25": -2.611659401934238,
+            "0.50": -1.86115404772556,
+            "0.75": -0.8159121528499311,
+            "1.00": 2.601059440615882
+          },
+          "standard_deviation_ddof_0": 1.4350593863035603
+        }
+      },
+      "overall": {
+        "anomaly": {
+          "count": 60,
+          "histogram_counts": [
+            1,
+            0,
+            2,
+            3,
+            8,
+            5,
+            2,
+            5,
+            7,
+            3,
+            8,
+            3,
+            1,
+            5,
+            5,
+            2,
+            0
+          ],
+          "histogram_edges": [
+            -5.0,
+            -4.5,
+            -4.0,
+            -3.5,
+            -3.0,
+            -2.5,
+            -2.0,
+            -1.5,
+            -1.0,
+            -0.5,
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ],
+          "maximum": 2.7683459052200234,
+          "mean": -0.6696087958315825,
+          "minimum": -4.958840143775844,
+          "quantiles": {
+            "0.00": -4.958840143775844,
+            "0.25": -2.339466094681964,
+            "0.50": -0.7576773031707211,
+            "0.75": 0.5523311990632994,
+            "1.00": 2.7683459052200234
+          },
+          "standard_deviation_ddof_0": 1.907580433241416
+        },
+        "normal": {
+          "count": 60,
+          "histogram_counts": [
+            0,
+            0,
+            1,
+            6,
+            7,
+            4,
+            8,
+            10,
+            12,
+            3,
+            3,
+            5,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "histogram_edges": [
+            -5.0,
+            -4.5,
+            -4.0,
+            -3.5,
+            -3.0,
+            -2.5,
+            -2.0,
+            -1.5,
+            -1.0,
+            -0.5,
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ],
+          "maximum": 2.601059440615882,
+          "mean": -1.2986755078737118,
+          "minimum": -3.8941502698876205,
+          "quantiles": {
+            "0.00": -3.8941502698876205,
+            "0.25": -2.2073858695843716,
+            "0.50": -1.3027135270779584,
+            "0.75": -0.5680361197070886,
+            "1.00": 2.601059440615882
+          },
+          "standard_deviation_ddof_0": 1.291527614981012
+        }
+      }
+    },
+    "threshold_calibration_source": {
+      "00": {
+        "anomaly": {
+          "count": 20,
+          "histogram_counts": [
+            0,
+            0,
+            1,
+            2,
+            4,
+            3,
+            2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            4,
+            1,
+            1,
+            1,
+            0
+          ],
+          "histogram_edges": [
+            -5.0,
+            -4.5,
+            -4.0,
+            -3.5,
+            -3.0,
+            -2.5,
+            -2.0,
+            -1.5,
+            -1.0,
+            -0.5,
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ],
+          "maximum": 2.5827288523357956,
+          "mean": -1.023976109644764,
+          "minimum": -3.7172489458778886,
+          "quantiles": {
+            "0.00": -3.7172489458778886,
+            "0.25": -2.532408486716221,
+            "0.50": -2.0947592228987233,
+            "0.75": 1.100234801588499,
+            "1.00": 2.5827288523357956
+          },
+          "standard_deviation_ddof_0": 2.0454393463078473
+        },
+        "normal": {
+          "count": 20,
+          "histogram_counts": [
+            0,
+            0,
+            1,
+            2,
+            4,
+            2,
+            1,
+            4,
+            2,
+            2,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "histogram_edges": [
+            -5.0,
+            -4.5,
+            -4.0,
+            -3.5,
+            -3.0,
+            -2.5,
+            -2.0,
+            -1.5,
+            -1.0,
+            -0.5,
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ],
+          "maximum": 1.500326251355514,
+          "mean": -1.5561317567539343,
+          "minimum": -3.6511934699375934,
+          "quantiles": {
+            "0.00": -3.6511934699375934,
+            "0.25": -2.6612622725016024,
+            "0.50": -1.482439411977836,
+            "0.75": -0.7627638839691394,
+            "1.00": 1.500326251355514
+          },
+          "standard_deviation_ddof_0": 1.3631346352590303
+        }
+      },
+      "01": {
+        "anomaly": {
+          "count": 20,
+          "histogram_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            2,
+            3,
+            3,
+            6,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "histogram_edges": [
+            -5.0,
+            -4.5,
+            -4.0,
+            -3.5,
+            -3.0,
+            -2.5,
+            -2.0,
+            -1.5,
+            -1.0,
+            -0.5,
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ],
+          "maximum": 0.8890510102721148,
+          "mean": -0.5418059645709228,
+          "minimum": -2.335563792012127,
+          "quantiles": {
+            "0.00": -2.335563792012127,
+            "0.25": -1.1019093324051088,
+            "0.50": -0.42384208962511116,
+            "0.75": 0.16715255927751127,
+            "1.00": 0.8890510102721148
+          },
+          "standard_deviation_ddof_0": 0.9408160976814505
+        },
+        "normal": {
+          "count": 20,
+          "histogram_counts": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            4,
+            2,
+            3,
+            4,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "histogram_edges": [
+            -5.0,
+            -4.5,
+            -4.0,
+            -3.5,
+            -3.0,
+            -2.5,
+            -2.0,
+            -1.5,
+            -1.0,
+            -0.5,
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ],
+          "maximum": 0.22616553591455074,
+          "mean": -1.5668826154085453,
+          "minimum": -3.521239460298362,
+          "quantiles": {
+            "0.00": -3.521239460298362,
+            "0.25": -2.4052650107916014,
+            "0.50": -1.4841925928907544,
+            "0.75": -0.7064645380077139,
+            "1.00": 0.22616553591455074
+          },
+          "standard_deviation_ddof_0": 1.0582772891240573
+        }
+      },
+      "02": {
+        "anomaly": {
+          "count": 20,
+          "histogram_counts": [
+            0,
+            0,
+            2,
+            3,
+            1,
+            4,
+            2,
+            2,
+            1,
+            1,
+            0,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "histogram_edges": [
+            -5.0,
+            -4.5,
+            -4.0,
+            -3.5,
+            -3.0,
+            -2.5,
+            -2.0,
+            -1.5,
+            -1.0,
+            -0.5,
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ],
+          "maximum": 1.0975561806741632,
+          "mean": -1.638775713574903,
+          "minimum": -3.8505563629670463,
+          "quantiles": {
+            "0.00": -3.8505563629670463,
+            "0.25": -2.951928062915775,
+            "0.50": -1.8558230563481923,
+            "0.75": -0.6911918538181798,
+            "1.00": 1.0975561806741632
+          },
+          "standard_deviation_ddof_0": 1.6034229526339856
+        },
+        "normal": {
+          "count": 20,
+          "histogram_counts": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            3,
+            3,
+            1,
+            2,
+            1,
+            1,
+            3,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "histogram_edges": [
+            -5.0,
+            -4.5,
+            -4.0,
+            -3.5,
+            -3.0,
+            -2.5,
+            -2.0,
+            -1.5,
+            -1.0,
+            -0.5,
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ],
+          "maximum": 3.2330816226374934,
+          "mean": -1.0119355193059325,
+          "minimum": -3.8845021491854697,
+          "quantiles": {
+            "0.00": -3.8845021491854697,
+            "0.25": -2.2307226567175453,
+            "0.50": -1.3526874254517605,
+            "0.75": 0.22548826814027256,
+            "1.00": 3.2330816226374934
+          },
+          "standard_deviation_ddof_0": 1.7134063759376774
+        }
+      },
+      "overall": {
+        "anomaly": {
+          "count": 60,
+          "histogram_counts": [
+            0,
+            0,
+            3,
+            5,
+            5,
+            9,
+            6,
+            4,
+            4,
+            5,
+            6,
+            4,
+            6,
+            1,
+            1,
+            1,
+            0
+          ],
+          "histogram_edges": [
+            -5.0,
+            -4.5,
+            -4.0,
+            -3.5,
+            -3.0,
+            -2.5,
+            -2.0,
+            -1.5,
+            -1.0,
+            -0.5,
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ],
+          "maximum": 2.5827288523357956,
+          "mean": -1.06818592926353,
+          "minimum": -3.8505563629670463,
+          "quantiles": {
+            "0.00": -3.8505563629670463,
+            "0.25": -2.4035927757546007,
+            "0.50": -1.1616389387814423,
+            "0.75": 0.3095049126643026,
+            "1.00": 2.5827288523357956
+          },
+          "standard_deviation_ddof_0": 1.657762074952789
+        },
+        "normal": {
+          "count": 60,
+          "histogram_counts": [
+            0,
+            0,
+            3,
+            4,
+            8,
+            9,
+            6,
+            8,
+            8,
+            4,
+            3,
+            3,
+            2,
+            1,
+            0,
+            0,
+            1
+          ],
+          "histogram_edges": [
+            -5.0,
+            -4.5,
+            -4.0,
+            -3.5,
+            -3.0,
+            -2.5,
+            -2.0,
+            -1.5,
+            -1.0,
+            -0.5,
+            0.0,
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ],
+          "maximum": 3.2330816226374934,
+          "mean": -1.3783166304894707,
+          "minimum": -3.8845021491854697,
+          "quantiles": {
+            "0.00": -3.8845021491854697,
+            "0.25": -2.492636995719309,
+            "0.50": -1.482439411977836,
+            "0.75": -0.5397265233533366,
+            "1.00": 3.2330816226374934
+          },
+          "standard_deviation_ddof_0": 1.4277323199222198
+        }
+      }
+    }
+  },
+  "source": {
+    "baseline_report_path": "results/baselines/day12_ocsvm_development_v1/report.json",
+    "baseline_report_sha256": "e2044cc300e756567b1a1cee6e18a803dac2c38580ea7ebb7421e2bfa1f23f71",
+    "clean_run_commit": "b70546b151264cb933da93cd817724ff1f6e8e11",
+    "clean_run_status": "clean_development_result",
+    "clean_run_working_tree_clean": true,
+    "domain": "source",
+    "feature_cache_sha256": "3cbb4a406e1776e3cbb855b1ffe16ffe6797b849327e36cbca298929ef27e8c2",
+    "protocol_family": "source_only_domain_generalisation",
+    "roles": [
+      "model_selection_source",
+      "threshold_calibration_source"
+    ],
+    "score_csv_path": "results/baselines/day12_ocsvm_development_v1/development_scores.csv",
+    "score_csv_sha256": "4ebb1675db626ea872d3bd410286bfbcd50d98780b6066a90885b94b97a340e0",
+    "score_row_count": 240
+  }
+}

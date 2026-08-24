@@ -26,8 +26,9 @@ DAY9_FEATURE_SHA256 = "2f97fba99681a53ed6429e772b7d65219300ee338bd9a373ca2dabfd2
 DAY9_METADATA_SHA256 = "654f2e9a75843cef62558ebc38bf0255a54775eb95c637ef01c74cd874f0386a"
 DAY10_METADATA_SHA256 = "1d2996c6fe725bf6f887519ae9cb0f19ebbeb17d30db8eed19379af133088599"
 DAY11_REPORT_SHA256 = "70575d5cb2269f6469a6d1c62f90f036a5dc2567ab7b9d2ffe2c44c3f04eef7c"
-DAY12_REPORT_SHA256 = "284c7effcec5d5161f6b47b24a37ab46cf3319869b4846548a499aedcf1e9465"
+DAY12_REPORT_SHA256 = "e2044cc300e756567b1a1cee6e18a803dac2c38580ea7ebb7421e2bfa1f23f71"
 DAY12_SCORE_SHA256 = "4ebb1675db626ea872d3bd410286bfbcd50d98780b6066a90885b94b97a340e0"
+DAY13_REPORT_SHA256 = "2c31976c28387fe8344f20c78f85db21c0c5d50ff1160161b3ecc31573d318f8"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -64,6 +65,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "docs/day11_review.md",
             "docs/ocsvm_baseline_protocol.md",
             "docs/day12_review.md",
+            "docs/day13_review.md",
             "docs/decisions/ADR-004-solo-execution.md",
             "docs/decisions/ADR-007-psd-v2-team-and-title-alignment.md",
             "data/manifests/mimii_due_pump_recordings_v1.csv",
@@ -86,19 +88,28 @@ class RepositorySmokeTest(unittest.TestCase):
             "data/manifests/day11_synthetic_evaluation_v1.json",
             "configs/models/handcrafted_ocsvm_v1.toml",
             "configs/experiments/day12_ocsvm_development_v1.toml",
+            "configs/evaluation/day13_ocsvm_baseline_report_v1.toml",
             "results/baselines/day12_ocsvm_development_v1/development_scores.csv",
             "results/baselines/day12_ocsvm_development_v1/report.json",
+            "results/baselines/day13_ocsvm_evaluation_v1/report.json",
+            "results/baselines/day13_ocsvm_evaluation_v1/section_metrics.csv",
+            "results/baselines/day13_ocsvm_evaluation_v1/score_distributions.csv",
+            "results/baselines/day13_ocsvm_evaluation_v1/representative_errors.csv",
+            "results/baselines/day13_ocsvm_evaluation_v1/score_distributions.svg",
             "scripts/extract_features.py",
             "scripts/generate_visual_sanity.py",
             "scripts/evaluate_synthetic.py",
             "scripts/run_ocsvm_baseline.py",
+            "scripts/report_ocsvm_baseline.py",
             "src/argus/features/logmel.py",
             "src/argus/audio/visualization.py",
             "src/argus/evaluation/metrics.py",
+            "src/argus/evaluation/baseline_report.py",
             "src/argus/models/ocsvm.py",
             "tests/features/test_logmel.py",
             "tests/audio/test_visualization.py",
             "tests/evaluation/test_metrics.py",
+            "tests/evaluation/test_baseline_report.py",
             "tests/models/test_ocsvm.py",
             "project/issues.json",
         )
@@ -139,7 +150,7 @@ class RepositorySmokeTest(unittest.TestCase):
         issues = {issue["id"]: issue for issue in tracker["issues"]}
         self.assertEqual(issues["ARGUS-001"]["status"], "done")
 
-    def test_days_two_through_twelve_are_complete_and_day_thirteen_is_pending(self) -> None:
+    def test_days_two_through_thirteen_are_complete(self) -> None:
         tracker = json.loads(
             (PROJECT_ROOT / "project/issues.json").read_text(encoding="utf-8")
         )
@@ -155,7 +166,7 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertEqual(issues["ARGUS-016"]["status"], "done")
         self.assertEqual(issues["ARGUS-017"]["status"], "done")
         self.assertEqual(issues["ARGUS-018"]["status"], "done")
-        self.assertEqual(issues["ARGUS-019"]["status"], "todo_day_13")
+        self.assertEqual(issues["ARGUS-019"]["status"], "done")
 
     def test_every_completed_issue_evidence_path_exists(self) -> None:
         tracker = json.loads(
@@ -831,9 +842,13 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertEqual(report["experiment_id"], "day12-ocsvm-development-v1")
         self.assertEqual(
             report["run_status"],
-            "development_result_requires_clean_commit_rerun",
+            "clean_development_result",
         )
-        self.assertFalse(report["builder"]["working_tree_clean"])
+        self.assertTrue(report["builder"]["working_tree_clean"])
+        self.assertEqual(
+            report["builder"]["git_commit"],
+            "b70546b151264cb933da93cd817724ff1f6e8e11",
+        )
         self.assertEqual(
             sha256_text_lf(PROJECT_ROOT / report["builder"]["module_path"]),
             report["builder"]["module_sha256"],
@@ -939,6 +954,45 @@ class RepositorySmokeTest(unittest.TestCase):
                 "threshold_fitted_on_normal_calibration_only": True,
             },
         )
+        serialized = report_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_thirteen_baseline_evaluation_is_frozen_and_development_only(self) -> None:
+        report_path = (
+            PROJECT_ROOT
+            / "results/baselines/day13_ocsvm_evaluation_v1/report.json"
+        )
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        self.assertEqual(
+            hashlib.sha256(report_path.read_bytes()).hexdigest(),
+            DAY13_REPORT_SHA256,
+        )
+        self.assertEqual(
+            report["evidence_type"],
+            "independent_development_baseline_evaluation",
+        )
+        self.assertEqual(report["reconciliation"]["status"], "pass")
+        self.assertTrue(report["source"]["clean_run_working_tree_clean"])
+        self.assertEqual(report["source"]["score_row_count"], 240)
+        self.assertEqual(
+            report["conclusion"]["result_classification"],
+            "weak_development_baseline_not_effectiveness_evidence",
+        )
+        self.assertEqual(report["error_analysis"]["total_false_positive"], 6)
+        self.assertEqual(report["error_analysis"]["total_false_negative"], 48)
+        self.assertFalse(
+            report["conclusion"]["candidate_grid_expanded_after_results"]
+        )
+        scope = report["scope_guard"]
+        self.assertTrue(scope["score_table_only"])
+        self.assertFalse(scope["model_trained"])
+        self.assertFalse(scope["target_adaptation_accessed"])
+        self.assertFalse(scope["final_source_test_accessed"])
+        self.assertFalse(scope["final_target_test_accessed"])
+        for artifact in report["artifacts"].values():
+            path = PROJECT_ROOT / artifact["path"]
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), artifact["sha256"])
         serialized = report_path.read_text(encoding="utf-8")
         self.assertNotIn("C:\\Users\\", serialized)
         self.assertNotIn("C:/Users/", serialized)

@@ -39,3 +39,8 @@ score direction, recording aggregation, nine-candidate search, and normal-only
 threshold policy. `experiments/day12_ocsvm_development_v1.toml` composes those
 settings with the permitted split roles and separates ignored run artifacts
 from deliberately curated recording scores and metrics.
+
+`evaluation/day13_ocsvm_baseline_report_v1.toml` pins the accepted clean-run
+commit and artifact hashes, fixes descriptive bins and representative-error
+selection, and prohibits all data/model operations. It is an evidence-analysis
+contract, not a new model experiment.

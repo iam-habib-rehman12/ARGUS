@@ -61,6 +61,12 @@ in Git, rerun from a clean state, generate the baseline report, and perform
 error analysis. The current numbers must not be presented as final or target
 performance.
 
+Day 13 resolution: commit `b70546b151264cb933da93cd817724ff1f6e8e11`
+was rerun from an isolated clean worktree. The accepted clean report SHA-256 is
+`e2044cc300e756567b1a1cee6e18a803dac2c38580ea7ebb7421e2bfa1f23f71`;
+the score-table hash remained unchanged. See `docs/day13_review.md` for the
+independent reconciliation and error analysis.
+
 ## What was deliberately not done
 
 - no target-adaptation or final-test access;

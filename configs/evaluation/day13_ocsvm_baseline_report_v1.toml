@@ -1,0 +1,40 @@
+schema_version = 1
+report_id = "day13-ocsvm-baseline-evaluation-v1"
+protocol_family = "source_only_domain_generalisation"
+
+[source]
+clean_run_commit = "b70546b151264cb933da93cd817724ff1f6e8e11"
+baseline_report_path = "results/baselines/day12_ocsvm_development_v1/report.json"
+baseline_report_sha256 = "e2044cc300e756567b1a1cee6e18a803dac2c38580ea7ebb7421e2bfa1f23f71"
+score_csv_path = "results/baselines/day12_ocsvm_development_v1/development_scores.csv"
+score_csv_sha256 = "4ebb1675db626ea872d3bd410286bfbcd50d98780b6066a90885b94b97a340e0"
+feature_cache_sha256 = "3cbb4a406e1776e3cbb855b1ffe16ffe6797b849327e36cbca298929ef27e8c2"
+
+[analysis]
+maximum_false_positive_rate = 0.1
+comparison = "score_greater_than_or_equal"
+sections = ["00", "01", "02"]
+allowed_roles = ["model_selection_source", "threshold_calibration_source"]
+quantiles = [0.0, 0.25, 0.5, 0.75, 1.0]
+histogram_edges = [-5.0, -4.5, -4.0, -3.5, -3.0, -2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5]
+representative_errors_per_type_per_section = 3
+numeric_tolerance = 1e-12
+
+[output]
+report_json_path = "results/baselines/day13_ocsvm_evaluation_v1/report.json"
+metrics_csv_path = "results/baselines/day13_ocsvm_evaluation_v1/section_metrics.csv"
+distributions_csv_path = "results/baselines/day13_ocsvm_evaluation_v1/score_distributions.csv"
+representative_errors_csv_path = "results/baselines/day13_ocsvm_evaluation_v1/representative_errors.csv"
+distribution_svg_path = "results/baselines/day13_ocsvm_evaluation_v1/score_distributions.svg"
+
+[scope]
+train_model = false
+fit_hyperparameters = false
+fit_threshold = false
+expand_candidate_grid = false
+load_audio = false
+load_feature_cache = false
+access_normal_validation = false
+access_target_adaptation = false
+access_final_source_test = false
+access_final_target_test = false

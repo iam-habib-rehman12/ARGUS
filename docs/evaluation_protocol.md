@@ -87,6 +87,14 @@ serve as an unbiased estimate because they selected the hyperparameters;
 calibration metrics cannot serve as final performance because that role fits
 the threshold.
 
+Day 13 freezes the clean Day 12 run at commit `b70546b`, pins its report,
+score-table and feature-cache hashes, and independently recomputes the frozen
+threshold and all development metrics from the 240 recording scores. The Day
+13 reporter is analysis-only: it cannot load audio/features, fit a model,
+change the threshold, expand the candidate grid, or access any protected role.
+Its section distributions and representative errors are descriptive evidence,
+not new tuning inputs.
+
 ## Frozen Day 6 data roles
 
 | Role | Count | Permitted purpose |

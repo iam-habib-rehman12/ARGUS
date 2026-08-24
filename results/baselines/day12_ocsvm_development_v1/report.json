@@ -1,9 +1,9 @@
 {
   "builder": {
-    "code_state": "precommit_development_run_requires_clean_rerun_before_freeze",
+    "code_state": "clean_reproducible_run",
     "experiment_config_path": "configs/experiments/day12_ocsvm_development_v1.toml",
     "experiment_config_sha256": "d97e84486912e948fa05b6c610fb235423443ff24ba26e5a8ff29b184028a8cc",
-    "git_commit": "1bc8f8ecac57ca16a598414c5c83eeb0f88aba2a",
+    "git_commit": "b70546b151264cb933da93cd817724ff1f6e8e11",
     "model_config_path": "configs/models/handcrafted_ocsvm_v1.toml",
     "model_config_sha256": "6ba3e4e76c23a20b9f8808d7df09b7c80ba48a8fee8ae1deb72ec81c1408bfa1",
     "module_path": "src/argus/models/ocsvm.py",
@@ -19,7 +19,7 @@
       "scipy": "1.18.1"
     },
     "seed": 1201,
-    "working_tree_clean": false
+    "working_tree_clean": true
   },
   "conclusion_scope": {
     "engineering_contribution": "role-checked extraction, training-only scaling, score lineage, and deterministic artifacts",
@@ -726,7 +726,7 @@
     "window_to_recording_aggregation": "arithmetic mean"
   },
   "question": "Can a training-normal-only handcrafted OCSVM rank held-out source development anomalies above normals?",
-  "run_status": "development_result_requires_clean_commit_rerun",
+  "run_status": "clean_development_result",
   "schema_version": 1,
   "scope_guard": {
     "benchmark_development_audio_loaded": true,

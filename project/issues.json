@@ -391,7 +391,7 @@
       "id": "ARGUS-019",
       "title": "Freeze and report the first baseline evaluation",
       "scope": "essential",
-      "status": "todo_day_13",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "Day 11 and Day 12 implementation is committed before the accepted rerun",
@@ -401,7 +401,18 @@
         "Weak or negative results are retained without post-hoc grid expansion",
         "No target-adaptation or final-test recording, feature, score or metric is accessed"
       ],
-      "evidence": []
+      "evidence": [
+        "configs/evaluation/day13_ocsvm_baseline_report_v1.toml",
+        "src/argus/evaluation/baseline_report.py",
+        "scripts/report_ocsvm_baseline.py",
+        "tests/evaluation/test_baseline_report.py",
+        "results/baselines/day13_ocsvm_evaluation_v1/report.json",
+        "results/baselines/day13_ocsvm_evaluation_v1/section_metrics.csv",
+        "results/baselines/day13_ocsvm_evaluation_v1/score_distributions.csv",
+        "results/baselines/day13_ocsvm_evaluation_v1/representative_errors.csv",
+        "results/baselines/day13_ocsvm_evaluation_v1/score_distributions.svg",
+        "docs/day13_review.md"
+      ]
     }
   ]
 }

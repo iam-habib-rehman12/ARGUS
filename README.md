@@ -18,12 +18,12 @@ failure prevention, or safety certification.
 
 ## Current status
 
-Day 12 produced the first real, development-only handcrafted-feature One-Class
-SVM baseline. It trained on 2,700 normal source recordings, selected one of
-nine settings on the separate source model-selection role, and calibrated a
-normal-only threshold. Development discrimination was weak to modest, and no
-target or final-test recording was accessed. The run remains a pre-commit
-development result until Day 13 repeats it from a clean Git state.
+Day 13 froze and independently reconciled the first development-only
+handcrafted-feature One-Class SVM baseline. A clean rerun at commit `b70546b`
+reproduced all 240 recording scores. Calibration ROC-AUC was `0.5506`, with 6
+false positives and 48 false negatives at the normal-only threshold. This is
+a valid weak baseline, not evidence of effective detection. No target or
+final-test recording, feature, score, or metric was accessed.
 
 ## Current governance
 
@@ -103,7 +103,7 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 13 is the baseline evidence gate: commit the implementation, rerun the
-OCSVM from a clean Git state, reconcile the curated metrics, and write the
-baseline evaluation/error report. Final-test access, target adaptation, deep
-models, augmentation, and dashboard work remain prohibited.
+Day 14 is the reproducibility checkpoint: reproduce the completed Day 1–13
+gates from documented commands, verify hashes and environment declarations,
+and assemble a compact checkpoint record. Final-test access, target
+adaptation, deep models, augmentation, and dashboard work remain prohibited.

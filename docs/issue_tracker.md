@@ -59,9 +59,11 @@ Every issue has exactly one scope label. Status is independent of scope.
   guarded extraction of 14,700 feature windows, a nine-candidate search,
   deterministic rerun, and independent metric reconciliation. No final or
   target-adaptation recording was accessed.
-- `ARGUS-019`: Day 13 baseline evaluation and reproducibility report — next
-  gate; freeze code, rerun cleanly, and analyze the development errors without
-  opening final data or expanding the hyperparameter grid.
+- `ARGUS-019`: Day 13 baseline evaluation and reproducibility report — done
+  after an isolated clean rerun at commit `b70546b`, exact score
+  reproduction, independent metric reconciliation, section/error analysis and
+  an honest weak-baseline conclusion. No protected role was accessed and the
+  candidate grid was not expanded.
 
 ## Team ownership and execution contingency
 
