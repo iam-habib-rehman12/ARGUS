@@ -18,11 +18,11 @@ failure prevention, or safety certification.
 
 ## Current status
 
-Day 18 froze and validated the B3 normal-only dense feature-autoencoder core on
-synthetic arrays only. Two identical 50-epoch runs reproduced learned-array
-fingerprints and reconstruction scores exactly. The deliberately shifted
-fixture scored higher, proving the software path works but providing no MIMII,
-target-domain or final-performance evidence.
+Day 19 ran the unchanged B3 normal-only dense feature autoencoder against the
+frozen source-development features. It produced ROC-AUC 0.6186 on the ranking
+role and 0.5544 on the calibration role, but weak pAUC and calibration-threshold
+recall. This mixed result is retained without redesign or superiority claims;
+target-domain and final-test data remain untouched.
 
 ## Current governance
 
@@ -102,9 +102,8 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 18 is accepted after a deterministic rerun from committed builder commit
-`6934e800eab371991233a978dd45c0d3259fd974`. Day 19 may run the frozen B3
-model against the hash-pinned source-development feature cache; architecture,
-optimizer, epochs, features and seeds may not change after seeing results.
+Day 19 implementation and development evidence are complete. Its remaining
+gate is a rerun from a commit containing the unchanged builders, followed by a
+final report hash. B3 cannot be redesigned from its mixed result.
 Normal-validation, target, final-test, augmentation, edge and dashboard work
-remain prohibited.
+remain prohibited until their prospective protocols are approved.

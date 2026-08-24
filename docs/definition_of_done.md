@@ -156,3 +156,16 @@ review arrangement.
 - the result is labelled software verification rather than benchmark evidence;
 - dataset manifests, audio, caches, thresholds and protected roles remain inaccessible;
 - a committed-builder deterministic rerun, full tests and repository policy pass.
+
+## Day 19 autoencoder development baseline is done when
+
+- the accepted Day 18 architecture, optimizer, epochs, features and section seeds remain unchanged;
+- each model and scaler fits exactly 4,500 source-normal training windows from one section;
+- no raw, normal-validation, target-adaptation or final role is accessible;
+- every recording score preserves its parent identity and averages exactly five windows;
+- the operating threshold is fitted from calibration-normal recordings only;
+- overall and section ROC-AUC, pAUC and fixed-threshold metrics are retained;
+- B1/B2/B3 are compared descriptively without winner selection or retuning;
+- each section records parameter count, epochs, losses and learned-array fingerprints;
+- no pickle, model object, target/final result or edge-readiness claim is committed;
+- a committed-builder deterministic rerun, full tests and repository policy pass.

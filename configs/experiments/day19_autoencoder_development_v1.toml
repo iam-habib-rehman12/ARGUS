@@ -1,0 +1,75 @@
+schema_version = 1
+experiment_id = "day19-autoencoder-development-v1"
+protocol_family = "source_only_domain_generalisation"
+baseline_id = "B3"
+
+[source]
+model_config_path = "configs/models/dense_autoencoder_v1.toml"
+model_config_sha256 = "9349db0dd6995fbe48915c106ea8e122af57e34959b0c7861f83ca62c2540ae8"
+day18_gate_report_path = "results/checkpoints/day18_autoencoder_smoke_v1/report.json"
+day18_gate_report_sha256 = "c4cfc721d26c97d89a31a3ca8f9facafa7228be1191769844d4205de1d636447"
+feature_cache_path = "outputs/experiments/day12_ocsvm_development_v1/development_features.npz"
+feature_cache_sha256 = "3cbb4a406e1776e3cbb855b1ffe16ffe6797b849327e36cbca298929ef27e8c2"
+feature_cache_metadata_path = "outputs/experiments/day12_ocsvm_development_v1/development_features.meta.json"
+feature_cache_metadata_sha256 = "73fb526f24295910d99b1656ea22b91f31766d057cfeb554c41f80f312fc4f8a"
+frozen_ocsvm_metrics_path = "results/baselines/day13_ocsvm_evaluation_v1/section_metrics.csv"
+frozen_ocsvm_metrics_sha256 = "06edcd5cbf26930d4e21ed7594adb91b9886fd08864a84c58aa9f50914cc6f1e"
+frozen_mahalanobis_metrics_path = "results/baselines/day16_mahalanobis_development_v1/section_metrics.csv"
+frozen_mahalanobis_metrics_sha256 = "35b9aa70643f932dfd34b723439c62b1bdbd253bec6c39b8793ec0b9fb0cf815"
+frozen_uncertainty_report_path = "results/baselines/day17_baseline_uncertainty_v1/report.json"
+frozen_uncertainty_report_sha256 = "f0a4bbb22b607fe00fa15e71a87b5f7f82518f1d7a294850f052347ebce983eb"
+
+[expected_cache]
+matrix_rows = 14700
+matrix_columns = 166
+recording_count = 2940
+windows_per_recording = 5
+training_windows_per_section = 4500
+scoring_windows_per_role_per_section = 200
+sections = ["00", "01", "02"]
+feature_names_sha256 = "affa643a5dc52a8019486098814ad539e47ac62c525fc1494130e1cd7169e1ec"
+
+[roles]
+model_fit = ["model_train_source_normal"]
+ranking_diagnostics = ["model_selection_source"]
+threshold_fit_and_diagnostics = ["threshold_calibration_source"]
+prohibited = [
+  "normal_validation_source",
+  "reserved_target_adaptation_normal",
+  "final_source_test",
+  "final_target_test",
+]
+
+[evaluation]
+maximum_false_positive_rate = 0.1
+maximum_normal_false_positive_rate = 0.1
+threshold_comparison = "score_greater_than_or_equal"
+report_overall_and_sections = true
+comparison_methods = [
+  "handcrafted_rbf_ocsvm_frozen_day13",
+  "all_features_ledoit_wolf_mahalanobis_sq",
+  "dense_feature_autoencoder_reconstruction_mse",
+]
+comparison_status = "descriptive_reused_development_roles_no_superiority_claim"
+
+[output]
+score_csv_path = "results/baselines/day19_autoencoder_development_v1/development_scores.csv"
+metric_csv_path = "results/baselines/day19_autoencoder_development_v1/section_metrics.csv"
+comparison_csv_path = "results/baselines/day19_autoencoder_development_v1/frozen_baseline_comparison.csv"
+report_path = "results/baselines/day19_autoencoder_development_v1/report.json"
+
+[scope]
+reuse_frozen_development_features = true
+fit_section_models_from_training_normal_only = true
+fit_normal_calibration_threshold = true
+calculate_development_metrics = true
+save_pickle_or_model_object = false
+select_architecture = false
+select_optimizer = false
+select_epochs = false
+select_features = false
+select_seed = false
+access_raw_audio = false
+access_normal_validation = false
+access_target_adaptation = false
+access_final_test = false

@@ -557,6 +557,35 @@
         "results/checkpoints/day18_autoencoder_smoke_v1/report.json",
         "docs/day18_review.md"
       ]
+    },
+    {
+      "id": "ARGUS-025",
+      "title": "Run the frozen B3 autoencoder development baseline",
+      "scope": "essential",
+      "status": "in_progress",
+      "owner": "Habib",
+      "acceptance": [
+        "The accepted Day 18 architecture, optimizer, epochs, features and seeds remain unchanged",
+        "The feature cache, metadata, Day 18 gate and B1/B2 evidence pass exact hash checks",
+        "Each section scaler and autoencoder use 4500 source-normal training windows only",
+        "Every section records seed, parameter count, epochs, losses and learned-array fingerprints",
+        "Recording scores aggregate exactly five windows and preserve parent role provenance",
+        "The threshold uses calibration-normal recording scores only",
+        "Overall and section ROC-AUC, pAUC and fixed-threshold metrics are retained against frozen B1/B2",
+        "No architecture, optimizer, epoch, feature, seed, target or final selection occurs"
+      ],
+      "evidence": [
+        "configs/experiments/day19_autoencoder_development_v1.toml",
+        "docs/autoencoder_development_protocol.md",
+        "src/argus/models/autoencoder_development.py",
+        "scripts/run_autoencoder_baseline.py",
+        "tests/models/test_autoencoder_development.py",
+        "results/baselines/day19_autoencoder_development_v1/development_scores.csv",
+        "results/baselines/day19_autoencoder_development_v1/section_metrics.csv",
+        "results/baselines/day19_autoencoder_development_v1/frozen_baseline_comparison.csv",
+        "results/baselines/day19_autoencoder_development_v1/report.json",
+        "docs/day19_review.md"
+      ]
     }
   ]
 }

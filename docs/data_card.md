@@ -76,6 +76,7 @@ See `docs/source_registry.md` and `THIRD_PARTY_DATA.md`.
 | Day 17 uncertainty audit | 4 aligned methods × 240 recording scores; 5,000 paired replicates | Recording-level role/section/class-stratified development resampling; no training or protected-role access |
 | Day 17 paired conclusion | 18/18 candidate-minus-OCSVM intervals include zero | No stable baseline advantage; exploratory reused-development evidence only |
 | Day 18 autoencoder software gate | 512 synthetic normal training vectors; 128 synthetic normal and 128 shifted diagnostics | Generated software fixture only; no dataset, target or final measurement |
+| Day 19 B3 autoencoder scores | 240 recording scores from three section models; 4,500 source-normal training windows per section | Reused source-development roles only; mixed result, no target/final or superiority claim |
 
 ## Manifest requirements
 

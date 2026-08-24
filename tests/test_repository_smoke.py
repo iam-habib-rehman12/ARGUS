@@ -34,6 +34,9 @@ DAY15_REPORT_SHA256 = "6cdac94b5f0534decd7ab67b9cc0ed669e8f8f8f22b6aba223123260d
 DAY16_REPORT_SHA256 = "2259e560bd8f75c6ec2b1dba4cd1f9b6f1f0ebca4589ac32c9f477165da8a115"
 DAY17_REPORT_SHA256 = "f0a4bbb22b607fe00fa15e71a87b5f7f82518f1d7a294850f052347ebce983eb"
 DAY18_REPORT_SHA256 = "c4cfc721d26c97d89a31a3ca8f9facafa7228be1191769844d4205de1d636447"
+DAY19_SCORE_SHA256 = "8fd4033b2992ac63a1f9a1da116de475c290722524ddb5ecc9111d33c44519c8"
+DAY19_METRIC_SHA256 = "3f2ea3410225ec6ac3ec0f32ae3dacc4bdc86cb3b8ca4691e8431ebf6bd51f64"
+DAY19_COMPARISON_SHA256 = "533e582e73da9982c951116d59bb06ac5dff406b93e60e5d8956285af2178e8d"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -78,6 +81,8 @@ class RepositorySmokeTest(unittest.TestCase):
             "docs/day16_review.md",
             "docs/baseline_uncertainty_protocol.md",
             "docs/day17_review.md",
+            "docs/autoencoder_development_protocol.md",
+            "docs/day19_review.md",
             "docs/autoencoder_protocol.md",
             "docs/day18_review.md",
             "docs/reproducibility_protocol.md",
@@ -1364,6 +1369,77 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertFalse(scope["final_source_test_accessed"])
         self.assertFalse(scope["final_target_test_accessed"])
         self.assertFalse(scope["benchmark_performance_claimed"])
+        serialized = report_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_nineteen_autoencoder_is_development_only_and_frozen(self) -> None:
+        import csv
+
+        root = PROJECT_ROOT / "results/baselines/day19_autoencoder_development_v1"
+        score_path = root / "development_scores.csv"
+        metric_path = root / "section_metrics.csv"
+        comparison_path = root / "frozen_baseline_comparison.csv"
+        report_path = root / "report.json"
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        self.assertEqual(
+            hashlib.sha256(score_path.read_bytes()).hexdigest(), DAY19_SCORE_SHA256
+        )
+        self.assertEqual(
+            hashlib.sha256(metric_path.read_bytes()).hexdigest(), DAY19_METRIC_SHA256
+        )
+        self.assertEqual(
+            hashlib.sha256(comparison_path.read_bytes()).hexdigest(),
+            DAY19_COMPARISON_SHA256,
+        )
+        with score_path.open(encoding="utf-8", newline="") as stream:
+            scores = list(csv.DictReader(stream))
+        with metric_path.open(encoding="utf-8", newline="") as stream:
+            metrics = list(csv.DictReader(stream))
+        self.assertEqual(len(scores), 240)
+        self.assertEqual(len(metrics), 8)
+        self.assertEqual({row["domain"] for row in scores}, {"source"})
+        self.assertEqual({row["window_count"] for row in scores}, {"5"})
+        self.assertEqual(
+            {row["split_role"] for row in scores},
+            {"model_selection_source", "threshold_calibration_source"},
+        )
+        self.assertEqual(
+            report["evidence_type"],
+            "source_development_dense_autoencoder_baseline",
+        )
+        self.assertIn(
+            report["run_status"],
+            {
+                "complete_pending_committed_builder_rerun",
+                "accepted_committed_builder_rerun",
+            },
+        )
+        self.assertEqual(
+            report["development_results"]["model_selection_source"]["roc_auc"],
+            0.6186111111111111,
+        )
+        self.assertEqual(
+            report["development_results"]["threshold_calibration_source"][
+                "roc_auc"
+            ],
+            0.5544444444444445,
+        )
+        for section, seed in {"00": 18082026, "01": 18082027, "02": 18082028}.items():
+            evidence = report["training_evidence"][section]
+            self.assertEqual(evidence["training_window_count"], 4_500)
+            self.assertEqual(evidence["epochs_completed"], 50)
+            self.assertEqual(evidence["parameter_count"], 23_606)
+            self.assertEqual(evidence["random_seed"], seed)
+            self.assertEqual(len(evidence["learned_array_sha256"]), 10)
+        scope = report["scope_guard"]
+        self.assertFalse(scope["raw_audio_accessed"])
+        self.assertFalse(scope["normal_validation_accessed"])
+        self.assertFalse(scope["target_adaptation_accessed"])
+        self.assertFalse(scope["final_source_test_accessed"])
+        self.assertFalse(scope["final_target_test_accessed"])
+        self.assertFalse(scope["model_or_threshold_selected"])
+        self.assertFalse(scope["statistical_significance_claimed"])
         serialized = report_path.read_text(encoding="utf-8")
         self.assertNotIn("C:\\Users\\", serialized)
         self.assertNotIn("C:/Users/", serialized)

@@ -204,6 +204,19 @@ autoencoder twice, fingerprints every learned array and checks exact repeated
 scores. It cannot load a dataset manifest, audio, feature cache, threshold,
 target or final role, and its synthetic ROC-AUC is not benchmark performance.
 
+Day 19 dense autoencoder development command:
+
+```powershell
+python scripts/run_autoencoder_baseline.py
+```
+
+The command verifies all frozen input hashes, fits one unchanged Day 18 dense
+autoencoder per section using source-normal training windows only, scores the
+two approved source-development roles, fits one calibration-normal threshold
+and compares descriptively with frozen B1/B2. It saves fingerprints rather than
+model objects and cannot access raw audio, normal-validation, target or final
+roles.
+
 Repository acceptance remains:
 
 ```powershell

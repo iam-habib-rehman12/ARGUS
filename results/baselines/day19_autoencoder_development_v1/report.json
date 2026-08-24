@@ -1,0 +1,287 @@
+{
+  "artifacts": {
+    "comparison_csv_path": "results/baselines/day19_autoencoder_development_v1/frozen_baseline_comparison.csv",
+    "comparison_csv_sha256": "533e582e73da9982c951116d59bb06ac5dff406b93e60e5d8956285af2178e8d",
+    "metric_csv_path": "results/baselines/day19_autoencoder_development_v1/section_metrics.csv",
+    "metric_csv_sha256": "3f2ea3410225ec6ac3ec0f32ae3dacc4bdc86cb3b8ca4691e8431ebf6bd51f64",
+    "score_csv_path": "results/baselines/day19_autoencoder_development_v1/development_scores.csv",
+    "score_csv_sha256": "8fd4033b2992ac63a1f9a1da116de475c290722524ddb5ecc9111d33c44519c8"
+  },
+  "builder": {
+    "accepted_committed_builder_rerun": false,
+    "builder_paths": [
+      "src/argus/models/autoencoder_development.py",
+      "scripts/run_autoencoder_baseline.py",
+      "configs/models/dense_autoencoder_v1.toml",
+      "configs/experiments/day19_autoencoder_development_v1.toml",
+      "docs/autoencoder_development_protocol.md"
+    ],
+    "builder_sha256": {
+      "configs/experiments/day19_autoencoder_development_v1.toml": "940c09750c225037feaaf6d33800720970677750d37d71d683b49f2c6e8e65b1",
+      "configs/models/dense_autoencoder_v1.toml": "9349db0dd6995fbe48915c106ea8e122af57e34959b0c7861f83ca62c2540ae8",
+      "docs/autoencoder_development_protocol.md": "0fe62a104847f7d10b943a6961ead2c09491d76e5e0b193d81e56c98a9ee9ba8",
+      "scripts/run_autoencoder_baseline.py": "805812c489ddedc2181bf6b4ee136dd2bd1f1a02b03f401dbf11b97265044493",
+      "src/argus/models/autoencoder_development.py": "72dfbe00ec356ef88bdbb40d15be323415303c7ab3c77a990278c603fa8eaa71"
+    },
+    "day19_builders_match_git_commit": false,
+    "git_commit_at_run": "954bc7c50a6f14efb6737e19c2ea5f5f8333fd07",
+    "git_commit_contains_all_day19_builders": false,
+    "preserved_unrelated_dirty_paths": [
+      "LICENSE"
+    ],
+    "unexpected_dirty_paths_at_run": [
+      "README.md",
+      "configs/experiments/day19_autoencoder_development_v1.toml",
+      "docs/autoencoder_development_protocol.md",
+      "docs/data_card.md",
+      "docs/day19_review.md",
+      "docs/decision_log.md",
+      "docs/definition_of_done.md",
+      "docs/issue_tracker.md",
+      "project/issues.json",
+      "results/baselines/day19_autoencoder_development_v1/development_scores.csv",
+      "results/baselines/day19_autoencoder_development_v1/frozen_baseline_comparison.csv",
+      "results/baselines/day19_autoencoder_development_v1/report.json",
+      "results/baselines/day19_autoencoder_development_v1/section_metrics.csv",
+      "scripts/README.md",
+      "scripts/run_autoencoder_baseline.py",
+      "src/argus/models/autoencoder_development.py",
+      "tests/models/test_autoencoder_development.py",
+      "tests/test_repository_smoke.py"
+    ]
+  },
+  "cache_validation": {
+    "domains_present": [
+      "source"
+    ],
+    "feature_matrix_shape": [
+      14700,
+      166
+    ],
+    "protected_recording_count": 0,
+    "recording_count": 2940,
+    "roles_present": [
+      "model_selection_source",
+      "model_train_source_normal",
+      "threshold_calibration_source"
+    ],
+    "windows_per_recording": 5
+  },
+  "date": "2026-08-24",
+  "development_results": {
+    "model_selection_source": {
+      "accuracy_non_headline": 0.5333333333333333,
+      "anomaly_count": 60,
+      "domain": "source",
+      "f1": 0.24324324324324323,
+      "false_negative": 51,
+      "false_positive": 5,
+      "false_positive_rate": 0.08333333333333333,
+      "interpretation_warning": "reused ranking diagnostic; not an unbiased estimate",
+      "method_id": "dense_feature_autoencoder_reconstruction_mse",
+      "normal_count": 60,
+      "precision": 0.6428571428571429,
+      "raw_pauc_at_0_1": 0.006944444444444446,
+      "recall": 0.15,
+      "roc_auc": 0.6186111111111111,
+      "section": "overall",
+      "split_role": "model_selection_source",
+      "standardized_pauc_at_0_1": 0.5102339181286549,
+      "threshold": 0.5415476475698451,
+      "true_negative": 55,
+      "true_positive": 9
+    },
+    "threshold_calibration_source": {
+      "accuracy_non_headline": 0.48333333333333334,
+      "anomaly_count": 60,
+      "domain": "source",
+      "f1": 0.1142857142857143,
+      "false_negative": 56,
+      "false_positive": 6,
+      "false_positive_rate": 0.1,
+      "interpretation_warning": "threshold-fit diagnostic; not final performance",
+      "method_id": "dense_feature_autoencoder_reconstruction_mse",
+      "normal_count": 60,
+      "precision": 0.4,
+      "raw_pauc_at_0_1": 0.0036111111111111114,
+      "recall": 0.06666666666666667,
+      "roc_auc": 0.5544444444444445,
+      "section": "overall",
+      "split_role": "threshold_calibration_source",
+      "standardized_pauc_at_0_1": 0.4926900584795322,
+      "threshold": 0.5415476475698451,
+      "true_negative": 54,
+      "true_positive": 4
+    }
+  },
+  "evidence_type": "source_development_dense_autoencoder_baseline",
+  "experiment_id": "day19-autoencoder-development-v1",
+  "inputs": {
+    "day18_gate_report_sha256": "c4cfc721d26c97d89a31a3ca8f9facafa7228be1191769844d4205de1d636447",
+    "experiment_config_path": "configs/experiments/day19_autoencoder_development_v1.toml",
+    "experiment_config_sha256": "940c09750c225037feaaf6d33800720970677750d37d71d683b49f2c6e8e65b1",
+    "feature_cache_metadata_sha256": "73fb526f24295910d99b1656ea22b91f31766d057cfeb554c41f80f312fc4f8a",
+    "feature_cache_sha256": "3cbb4a406e1776e3cbb855b1ffe16ffe6797b849327e36cbca298929ef27e8c2",
+    "frozen_mahalanobis_metrics_sha256": "35b9aa70643f932dfd34b723439c62b1bdbd253bec6c39b8793ec0b9fb0cf815",
+    "frozen_ocsvm_metrics_sha256": "06edcd5cbf26930d4e21ed7594adb91b9886fd08864a84c58aa9f50914cc6f1e",
+    "frozen_uncertainty_report_sha256": "f0a4bbb22b607fe00fa15e71a87b5f7f82518f1d7a294850f052347ebce983eb",
+    "model_config_path": "configs/models/dense_autoencoder_v1.toml",
+    "model_config_sha256": "9349db0dd6995fbe48915c106ea8e122af57e34959b0c7861f83ca62c2540ae8"
+  },
+  "interpretation": "This is B3 source-development baseline evidence. All outcomes are retained, and the method cannot be changed after viewing these scores.",
+  "limitations": [
+    "Both scored roles are reused source-domain development data.",
+    "Only one prospectively fixed training seed was run per section.",
+    "No target-domain, final-test, noise-robustness or edge result was calculated.",
+    "Point estimates do not establish statistical superiority over B1 or B2."
+  ],
+  "method_policy": {
+    "architecture": [
+      166,
+      64,
+      16,
+      64,
+      166
+    ],
+    "architecture_selected": false,
+    "epoch_budget_selected": false,
+    "features_selected": false,
+    "fixed_epochs": 50,
+    "method_id": "dense_feature_autoencoder_reconstruction_mse",
+    "model_objects_saved": false,
+    "optimizer_selected": false,
+    "per_section_model": true,
+    "recording_aggregation": "arithmetic_mean_of_exactly_five_windows",
+    "seed_selected": false,
+    "training_only_standardization": true
+  },
+  "question": "Does the frozen normal-only dense feature autoencoder provide useful source-development anomaly evidence relative to frozen B1 and B2?",
+  "run_status": "complete_pending_committed_builder_rerun",
+  "runtime": {
+    "calculation_dtype": "float64",
+    "numpy": "2.3.5",
+    "python": "3.12.13",
+    "scikit_learn": "1.9.0",
+    "section_seeds": {
+      "00": 18082026,
+      "01": 18082027,
+      "02": 18082028
+    }
+  },
+  "schema_version": 1,
+  "scope_guard": {
+    "edge_readiness_claimed": false,
+    "final_performance_claimed": false,
+    "final_source_test_accessed": false,
+    "final_target_test_accessed": false,
+    "model_or_threshold_selected": false,
+    "normal_validation_accessed": false,
+    "raw_audio_accessed": false,
+    "statistical_significance_claimed": false,
+    "target_adaptation_accessed": false
+  },
+  "threshold_fit": {
+    "allowed_false_positive_count": 6,
+    "calibration_record_count": 60,
+    "comparison": "score_greater_than_or_equal",
+    "final_test_accessed": false,
+    "input_condition_counts": {
+      "normal": 60
+    },
+    "input_domain_counts": {
+      "source": 60
+    },
+    "input_record_ids_sha256": "ce2c4898fcb6abb0f8f324774bc64576cb6a6e1036eae6a3ffe9e17b1f3f5dfd",
+    "input_role_counts": {
+      "threshold_calibration_source": 60
+    },
+    "maximum_normal_false_positive_rate": 0.1,
+    "method": "conservative_empirical_normal_fpr",
+    "observed_false_positive_count": 6,
+    "observed_false_positive_rate": 0.1,
+    "threshold": 0.5415476475698451
+  },
+  "training_evidence": {
+    "00": {
+      "epochs_completed": 50,
+      "final_half_squared_error_loss": 0.10398309853280481,
+      "initial_half_squared_error_loss": 0.49755585899397453,
+      "learned_array_sha256": {
+        "bias_0": "6fb243dc62e6a515b9ba366731a990f659e95aae3aa9fa9472a86bf62ab1fdf7",
+        "bias_1": "5753e70ebffa78c5a4814ca8d925b7736bb7afc17dc10e3cdf274a83711f1ddb",
+        "bias_2": "2da715d1e0262011ba4363ad548a7362c23e8728a782f7562f9dd6e8340f1f3b",
+        "bias_3": "8a5398d5466a755a74ef0e6b7481578029888a0db9a0fc01a110507cbc604131",
+        "standardizer_mean": "89d30a77be70dc6c5cd6886ce638bcde02e6b59b087f5773124dccbc3badd030",
+        "standardizer_scale": "a3e9944fe343e70d85b7ae2870d18b5d46195179e1bc7676d04ec592f1ec1dcc",
+        "weight_0": "e591db5b97b263575b26817fe1a0f71e88fc6dd38f77e5bc6b919bbefd327576",
+        "weight_1": "af5a2ba196464d366bb37377a04f704ff48009f69f7c1819a68233b052f3b6d7",
+        "weight_2": "54778597c9f438ef30546897babaaa4f6d583b12ec5c129dd948ea9842badadb",
+        "weight_3": "a2e63854cfc59344016a56c8978808c5c522789c3387a2a936745200cc2bfde1"
+      },
+      "loss_curve_sha256": "2b9a92cb590bba0cd0222c1eb8fbb18a61dd73f9a552ddcab9a2b524eccd914d",
+      "minimum_half_squared_error_loss": 0.10398309853280481,
+      "model_fingerprint_sha256": "9d2831fdcd1874fb4078d3b7505673a851af7da438704eb620e23a73f65025b6",
+      "parameter_count": 23606,
+      "random_seed": 18082026,
+      "training_condition": "normal",
+      "training_domain": "source",
+      "training_role": "model_train_source_normal",
+      "training_window_count": 4500,
+      "zero_scale_feature_count": 0
+    },
+    "01": {
+      "epochs_completed": 50,
+      "final_half_squared_error_loss": 0.1334509696618868,
+      "initial_half_squared_error_loss": 0.5000170907312472,
+      "learned_array_sha256": {
+        "bias_0": "94002012337b06bcd3d306613fca5406ba09b8c772802b7d9ec76c4c4fb87360",
+        "bias_1": "896e9f07eca4a65d8d43d9478a9d081917a0b917e36c63d563e84efec3f2944b",
+        "bias_2": "af1f0f0289e59310290add0b36756c9d0c2fb5576513d2840b892a3bbfb872ae",
+        "bias_3": "8abb6212e3aaeae65a3fb392922c0213b355195f12afe945418f3df91d08fc01",
+        "standardizer_mean": "6fc850d0cf0e59273c33cef7c9cf184b593362ee20843fd9ac9b9aea94a56931",
+        "standardizer_scale": "daf9955592389ce21592e7942df71e762cdefbbe76e4766f02e5e4eb80cd56db",
+        "weight_0": "e49dfb25f90824089cc21e22bc344a99ff74256ce3996ddb4fb3c6cce3dbbe22",
+        "weight_1": "55ea66845747b9b14f4db95d7453a171074c001a956211c407070f98de82c3ed",
+        "weight_2": "c9a147c8835eff48c62c60906c565c606f91e960d3f59006e0b43c6a5c1837c2",
+        "weight_3": "6b26f6798285dbd575a38b415f4c5262df1a1f1d147e15676a786da464d49f2e"
+      },
+      "loss_curve_sha256": "48391c0ff2ffe8cd491a03c35eadb7fa1d762c592694817db56918d9fb39a9c4",
+      "minimum_half_squared_error_loss": 0.1334509696618868,
+      "model_fingerprint_sha256": "6082edd50d00155b6a395a395ed0aeca8469c8f82282715691b188eba6fc4385",
+      "parameter_count": 23606,
+      "random_seed": 18082027,
+      "training_condition": "normal",
+      "training_domain": "source",
+      "training_role": "model_train_source_normal",
+      "training_window_count": 4500,
+      "zero_scale_feature_count": 0
+    },
+    "02": {
+      "epochs_completed": 50,
+      "final_half_squared_error_loss": 0.10205579500923438,
+      "initial_half_squared_error_loss": 0.5016026468220041,
+      "learned_array_sha256": {
+        "bias_0": "a50c05c373f69177cdcb0326d7a132e0000d1a37285603855393b17f0d573cb4",
+        "bias_1": "d430a4dbe61dc1aaddac1cee622e8ebffbc252b4d854c6afd6972307a8670377",
+        "bias_2": "1e632b4fe496c6c65dfd0fa3abb1970d703ec6d2c23cc4d826838ffe5251ee74",
+        "bias_3": "d76b96fd694f6ce8f462e0c26e573b8822fe564f5a652ee80779a55962aca8b9",
+        "standardizer_mean": "3e74c36c3ddd711057879fa557a21daf16f85e8acea0895190ee1ea56df98110",
+        "standardizer_scale": "4271bebe4202047ace3ed7bb6d635fd46083a74e8f26f841bf3f8af468091c9b",
+        "weight_0": "73517163820be811b750e5558e10a0016800c95996fecf2bf4e029ff0fa3060d",
+        "weight_1": "6f8dd2e7d3c54be71cf6d033be5d147ec0b6f3cc51e70e3ff829c13f7b0fcc2e",
+        "weight_2": "825a237a8b3f82acb9e15a6b005be7f926f38988b6e15915b1ca611e3634a9a3",
+        "weight_3": "89e4297abe8c66af2d4e242340bee2d8791fa09e169b49c4106e9e5bb0c235f7"
+      },
+      "loss_curve_sha256": "65a1e32415def789360f91f5a9e5c85e985210647c5308efa23e984bf093d7f7",
+      "minimum_half_squared_error_loss": 0.10205579500923438,
+      "model_fingerprint_sha256": "26701fd8fe414fa3fcc7c3bb5f944fd527ab26d98a7fe41b1e53ab2054eb5dae",
+      "parameter_count": 23606,
+      "random_seed": 18082028,
+      "training_condition": "normal",
+      "training_domain": "source",
+      "training_role": "model_train_source_normal",
+      "training_window_count": 4500,
+      "zero_scale_feature_count": 0
+    }
+  }
+}
