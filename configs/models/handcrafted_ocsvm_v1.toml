@@ -1,0 +1,64 @@
+schema_version = 1
+model_config_id = "argus-handcrafted-ocsvm-v1"
+estimator = "sklearn.svm.OneClassSVM"
+protocol_family = "source_only_domain_generalisation"
+
+[runtime]
+numpy_version = "2.3.5"
+scipy_version = "1.18.1"
+scikit_learn_version = "1.9.0"
+calculation_dtype = "float64"
+random_seed = 1201
+deterministic_algorithm = true
+
+[representation]
+feature_config_path = "configs/preprocessing/mimii_due_pump_features_v1.toml"
+waveform_config_path = "configs/preprocessing/mimii_due_pump_waveform_v1.toml"
+feature_count = 166
+window_duration_seconds = 2.0
+window_hop_seconds = 2.0
+tail_policy = "drop"
+recording_score_aggregation = "arithmetic_mean_of_window_scores"
+
+[normalization]
+method = "standard_score"
+fit_role = "model_train_source_normal"
+fit_condition = "normal"
+fit_domain = "source"
+per_section = true
+zero_variance_scale = 1.0
+
+[model]
+kernel = "rbf"
+score_direction = "negative_decision_function_higher_is_more_anomalous"
+per_section = true
+shrinking = true
+tolerance = 0.001
+cache_size_mb = 512.0
+maximum_iterations = -1
+
+[search]
+nu_values = [0.01, 0.05, 0.1]
+gamma_multipliers_over_inverse_feature_count = [0.5, 1.0, 2.0]
+selection_role = "model_selection_source"
+objective = "macro_section_roc_auc"
+tie_break = "higher_pauc_then_lower_nu_then_gamma_multiplier_closest_to_one_then_lower_gamma"
+maximum_false_positive_rate = 0.1
+
+[threshold]
+method = "conservative_empirical_normal_fpr"
+fit_role = "threshold_calibration_source"
+fit_condition = "normal"
+fit_domain = "source"
+maximum_normal_false_positive_rate = 0.1
+comparison = "score_greater_than_or_equal"
+
+[scope]
+fit_training_standardizer = true
+train_one_class_svm = true
+select_hyperparameters_on_model_selection = true
+fit_threshold_on_normal_calibration = true
+calculate_development_scores = true
+perform_augmentation = false
+access_target_adaptation = false
+access_final_test = false

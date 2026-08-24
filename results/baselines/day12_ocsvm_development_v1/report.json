@@ -1,0 +1,743 @@
+{
+  "builder": {
+    "code_state": "precommit_development_run_requires_clean_rerun_before_freeze",
+    "experiment_config_path": "configs/experiments/day12_ocsvm_development_v1.toml",
+    "experiment_config_sha256": "d97e84486912e948fa05b6c610fb235423443ff24ba26e5a8ff29b184028a8cc",
+    "git_commit": "1bc8f8ecac57ca16a598414c5c83eeb0f88aba2a",
+    "model_config_path": "configs/models/handcrafted_ocsvm_v1.toml",
+    "model_config_sha256": "6ba3e4e76c23a20b9f8808d7df09b7c80ba48a8fee8ae1deb72ec81c1408bfa1",
+    "module_path": "src/argus/models/ocsvm.py",
+    "module_sha256": "6416b73cb140625e4c2e4423bcc967e8053c6e3d1f473b5dfaf58110daffccd4",
+    "runtime": {
+      "joblib": "1.5.3",
+      "logical_cpu_count": 12,
+      "numpy": "2.3.5",
+      "platform_machine": "AMD64",
+      "platform_system": "Windows",
+      "python": "3.12.13",
+      "scikit_learn": "1.9.0",
+      "scipy": "1.18.1"
+    },
+    "seed": 1201,
+    "working_tree_clean": false
+  },
+  "conclusion_scope": {
+    "engineering_contribution": "role-checked extraction, training-only scaling, score lineage, and deterministic artifacts",
+    "publication_quality": false,
+    "research_contribution": "not established by this single development run",
+    "software_application": "reproducible classical anomaly-scoring baseline pipeline"
+  },
+  "data": {
+    "feature_cache_metadata_path": "outputs/experiments/day12_ocsvm_development_v1/development_features.meta.json",
+    "feature_cache_sha256": "3cbb4a406e1776e3cbb855b1ffe16ffe6797b849327e36cbca298929ef27e8c2",
+    "feature_matrix_shape": [
+      14700,
+      166
+    ],
+    "recording_role_counts": {
+      "model_selection_source": 120,
+      "model_train_source_normal": 2700,
+      "threshold_calibration_source": 120
+    },
+    "score_csv_path": "results/baselines/day12_ocsvm_development_v1/development_scores.csv",
+    "score_csv_sha256": "4ebb1675db626ea872d3bd410286bfbcd50d98780b6066a90885b94b97a340e0",
+    "score_provenance": {
+      "model_selection_source": {
+        "artifact_kind_counts": {
+          "recording_anomaly_score": 120
+        },
+        "derivative_row_count": 120,
+        "operation_authorization": {
+          "condition_counts": {
+            "anomaly": 60,
+            "normal": 60
+          },
+          "final_test_accessed": false,
+          "input_file_count": 120,
+          "input_file_ids_sha256": "cf26ab8fa1b45860c34fd00305c9faa88bebe0ed57d3be9b0db9d61dbc546779",
+          "operation": "hyperparameter_selection",
+          "protocol_family": "source_only_domain_generalisation",
+          "role_counts": {
+            "model_selection_source": 120
+          }
+        },
+        "unique_parent_recording_count": 120
+      },
+      "threshold_calibration_source": {
+        "artifact_kind_counts": {
+          "recording_anomaly_score": 120
+        },
+        "derivative_row_count": 120,
+        "operation_authorization": {
+          "condition_counts": {
+            "anomaly": 60,
+            "normal": 60
+          },
+          "final_test_accessed": false,
+          "input_file_count": 120,
+          "input_file_ids_sha256": "0778abfbeb24cb0ff7993be6ae1039966b3d6ee1b5173b586e23cc8f353bcc29",
+          "operation": "threshold_diagnostics",
+          "protocol_family": "source_only_domain_generalisation",
+          "role_counts": {
+            "threshold_calibration_source": 120
+          }
+        },
+        "unique_parent_recording_count": 120
+      }
+    },
+    "score_row_count": 240,
+    "window_role_counts": {
+      "model_selection_source": 600,
+      "model_train_source_normal": 13500,
+      "threshold_calibration_source": 600
+    }
+  },
+  "development_results": {
+    "model_selection": {
+      "candidate_grid": [
+        {
+          "gamma": 0.0030120481927710845,
+          "gamma_multiplier": 0.5,
+          "macro_section_roc_auc": 0.5724999999999999,
+          "macro_section_standardized_pauc": 0.5307017543859649,
+          "nu": 0.01,
+          "overall_descriptive": {
+            "raw_pauc": 0.010555555555555558,
+            "roc_auc": 0.5633333333333334,
+            "standardized_pauc": 0.5292397660818714
+          },
+          "section_metrics": {
+            "00": {
+              "raw_pauc": 0.01,
+              "roc_auc": 0.5475,
+              "standardized_pauc": 0.5263157894736842
+            },
+            "01": {
+              "raw_pauc": 0.0175,
+              "roc_auc": 0.6000000000000001,
+              "standardized_pauc": 0.5657894736842105
+            },
+            "02": {
+              "raw_pauc": 0.005000000000000001,
+              "roc_auc": 0.57,
+              "standardized_pauc": 0.5
+            }
+          }
+        },
+        {
+          "gamma": 0.006024096385542169,
+          "gamma_multiplier": 1.0,
+          "macro_section_roc_auc": 0.5924999999999999,
+          "macro_section_standardized_pauc": 0.5833333333333334,
+          "nu": 0.01,
+          "overall_descriptive": {
+            "raw_pauc": 0.01638888888888889,
+            "roc_auc": 0.5825,
+            "standardized_pauc": 0.5599415204678363
+          },
+          "section_metrics": {
+            "00": {
+              "raw_pauc": 0.03,
+              "roc_auc": 0.575,
+              "standardized_pauc": 0.631578947368421
+            },
+            "01": {
+              "raw_pauc": 0.020000000000000004,
+              "roc_auc": 0.615,
+              "standardized_pauc": 0.5789473684210527
+            },
+            "02": {
+              "raw_pauc": 0.0125,
+              "roc_auc": 0.5875,
+              "standardized_pauc": 0.5394736842105263
+            }
+          }
+        },
+        {
+          "gamma": 0.012048192771084338,
+          "gamma_multiplier": 2.0,
+          "macro_section_roc_auc": 0.5925,
+          "macro_section_standardized_pauc": 0.587719298245614,
+          "nu": 0.01,
+          "overall_descriptive": {
+            "raw_pauc": 0.019722222222222224,
+            "roc_auc": 0.5947222222222223,
+            "standardized_pauc": 0.577485380116959
+          },
+          "section_metrics": {
+            "00": {
+              "raw_pauc": 0.034999999999999996,
+              "roc_auc": 0.5775,
+              "standardized_pauc": 0.6578947368421052
+            },
+            "01": {
+              "raw_pauc": 0.015,
+              "roc_auc": 0.625,
+              "standardized_pauc": 0.5526315789473684
+            },
+            "02": {
+              "raw_pauc": 0.015,
+              "roc_auc": 0.575,
+              "standardized_pauc": 0.5526315789473684
+            }
+          }
+        },
+        {
+          "gamma": 0.0030120481927710845,
+          "gamma_multiplier": 0.5,
+          "macro_section_roc_auc": 0.5716666666666667,
+          "macro_section_standardized_pauc": 0.5789473684210527,
+          "nu": 0.05,
+          "overall_descriptive": {
+            "raw_pauc": 0.01666666666666667,
+            "roc_auc": 0.5669444444444445,
+            "standardized_pauc": 0.5614035087719298
+          },
+          "section_metrics": {
+            "00": {
+              "raw_pauc": 0.0275,
+              "roc_auc": 0.585,
+              "standardized_pauc": 0.618421052631579
+            },
+            "01": {
+              "raw_pauc": 0.020000000000000004,
+              "roc_auc": 0.565,
+              "standardized_pauc": 0.5789473684210527
+            },
+            "02": {
+              "raw_pauc": 0.0125,
+              "roc_auc": 0.5650000000000001,
+              "standardized_pauc": 0.5394736842105263
+            }
+          }
+        },
+        {
+          "gamma": 0.006024096385542169,
+          "gamma_multiplier": 1.0,
+          "macro_section_roc_auc": 0.59,
+          "macro_section_standardized_pauc": 0.5921052631578948,
+          "nu": 0.05,
+          "overall_descriptive": {
+            "raw_pauc": 0.01888888888888889,
+            "roc_auc": 0.5838888888888889,
+            "standardized_pauc": 0.5730994152046783
+          },
+          "section_metrics": {
+            "00": {
+              "raw_pauc": 0.0325,
+              "roc_auc": 0.5775,
+              "standardized_pauc": 0.6447368421052632
+            },
+            "01": {
+              "raw_pauc": 0.020000000000000004,
+              "roc_auc": 0.6075,
+              "standardized_pauc": 0.5789473684210527
+            },
+            "02": {
+              "raw_pauc": 0.015,
+              "roc_auc": 0.585,
+              "standardized_pauc": 0.5526315789473684
+            }
+          }
+        },
+        {
+          "gamma": 0.012048192771084338,
+          "gamma_multiplier": 2.0,
+          "macro_section_roc_auc": 0.5925,
+          "macro_section_standardized_pauc": 0.587719298245614,
+          "nu": 0.05,
+          "overall_descriptive": {
+            "raw_pauc": 0.019722222222222224,
+            "roc_auc": 0.5947222222222222,
+            "standardized_pauc": 0.577485380116959
+          },
+          "section_metrics": {
+            "00": {
+              "raw_pauc": 0.034999999999999996,
+              "roc_auc": 0.5775,
+              "standardized_pauc": 0.6578947368421052
+            },
+            "01": {
+              "raw_pauc": 0.015,
+              "roc_auc": 0.625,
+              "standardized_pauc": 0.5526315789473684
+            },
+            "02": {
+              "raw_pauc": 0.015,
+              "roc_auc": 0.575,
+              "standardized_pauc": 0.5526315789473684
+            }
+          }
+        },
+        {
+          "gamma": 0.0030120481927710845,
+          "gamma_multiplier": 0.5,
+          "macro_section_roc_auc": 0.5791666666666667,
+          "macro_section_standardized_pauc": 0.5745614035087718,
+          "nu": 0.1,
+          "overall_descriptive": {
+            "raw_pauc": 0.018888888888888893,
+            "roc_auc": 0.5763888888888888,
+            "standardized_pauc": 0.5730994152046783
+          },
+          "section_metrics": {
+            "00": {
+              "raw_pauc": 0.034999999999999996,
+              "roc_auc": 0.5875,
+              "standardized_pauc": 0.6578947368421052
+            },
+            "01": {
+              "raw_pauc": 0.0125,
+              "roc_auc": 0.5675,
+              "standardized_pauc": 0.5394736842105263
+            },
+            "02": {
+              "raw_pauc": 0.010000000000000002,
+              "roc_auc": 0.5825,
+              "standardized_pauc": 0.5263157894736842
+            }
+          }
+        },
+        {
+          "gamma": 0.006024096385542169,
+          "gamma_multiplier": 1.0,
+          "macro_section_roc_auc": 0.5858333333333333,
+          "macro_section_standardized_pauc": 0.5789473684210525,
+          "nu": 0.1,
+          "overall_descriptive": {
+            "raw_pauc": 0.019722222222222224,
+            "roc_auc": 0.5847222222222221,
+            "standardized_pauc": 0.577485380116959
+          },
+          "section_metrics": {
+            "00": {
+              "raw_pauc": 0.034999999999999996,
+              "roc_auc": 0.5800000000000001,
+              "standardized_pauc": 0.6578947368421052
+            },
+            "01": {
+              "raw_pauc": 0.0125,
+              "roc_auc": 0.5974999999999999,
+              "standardized_pauc": 0.5394736842105263
+            },
+            "02": {
+              "raw_pauc": 0.0125,
+              "roc_auc": 0.5800000000000001,
+              "standardized_pauc": 0.5394736842105263
+            }
+          }
+        },
+        {
+          "gamma": 0.012048192771084338,
+          "gamma_multiplier": 2.0,
+          "macro_section_roc_auc": 0.5925000000000001,
+          "macro_section_standardized_pauc": 0.5833333333333333,
+          "nu": 0.1,
+          "overall_descriptive": {
+            "raw_pauc": 0.020555555555555556,
+            "roc_auc": 0.5947222222222223,
+            "standardized_pauc": 0.5818713450292398
+          },
+          "section_metrics": {
+            "00": {
+              "raw_pauc": 0.034999999999999996,
+              "roc_auc": 0.5750000000000001,
+              "standardized_pauc": 0.6578947368421052
+            },
+            "01": {
+              "raw_pauc": 0.015,
+              "roc_auc": 0.625,
+              "standardized_pauc": 0.5526315789473684
+            },
+            "02": {
+              "raw_pauc": 0.0125,
+              "roc_auc": 0.5775,
+              "standardized_pauc": 0.5394736842105263
+            }
+          }
+        }
+      ],
+      "role": "model_selection_source",
+      "score_distributions": {
+        "anomaly": {
+          "count": 60,
+          "maximum": 2.7683459052200234,
+          "mean": -0.6696087958315825,
+          "minimum": -4.958840143775844,
+          "quantiles": {
+            "0.00": -4.958840143775844,
+            "0.25": -2.339466094681964,
+            "0.50": -0.7576773031707211,
+            "0.75": 0.5523311990632994,
+            "1.00": 2.7683459052200234
+          },
+          "standard_deviation_ddof_0": 1.907580433241416
+        },
+        "normal": {
+          "count": 60,
+          "maximum": 2.601059440615882,
+          "mean": -1.2986755078737118,
+          "minimum": -3.8941502698876205,
+          "quantiles": {
+            "0.00": -3.8941502698876205,
+            "0.25": -2.2073858695843716,
+            "0.50": -1.3027135270779584,
+            "0.75": -0.5680361197070886,
+            "1.00": 2.601059440615882
+          },
+          "standard_deviation_ddof_0": 1.291527614981012
+        }
+      },
+      "selected_candidate_metrics": {
+        "gamma": 0.012048192771084338,
+        "gamma_multiplier": 2.0,
+        "macro_section_roc_auc": 0.5925000000000001,
+        "macro_section_standardized_pauc": 0.5833333333333333,
+        "nu": 0.1,
+        "overall_descriptive": {
+          "raw_pauc": 0.020555555555555556,
+          "roc_auc": 0.5947222222222223,
+          "standardized_pauc": 0.5818713450292398
+        },
+        "section_metrics": {
+          "00": {
+            "raw_pauc": 0.034999999999999996,
+            "roc_auc": 0.5750000000000001,
+            "standardized_pauc": 0.6578947368421052
+          },
+          "01": {
+            "raw_pauc": 0.015,
+            "roc_auc": 0.625,
+            "standardized_pauc": 0.5526315789473684
+          },
+          "02": {
+            "raw_pauc": 0.0125,
+            "roc_auc": 0.5775,
+            "standardized_pauc": 0.5394736842105263
+          }
+        }
+      },
+      "warning": "used for hyperparameter selection; not an unbiased final estimate"
+    },
+    "target_domain": {
+      "reason": "all strict target evaluation recordings are protected final test",
+      "status": "not_calculated"
+    },
+    "threshold_calibration": {
+      "metrics": {
+        "overall": {
+          "raw_pauc": 0.009722222222222222,
+          "roc_auc": 0.5505555555555557,
+          "score_distributions": {
+            "anomaly": {
+              "count": 60,
+              "maximum": 2.5827288523357956,
+              "mean": -1.06818592926353,
+              "minimum": -3.8505563629670463,
+              "quantiles": {
+                "0.00": -3.8505563629670463,
+                "0.25": -2.4035927757546007,
+                "0.50": -1.1616389387814423,
+                "0.75": 0.3095049126643026,
+                "1.00": 2.5827288523357956
+              },
+              "standard_deviation_ddof_0": 1.657762074952789
+            },
+            "normal": {
+              "count": 60,
+              "maximum": 3.2330816226374934,
+              "mean": -1.3783166304894707,
+              "minimum": -3.8845021491854697,
+              "quantiles": {
+                "0.00": -3.8845021491854697,
+                "0.25": -2.492636995719309,
+                "0.50": -1.482439411977836,
+                "0.75": -0.5397265233533366,
+                "1.00": 3.2330816226374934
+              },
+              "standard_deviation_ddof_0": 1.4277323199222198
+            }
+          },
+          "standardized_pauc": 0.5248538011695907,
+          "thresholded": {
+            "accuracy_non_headline": 0.55,
+            "comparison": "score_greater_than_or_equal",
+            "confusion_matrix": {
+              "false_negative": 48,
+              "false_positive": 6,
+              "true_negative": 54,
+              "true_positive": 12
+            },
+            "f1": 0.30769230769230765,
+            "false_positive_rate": 0.1,
+            "precision": 0.6666666666666666,
+            "recall": 0.2,
+            "threshold": 0.7433749489507248,
+            "undefined_metrics": []
+          }
+        },
+        "sections": {
+          "00": {
+            "raw_pauc": 0.02,
+            "roc_auc": 0.5375,
+            "score_distributions": {
+              "anomaly": {
+                "count": 20,
+                "maximum": 2.5827288523357956,
+                "mean": -1.023976109644764,
+                "minimum": -3.7172489458778886,
+                "quantiles": {
+                  "0.00": -3.7172489458778886,
+                  "0.25": -2.532408486716221,
+                  "0.50": -2.0947592228987233,
+                  "0.75": 1.100234801588499,
+                  "1.00": 2.5827288523357956
+                },
+                "standard_deviation_ddof_0": 2.0454393463078473
+              },
+              "normal": {
+                "count": 20,
+                "maximum": 1.500326251355514,
+                "mean": -1.5561317567539343,
+                "minimum": -3.6511934699375934,
+                "quantiles": {
+                  "0.00": -3.6511934699375934,
+                  "0.25": -2.6612622725016024,
+                  "0.50": -1.482439411977836,
+                  "0.75": -0.7627638839691394,
+                  "1.00": 1.500326251355514
+                },
+                "standard_deviation_ddof_0": 1.3631346352590303
+              }
+            },
+            "standardized_pauc": 0.5789473684210527,
+            "thresholded": {
+              "accuracy_non_headline": 0.625,
+              "comparison": "score_greater_than_or_equal",
+              "confusion_matrix": {
+                "false_negative": 13,
+                "false_positive": 2,
+                "true_negative": 18,
+                "true_positive": 7
+              },
+              "f1": 0.48275862068965514,
+              "false_positive_rate": 0.1,
+              "precision": 0.7777777777777778,
+              "recall": 0.35,
+              "threshold": 0.7433749489507248,
+              "undefined_metrics": []
+            }
+          },
+          "01": {
+            "raw_pauc": 0.0325,
+            "roc_auc": 0.76,
+            "score_distributions": {
+              "anomaly": {
+                "count": 20,
+                "maximum": 0.8890510102721148,
+                "mean": -0.5418059645709228,
+                "minimum": -2.335563792012127,
+                "quantiles": {
+                  "0.00": -2.335563792012127,
+                  "0.25": -1.1019093324051088,
+                  "0.50": -0.42384208962511116,
+                  "0.75": 0.16715255927751127,
+                  "1.00": 0.8890510102721148
+                },
+                "standard_deviation_ddof_0": 0.9408160976814505
+              },
+              "normal": {
+                "count": 20,
+                "maximum": 0.22616553591455074,
+                "mean": -1.5668826154085453,
+                "minimum": -3.521239460298362,
+                "quantiles": {
+                  "0.00": -3.521239460298362,
+                  "0.25": -2.4052650107916014,
+                  "0.50": -1.4841925928907544,
+                  "0.75": -0.7064645380077139,
+                  "1.00": 0.22616553591455074
+                },
+                "standard_deviation_ddof_0": 1.0582772891240573
+              }
+            },
+            "standardized_pauc": 0.6447368421052632,
+            "thresholded": {
+              "accuracy_non_headline": 0.525,
+              "comparison": "score_greater_than_or_equal",
+              "confusion_matrix": {
+                "false_negative": 19,
+                "false_positive": 0,
+                "true_negative": 20,
+                "true_positive": 1
+              },
+              "f1": 0.09523809523809523,
+              "false_positive_rate": 0.0,
+              "precision": 1.0,
+              "recall": 0.05,
+              "threshold": 0.7433749489507248,
+              "undefined_metrics": []
+            }
+          },
+          "02": {
+            "raw_pauc": 0.0,
+            "roc_auc": 0.405,
+            "score_distributions": {
+              "anomaly": {
+                "count": 20,
+                "maximum": 1.0975561806741632,
+                "mean": -1.638775713574903,
+                "minimum": -3.8505563629670463,
+                "quantiles": {
+                  "0.00": -3.8505563629670463,
+                  "0.25": -2.951928062915775,
+                  "0.50": -1.8558230563481923,
+                  "0.75": -0.6911918538181798,
+                  "1.00": 1.0975561806741632
+                },
+                "standard_deviation_ddof_0": 1.6034229526339856
+              },
+              "normal": {
+                "count": 20,
+                "maximum": 3.2330816226374934,
+                "mean": -1.0119355193059325,
+                "minimum": -3.8845021491854697,
+                "quantiles": {
+                  "0.00": -3.8845021491854697,
+                  "0.25": -2.2307226567175453,
+                  "0.50": -1.3526874254517605,
+                  "0.75": 0.22548826814027256,
+                  "1.00": 3.2330816226374934
+                },
+                "standard_deviation_ddof_0": 1.7134063759376774
+              }
+            },
+            "standardized_pauc": 0.47368421052631576,
+            "thresholded": {
+              "accuracy_non_headline": 0.5,
+              "comparison": "score_greater_than_or_equal",
+              "confusion_matrix": {
+                "false_negative": 16,
+                "false_positive": 4,
+                "true_negative": 16,
+                "true_positive": 4
+              },
+              "f1": 0.28571428571428575,
+              "false_positive_rate": 0.2,
+              "precision": 0.5,
+              "recall": 0.2,
+              "threshold": 0.7433749489507248,
+              "undefined_metrics": []
+            }
+          }
+        }
+      },
+      "role": "threshold_calibration_source",
+      "threshold_fit_normal_only": {
+        "allowed_false_positive_count": 6,
+        "calibration_record_count": 60,
+        "comparison": "score_greater_than_or_equal",
+        "final_test_accessed": false,
+        "input_condition_counts": {
+          "normal": 60
+        },
+        "input_domain_counts": {
+          "source": 60
+        },
+        "input_record_ids_sha256": "ce2c4898fcb6abb0f8f324774bc64576cb6a6e1036eae6a3ffe9e17b1f3f5dfd",
+        "input_role_counts": {
+          "threshold_calibration_source": 60
+        },
+        "maximum_normal_false_positive_rate": 0.1,
+        "method": "conservative_empirical_normal_fpr",
+        "observed_false_positive_count": 6,
+        "observed_false_positive_rate": 0.1,
+        "threshold": 0.7433749489507248
+      },
+      "warning": "threshold-fit and diagnostic evidence; not final performance"
+    }
+  },
+  "evidence_type": "development_only_handcrafted_ocsvm_baseline",
+  "experiment_id": "day12-ocsvm-development-v1",
+  "known_limitations": [
+    "this is one deterministic development run, not a multiple-seed estimate",
+    "model-selection metrics are optimistic because they selected the hyperparameters",
+    "threshold-calibration metrics are diagnostic and not final-test performance",
+    "target-domain performance is intentionally unknown until the final protocol is frozen",
+    "parent-recording lineage remains unknown beyond exact file identity",
+    "a dirty working tree requires a clean-commit rerun before this result can be frozen"
+  ],
+  "method": {
+    "candidate_count": 9,
+    "feature_count": 166,
+    "model": "one RBF OneClassSVM per section",
+    "model_artifacts_local_ignored": {
+      "00": {
+        "path": "outputs/experiments/day12_ocsvm_development_v1/models/section_00.joblib",
+        "sha256": "1042a5491277cea14225a9875843d7dcf2243194444a88485dd66a6726b5a6c2",
+        "support_vector_count": 608,
+        "training_window_count": 4500
+      },
+      "01": {
+        "path": "outputs/experiments/day12_ocsvm_development_v1/models/section_01.joblib",
+        "sha256": "09252cd4bfbfa153d4dc013bac4bb05a7a8b5694f192def221f45983568cb1bb",
+        "support_vector_count": 677,
+        "training_window_count": 4500
+      },
+      "02": {
+        "path": "outputs/experiments/day12_ocsvm_development_v1/models/section_02.joblib",
+        "sha256": "c832091026ea6418223bda11e8b411873ee26aaf85cd8b2f782b42fee419b88b",
+        "support_vector_count": 603,
+        "training_window_count": 4500
+      }
+    },
+    "normalization": "per-section training-only population standard score",
+    "score_direction": "negative decision_function; higher is more anomalous",
+    "search_objective": "macro section source model-selection ROC-AUC",
+    "selected": {
+      "gamma": 0.012048192771084338,
+      "gamma_multiplier": 2.0,
+      "macro_section_roc_auc": 0.5925000000000001,
+      "macro_section_standardized_pauc": 0.5833333333333333,
+      "nu": 0.1,
+      "overall_descriptive": {
+        "raw_pauc": 0.020555555555555556,
+        "roc_auc": 0.5947222222222223,
+        "standardized_pauc": 0.5818713450292398
+      },
+      "section_metrics": {
+        "00": {
+          "raw_pauc": 0.034999999999999996,
+          "roc_auc": 0.5750000000000001,
+          "standardized_pauc": 0.6578947368421052
+        },
+        "01": {
+          "raw_pauc": 0.015,
+          "roc_auc": 0.625,
+          "standardized_pauc": 0.5526315789473684
+        },
+        "02": {
+          "raw_pauc": 0.0125,
+          "roc_auc": 0.5775,
+          "standardized_pauc": 0.5394736842105263
+        }
+      }
+    },
+    "window_to_recording_aggregation": "arithmetic mean"
+  },
+  "question": "Can a training-normal-only handcrafted OCSVM rank held-out source development anomalies above normals?",
+  "run_status": "development_result_requires_clean_commit_rerun",
+  "schema_version": 1,
+  "scope_guard": {
+    "benchmark_development_audio_loaded": true,
+    "final_metrics_calculated": false,
+    "final_source_test_accessed": false,
+    "final_target_test_accessed": false,
+    "model_selection_scores_calculated": true,
+    "normal_training_features_fitted": true,
+    "normal_validation_accessed": false,
+    "target_adaptation_accessed": false,
+    "threshold_calibration_scores_calculated": true,
+    "threshold_fitted_on_normal_calibration_only": true
+  }
+}

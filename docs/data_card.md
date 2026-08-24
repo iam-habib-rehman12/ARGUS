@@ -4,8 +4,9 @@
 
 Day 4 per-file manifesting, Day 5 decoded-audio auditing, Day 6 recording-role
 assignment, Day 7 leakage guards, a Day 8 six-recording waveform smoke
-validation, Day 9 feature smoke extraction, and Day 10 visual sanity inspection
-are complete. Published
+validation, Day 9 feature smoke extraction, Day 10 visual sanity inspection,
+Day 11 synthetic metric validation, and a Day 12 development-only OCSVM run are
+complete. Published
 statements, filename/path observations, local decoder measurements, and
 project protocol decisions must remain distinguishable.
 
@@ -59,6 +60,9 @@ See `docs/source_registry.md` and `THIRD_PARTY_DATA.md`.
 | Day 8 window smoke manifest | 30 non-overlapping 2-second windows; 5 per recording | Guarded window manifest and metadata |
 | Day 9 feature smoke manifest | 30 lineage-preserving rows; 166 finite numeric features per window | Deterministic feature CSV and metadata |
 | Day 10 diagnostic selection | 3 source-normal windows; one median-frame-RMS candidate per section | Versioned selection and ignored plot hashes |
+| Day 11 metric verification | 34 synthetic rows; 10 threshold-calibration and 24 evaluation | Known-answer software verification only; no dataset measurement |
+| Day 12 development feature cache | 2,940 approved source recordings; 14,700 two-second windows; 166 features | 2,700 fit, 120 model selection, 120 calibration; no protected role |
+| Day 12 curated development scores | 240 recording scores | 120 model selection and 120 calibration; no target/final score |
 
 ## Manifest requirements
 

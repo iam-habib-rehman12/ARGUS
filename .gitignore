@@ -26,6 +26,9 @@ htmlcov/
 venv/
 tmp/
 
+# Workspace-local dependency staging used by Codex runs
+.runtime/
+
 # Raw, interim, and processed datasets
 data/raw/*
 !data/raw/.gitkeep

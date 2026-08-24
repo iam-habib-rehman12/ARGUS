@@ -13,6 +13,8 @@ defined and tested:
 - `validate_waveforms.py` on Day 8;
 - `extract_features.py` on Day 9;
 - `generate_visual_sanity.py` on Day 10;
+- `evaluate_synthetic.py` on Day 11;
+- `run_ocsvm_baseline.py` on Day 12;
 - `run_experiment.py` after the preprocessing and evaluation gates pass.
 
 Scripts must accept versioned configuration rather than relying on personal
@@ -103,6 +105,29 @@ revalidates its full lineage and renders fixed-axis waveform, spectrum and
 log-mel PNGs alongside a 1 kHz known-answer reference. PNGs remain ignored;
 portable selection and hash evidence is committed. Human inspection findings
 are recorded separately because the renderer cannot certify itself.
+
+Day 11 evaluation known-answer command:
+
+```powershell
+python scripts/evaluate_synthetic.py
+```
+
+The command validates synthetic calibration and evaluation scores, fits a
+normal-only threshold, and writes deterministic ROC-AUC, pAUC, fixed-threshold,
+distribution, domain and section-domain evidence. It loads no benchmark data,
+trains no model and accesses no final-test score.
+
+Day 12 development baseline command:
+
+```powershell
+python scripts/run_ocsvm_baseline.py --rebuild-features
+```
+
+The first run verifies and extracts only the normal-fit, model-selection, and
+threshold-calibration roles, then searches nine section-specific OCSVM
+settings and fits a normal-only recording threshold. Later reruns may omit
+`--rebuild-features` only when the cache's code/configuration/data hashes pass.
+Target-adaptation and final-test roles fail closed.
 
 Repository acceptance remains:
 

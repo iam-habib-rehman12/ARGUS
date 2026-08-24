@@ -2,9 +2,12 @@
 
 ## Status
 
-Frozen at the recording-role level on Day 6. The authoritative assignment is
+Frozen at the recording-role level on Day 6 and executable at the binary-metric
+level on Day 11. The authoritative assignment is
 `data/splits/mimii_due_pump_primary_v1.csv`; its generation contract is
-`configs/splits/mimii_due_pump_primary_v1.toml`. Model-specific aggregation,
+`configs/splits/mimii_due_pump_primary_v1.toml`. The reference metric
+implementation is `src/argus/evaluation/metrics.py`, initially governed by
+`configs/evaluation/synthetic_metrics_v1.toml`. Model-specific aggregation,
 threshold method, and final-test access must be declared prospectively in an
 experiment configuration without changing recording membership.
 
@@ -55,6 +58,35 @@ Thresholded:
 
 Accuracy may be included for completeness but cannot be the headline metric.
 
+## Frozen Day 11 metric conventions
+
+- Binary label `0` is normal; label `1` is anomalous.
+- A larger score means more anomalous.
+- Equal scores enter the ROC curve as one threshold group, never in arbitrary
+  row order.
+- ROC-AUC is trapezoidal area under FPR versus TPR.
+- At maximum FPR `m = 0.1`, raw pAUC is the interpolated area over `[0, m]`.
+  The standardized value uses the McClish/scikit-learn-compatible mapping:
+  `0.5 * (1 + (raw - 0.5*m^2) / (m - 0.5*m^2))`.
+- A fixed threshold predicts anomaly when `score >= threshold`.
+- Precision, recall, F1 and FPR with zero denominators are `null`, accompanied
+  by an explicit undefined-metric reason; they are not silently set to zero.
+- Score distributions retain domain, section and condition identity and use
+  fixed histogram edges declared in configuration.
+- Overall pooled metrics are descriptive only. Source, target, and declared
+  section-domain cells remain separately available.
+
+The Day 11 fixture is synthetic known-answer evidence only. Its metric values
+are not model or dataset results.
+
+Day 12 applies these metric conventions to real development scores. Because
+strict target recordings are all protected final test, the first OCSVM run
+reports source model-selection and source calibration diagnostics only. It
+records target performance as `not_calculated`. Model-selection metrics cannot
+serve as an unbiased estimate because they selected the hyperparameters;
+calibration metrics cannot serve as final performance because that role fits
+the threshold.
+
 ## Frozen Day 6 data roles
 
 | Role | Count | Permitted purpose |
@@ -77,9 +109,12 @@ of unseen dataset metadata.
 ## Threshold policy
 
 A normal-only threshold method may use only the normal-condition rows in
-`threshold_calibration_source`. A supervised operating-point method may use
-both conditions in that role, but must be named as supervised calibration.
-Choosing the method or its parameters from either final role is prohibited.
+`threshold_calibration_source`. The initial executable policy chooses a
+conservative empirical threshold whose inclusive `score >= threshold` rule
+does not exceed the configured normal false-positive count and does not split
+equal-score ties. A supervised operating-point method may use both conditions
+in that role, but must be named as supervised calibration. Choosing the method
+or its parameters from either final role is prohibited.
 `normal_validation_source` is not a substitute threshold set.
 
 ## Section, identity, and aggregation policy

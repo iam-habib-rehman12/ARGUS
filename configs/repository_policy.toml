@@ -7,6 +7,7 @@ required_paths = [
   "configs/preprocessing",
   "configs/models",
   "configs/experiments",
+  "configs/evaluation",
   "configs/leakage",
   "configs/splits",
   "data/raw",
@@ -16,6 +17,7 @@ required_paths = [
   "data/splits",
   "docs/decisions",
   "outputs",
+  "results/baselines",
   "scripts",
   "src/argus/audio",
   "src/argus/data",
@@ -29,6 +31,7 @@ required_paths = [
   "tests/evaluation",
   "tests/governance",
   "tests/leakage",
+  "tests/models",
 ]
 
 [tracked_boundaries]

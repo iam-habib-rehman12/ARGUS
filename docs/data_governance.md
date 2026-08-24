@@ -41,8 +41,11 @@ unmeasured property of MIMII DUE.
 Progression to the next state requires evidence; a directory existing is not
 evidence that the state has been achieved.
 
-Current state after Day 4: **Manifested**. The decoded-audio **Audited** state,
-experimental **Split** state, and all later states remain incomplete.
+Current state after Day 12: **Evaluated at development-only preliminary
+scope**. Acquisition, manifest, decoded audit, immutable split, guarded
+derivatives, deterministic features, and a first classical development run
+exist. Final evaluation remains unopened, and the Day 12 run requires a clean
+Git rerun before it can become frozen thesis evidence.
 
 ## Raw-data immutability
 

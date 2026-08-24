@@ -1,0 +1,936 @@
+{
+  "builder": {
+    "builder_id": "argus-binary-evaluation-builder-v1",
+    "command": "python scripts/evaluate_synthetic.py",
+    "config_path": "configs/evaluation/synthetic_metrics_v1.toml",
+    "config_sha256": "44b0bb21154b8127028a9f38b237d96f768367d702099d44eb83a1c94bdd0f2c",
+    "deterministic_runtime_timestamp_omitted": true,
+    "module_path": "src/argus/evaluation/metrics.py",
+    "module_sha256": "b1a83ff4bb23506d2fb22d3d883acab92b043cd91ca24ade2c7f5d7aeab96fba",
+    "python_constraint": ">=3.12,<3.13",
+    "runtime_dependencies": [
+      "numpy==2.3.5"
+    ]
+  },
+  "conventions": {
+    "accuracy_is_non_headline": true,
+    "anomaly_label": 1,
+    "higher_score_is_more_anomalous": true,
+    "normal_label": 0,
+    "partial_auc_endpoint": "linear_interpolation",
+    "partial_auc_maximum_false_positive_rate": 0.1,
+    "partial_auc_standardization": "mcclish_sklearn_compatible",
+    "roc_integration": "trapezoidal",
+    "roc_tie_policy": "group_equal_scores",
+    "threshold_comparison": "score_greater_than_or_equal",
+    "undefined_metric_policy": "null_with_reason"
+  },
+  "evaluation": {
+    "domains": {
+      "source": {
+        "anomaly_count": 6,
+        "normal_count": 6,
+        "partial_auc": {
+          "maximum_false_positive_rate": 0.1,
+          "raw_area": 0.1,
+          "standardized_area": 1.0
+        },
+        "record_count": 12,
+        "roc_auc": 1.0,
+        "score_distributions": {
+          "anomaly": {
+            "count": 6,
+            "histogram": {
+              "counts": [
+                0,
+                1,
+                4,
+                1,
+                0
+              ],
+              "edges": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+              ],
+              "left_closed_right_open_except_last": true
+            },
+            "maximum": 0.6,
+            "mean": 0.47500000000000003,
+            "minimum": 0.35,
+            "quantiles": {
+              "0.00": 0.35,
+              "0.25": 0.41250000000000003,
+              "0.50": 0.475,
+              "0.75": 0.5375000000000001,
+              "1.00": 0.6
+            },
+            "standard_deviation_ddof_0": 0.08539125638299665
+          },
+          "normal": {
+            "count": 6,
+            "histogram": {
+              "counts": [
+                3,
+                3,
+                0,
+                0,
+                0
+              ],
+              "edges": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+              ],
+              "left_closed_right_open_except_last": true
+            },
+            "maximum": 0.3,
+            "mean": 0.17500000000000002,
+            "minimum": 0.05,
+            "quantiles": {
+              "0.00": 0.05,
+              "0.25": 0.1125,
+              "0.50": 0.175,
+              "0.75": 0.2375,
+              "1.00": 0.3
+            },
+            "standard_deviation_ddof_0": 0.08539125638299665
+          }
+        },
+        "thresholded": {
+          "accuracy_non_headline": 0.75,
+          "comparison": "score_greater_than_or_equal",
+          "confusion_matrix": {
+            "false_negative": 3,
+            "false_positive": 0,
+            "true_negative": 6,
+            "true_positive": 3
+          },
+          "f1": 0.6666666666666666,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.5,
+          "threshold": 0.5,
+          "undefined_metrics": []
+        }
+      },
+      "target": {
+        "anomaly_count": 6,
+        "normal_count": 6,
+        "partial_auc": {
+          "maximum_false_positive_rate": 0.1,
+          "raw_area": 0.05,
+          "standardized_area": 0.7368421052631579
+        },
+        "record_count": 12,
+        "roc_auc": 0.8333333333333334,
+        "score_distributions": {
+          "anomaly": {
+            "count": 6,
+            "histogram": {
+              "counts": [
+                0,
+                1,
+                2,
+                2,
+                1
+              ],
+              "edges": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+              ],
+              "left_closed_right_open_except_last": true
+            },
+            "maximum": 0.85,
+            "mean": 0.6,
+            "minimum": 0.35,
+            "quantiles": {
+              "0.00": 0.35,
+              "0.25": 0.47500000000000003,
+              "0.50": 0.6000000000000001,
+              "0.75": 0.725,
+              "1.00": 0.85
+            },
+            "standard_deviation_ddof_0": 0.1707825127659933
+          },
+          "normal": {
+            "count": 6,
+            "histogram": {
+              "counts": [
+                1,
+                2,
+                2,
+                1,
+                0
+              ],
+              "edges": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+              ],
+              "left_closed_right_open_except_last": true
+            },
+            "maximum": 0.6,
+            "mean": 0.35000000000000003,
+            "minimum": 0.1,
+            "quantiles": {
+              "0.00": 0.1,
+              "0.25": 0.225,
+              "0.50": 0.35,
+              "0.75": 0.475,
+              "1.00": 0.6
+            },
+            "standard_deviation_ddof_0": 0.1707825127659933
+          }
+        },
+        "thresholded": {
+          "accuracy_non_headline": 0.6666666666666666,
+          "comparison": "score_greater_than_or_equal",
+          "confusion_matrix": {
+            "false_negative": 2,
+            "false_positive": 2,
+            "true_negative": 4,
+            "true_positive": 4
+          },
+          "f1": 0.6666666666666666,
+          "false_positive_rate": 0.3333333333333333,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "threshold": 0.5,
+          "undefined_metrics": []
+        }
+      }
+    },
+    "macro_domain_roc_auc": 0.9166666666666667,
+    "overall_descriptive_not_a_replacement_for_domains": {
+      "anomaly_count": 12,
+      "normal_count": 12,
+      "partial_auc": {
+        "maximum_false_positive_rate": 0.1,
+        "raw_area": 0.03277777777777778,
+        "standardized_area": 0.6461988304093568
+      },
+      "record_count": 24,
+      "roc_auc": 0.8854166666666666,
+      "score_distributions": {
+        "anomaly": {
+          "count": 12,
+          "histogram": {
+            "counts": [
+              0,
+              2,
+              6,
+              3,
+              1
+            ],
+            "edges": [
+              0.0,
+              0.2,
+              0.4,
+              0.6,
+              0.8,
+              1.0
+            ],
+            "left_closed_right_open_except_last": true
+          },
+          "maximum": 0.85,
+          "mean": 0.5375,
+          "minimum": 0.35,
+          "quantiles": {
+            "0.00": 0.35,
+            "0.25": 0.4375,
+            "0.50": 0.525,
+            "0.75": 0.6125,
+            "1.00": 0.85
+          },
+          "standard_deviation_ddof_0": 0.14877975892797604
+        },
+        "normal": {
+          "count": 12,
+          "histogram": {
+            "counts": [
+              4,
+              5,
+              2,
+              1,
+              0
+            ],
+            "edges": [
+              0.0,
+              0.2,
+              0.4,
+              0.6,
+              0.8,
+              1.0
+            ],
+            "left_closed_right_open_except_last": true
+          },
+          "maximum": 0.6,
+          "mean": 0.2625,
+          "minimum": 0.05,
+          "quantiles": {
+            "0.00": 0.05,
+            "0.25": 0.1375,
+            "0.50": 0.225,
+            "0.75": 0.325,
+            "1.00": 0.6
+          },
+          "standard_deviation_ddof_0": 0.16088945480256517
+        }
+      },
+      "thresholded": {
+        "accuracy_non_headline": 0.7083333333333334,
+        "comparison": "score_greater_than_or_equal",
+        "confusion_matrix": {
+          "false_negative": 5,
+          "false_positive": 2,
+          "true_negative": 10,
+          "true_positive": 7
+        },
+        "f1": 0.6666666666666666,
+        "false_positive_rate": 0.16666666666666666,
+        "precision": 0.7777777777777778,
+        "recall": 0.5833333333333334,
+        "threshold": 0.5,
+        "undefined_metrics": []
+      }
+    },
+    "section_domain_cells": {
+      "section_00__domain_source": {
+        "anomaly_count": 2,
+        "normal_count": 2,
+        "partial_auc": {
+          "maximum_false_positive_rate": 0.1,
+          "raw_area": 0.1,
+          "standardized_area": 1.0
+        },
+        "record_count": 4,
+        "roc_auc": 1.0,
+        "score_distributions": {
+          "anomaly": {
+            "count": 2,
+            "histogram": {
+              "counts": [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              "edges": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+              ],
+              "left_closed_right_open_except_last": true
+            },
+            "maximum": 0.4,
+            "mean": 0.375,
+            "minimum": 0.35,
+            "quantiles": {
+              "0.00": 0.35,
+              "0.25": 0.3625,
+              "0.50": 0.375,
+              "0.75": 0.3875,
+              "1.00": 0.4
+            },
+            "standard_deviation_ddof_0": 0.025000000000000022
+          },
+          "normal": {
+            "count": 2,
+            "histogram": {
+              "counts": [
+                2,
+                0,
+                0,
+                0,
+                0
+              ],
+              "edges": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+              ],
+              "left_closed_right_open_except_last": true
+            },
+            "maximum": 0.1,
+            "mean": 0.07500000000000001,
+            "minimum": 0.05,
+            "quantiles": {
+              "0.00": 0.05,
+              "0.25": 0.0625,
+              "0.50": 0.07500000000000001,
+              "0.75": 0.08750000000000001,
+              "1.00": 0.1
+            },
+            "standard_deviation_ddof_0": 0.025
+          }
+        },
+        "thresholded": {
+          "accuracy_non_headline": 0.5,
+          "comparison": "score_greater_than_or_equal",
+          "confusion_matrix": {
+            "false_negative": 2,
+            "false_positive": 0,
+            "true_negative": 2,
+            "true_positive": 0
+          },
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "precision": null,
+          "recall": 0.0,
+          "threshold": 0.5,
+          "undefined_metrics": [
+            "f1",
+            "precision"
+          ]
+        }
+      },
+      "section_00__domain_target": {
+        "anomaly_count": 2,
+        "normal_count": 2,
+        "partial_auc": {
+          "maximum_false_positive_rate": 0.1,
+          "raw_area": 0.1,
+          "standardized_area": 1.0
+        },
+        "record_count": 4,
+        "roc_auc": 1.0,
+        "score_distributions": {
+          "anomaly": {
+            "count": 2,
+            "histogram": {
+              "counts": [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              "edges": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+              ],
+              "left_closed_right_open_except_last": true
+            },
+            "maximum": 0.45,
+            "mean": 0.4,
+            "minimum": 0.35,
+            "quantiles": {
+              "0.00": 0.35,
+              "0.25": 0.375,
+              "0.50": 0.4,
+              "0.75": 0.425,
+              "1.00": 0.45
+            },
+            "standard_deviation_ddof_0": 0.05000000000000002
+          },
+          "normal": {
+            "count": 2,
+            "histogram": {
+              "counts": [
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "edges": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+              ],
+              "left_closed_right_open_except_last": true
+            },
+            "maximum": 0.2,
+            "mean": 0.15000000000000002,
+            "minimum": 0.1,
+            "quantiles": {
+              "0.00": 0.1,
+              "0.25": 0.125,
+              "0.50": 0.15000000000000002,
+              "0.75": 0.17500000000000002,
+              "1.00": 0.2
+            },
+            "standard_deviation_ddof_0": 0.05
+          }
+        },
+        "thresholded": {
+          "accuracy_non_headline": 0.5,
+          "comparison": "score_greater_than_or_equal",
+          "confusion_matrix": {
+            "false_negative": 2,
+            "false_positive": 0,
+            "true_negative": 2,
+            "true_positive": 0
+          },
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "precision": null,
+          "recall": 0.0,
+          "threshold": 0.5,
+          "undefined_metrics": [
+            "f1",
+            "precision"
+          ]
+        }
+      },
+      "section_01__domain_source": {
+        "anomaly_count": 2,
+        "normal_count": 2,
+        "partial_auc": {
+          "maximum_false_positive_rate": 0.1,
+          "raw_area": 0.1,
+          "standardized_area": 1.0
+        },
+        "record_count": 4,
+        "roc_auc": 1.0,
+        "score_distributions": {
+          "anomaly": {
+            "count": 2,
+            "histogram": {
+              "counts": [
+                0,
+                0,
+                2,
+                0,
+                0
+              ],
+              "edges": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+              ],
+              "left_closed_right_open_except_last": true
+            },
+            "maximum": 0.5,
+            "mean": 0.475,
+            "minimum": 0.45,
+            "quantiles": {
+              "0.00": 0.45,
+              "0.25": 0.4625,
+              "0.50": 0.475,
+              "0.75": 0.4875,
+              "1.00": 0.5
+            },
+            "standard_deviation_ddof_0": 0.024999999999999994
+          },
+          "normal": {
+            "count": 2,
+            "histogram": {
+              "counts": [
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              "edges": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+              ],
+              "left_closed_right_open_except_last": true
+            },
+            "maximum": 0.2,
+            "mean": 0.175,
+            "minimum": 0.15,
+            "quantiles": {
+              "0.00": 0.15,
+              "0.25": 0.1625,
+              "0.50": 0.175,
+              "0.75": 0.1875,
+              "1.00": 0.2
+            },
+            "standard_deviation_ddof_0": 0.02500000000000001
+          }
+        },
+        "thresholded": {
+          "accuracy_non_headline": 0.75,
+          "comparison": "score_greater_than_or_equal",
+          "confusion_matrix": {
+            "false_negative": 1,
+            "false_positive": 0,
+            "true_negative": 2,
+            "true_positive": 1
+          },
+          "f1": 0.6666666666666666,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.5,
+          "threshold": 0.5,
+          "undefined_metrics": []
+        }
+      },
+      "section_01__domain_target": {
+        "anomaly_count": 2,
+        "normal_count": 2,
+        "partial_auc": {
+          "maximum_false_positive_rate": 0.1,
+          "raw_area": 0.1,
+          "standardized_area": 1.0
+        },
+        "record_count": 4,
+        "roc_auc": 1.0,
+        "score_distributions": {
+          "anomaly": {
+            "count": 2,
+            "histogram": {
+              "counts": [
+                0,
+                0,
+                1,
+                1,
+                0
+              ],
+              "edges": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+              ],
+              "left_closed_right_open_except_last": true
+            },
+            "maximum": 0.65,
+            "mean": 0.6000000000000001,
+            "minimum": 0.55,
+            "quantiles": {
+              "0.00": 0.55,
+              "0.25": 0.5750000000000001,
+              "0.50": 0.6000000000000001,
+              "0.75": 0.625,
+              "1.00": 0.65
+            },
+            "standard_deviation_ddof_0": 0.04999999999999999
+          },
+          "normal": {
+            "count": 2,
+            "histogram": {
+              "counts": [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              "edges": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+              ],
+              "left_closed_right_open_except_last": true
+            },
+            "maximum": 0.4,
+            "mean": 0.35,
+            "minimum": 0.3,
+            "quantiles": {
+              "0.00": 0.3,
+              "0.25": 0.325,
+              "0.50": 0.35,
+              "0.75": 0.375,
+              "1.00": 0.4
+            },
+            "standard_deviation_ddof_0": 0.05000000000000002
+          }
+        },
+        "thresholded": {
+          "accuracy_non_headline": 1.0,
+          "comparison": "score_greater_than_or_equal",
+          "confusion_matrix": {
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 2,
+            "true_positive": 2
+          },
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "threshold": 0.5,
+          "undefined_metrics": []
+        }
+      },
+      "section_02__domain_source": {
+        "anomaly_count": 2,
+        "normal_count": 2,
+        "partial_auc": {
+          "maximum_false_positive_rate": 0.1,
+          "raw_area": 0.1,
+          "standardized_area": 1.0
+        },
+        "record_count": 4,
+        "roc_auc": 1.0,
+        "score_distributions": {
+          "anomaly": {
+            "count": 2,
+            "histogram": {
+              "counts": [
+                0,
+                0,
+                1,
+                1,
+                0
+              ],
+              "edges": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+              ],
+              "left_closed_right_open_except_last": true
+            },
+            "maximum": 0.6,
+            "mean": 0.575,
+            "minimum": 0.55,
+            "quantiles": {
+              "0.00": 0.55,
+              "0.25": 0.5625,
+              "0.50": 0.575,
+              "0.75": 0.5875,
+              "1.00": 0.6
+            },
+            "standard_deviation_ddof_0": 0.024999999999999967
+          },
+          "normal": {
+            "count": 2,
+            "histogram": {
+              "counts": [
+                0,
+                2,
+                0,
+                0,
+                0
+              ],
+              "edges": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+              ],
+              "left_closed_right_open_except_last": true
+            },
+            "maximum": 0.3,
+            "mean": 0.275,
+            "minimum": 0.25,
+            "quantiles": {
+              "0.00": 0.25,
+              "0.25": 0.2625,
+              "0.50": 0.275,
+              "0.75": 0.2875,
+              "1.00": 0.3
+            },
+            "standard_deviation_ddof_0": 0.024999999999999994
+          }
+        },
+        "thresholded": {
+          "accuracy_non_headline": 1.0,
+          "comparison": "score_greater_than_or_equal",
+          "confusion_matrix": {
+            "false_negative": 0,
+            "false_positive": 0,
+            "true_negative": 2,
+            "true_positive": 2
+          },
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "threshold": 0.5,
+          "undefined_metrics": []
+        }
+      },
+      "section_02__domain_target": {
+        "anomaly_count": 2,
+        "normal_count": 2,
+        "partial_auc": {
+          "maximum_false_positive_rate": 0.1,
+          "raw_area": 0.1,
+          "standardized_area": 1.0
+        },
+        "record_count": 4,
+        "roc_auc": 1.0,
+        "score_distributions": {
+          "anomaly": {
+            "count": 2,
+            "histogram": {
+              "counts": [
+                0,
+                0,
+                0,
+                1,
+                1
+              ],
+              "edges": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+              ],
+              "left_closed_right_open_except_last": true
+            },
+            "maximum": 0.85,
+            "mean": 0.8,
+            "minimum": 0.75,
+            "quantiles": {
+              "0.00": 0.75,
+              "0.25": 0.775,
+              "0.50": 0.8,
+              "0.75": 0.825,
+              "1.00": 0.85
+            },
+            "standard_deviation_ddof_0": 0.04999999999999999
+          },
+          "normal": {
+            "count": 2,
+            "histogram": {
+              "counts": [
+                0,
+                0,
+                1,
+                1,
+                0
+              ],
+              "edges": [
+                0.0,
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+              ],
+              "left_closed_right_open_except_last": true
+            },
+            "maximum": 0.6,
+            "mean": 0.55,
+            "minimum": 0.5,
+            "quantiles": {
+              "0.00": 0.5,
+              "0.25": 0.525,
+              "0.50": 0.55,
+              "0.75": 0.575,
+              "1.00": 0.6
+            },
+            "standard_deviation_ddof_0": 0.04999999999999999
+          }
+        },
+        "thresholded": {
+          "accuracy_non_headline": 0.5,
+          "comparison": "score_greater_than_or_equal",
+          "confusion_matrix": {
+            "false_negative": 0,
+            "false_positive": 2,
+            "true_negative": 0,
+            "true_positive": 2
+          },
+          "f1": 0.6666666666666666,
+          "false_positive_rate": 1.0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "threshold": 0.5,
+          "undefined_metrics": []
+        }
+      }
+    }
+  },
+  "evaluation_config_id": "argus-synthetic-evaluation-v1",
+  "evidence_type": "synthetic_binary_evaluation_known_answer",
+  "known_answer_status": {
+    "source_and_target_reported_separately": true,
+    "source_domain_expected_perfect_ranking": true,
+    "source_domain_roc_auc": 1.0,
+    "target_domain_expected_imperfect_ranking": true,
+    "target_domain_roc_auc": 0.8333333333333334
+  },
+  "known_limitations": [
+    "all scores and labels are synthetic known-answer fixtures",
+    "metrics do not measure any Argus model or benchmark performance",
+    "the Day 11 threshold method is a versioned initial operating policy, not an optimized deployment threshold",
+    "confidence intervals and multi-seed aggregation require future real experiments"
+  ],
+  "schema_version": 1,
+  "scope_guard": {
+    "benchmark_audio_loaded": false,
+    "benchmark_features_loaded": false,
+    "final_test_accessed": false,
+    "model_scores_calculated": false,
+    "model_trained": false,
+    "synthetic_fixture_only": true,
+    "target_adaptation_accessed": false,
+    "threshold_fitted_on_final_scores": false
+  },
+  "source": {
+    "fixture_csv_path": "tests/fixtures/evaluation/day11_scores_v1.csv",
+    "fixture_csv_sha256": "40c1f09f0c8425fb7d6f463ba2e63b649c48b4162ce3b8168d371023aab4ed2f",
+    "fixture_partition_counts": {
+      "evaluation": 24,
+      "threshold_calibration": 10
+    },
+    "fixture_row_count": 34,
+    "real_dataset_files_loaded": 0,
+    "real_model_score_files_loaded": 0
+  },
+  "threshold_fit": {
+    "allowed_false_positive_count": 1,
+    "calibration_record_count": 10,
+    "comparison": "score_greater_than_or_equal",
+    "final_test_accessed": false,
+    "input_condition_counts": {
+      "normal": 10
+    },
+    "input_domain_counts": {
+      "source": 10
+    },
+    "input_record_ids_sha256": "ec38586c4eb5725950aeaf56e7995251d2702996a557aac08027a73414f31355",
+    "input_role_counts": {
+      "threshold_calibration_source": 10
+    },
+    "maximum_normal_false_positive_rate": 0.1,
+    "method": "conservative_empirical_normal_fpr",
+    "observed_false_positive_count": 1,
+    "observed_false_positive_rate": 0.1,
+    "threshold": 0.5
+  }
+}

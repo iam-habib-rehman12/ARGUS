@@ -1,0 +1,60 @@
+schema_version = 1
+evaluation_config_id = "argus-synthetic-evaluation-v1"
+builder_id = "argus-binary-evaluation-builder-v1"
+
+[source]
+fixture_csv_path = "tests/fixtures/evaluation/day11_scores_v1.csv"
+
+[labels]
+normal_value = 0
+anomaly_value = 1
+normal_name = "normal"
+anomaly_name = "anomaly"
+
+[scores]
+direction = "higher_is_more_anomalous"
+require_finite = true
+threshold_comparison = "score_greater_than_or_equal"
+
+[roc]
+tie_policy = "group_equal_scores"
+integration = "trapezoidal"
+
+[partial_auc]
+maximum_false_positive_rate = 0.1
+endpoint_policy = "linear_interpolation"
+report_raw_area = true
+standardization = "mcclish_sklearn_compatible"
+
+[threshold]
+method = "conservative_empirical_normal_fpr"
+maximum_normal_false_positive_rate = 0.1
+required_fixture_partition = "threshold_calibration"
+required_data_role = "threshold_calibration_source"
+required_condition = "normal"
+required_domain = "source"
+tie_policy = "raise_threshold_above_tied_boundary_if_required"
+
+[reporting]
+required_domains = ["source", "target"]
+required_sections = ["00", "01", "02"]
+report_overall_descriptive = true
+report_domain_metrics = true
+report_section_domain_cells = true
+undefined_metric_policy = "null_with_reason"
+distribution_quantiles = [0.0, 0.25, 0.5, 0.75, 1.0]
+distribution_histogram_edges = [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+
+[output]
+report_path = "data/manifests/day11_synthetic_evaluation_v1.json"
+
+[scope]
+synthetic_known_answer_fixture_only = true
+fit_threshold_on_synthetic_calibration = true
+calculate_synthetic_metrics = true
+load_benchmark_audio = false
+load_benchmark_features = false
+calculate_model_scores = false
+train_model = false
+access_target_adaptation = false
+access_final_test = false

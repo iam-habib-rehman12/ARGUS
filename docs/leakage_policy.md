@@ -120,6 +120,21 @@ authorization before decoding or plotting their parents. All are distinct
 `model_train_source_normal` recordings from the source domain. Diagnostic PNGs
 remain ignored outputs; no target or final role was accessed.
 
+Day 11 makes threshold provenance executable in the evaluation layer. The
+known-answer builder accepts calibration rows only when they are source-domain,
+normal-condition, `threshold_calibration_source` rows in the calibration
+partition. Contaminated role, partition, domain, anomaly, and final-access
+fixtures fail. Its canonical evidence remains synthetic: zero benchmark files,
+zero real model-score files, no model training, and no final-test access.
+
+Day 12 authorizes each real operation separately before audio access:
+development cache writing, training-normal model/scaler fitting,
+hyperparameter selection, normal-only threshold fitting, and calibration
+diagnostics. Its 14,700 feature rows and 240 recording-score rows rejoin their
+frozen parent IDs, hashes, roles, access classes, and unknown-lineage values.
+No normal-validation, target-adaptation, or final role is present. The target
+result is explicitly `not_calculated`, not silently omitted or guessed.
+
 ## Limits of verification
 
 Hash checks can prove exact file identity but cannot by themselves detect excerpts from the same longer recording, independently encoded duplicates, or acoustically near-identical recordings. If the dataset lacks parent-recording metadata, that uncertainty must be recorded rather than declared solved.

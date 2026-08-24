@@ -25,6 +25,9 @@ DAY8_METADATA_SHA256 = "a16bcf5bed617c2b38f6cd96bad0b171c752fdcd2338a57c03a46d15
 DAY9_FEATURE_SHA256 = "2f97fba99681a53ed6429e772b7d65219300ee338bd9a373ca2dabfd2762b163"
 DAY9_METADATA_SHA256 = "654f2e9a75843cef62558ebc38bf0255a54775eb95c637ef01c74cd874f0386a"
 DAY10_METADATA_SHA256 = "1d2996c6fe725bf6f887519ae9cb0f19ebbeb17d30db8eed19379af133088599"
+DAY11_REPORT_SHA256 = "70575d5cb2269f6469a6d1c62f90f036a5dc2567ab7b9d2ffe2c44c3f04eef7c"
+DAY12_REPORT_SHA256 = "284c7effcec5d5161f6b47b24a37ab46cf3319869b4846548a499aedcf1e9465"
+DAY12_SCORE_SHA256 = "4ebb1675db626ea872d3bd410286bfbcd50d98780b6066a90885b94b97a340e0"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -58,6 +61,9 @@ class RepositorySmokeTest(unittest.TestCase):
             "docs/day9_review.md",
             "docs/visual_sanity_protocol.md",
             "docs/day10_review.md",
+            "docs/day11_review.md",
+            "docs/ocsvm_baseline_protocol.md",
+            "docs/day12_review.md",
             "docs/decisions/ADR-004-solo-execution.md",
             "docs/decisions/ADR-007-psd-v2-team-and-title-alignment.md",
             "data/manifests/mimii_due_pump_recordings_v1.csv",
@@ -75,12 +81,25 @@ class RepositorySmokeTest(unittest.TestCase):
             "data/manifests/mimii_due_pump_feature_smoke_v1.meta.json",
             "configs/preprocessing/mimii_due_pump_visual_v1.toml",
             "data/manifests/mimii_due_pump_visual_smoke_v1.meta.json",
+            "configs/evaluation/synthetic_metrics_v1.toml",
+            "tests/fixtures/evaluation/day11_scores_v1.csv",
+            "data/manifests/day11_synthetic_evaluation_v1.json",
+            "configs/models/handcrafted_ocsvm_v1.toml",
+            "configs/experiments/day12_ocsvm_development_v1.toml",
+            "results/baselines/day12_ocsvm_development_v1/development_scores.csv",
+            "results/baselines/day12_ocsvm_development_v1/report.json",
             "scripts/extract_features.py",
             "scripts/generate_visual_sanity.py",
+            "scripts/evaluate_synthetic.py",
+            "scripts/run_ocsvm_baseline.py",
             "src/argus/features/logmel.py",
             "src/argus/audio/visualization.py",
+            "src/argus/evaluation/metrics.py",
+            "src/argus/models/ocsvm.py",
             "tests/features/test_logmel.py",
             "tests/audio/test_visualization.py",
+            "tests/evaluation/test_metrics.py",
+            "tests/models/test_ocsvm.py",
             "project/issues.json",
         )
         missing = [
@@ -120,7 +139,7 @@ class RepositorySmokeTest(unittest.TestCase):
         issues = {issue["id"]: issue for issue in tracker["issues"]}
         self.assertEqual(issues["ARGUS-001"]["status"], "done")
 
-    def test_days_two_through_ten_are_complete_and_day_eleven_is_pending(self) -> None:
+    def test_days_two_through_twelve_are_complete_and_day_thirteen_is_pending(self) -> None:
         tracker = json.loads(
             (PROJECT_ROOT / "project/issues.json").read_text(encoding="utf-8")
         )
@@ -134,7 +153,9 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertEqual(issues["ARGUS-014"]["status"], "done")
         self.assertEqual(issues["ARGUS-015"]["status"], "done")
         self.assertEqual(issues["ARGUS-016"]["status"], "done")
-        self.assertEqual(issues["ARGUS-017"]["status"], "todo_day_11")
+        self.assertEqual(issues["ARGUS-017"]["status"], "done")
+        self.assertEqual(issues["ARGUS-018"]["status"], "done")
+        self.assertEqual(issues["ARGUS-019"]["status"], "todo_day_13")
 
     def test_every_completed_issue_evidence_path_exists(self) -> None:
         tracker = json.loads(
@@ -671,6 +692,254 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertIn("All four images were opened", review)
         self.assertIn("not a fault or", review)
         serialized = metadata_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_eleven_evaluation_known_answers_and_scope_are_frozen(self) -> None:
+        report_path = (
+            PROJECT_ROOT / "data/manifests/day11_synthetic_evaluation_v1.json"
+        )
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+
+        self.assertEqual(
+            hashlib.sha256(report_path.read_bytes()).hexdigest(),
+            DAY11_REPORT_SHA256,
+        )
+        self.assertEqual(
+            report["evidence_type"],
+            "synthetic_binary_evaluation_known_answer",
+        )
+        self.assertEqual(
+            report["evaluation_config_id"],
+            "argus-synthetic-evaluation-v1",
+        )
+        self.assertEqual(
+            sha256_text_lf(PROJECT_ROOT / report["builder"]["config_path"]),
+            report["builder"]["config_sha256"],
+        )
+        self.assertEqual(
+            sha256_text_lf(PROJECT_ROOT / report["builder"]["module_path"]),
+            report["builder"]["module_sha256"],
+        )
+        fixture_path = PROJECT_ROOT / report["source"]["fixture_csv_path"]
+        self.assertEqual(
+            hashlib.sha256(fixture_path.read_bytes()).hexdigest(),
+            report["source"]["fixture_csv_sha256"],
+        )
+        self.assertEqual(report["source"]["fixture_row_count"], 34)
+        self.assertEqual(
+            report["source"]["fixture_partition_counts"],
+            {"evaluation": 24, "threshold_calibration": 10},
+        )
+        self.assertEqual(report["source"]["real_dataset_files_loaded"], 0)
+        self.assertEqual(report["source"]["real_model_score_files_loaded"], 0)
+
+        threshold = report["threshold_fit"]
+        self.assertEqual(threshold["threshold"], 0.5)
+        self.assertEqual(
+            threshold["input_role_counts"],
+            {"threshold_calibration_source": 10},
+        )
+        self.assertEqual(threshold["input_condition_counts"], {"normal": 10})
+        self.assertEqual(threshold["input_domain_counts"], {"source": 10})
+        self.assertEqual(threshold["allowed_false_positive_count"], 1)
+        self.assertEqual(threshold["observed_false_positive_count"], 1)
+        self.assertFalse(threshold["final_test_accessed"])
+
+        evaluation = report["evaluation"]
+        self.assertEqual(set(evaluation["domains"]), {"source", "target"})
+        self.assertEqual(len(evaluation["section_domain_cells"]), 6)
+        source = evaluation["domains"]["source"]
+        target = evaluation["domains"]["target"]
+        self.assertEqual(source["roc_auc"], 1.0)
+        self.assertAlmostEqual(target["roc_auc"], 5.0 / 6.0)
+        self.assertEqual(target["partial_auc"]["raw_area"], 0.05)
+        self.assertAlmostEqual(
+            target["partial_auc"]["standardized_area"],
+            0.7368421052631579,
+        )
+        self.assertEqual(
+            source["thresholded"]["confusion_matrix"],
+            {
+                "false_negative": 3,
+                "false_positive": 0,
+                "true_negative": 6,
+                "true_positive": 3,
+            },
+        )
+        self.assertEqual(
+            target["thresholded"]["confusion_matrix"],
+            {
+                "false_negative": 2,
+                "false_positive": 2,
+                "true_negative": 4,
+                "true_positive": 4,
+            },
+        )
+        for domain in (source, target):
+            for condition in ("normal", "anomaly"):
+                distribution = domain["score_distributions"][condition]
+                self.assertEqual(
+                    sum(distribution["histogram"]["counts"]),
+                    distribution["count"],
+                )
+
+        self.assertEqual(
+            report["scope_guard"],
+            {
+                "benchmark_audio_loaded": False,
+                "benchmark_features_loaded": False,
+                "final_test_accessed": False,
+                "model_scores_calculated": False,
+                "model_trained": False,
+                "synthetic_fixture_only": True,
+                "target_adaptation_accessed": False,
+                "threshold_fitted_on_final_scores": False,
+            },
+        )
+        serialized = report_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_twelve_ocsvm_development_result_and_scope_are_frozen(self) -> None:
+        import csv
+
+        report_path = (
+            PROJECT_ROOT
+            / "results/baselines/day12_ocsvm_development_v1/report.json"
+        )
+        score_path = (
+            PROJECT_ROOT
+            / "results/baselines/day12_ocsvm_development_v1/development_scores.csv"
+        )
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        with score_path.open(encoding="utf-8", newline="") as stream:
+            scores = list(csv.DictReader(stream))
+
+        self.assertEqual(
+            hashlib.sha256(report_path.read_bytes()).hexdigest(),
+            DAY12_REPORT_SHA256,
+        )
+        self.assertEqual(
+            hashlib.sha256(score_path.read_bytes()).hexdigest(),
+            DAY12_SCORE_SHA256,
+        )
+        self.assertEqual(
+            report["evidence_type"],
+            "development_only_handcrafted_ocsvm_baseline",
+        )
+        self.assertEqual(report["experiment_id"], "day12-ocsvm-development-v1")
+        self.assertEqual(
+            report["run_status"],
+            "development_result_requires_clean_commit_rerun",
+        )
+        self.assertFalse(report["builder"]["working_tree_clean"])
+        self.assertEqual(
+            sha256_text_lf(PROJECT_ROOT / report["builder"]["module_path"]),
+            report["builder"]["module_sha256"],
+        )
+        self.assertEqual(
+            sha256_text_lf(
+                PROJECT_ROOT / report["builder"]["experiment_config_path"]
+            ),
+            report["builder"]["experiment_config_sha256"],
+        )
+        self.assertEqual(
+            sha256_text_lf(
+                PROJECT_ROOT / report["builder"]["model_config_path"]
+            ),
+            report["builder"]["model_config_sha256"],
+        )
+        self.assertEqual(report["data"]["feature_matrix_shape"], [14_700, 166])
+        self.assertEqual(
+            report["data"]["recording_role_counts"],
+            {
+                "model_selection_source": 120,
+                "model_train_source_normal": 2_700,
+                "threshold_calibration_source": 120,
+            },
+        )
+        self.assertEqual(
+            report["data"]["window_role_counts"],
+            {
+                "model_selection_source": 600,
+                "model_train_source_normal": 13_500,
+                "threshold_calibration_source": 600,
+            },
+        )
+        self.assertEqual(report["data"]["score_row_count"], 240)
+        self.assertEqual(report["data"]["score_csv_sha256"], DAY12_SCORE_SHA256)
+        self.assertEqual(len(scores), 240)
+        self.assertEqual(
+            {role: sum(row["split_role"] == role for row in scores) for role in {
+                "model_selection_source", "threshold_calibration_source"
+            }},
+            {"model_selection_source": 120, "threshold_calibration_source": 120},
+        )
+        self.assertEqual(sum(row["domain"] == "target" for row in scores), 0)
+        self.assertEqual(
+            sum(row["split_role"].startswith("final_") for row in scores), 0
+        )
+
+        selected = report["method"]["selected"]
+        self.assertEqual(selected["nu"], 0.1)
+        self.assertEqual(selected["gamma_multiplier"], 2.0)
+        self.assertAlmostEqual(selected["macro_section_roc_auc"], 0.5925)
+        self.assertAlmostEqual(
+            selected["macro_section_standardized_pauc"], 0.583333333333333
+        )
+        self.assertEqual(set(selected["section_metrics"]), {"00", "01", "02"})
+        for artifact in report["method"]["model_artifacts_local_ignored"].values():
+            self.assertEqual(artifact["training_window_count"], 4_500)
+            self.assertEqual(len(artifact["sha256"]), 64)
+
+        calibration = report["development_results"]["threshold_calibration"]
+        threshold = calibration["threshold_fit_normal_only"]
+        self.assertEqual(threshold["calibration_record_count"], 60)
+        self.assertEqual(threshold["input_condition_counts"], {"normal": 60})
+        self.assertEqual(threshold["input_domain_counts"], {"source": 60})
+        self.assertEqual(
+            threshold["input_role_counts"], {"threshold_calibration_source": 60}
+        )
+        self.assertEqual(threshold["allowed_false_positive_count"], 6)
+        self.assertEqual(threshold["observed_false_positive_count"], 6)
+        self.assertFalse(threshold["final_test_accessed"])
+        self.assertAlmostEqual(
+            calibration["metrics"]["overall"]["roc_auc"],
+            0.5505555555555557,
+        )
+        self.assertEqual(
+            calibration["metrics"]["overall"]["thresholded"]["confusion_matrix"],
+            {
+                "false_negative": 48,
+                "false_positive": 6,
+                "true_negative": 54,
+                "true_positive": 12,
+            },
+        )
+        self.assertEqual(
+            report["development_results"]["target_domain"],
+            {
+                "status": "not_calculated",
+                "reason": "all strict target evaluation recordings are protected final test",
+            },
+        )
+        self.assertEqual(
+            report["scope_guard"],
+            {
+                "benchmark_development_audio_loaded": True,
+                "final_metrics_calculated": False,
+                "final_source_test_accessed": False,
+                "final_target_test_accessed": False,
+                "model_selection_scores_calculated": True,
+                "normal_training_features_fitted": True,
+                "normal_validation_accessed": False,
+                "target_adaptation_accessed": False,
+                "threshold_calibration_scores_calculated": True,
+                "threshold_fitted_on_normal_calibration_only": True,
+            },
+        )
+        serialized = report_path.read_text(encoding="utf-8")
         self.assertNotIn("C:\\Users\\", serialized)
         self.assertNotIn("C:/Users/", serialized)
 

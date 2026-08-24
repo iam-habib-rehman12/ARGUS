@@ -1,0 +1,55 @@
+schema_version = 1
+experiment_id = "day12-ocsvm-development-v1"
+protocol_family = "source_only_domain_generalisation"
+seed = 1201
+
+[source]
+model_config_path = "configs/models/handcrafted_ocsvm_v1.toml"
+evaluation_config_path = "configs/evaluation/synthetic_metrics_v1.toml"
+leakage_config_path = "configs/leakage/mimii_due_pump_primary_v1.toml"
+split_csv_path = "data/splits/mimii_due_pump_primary_v1.csv"
+split_metadata_path = "data/splits/mimii_due_pump_primary_v1.meta.json"
+manifest_csv_path = "data/manifests/mimii_due_pump_recordings_v1.csv"
+audio_audit_csv_path = "data/manifests/mimii_due_pump_audio_audit_v1.csv"
+
+[roles]
+model_fit = ["model_train_source_normal"]
+hyperparameter_selection = ["model_selection_source"]
+threshold_fit = ["threshold_calibration_source"]
+feature_cache = [
+  "model_train_source_normal",
+  "model_selection_source",
+  "threshold_calibration_source",
+]
+prohibited = [
+  "normal_validation_source",
+  "reserved_target_adaptation_normal",
+  "final_source_test",
+  "final_target_test",
+]
+
+[output]
+run_directory = "outputs/experiments/day12_ocsvm_development_v1"
+feature_cache_path = "outputs/experiments/day12_ocsvm_development_v1/development_features.npz"
+feature_cache_metadata_path = "outputs/experiments/day12_ocsvm_development_v1/development_features.meta.json"
+model_directory = "outputs/experiments/day12_ocsvm_development_v1/models"
+local_score_csv_path = "outputs/experiments/day12_ocsvm_development_v1/development_scores.csv"
+local_report_path = "outputs/experiments/day12_ocsvm_development_v1/report.json"
+curated_score_csv_path = "results/baselines/day12_ocsvm_development_v1/development_scores.csv"
+curated_report_path = "results/baselines/day12_ocsvm_development_v1/report.json"
+
+[reporting]
+development_domain = "source"
+sections = ["00", "01", "02"]
+score_rows = ["model_selection_source", "threshold_calibration_source"]
+report_accuracy_as_headline = false
+claim_final_performance = false
+
+[scope]
+load_benchmark_audio = true
+extract_development_features = true
+train_model = true
+calculate_development_scores = true
+access_target_adaptation = false
+access_final_test = false
+calculate_final_metrics = false

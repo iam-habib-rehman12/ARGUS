@@ -18,12 +18,12 @@ failure prevention, or safety certification.
 
 ## Current status
 
-Day 10 visual sanity inspection is complete. One typical-energy, source-normal
-training window per section and a known 1 kHz reference were rendered with
-fixed waveform, spectrum and log-mel axes. Human inspection found coherent
-time/frequency orientation, no visible clipping or discontinuity, agreement
-between spectral peaks and log-mel bands, and no display-range saturation.
-This is diagnostic preprocessing evidence, not anomaly-detection performance.
+Day 12 produced the first real, development-only handcrafted-feature One-Class
+SVM baseline. It trained on 2,700 normal source recordings, selected one of
+nine settings on the separate source model-selection role, and calibrated a
+normal-only threshold. Development discrimination was weak to modest, and no
+target or final-test recording was accessed. The run remains a pre-commit
+development result until Day 13 repeats it from a clean Git state.
 
 ## Current governance
 
@@ -93,8 +93,9 @@ rules are in `docs/data_governance.md`, `docs/repository_policy.md`, and
 ## Python environment
 
 The student's Day 1 environment evidence records Python 3.12.10 and a passing
-53-test run. NumPy 2.3.5 and Pillow 12.3.0 are now the only approved runtime
-dependencies; Pillow is used solely for deterministic diagnostic PNGs.
+53-test run. NumPy 2.3.5, Pillow 12.3.0, and scikit-learn 1.9.0 are the approved
+direct runtime dependencies. Pillow is used solely for deterministic diagnostic
+PNGs; scikit-learn supplies the reviewed classical One-Class SVM.
 
 ```powershell
 python -m unittest discover -s tests -v
@@ -102,8 +103,7 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 11 is the reusable-evaluation gate. It must implement ROC-AUC, partial AUC,
-precision, recall, F1, false-positive rate, confusion matrices and score-
-distribution evidence using known-answer synthetic fixtures first. Threshold
-fitting must remain separate from final-test evaluation; model training and
-final-test access remain prohibited.
+Day 13 is the baseline evidence gate: commit the implementation, rerun the
+OCSVM from a clean Git state, reconcile the curated metrics, and write the
+baseline evaluation/error report. Final-test access, target adaptation, deep
+models, augmentation, and dashboard work remain prohibited.

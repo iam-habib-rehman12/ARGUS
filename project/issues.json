@@ -340,7 +340,7 @@
       "id": "ARGUS-017",
       "title": "Implement reusable evaluation metrics and threshold separation",
       "scope": "essential",
-      "status": "todo_day_11",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "ROC-AUC and partial AUC use known-answer synthetic fixtures",
@@ -349,6 +349,57 @@
         "Threshold fitting provenance is separated from final-test metric reporting",
         "Score distributions retain recording and domain identities",
         "No model training or final-test score calculation occurs"
+      ],
+      "evidence": [
+        "configs/evaluation/synthetic_metrics_v1.toml",
+        "data/manifests/day11_synthetic_evaluation_v1.json",
+        "docs/evaluation_protocol.md",
+        "src/argus/evaluation/metrics.py",
+        "scripts/evaluate_synthetic.py",
+        "tests/fixtures/evaluation/day11_scores_v1.csv",
+        "tests/evaluation/test_metrics.py",
+        "docs/day11_review.md"
+      ]
+    },
+    {
+      "id": "ARGUS-018",
+      "title": "Build the first handcrafted-feature One-Class SVM baseline",
+      "scope": "essential",
+      "status": "done",
+      "owner": "Habib",
+      "acceptance": [
+        "Feature and score rows retain parent recording and split-role provenance",
+        "Model and normalizer fitting use normal development training rows only",
+        "Hyperparameter selection uses model-selection data only",
+        "Threshold fitting uses the separate threshold-calibration role only",
+        "Evaluation produces separate development source and target-compatible schemas",
+        "No protected final-test data or scores are accessed"
+      ],
+      "evidence": [
+        "configs/models/handcrafted_ocsvm_v1.toml",
+        "configs/experiments/day12_ocsvm_development_v1.toml",
+        "docs/ocsvm_baseline_protocol.md",
+        "src/argus/models/ocsvm.py",
+        "scripts/run_ocsvm_baseline.py",
+        "tests/models/test_ocsvm.py",
+        "results/baselines/day12_ocsvm_development_v1/development_scores.csv",
+        "results/baselines/day12_ocsvm_development_v1/report.json",
+        "docs/day12_review.md"
+      ]
+    },
+    {
+      "id": "ARGUS-019",
+      "title": "Freeze and report the first baseline evaluation",
+      "scope": "essential",
+      "status": "todo_day_13",
+      "owner": "Habib",
+      "acceptance": [
+        "Day 11 and Day 12 implementation is committed before the accepted rerun",
+        "The OCSVM reruns from a clean worktree with exact committed configuration and code hashes",
+        "Curated scores and metrics independently reconcile to the clean run",
+        "Section-level score distributions and representative development errors are analyzed",
+        "Weak or negative results are retained without post-hoc grid expansion",
+        "No target-adaptation or final-test recording, feature, score or metric is accessed"
       ],
       "evidence": []
     }

@@ -52,7 +52,16 @@ Every issue has exactly one scope label. Status is independent of scope.
   selection, synthetic known-answer rendering, repeat-hash verification and
   human-visible review.
 - `ARGUS-017`: Day 11 reusable evaluation metrics and threshold separation —
-  next technical gate; no model or final-test scores are permitted.
+  done after synthetic known-answer tests, deterministic report regeneration,
+  provenance rejection tests, and independent metric reconciliation.
+- `ARGUS-018`: Day 12 handcrafted-feature One-Class SVM baseline —
+  development implementation and pre-commit run done after 8 focused tests,
+  guarded extraction of 14,700 feature windows, a nine-candidate search,
+  deterministic rerun, and independent metric reconciliation. No final or
+  target-adaptation recording was accessed.
+- `ARGUS-019`: Day 13 baseline evaluation and reproducibility report — next
+  gate; freeze code, rerun cleanly, and analyze the development errors without
+  opening final data or expanding the hyperparameter grid.
 
 ## Team ownership and execution contingency
 

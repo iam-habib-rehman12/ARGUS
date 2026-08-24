@@ -1,6 +1,8 @@
-# Runtime dependencies approved through Day 10.
+# Runtime dependencies approved through Day 12.
 # NumPy is required for deterministic FFT, mel-filterbank, MFCC and feature
 # calculations. Pillow is used only to render deterministic visual-sanity PNGs.
-# No ML framework or general plotting framework is yet approved.
+# Scikit-learn supplies the reviewed One-Class SVM implementation. No deep
+# learning or general plotting framework is yet approved.
 numpy==2.3.5
 Pillow==12.3.0
+scikit-learn==1.9.0

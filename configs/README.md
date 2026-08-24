@@ -10,6 +10,7 @@ Directory roles:
 - `preprocessing/`: waveform, windowing, resampling, and feature settings;
 - `models/`: model and scoring parameters;
 - `experiments/`: complete experiment compositions and seeds;
+- `evaluation/`: metric, threshold, aggregation, and reporting conventions;
 - `splits/`: split-policy settings and frozen split identifiers.
 
 `repository_policy.toml` is the executable Day 2 policy for what Git may
@@ -27,3 +28,14 @@ the archive identity checks.
 archive lineage, outputs, official filename pattern, allowed sections and
 partitions, and SHA-256 chunk size. It deliberately has no audio-decoder,
 split, preprocessing, or model settings.
+
+`evaluation/synthetic_metrics_v1.toml` freezes the Day 11 binary-label,
+score-direction, ROC/pAUC, threshold, histogram, and domain-reporting
+conventions. It consumes only a committed synthetic fixture and cannot be
+interpreted as a benchmark experiment configuration.
+
+`models/handcrafted_ocsvm_v1.toml` freezes the Day 12 scaler, section-model,
+score direction, recording aggregation, nine-candidate search, and normal-only
+threshold policy. `experiments/day12_ocsvm_development_v1.toml` composes those
+settings with the permitted split roles and separates ignored run artifacts
+from deliberately curated recording scores and metrics.
