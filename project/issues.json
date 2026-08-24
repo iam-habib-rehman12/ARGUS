@@ -442,6 +442,35 @@
         "docs/reproducibility_protocol.md",
         "docs/day14_review.md"
       ]
+    },
+    {
+      "id": "ARGUS-021",
+      "title": "Implement transparent statistical sanity baselines",
+      "scope": "essential",
+      "status": "implementation_complete_pending_commit",
+      "owner": "Habib",
+      "acceptance": [
+        "Primary energy and secondary six-feature methods are declared before result inspection",
+        "Section reference statistics use normal model-training windows only",
+        "Each recording score aggregates exactly five windows with parent provenance",
+        "Thresholds use calibration-normal recordings only",
+        "Development metrics are reported overall and by section against the frozen OCSVM",
+        "Weak or inconsistent results are retained without post-hoc method selection",
+        "No raw audio, normal-validation, target-adaptation or final-test role is accessed"
+      ],
+      "evidence": [
+        "configs/models/statistical_sanity_v1.toml",
+        "configs/experiments/day15_statistical_sanity_v1.toml",
+        "docs/statistical_sanity_protocol.md",
+        "src/argus/models/statistical_sanity.py",
+        "scripts/run_statistical_sanity.py",
+        "tests/models/test_statistical_sanity.py",
+        "results/baselines/day15_statistical_sanity_v1/development_scores.csv",
+        "results/baselines/day15_statistical_sanity_v1/section_metrics.csv",
+        "results/baselines/day15_statistical_sanity_v1/ocsvm_comparison.csv",
+        "results/baselines/day15_statistical_sanity_v1/report.json",
+        "docs/day15_review.md"
+      ]
     }
   ]
 }

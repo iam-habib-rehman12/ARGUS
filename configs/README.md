@@ -46,3 +46,11 @@ from deliberately curated recording scores and metrics.
 commit and artifact hashes, fixes descriptive bins and representative-error
 selection, and prohibits all data/model operations. It is an evidence-analysis
 contract, not a new model experiment.
+
+`models/statistical_sanity_v1.toml` prospectively fixes the Day 15 robust
+energy and six-feature diagonal sanity scores. The energy method remains the
+primary sanity baseline regardless of observed results; the second method is a
+pre-declared diagnostic and cannot be promoted through post-hoc selection.
+`experiments/day15_statistical_sanity_v1.toml` pins the frozen Day 12 cache and
+Day 13 OCSVM evidence hashes, permits only the three source development roles,
+and writes recording-level comparison artifacts without loading raw audio.

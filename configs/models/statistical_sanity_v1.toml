@@ -1,0 +1,70 @@
+schema_version = 1
+model_config_id = "argus-statistical-sanity-v1"
+protocol_family = "source_only_domain_generalisation"
+
+[runtime]
+numpy_version = "2.3.5"
+calculation_dtype = "float64"
+deterministic_algorithm = true
+random_seed_not_applicable = true
+
+[representation]
+feature_count = 166
+window_duration_seconds = 2.0
+recording_score_aggregation = "arithmetic_mean_of_window_scores"
+per_section_reference = true
+fit_role = "model_train_source_normal"
+fit_condition = "normal"
+fit_domain = "source"
+
+[energy_deviation]
+method_id = "energy_abs_robust_z"
+primary_sanity_baseline = true
+feature_name = "rms_mean"
+transform = "20_log10_max_floor"
+rms_floor = 1e-12
+location = "training_median"
+scale = "1.4826_times_training_mad"
+zero_scale_fallback = "training_population_std_then_one"
+window_score = "absolute_robust_z"
+
+[transparent_diagonal]
+method_id = "transparent_stats_diagonal_rms_z"
+primary_sanity_baseline = false
+feature_names = [
+  "rms_mean",
+  "zero_crossing_rate_mean",
+  "spectral_centroid_hz_mean",
+  "spectral_bandwidth_hz_mean",
+  "spectral_rolloff_85_hz_mean",
+  "spectral_flatness_mean",
+]
+location = "training_mean"
+scale = "training_population_std"
+zero_scale_fallback = "one"
+window_score = "root_mean_square_standardized_deviation"
+
+[threshold]
+method = "conservative_empirical_normal_fpr"
+fit_role = "threshold_calibration_source"
+fit_condition = "normal"
+fit_domain = "source"
+maximum_normal_false_positive_rate = 0.1
+comparison = "score_greater_than_or_equal"
+
+[evaluation]
+ranking_roles = ["model_selection_source", "threshold_calibration_source"]
+maximum_false_positive_rate = 0.1
+report_overall_and_section = true
+score_direction = "higher_is_more_anomalous"
+
+[scope]
+fit_reference_statistics = true
+calculate_development_scores = true
+compare_frozen_ocsvm = true
+select_between_sanity_methods = false
+tune_feature_set = false
+perform_augmentation = false
+access_normal_validation = false
+access_target_adaptation = false
+access_final_test = false

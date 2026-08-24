@@ -1,0 +1,360 @@
+{
+  "artifacts": {
+    "comparison_csv_path": "results/baselines/day15_statistical_sanity_v1/ocsvm_comparison.csv",
+    "comparison_csv_sha256": "0cc2b43cf86ece45c5b650ef1108dcb4fde5da4c1bdcb1f820df56bb22b8d7f2",
+    "metric_csv_path": "results/baselines/day15_statistical_sanity_v1/section_metrics.csv",
+    "metric_csv_sha256": "ad5ae9cbc687649fcdc67d779cbb2cef5a5ec3197552d9f241a7026538b5ae17",
+    "score_csv_path": "results/baselines/day15_statistical_sanity_v1/development_scores.csv",
+    "score_csv_sha256": "7e3074fd8074c04e355b29ba45cc7a6cf1420033d1f231ea9986c3396fe7ae9d"
+  },
+  "builder": {
+    "accepted_committed_builder_rerun": false,
+    "day15_builders_match_git_commit": false,
+    "git_commit_at_run": "acfcb1d062730cf7b29f6eb1bf449e644118b36f",
+    "git_commit_contains_all_day15_builders": false,
+    "module_path": "src/argus/models/statistical_sanity.py",
+    "module_sha256": "5f4904d9f1b3a93ecae3c4e79d4daa40b9cc343c717509d397d86edfd002784d",
+    "preserved_unrelated_dirty_paths": [
+      "LICENSE"
+    ],
+    "script_path": "scripts/run_statistical_sanity.py",
+    "script_sha256": "2a32aaf1dbb0b5ef6e04a98f335e706509ebd4262a3bb262f67bcf715ffd8782",
+    "unexpected_dirty_paths_at_run": [
+      "README.md",
+      "configs/README.md",
+      "configs/experiments/day15_statistical_sanity_v1.toml",
+      "configs/models/statistical_sanity_v1.toml",
+      "docs/data_card.md",
+      "docs/day15_review.md",
+      "docs/decision_log.md",
+      "docs/definition_of_done.md",
+      "docs/issue_tracker.md",
+      "docs/statistical_sanity_protocol.md",
+      "project/issues.json",
+      "results/baselines/day15_statistical_sanity_v1/development_scores.csv",
+      "results/baselines/day15_statistical_sanity_v1/ocsvm_comparison.csv",
+      "results/baselines/day15_statistical_sanity_v1/report.json",
+      "results/baselines/day15_statistical_sanity_v1/section_metrics.csv",
+      "scripts/README.md",
+      "scripts/run_statistical_sanity.py",
+      "src/argus/models/statistical_sanity.py",
+      "tests/models/test_statistical_sanity.py",
+      "tests/test_repository_smoke.py"
+    ],
+    "workspace_clean_except_preserved_user_license": false
+  },
+  "cache_validation": {
+    "domains_present": [
+      "source"
+    ],
+    "feature_matrix_shape": [
+      14700,
+      166
+    ],
+    "final_or_target_recording_count": 0,
+    "recording_count": 2940,
+    "role_recording_counts": {
+      "model_selection_source": 120,
+      "threshold_calibration_source": 120
+    },
+    "roles_present": [
+      "model_selection_source",
+      "model_train_source_normal",
+      "threshold_calibration_source"
+    ],
+    "windows_per_recording": 5
+  },
+  "development_results": {
+    "energy_abs_robust_z": {
+      "model_selection_source": {
+        "accuracy_non_headline": 0.5416666666666666,
+        "anomaly_count": 60,
+        "domain": "source",
+        "f1": 0.2465753424657534,
+        "false_negative": 51,
+        "false_positive": 4,
+        "false_positive_rate": 0.06666666666666667,
+        "interpretation_warning": "ranking diagnostic; not an unbiased estimate",
+        "method_id": "energy_abs_robust_z",
+        "normal_count": 60,
+        "precision": 0.6923076923076923,
+        "primary_sanity_baseline": true,
+        "raw_pauc_at_0_1": 0.013333333333333332,
+        "recall": 0.15,
+        "roc_auc": 0.5180555555555555,
+        "section": "overall",
+        "split_role": "model_selection_source",
+        "standardized_pauc_at_0_1": 0.543859649122807,
+        "threshold": 3.0853404206442394,
+        "true_negative": 56,
+        "true_positive": 9
+      },
+      "threshold_calibration_source": {
+        "accuracy_non_headline": 0.49166666666666664,
+        "anomaly_count": 60,
+        "domain": "source",
+        "f1": 0.1408450704225352,
+        "false_negative": 55,
+        "false_positive": 6,
+        "false_positive_rate": 0.1,
+        "interpretation_warning": "threshold-fit diagnostic; not final performance",
+        "method_id": "energy_abs_robust_z",
+        "normal_count": 60,
+        "precision": 0.45454545454545453,
+        "primary_sanity_baseline": true,
+        "raw_pauc_at_0_1": 0.0077777777777777776,
+        "recall": 0.08333333333333333,
+        "roc_auc": 0.48583333333333334,
+        "section": "overall",
+        "split_role": "threshold_calibration_source",
+        "standardized_pauc_at_0_1": 0.5146198830409356,
+        "threshold": 3.0853404206442394,
+        "true_negative": 54,
+        "true_positive": 5
+      }
+    },
+    "transparent_stats_diagonal_rms_z": {
+      "model_selection_source": {
+        "accuracy_non_headline": 0.5833333333333334,
+        "anomaly_count": 60,
+        "domain": "source",
+        "f1": 0.3902439024390244,
+        "false_negative": 44,
+        "false_positive": 6,
+        "false_positive_rate": 0.1,
+        "interpretation_warning": "ranking diagnostic; not an unbiased estimate",
+        "method_id": "transparent_stats_diagonal_rms_z",
+        "normal_count": 60,
+        "precision": 0.7272727272727273,
+        "primary_sanity_baseline": false,
+        "raw_pauc_at_0_1": 0.018333333333333333,
+        "recall": 0.26666666666666666,
+        "roc_auc": 0.6377777777777778,
+        "section": "overall",
+        "split_role": "model_selection_source",
+        "standardized_pauc_at_0_1": 0.5701754385964912,
+        "threshold": 1.191491488097063,
+        "true_negative": 54,
+        "true_positive": 16
+      },
+      "threshold_calibration_source": {
+        "accuracy_non_headline": 0.5166666666666667,
+        "anomaly_count": 60,
+        "domain": "source",
+        "f1": 0.21621621621621623,
+        "false_negative": 52,
+        "false_positive": 6,
+        "false_positive_rate": 0.1,
+        "interpretation_warning": "threshold-fit diagnostic; not final performance",
+        "method_id": "transparent_stats_diagonal_rms_z",
+        "normal_count": 60,
+        "precision": 0.5714285714285714,
+        "primary_sanity_baseline": false,
+        "raw_pauc_at_0_1": 0.011666666666666665,
+        "recall": 0.13333333333333333,
+        "roc_auc": 0.4847222222222222,
+        "section": "overall",
+        "split_role": "threshold_calibration_source",
+        "standardized_pauc_at_0_1": 0.5350877192982456,
+        "threshold": 1.191491488097063,
+        "true_negative": 54,
+        "true_positive": 8
+      }
+    }
+  },
+  "evidence_type": "development_statistical_sanity_baseline",
+  "experiment_id": "day15-statistical-sanity-v1",
+  "inputs": {
+    "experiment_config_path": "configs/experiments/day15_statistical_sanity_v1.toml",
+    "experiment_config_sha256": "b063c5adbe33638c2954d5cce174c3b30a72b2d6be52ee30d9a9aac044dc8dd8",
+    "feature_cache_metadata_sha256": "73fb526f24295910d99b1656ea22b91f31766d057cfeb554c41f80f312fc4f8a",
+    "feature_cache_path": "outputs/experiments/day12_ocsvm_development_v1/development_features.npz",
+    "feature_cache_sha256": "3cbb4a406e1776e3cbb855b1ffe16ffe6797b849327e36cbca298929ef27e8c2",
+    "frozen_ocsvm_metrics_path": "results/baselines/day13_ocsvm_evaluation_v1/section_metrics.csv",
+    "frozen_ocsvm_metrics_sha256": "06edcd5cbf26930d4e21ed7594adb91b9886fd08864a84c58aa9f50914cc6f1e",
+    "model_config_path": "configs/models/statistical_sanity_v1.toml",
+    "model_config_sha256": "b6b44c33317c96b6708a735f59efa3a1a2b1d127a088e28b2f75a2e83b8a8816"
+  },
+  "interpretation": "All metrics are reused-role development diagnostics. They can rank transparent references against the frozen OCSVM but cannot establish final performance, domain generalisation, or statistical superiority.",
+  "method_policy": {
+    "feature_set_tuned_after_results": false,
+    "methods_predeclared_before_result_inspection": true,
+    "primary_sanity_baseline": "energy_abs_robust_z",
+    "recording_aggregation": "arithmetic_mean_of_five_window_scores",
+    "secondary_diagnostic": "transparent_stats_diagonal_rms_z",
+    "selection_between_methods_performed": false
+  },
+  "question": "Do transparent training-normal energy/statistical scores provide a meaningful development reference for the frozen OCSVM?",
+  "run_status": "complete",
+  "runtime": {
+    "calculation_dtype": "float64",
+    "numpy": "2.3.5",
+    "python": "3.12.13",
+    "seed": "not_applicable_deterministic_statistics"
+  },
+  "schema_version": 1,
+  "scope_guard": {
+    "final_performance_claimed": false,
+    "final_source_test_accessed": false,
+    "final_target_test_accessed": false,
+    "normal_validation_accessed": false,
+    "raw_audio_accessed": false,
+    "statistical_significance_claimed": false,
+    "target_adaptation_accessed": false
+  },
+  "threshold_fits": {
+    "energy_abs_robust_z": {
+      "allowed_false_positive_count": 6,
+      "calibration_record_count": 60,
+      "comparison": "score_greater_than_or_equal",
+      "final_test_accessed": false,
+      "input_condition_counts": {
+        "normal": 60
+      },
+      "input_domain_counts": {
+        "source": 60
+      },
+      "input_record_ids_sha256": "ce2c4898fcb6abb0f8f324774bc64576cb6a6e1036eae6a3ffe9e17b1f3f5dfd",
+      "input_role_counts": {
+        "threshold_calibration_source": 60
+      },
+      "maximum_normal_false_positive_rate": 0.1,
+      "method": "conservative_empirical_normal_fpr",
+      "observed_false_positive_count": 6,
+      "observed_false_positive_rate": 0.1,
+      "threshold": 3.0853404206442394
+    },
+    "transparent_stats_diagonal_rms_z": {
+      "allowed_false_positive_count": 6,
+      "calibration_record_count": 60,
+      "comparison": "score_greater_than_or_equal",
+      "final_test_accessed": false,
+      "input_condition_counts": {
+        "normal": 60
+      },
+      "input_domain_counts": {
+        "source": 60
+      },
+      "input_record_ids_sha256": "ce2c4898fcb6abb0f8f324774bc64576cb6a6e1036eae6a3ffe9e17b1f3f5dfd",
+      "input_role_counts": {
+        "threshold_calibration_source": 60
+      },
+      "maximum_normal_false_positive_rate": 0.1,
+      "method": "conservative_empirical_normal_fpr",
+      "observed_false_positive_count": 6,
+      "observed_false_positive_rate": 0.1,
+      "threshold": 1.191491488097063
+    }
+  },
+  "training_only_parameters": {
+    "energy_abs_robust_z": {
+      "00": {
+        "mad_db": 0.21480754224188559,
+        "median_db": -36.762635736915186,
+        "scale_db": 0.3184736621278195,
+        "scale_fallback": "none",
+        "training_window_count": 4500
+      },
+      "01": {
+        "mad_db": 0.19119232018184817,
+        "median_db": -33.85187777239965,
+        "scale_db": 0.2834617339016081,
+        "scale_fallback": "none",
+        "training_window_count": 4500
+      },
+      "02": {
+        "mad_db": 0.26895969459963354,
+        "median_db": -36.66903127073681,
+        "scale_db": 0.39875964321341667,
+        "scale_fallback": "none",
+        "training_window_count": 4500
+      }
+    },
+    "transparent_stats_diagonal_rms_z": {
+      "00": {
+        "feature_names": [
+          "rms_mean",
+          "zero_crossing_rate_mean",
+          "spectral_centroid_hz_mean",
+          "spectral_bandwidth_hz_mean",
+          "spectral_rolloff_85_hz_mean",
+          "spectral_flatness_mean"
+        ],
+        "mean": [
+          0.014508102759891143,
+          0.13233315893549813,
+          722.5967638594585,
+          992.832064149198,
+          1211.907723063973,
+          0.0787497703310005
+        ],
+        "scale": [
+          0.000989548751082927,
+          0.056702145093397896,
+          418.43411200849135,
+          352.3849237818975,
+          827.2106654618258,
+          0.06413923860084003
+        ],
+        "training_window_count": 4500,
+        "zero_scale_feature_count": 0
+      },
+      "01": {
+        "feature_names": [
+          "rms_mean",
+          "zero_crossing_rate_mean",
+          "spectral_centroid_hz_mean",
+          "spectral_bandwidth_hz_mean",
+          "spectral_rolloff_85_hz_mean",
+          "spectral_flatness_mean"
+        ],
+        "mean": [
+          0.02023324245636155,
+          0.16437834485202907,
+          909.7312687113451,
+          1281.9054407648946,
+          1584.7176101290684,
+          0.12222616422356113
+        ],
+        "scale": [
+          0.0015855217161701973,
+          0.048696540262524166,
+          406.9178835649627,
+          259.62237645064334,
+          833.0092541491333,
+          0.060064287341058946
+        ],
+        "training_window_count": 4500,
+        "zero_scale_feature_count": 0
+      },
+      "02": {
+        "feature_names": [
+          "rms_mean",
+          "zero_crossing_rate_mean",
+          "spectral_centroid_hz_mean",
+          "spectral_bandwidth_hz_mean",
+          "spectral_rolloff_85_hz_mean",
+          "spectral_flatness_mean"
+        ],
+        "mean": [
+          0.014701568320393543,
+          0.1309304237023535,
+          708.6399921772853,
+          993.5370953536137,
+          1190.3955001402917,
+          0.07768838771526546
+        ],
+        "scale": [
+          0.001058244571194858,
+          0.053394736155649866,
+          389.77423914986747,
+          345.00125160764463,
+          786.621050116605,
+          0.06048939306690421
+        ],
+        "training_window_count": 4500,
+        "zero_scale_feature_count": 0
+      }
+    }
+  }
+}

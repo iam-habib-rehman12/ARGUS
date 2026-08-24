@@ -105,3 +105,15 @@ review arrangement.
 - any replay incident is recorded without weakening validation;
 - target-adaptation and final roles remain inaccessible;
 - primary-workspace replay is not mislabelled independent reproduction.
+
+## Day 15 statistical sanity baseline is done when
+
+- primary energy and secondary six-feature methods are declared before result inspection;
+- only training-normal windows fit section-specific reference statistics;
+- all score rows retain parent recording, role and five-window provenance;
+- each threshold is fitted from calibration-normal recordings only;
+- exact cache and frozen OCSVM evidence hashes pass;
+- ROC-AUC, pAUC and fixed-threshold metrics are reported overall and by section;
+- inconsistent or negative results are retained without selecting or tuning a method post hoc;
+- normal-validation, target-adaptation and final-test roles remain inaccessible;
+- the full tests and repository policy pass.

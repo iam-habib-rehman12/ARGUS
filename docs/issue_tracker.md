@@ -69,6 +69,13 @@ Every issue has exactly one scope label. Status is independent of scope.
   tracked plus 2 local artifact checks, runtime-lock reconciliation and
   fail-closed scope tests. It is explicitly primary-workspace rather than
   independent non-author reproduction.
+- `ARGUS-021`: Day 15 transparent statistical sanity baselines — implementation
+  complete, pending commit and clean committed rerun. The current evidence has
+  prospective method declaration, hash-checked reuse of 14,700 approved
+  development windows, training-normal reference fitting, calibration-normal
+  threshold fitting, 480 recording scores, section metrics and comparison
+  with the frozen OCSVM. The weak/inconsistent result is retained without
+  post-hoc method selection or protected-role access.
 
 ## Team ownership and execution contingency
 

@@ -30,6 +30,7 @@ DAY12_REPORT_SHA256 = "e2044cc300e756567b1a1cee6e18a803dac2c38580ea7ebb7421e2bfa
 DAY12_SCORE_SHA256 = "4ebb1675db626ea872d3bd410286bfbcd50d98780b6066a90885b94b97a340e0"
 DAY13_REPORT_SHA256 = "2c31976c28387fe8344f20c78f85db21c0c5d50ff1160161b3ecc31573d318f8"
 DAY14_REPORT_SHA256 = "c25fb5c54a702ea67d66d00e2250c8c331fd6879a9facca8e2e7785c7ddad484"
+DAY15_REPORT_SHA256 = "168ae3a51bd36270a7965623b85a445b400858b29256cbb028e7fdf77a34e3d5"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -68,6 +69,8 @@ class RepositorySmokeTest(unittest.TestCase):
             "docs/day12_review.md",
             "docs/day13_review.md",
             "docs/day14_review.md",
+            "docs/statistical_sanity_protocol.md",
+            "docs/day15_review.md",
             "docs/reproducibility_protocol.md",
             "docs/decisions/ADR-004-solo-execution.md",
             "docs/decisions/ADR-007-psd-v2-team-and-title-alignment.md",
@@ -93,6 +96,8 @@ class RepositorySmokeTest(unittest.TestCase):
             "configs/experiments/day12_ocsvm_development_v1.toml",
             "configs/evaluation/day13_ocsvm_baseline_report_v1.toml",
             "configs/reproducibility/day14_checkpoint_v1.toml",
+            "configs/models/statistical_sanity_v1.toml",
+            "configs/experiments/day15_statistical_sanity_v1.toml",
             "results/baselines/day12_ocsvm_development_v1/development_scores.csv",
             "results/baselines/day12_ocsvm_development_v1/report.json",
             "results/baselines/day13_ocsvm_evaluation_v1/report.json",
@@ -104,24 +109,31 @@ class RepositorySmokeTest(unittest.TestCase):
             "results/checkpoints/day14_reproducibility_v1/artifact_inventory.csv",
             "results/checkpoints/day14_reproducibility_v1/environment.json",
             "results/checkpoints/day14_reproducibility_v1/report.json",
+            "results/baselines/day15_statistical_sanity_v1/development_scores.csv",
+            "results/baselines/day15_statistical_sanity_v1/section_metrics.csv",
+            "results/baselines/day15_statistical_sanity_v1/ocsvm_comparison.csv",
+            "results/baselines/day15_statistical_sanity_v1/report.json",
             "scripts/extract_features.py",
             "scripts/generate_visual_sanity.py",
             "scripts/evaluate_synthetic.py",
             "scripts/run_ocsvm_baseline.py",
             "scripts/report_ocsvm_baseline.py",
             "scripts/run_reproducibility_checkpoint.py",
+            "scripts/run_statistical_sanity.py",
             "src/argus/features/logmel.py",
             "src/argus/audio/visualization.py",
             "src/argus/evaluation/metrics.py",
             "src/argus/evaluation/baseline_report.py",
             "src/argus/governance/reproducibility.py",
             "src/argus/models/ocsvm.py",
+            "src/argus/models/statistical_sanity.py",
             "tests/features/test_logmel.py",
             "tests/audio/test_visualization.py",
             "tests/evaluation/test_metrics.py",
             "tests/evaluation/test_baseline_report.py",
             "tests/governance/test_reproducibility.py",
             "tests/models/test_ocsvm.py",
+            "tests/models/test_statistical_sanity.py",
             "project/issues.json",
         )
         missing = [
@@ -161,7 +173,7 @@ class RepositorySmokeTest(unittest.TestCase):
         issues = {issue["id"]: issue for issue in tracker["issues"]}
         self.assertEqual(issues["ARGUS-001"]["status"], "done")
 
-    def test_days_two_through_fourteen_are_complete(self) -> None:
+    def test_days_two_through_fourteen_are_complete_and_day_fifteen_is_pending_commit(self) -> None:
         tracker = json.loads(
             (PROJECT_ROOT / "project/issues.json").read_text(encoding="utf-8")
         )
@@ -179,6 +191,10 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertEqual(issues["ARGUS-018"]["status"], "done")
         self.assertEqual(issues["ARGUS-019"]["status"], "done")
         self.assertEqual(issues["ARGUS-020"]["status"], "done")
+        self.assertEqual(
+            issues["ARGUS-021"]["status"],
+            "implementation_complete_pending_commit",
+        )
 
     def test_every_completed_issue_evidence_path_exists(self) -> None:
         tracker = json.loads(
@@ -1046,6 +1062,77 @@ class RepositorySmokeTest(unittest.TestCase):
             hashlib.sha256(environment_path.read_bytes()).hexdigest(),
             report["environment"]["artifact_sha256"],
         )
+        serialized = report_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_fifteen_sanity_result_is_frozen_and_development_only(self) -> None:
+        import csv
+
+        root = PROJECT_ROOT / "results/baselines/day15_statistical_sanity_v1"
+        report_path = root / "report.json"
+        score_path = root / "development_scores.csv"
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        with score_path.open(encoding="utf-8", newline="") as stream:
+            scores = list(csv.DictReader(stream))
+
+        self.assertEqual(
+            hashlib.sha256(report_path.read_bytes()).hexdigest(),
+            DAY15_REPORT_SHA256,
+        )
+        self.assertEqual(
+            report["evidence_type"], "development_statistical_sanity_baseline"
+        )
+        self.assertEqual(report["run_status"], "complete")
+        self.assertFalse(report["builder"]["git_commit_contains_all_day15_builders"])
+        self.assertFalse(report["builder"]["accepted_committed_builder_rerun"])
+        self.assertEqual(report["cache_validation"]["feature_matrix_shape"], [14_700, 166])
+        self.assertEqual(report["cache_validation"]["recording_count"], 2_940)
+        self.assertEqual(report["cache_validation"]["final_or_target_recording_count"], 0)
+        self.assertEqual(len(scores), 480)
+        self.assertEqual(
+            {
+                method: sum(row["method_id"] == method for row in scores)
+                for method in {
+                    "energy_abs_robust_z",
+                    "transparent_stats_diagonal_rms_z",
+                }
+            },
+            {
+                "energy_abs_robust_z": 240,
+                "transparent_stats_diagonal_rms_z": 240,
+            },
+        )
+        self.assertEqual(sum(row["domain"] == "target" for row in scores), 0)
+        self.assertEqual(
+            sum(row["split_role"].startswith("final_") for row in scores), 0
+        )
+        self.assertTrue(
+            report["method_policy"]["methods_predeclared_before_result_inspection"]
+        )
+        self.assertFalse(report["method_policy"]["selection_between_methods_performed"])
+        self.assertAlmostEqual(
+            report["development_results"]["energy_abs_robust_z"]
+            ["threshold_calibration_source"]["roc_auc"],
+            0.48583333333333334,
+        )
+        self.assertAlmostEqual(
+            report["development_results"]["transparent_stats_diagonal_rms_z"]
+            ["model_selection_source"]["roc_auc"],
+            0.6377777777777778,
+        )
+        for name in ("score_csv", "metric_csv", "comparison_csv"):
+            path = PROJECT_ROOT / report["artifacts"][f"{name}_path"]
+            self.assertEqual(
+                hashlib.sha256(path.read_bytes()).hexdigest(),
+                report["artifacts"][f"{name}_sha256"],
+            )
+        scope = report["scope_guard"]
+        self.assertFalse(scope["normal_validation_accessed"])
+        self.assertFalse(scope["target_adaptation_accessed"])
+        self.assertFalse(scope["final_source_test_accessed"])
+        self.assertFalse(scope["final_target_test_accessed"])
+        self.assertFalse(scope["final_performance_claimed"])
         serialized = report_path.read_text(encoding="utf-8")
         self.assertNotIn("C:\\Users\\", serialized)
         self.assertNotIn("C:/Users/", serialized)

@@ -18,12 +18,13 @@ failure prevention, or safety certification.
 
 ## Current status
 
-Day 14 completed the two-week reproducibility checkpoint. A clean checkout of
-the pushed Day 13 commit reproduced the complete local-data pipeline, frozen
-artifact hashes, Day 11 metrics, Day 12 recording scores, and Day 13 report.
-The weak OCSVM result remains the honest reference baseline. This is verified
-primary-workspace reproduction, not independent non-author reproduction, and
-no target/final data was accessed.
+Day 15 added two transparent, training-normal statistical sanity baselines.
+Robust energy deviation was near chance, while a fixed six-feature diagonal
+distance improved on the OCSVM only on the model-selection role and failed to
+repeat that advantage on threshold calibration. The inconsistent result is
+retained without post-hoc tuning. The frozen OCSVM remains weak but is the more
+stable reference across these development roles. No target/final data was
+accessed, and none of these values is final performance.
 
 ## Current governance
 
@@ -103,7 +104,8 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 15 begins the next prospective baseline gate: define and implement a
-simple statistical/energy sanity baseline using the frozen split, recording
-aggregation and evaluator. Final-test access, target adaptation, deep models,
-augmentation, edge work, and dashboard work remain prohibited.
+Day 16 may begin the prospectively defined PCA/covariance or
+Mahalanobis-style normality baseline. It must reuse the frozen split and
+evaluator and must not tune a feature subset using Day 15 results. Final-test
+access, target adaptation, deep models, augmentation, edge work, and dashboard
+work remain prohibited.

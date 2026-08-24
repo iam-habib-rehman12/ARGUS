@@ -154,6 +154,20 @@ the Python/package locks, checks the pushed baseline commit's Git ancestry, and
 writes a portable checkpoint report. It does not redownload data, create a new
 split, select a new model/threshold, or access target/final roles.
 
+Day 15 statistical sanity command:
+
+```powershell
+python scripts/run_statistical_sanity.py
+```
+
+The command hash-checks the frozen Day 12 development cache, fits section-wise
+normal references for the pre-declared robust energy and six-feature diagonal
+scores, averages five window scores per recording, fits each operating
+threshold from calibration-normal recordings only, and compares descriptive
+development metrics with the unchanged Day 13 OCSVM table. It cannot load raw
+audio, select between methods, tune a feature set, or access normal-validation,
+target-adaptation or final roles.
+
 Repository acceptance remains:
 
 ```powershell
