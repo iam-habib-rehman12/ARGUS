@@ -30,7 +30,7 @@ DAY12_REPORT_SHA256 = "e2044cc300e756567b1a1cee6e18a803dac2c38580ea7ebb7421e2bfa
 DAY12_SCORE_SHA256 = "4ebb1675db626ea872d3bd410286bfbcd50d98780b6066a90885b94b97a340e0"
 DAY13_REPORT_SHA256 = "2c31976c28387fe8344f20c78f85db21c0c5d50ff1160161b3ecc31573d318f8"
 DAY14_REPORT_SHA256 = "c25fb5c54a702ea67d66d00e2250c8c331fd6879a9facca8e2e7785c7ddad484"
-DAY15_REPORT_SHA256 = "168ae3a51bd36270a7965623b85a445b400858b29256cbb028e7fdf77a34e3d5"
+DAY15_REPORT_SHA256 = "6cdac94b5f0534decd7ab67b9cc0ed669e8f8f8f22b6aba223123260df11ec50"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -173,7 +173,7 @@ class RepositorySmokeTest(unittest.TestCase):
         issues = {issue["id"]: issue for issue in tracker["issues"]}
         self.assertEqual(issues["ARGUS-001"]["status"], "done")
 
-    def test_days_two_through_fourteen_are_complete_and_day_fifteen_is_pending_commit(self) -> None:
+    def test_days_two_through_fifteen_are_complete(self) -> None:
         tracker = json.loads(
             (PROJECT_ROOT / "project/issues.json").read_text(encoding="utf-8")
         )
@@ -191,10 +191,7 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertEqual(issues["ARGUS-018"]["status"], "done")
         self.assertEqual(issues["ARGUS-019"]["status"], "done")
         self.assertEqual(issues["ARGUS-020"]["status"], "done")
-        self.assertEqual(
-            issues["ARGUS-021"]["status"],
-            "implementation_complete_pending_commit",
-        )
+        self.assertEqual(issues["ARGUS-021"]["status"], "done")
 
     def test_every_completed_issue_evidence_path_exists(self) -> None:
         tracker = json.loads(
@@ -1084,8 +1081,10 @@ class RepositorySmokeTest(unittest.TestCase):
             report["evidence_type"], "development_statistical_sanity_baseline"
         )
         self.assertEqual(report["run_status"], "complete")
-        self.assertFalse(report["builder"]["git_commit_contains_all_day15_builders"])
-        self.assertFalse(report["builder"]["accepted_committed_builder_rerun"])
+        self.assertTrue(report["builder"]["git_commit_contains_all_day15_builders"])
+        self.assertTrue(report["builder"]["day15_builders_match_git_commit"])
+        self.assertTrue(report["builder"]["accepted_committed_builder_rerun"])
+        self.assertEqual(report["builder"]["unexpected_dirty_paths_at_run"], [])
         self.assertEqual(report["cache_validation"]["feature_matrix_shape"], [14_700, 166])
         self.assertEqual(report["cache_validation"]["recording_count"], 2_940)
         self.assertEqual(report["cache_validation"]["final_or_target_recording_count"], 0)

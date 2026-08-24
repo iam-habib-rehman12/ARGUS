@@ -8,10 +8,10 @@
     "score_csv_sha256": "7e3074fd8074c04e355b29ba45cc7a6cf1420033d1f231ea9986c3396fe7ae9d"
   },
   "builder": {
-    "accepted_committed_builder_rerun": false,
-    "day15_builders_match_git_commit": false,
-    "git_commit_at_run": "acfcb1d062730cf7b29f6eb1bf449e644118b36f",
-    "git_commit_contains_all_day15_builders": false,
+    "accepted_committed_builder_rerun": true,
+    "day15_builders_match_git_commit": true,
+    "git_commit_at_run": "251c32103b3992cc24a2e50e9e4899b1fc794648",
+    "git_commit_contains_all_day15_builders": true,
     "module_path": "src/argus/models/statistical_sanity.py",
     "module_sha256": "5f4904d9f1b3a93ecae3c4e79d4daa40b9cc343c717509d397d86edfd002784d",
     "preserved_unrelated_dirty_paths": [
@@ -19,29 +19,8 @@
     ],
     "script_path": "scripts/run_statistical_sanity.py",
     "script_sha256": "2a32aaf1dbb0b5ef6e04a98f335e706509ebd4262a3bb262f67bcf715ffd8782",
-    "unexpected_dirty_paths_at_run": [
-      "README.md",
-      "configs/README.md",
-      "configs/experiments/day15_statistical_sanity_v1.toml",
-      "configs/models/statistical_sanity_v1.toml",
-      "docs/data_card.md",
-      "docs/day15_review.md",
-      "docs/decision_log.md",
-      "docs/definition_of_done.md",
-      "docs/issue_tracker.md",
-      "docs/statistical_sanity_protocol.md",
-      "project/issues.json",
-      "results/baselines/day15_statistical_sanity_v1/development_scores.csv",
-      "results/baselines/day15_statistical_sanity_v1/ocsvm_comparison.csv",
-      "results/baselines/day15_statistical_sanity_v1/report.json",
-      "results/baselines/day15_statistical_sanity_v1/section_metrics.csv",
-      "scripts/README.md",
-      "scripts/run_statistical_sanity.py",
-      "src/argus/models/statistical_sanity.py",
-      "tests/models/test_statistical_sanity.py",
-      "tests/test_repository_smoke.py"
-    ],
-    "workspace_clean_except_preserved_user_license": false
+    "unexpected_dirty_paths_at_run": [],
+    "workspace_clean_except_preserved_user_license": true
   },
   "cache_validation": {
     "domains_present": [

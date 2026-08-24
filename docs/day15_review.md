@@ -1,7 +1,7 @@
 # Day 15 review — statistical sanity baselines
 
 - Date: 2026-08-24 (Asia/Karachi)
-- Gate: complete pending commit
+- Gate: complete; committed-builder rerun accepted
 - Issue: `ARGUS-021`
 - Protocol: `docs/statistical_sanity_protocol.md`
 - Experiment: `day15-statistical-sanity-v1`
@@ -64,14 +64,15 @@ consistently separable by global energy or these six independent summaries.
 | `development_scores.csv` | `7e3074fd8074c04e355b29ba45cc7a6cf1420033d1f231ea9986c3396fe7ae9d` |
 | `section_metrics.csv` | `ad5ae9cbc687649fcdc67d779cbb2cef5a5ec3197552d9f241a7026538b5ae17` |
 | `ocsvm_comparison.csv` | `0cc2b43cf86ece45c5b650ef1108dcb4fde5da4c1bdcb1f820df56bb22b8d7f2` |
-| `report.json` | `168ae3a51bd36270a7965623b85a445b400858b29256cbb028e7fdf77a34e3d5` |
+| `report.json` | `6cdac94b5f0534decd7ab67b9cc0ed669e8f8f8f22b6aba223123260df11ec50` |
 
 ## Claim boundary and next gate
 
-Day 15 is development evidence only. The current receipt honestly records that
-commit `acfcb1d` predates and therefore does not contain the uncommitted Day 15
-builders. A clean committed rerun is required when Day 15 is committed. It does
-not measure target-domain shift,
+Day 15 is development evidence only. The final receipt records committed
+builder commit `251c32103b3992cc24a2e50e9e4899b1fc794648`, verifies that every
+Day 15 builder matches that commit, and records no unexpected dirty path. The
+pre-existing user `LICENSE` change was preserved and explicitly excluded. This
+result does not measure target-domain shift,
 unseen-noise robustness or edge suitability and does not justify any final
 performance claim. A later method must be prospective and must not rewrite or
 hide this result. Day 16 may implement the planned PCA/covariance or

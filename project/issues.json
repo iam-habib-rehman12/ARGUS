@@ -447,7 +447,7 @@
       "id": "ARGUS-021",
       "title": "Implement transparent statistical sanity baselines",
       "scope": "essential",
-      "status": "implementation_complete_pending_commit",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "Primary energy and secondary six-feature methods are declared before result inspection",
