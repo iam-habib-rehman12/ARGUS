@@ -97,6 +97,15 @@ Unknown values must remain null or `unknown`; they must not be inferred from con
 4. Dataset paper: R. Tanabe et al., “MIMII DUE: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection with Domain Shifts due to Changes in Operational and Environmental Conditions,” arXiv:2105.02702, 2021. https://arxiv.org/abs/2105.02702
 5. Official DCASE 2021 autoencoder baseline repository: https://github.com/y-kawagu/dcase2021_task2_baseline_ae
 
+## Software reference used for Day 18
+
+- Official scikit-learn 1.9 `MLPRegressor` API: https://scikit-learn.org/stable/modules/generated/sklearn.neural_network.MLPRegressor.html
+
+The API documents multi-output regression targets, fixed integer
+`random_state`, Adam, epoch semantics for `max_iter`, early-stopping behaviour,
+loss curves, weights and biases. This supports the implementation interface;
+it is not evidence about acoustic anomaly-detection effectiveness.
+
 ## Citation reminder
 
 Before publishing the thesis or repository, copy the official citation exactly from the dataset record or paper and review the final bibliography with the supervisor.

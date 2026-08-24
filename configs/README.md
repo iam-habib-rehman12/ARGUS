@@ -67,3 +67,9 @@ score and metric inputs and fixes a 5,000-replicate, recording-level paired
 bootstrap stratified by role, section and class. It permits uncertainty
 analysis only: no fitting, thresholding, model selection, audio, cache, target
 or final access.
+
+`models/dense_autoencoder_v1.toml` freezes B3's 166-64-16-64-166 dense
+feature-autoencoder, training-only scaler, fixed 50-epoch Adam schedule, seeds
+and reconstruction-MSE score. `experiments/day18_autoencoder_smoke_v1.toml`
+hash-pins that model and permits only deterministic synthetic software
+verification; it cannot load project data or calculate benchmark metrics.

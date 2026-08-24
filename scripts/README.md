@@ -193,6 +193,17 @@ fixed paired role/section/class-stratified recording bootstrap. It performs no
 model, feature or threshold fitting and cannot load audio, feature caches,
 target or final data.
 
+Day 18 autoencoder software-gate command:
+
+```powershell
+python scripts/validate_autoencoder.py
+```
+
+The command generates only the frozen synthetic fixture, fits the fixed dense
+autoencoder twice, fingerprints every learned array and checks exact repeated
+scores. It cannot load a dataset manifest, audio, feature cache, threshold,
+target or final role, and its synthetic ROC-AUC is not benchmark performance.
+
 Repository acceptance remains:
 
 ```powershell

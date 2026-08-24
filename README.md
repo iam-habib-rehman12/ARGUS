@@ -18,12 +18,11 @@ failure prevention, or safety certification.
 
 ## Current status
 
-Day 17 added a prospectively fixed, 5,000-replicate paired bootstrap uncertainty
-audit across frozen B0, B1 and B2 development scores. Every candidate-minus-B1
-interval for ROC-AUC, pAUC and macro-section ROC-AUC included zero. Mahalanobis
-retains positive ROC-AUC point differences on both roles but no statistically
-stable advantage; no baseline winner is declared. No training, model selection
-or target/final access occurred.
+Day 18 froze and validated the B3 normal-only dense feature-autoencoder core on
+synthetic arrays only. Two identical 50-epoch runs reproduced learned-array
+fingerprints and reconstruction scores exactly. The deliberately shifted
+fixture scored higher, proving the software path works but providing no MIMII,
+target-domain or final-performance evidence.
 
 ## Current governance
 
@@ -103,8 +102,8 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 17 is accepted after a deterministic rerun from committed builder commit
-`f49d5455c0d22d917487a3fd88140f366bc090cc`. Day 18 may specify the
-normal-only B3 autoencoder prospectively, but it may not choose architecture or
-loss from Day 17 resamples. Final-test access, target adaptation, augmentation,
-edge work, and dashboard work remain prohibited.
+Day 18 is implementation-complete pending commit and a committed-builder
+rerun. Day 19 may run the frozen B3 model against the hash-pinned
+source-development feature cache; architecture, optimizer, epochs, features
+and seeds may not change after seeing results. Normal-validation, target,
+final-test, augmentation, edge and dashboard work remain prohibited.

@@ -530,6 +530,33 @@
         "results/baselines/day17_baseline_uncertainty_v1/report.json",
         "docs/day17_review.md"
       ]
+    },
+    {
+      "id": "ARGUS-024",
+      "title": "Validate the frozen normal-only autoencoder training core",
+      "scope": "essential",
+      "status": "implementation_complete_pending_commit",
+      "owner": "Habib",
+      "acceptance": [
+        "The B3 architecture, optimizer, fixed epochs, scoring rule and seeds are declared before dataset evaluation",
+        "Standardization statistics are fit from normal training vectors only",
+        "Synthetic training, reconstruction scores and loss curves are finite",
+        "Two identical runs reproduce exact model fingerprints and score bytes",
+        "Deliberately shifted synthetic vectors score above held-out synthetic normal vectors",
+        "Parameter count and every learned array identity are recorded",
+        "No dataset manifest, audio, feature cache, threshold, target or final role is accessed",
+        "The report states that synthetic separation is software verification rather than benchmark evidence"
+      ],
+      "evidence": [
+        "configs/models/dense_autoencoder_v1.toml",
+        "configs/experiments/day18_autoencoder_smoke_v1.toml",
+        "docs/autoencoder_protocol.md",
+        "src/argus/models/autoencoder.py",
+        "scripts/validate_autoencoder.py",
+        "tests/models/test_autoencoder.py",
+        "results/checkpoints/day18_autoencoder_smoke_v1/report.json",
+        "docs/day18_review.md"
+      ]
     }
   ]
 }

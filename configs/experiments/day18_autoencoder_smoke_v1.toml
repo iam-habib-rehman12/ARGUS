@@ -1,0 +1,43 @@
+schema_version = 1
+experiment_id = "day18-autoencoder-synthetic-smoke-v1"
+evidence_type = "synthetic_software_verification_only"
+
+[source]
+model_config_path = "configs/models/dense_autoencoder_v1.toml"
+model_config_sha256 = "9349db0dd6995fbe48915c106ea8e122af57e34959b0c7861f83ca62c2540ae8"
+
+[synthetic]
+feature_count = 166
+latent_dimension = 8
+train_normal_count = 512
+diagnostic_normal_count = 128
+diagnostic_shifted_count = 128
+manifold_noise_standard_deviation = 0.05
+shifted_feature_count = 24
+shift_standard_deviations = 3.0
+data_random_seed = 18082026
+
+[acceptance]
+require_exact_repeat_fingerprint = true
+require_exact_repeat_scores = true
+minimum_shifted_to_normal_mean_score_ratio = 2.0
+minimum_synthetic_roc_auc = 0.95
+require_finite_loss_curve = true
+require_full_fixed_epochs = 50
+
+[output]
+report_path = "results/checkpoints/day18_autoencoder_smoke_v1/report.json"
+
+[scope]
+generate_synthetic_data = true
+load_dataset_manifest = false
+load_audio = false
+load_feature_cache = false
+calculate_mimii_metrics = false
+fit_threshold = false
+select_architecture = false
+select_hyperparameters = false
+access_normal_validation = false
+access_target_adaptation = false
+access_final_source_test = false
+access_final_target_test = false

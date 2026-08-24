@@ -143,3 +143,16 @@ review arrangement.
 - inconclusive or negative intervals remain visible without method selection;
 - protected roles, raw audio and feature caches remain inaccessible;
 - a committed-builder deterministic rerun, full tests and repository policy pass.
+
+## Day 18 autoencoder software gate is done when
+
+- the B3 architecture, training schedule, score and seeds are frozen before dataset use;
+- only synthetic normal vectors fit the scaler and reconstruction network;
+- all learned arrays, scaler statistics, loss curves and scores are finite;
+- identical inputs and seeds reproduce exact model fingerprints and score bytes;
+- the fixed epoch count and expected layer shapes are enforced;
+- deliberately shifted synthetic vectors pass the prospective software checks;
+- parameter count and learned-array hashes are recorded;
+- the result is labelled software verification rather than benchmark evidence;
+- dataset manifests, audio, caches, thresholds and protected roles remain inaccessible;
+- a committed-builder deterministic rerun, full tests and repository policy pass.

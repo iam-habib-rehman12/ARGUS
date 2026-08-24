@@ -33,6 +33,7 @@ DAY14_REPORT_SHA256 = "c25fb5c54a702ea67d66d00e2250c8c331fd6879a9facca8e2e7785c7
 DAY15_REPORT_SHA256 = "6cdac94b5f0534decd7ab67b9cc0ed669e8f8f8f22b6aba223123260df11ec50"
 DAY16_REPORT_SHA256 = "2259e560bd8f75c6ec2b1dba4cd1f9b6f1f0ebca4589ac32c9f477165da8a115"
 DAY17_REPORT_SHA256 = "f0a4bbb22b607fe00fa15e71a87b5f7f82518f1d7a294850f052347ebce983eb"
+DAY18_REPORT_SHA256 = "3088df83c66e8464072f5e04d7441962c3265c31ba5cd393c78a94eda28ff3ee"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -77,6 +78,8 @@ class RepositorySmokeTest(unittest.TestCase):
             "docs/day16_review.md",
             "docs/baseline_uncertainty_protocol.md",
             "docs/day17_review.md",
+            "docs/autoencoder_protocol.md",
+            "docs/day18_review.md",
             "docs/reproducibility_protocol.md",
             "docs/decisions/ADR-004-solo-execution.md",
             "docs/decisions/ADR-007-psd-v2-team-and-title-alignment.md",
@@ -107,6 +110,8 @@ class RepositorySmokeTest(unittest.TestCase):
             "configs/models/shrinkage_mahalanobis_v1.toml",
             "configs/experiments/day16_mahalanobis_development_v1.toml",
             "configs/evaluation/day17_baseline_uncertainty_v1.toml",
+            "configs/models/dense_autoencoder_v1.toml",
+            "configs/experiments/day18_autoencoder_smoke_v1.toml",
             "results/baselines/day12_ocsvm_development_v1/development_scores.csv",
             "results/baselines/day12_ocsvm_development_v1/report.json",
             "results/baselines/day13_ocsvm_evaluation_v1/report.json",
@@ -130,6 +135,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "results/baselines/day17_baseline_uncertainty_v1/method_intervals.csv",
             "results/baselines/day17_baseline_uncertainty_v1/paired_differences.csv",
             "results/baselines/day17_baseline_uncertainty_v1/report.json",
+            "results/checkpoints/day18_autoencoder_smoke_v1/report.json",
             "scripts/extract_features.py",
             "scripts/generate_visual_sanity.py",
             "scripts/evaluate_synthetic.py",
@@ -139,6 +145,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "scripts/run_statistical_sanity.py",
             "scripts/run_mahalanobis_baseline.py",
             "scripts/compare_baseline_uncertainty.py",
+            "scripts/validate_autoencoder.py",
             "src/argus/features/logmel.py",
             "src/argus/audio/visualization.py",
             "src/argus/evaluation/metrics.py",
@@ -148,6 +155,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "src/argus/models/ocsvm.py",
             "src/argus/models/statistical_sanity.py",
             "src/argus/models/mahalanobis.py",
+            "src/argus/models/autoencoder.py",
             "tests/features/test_logmel.py",
             "tests/audio/test_visualization.py",
             "tests/evaluation/test_metrics.py",
@@ -157,6 +165,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "tests/models/test_ocsvm.py",
             "tests/models/test_statistical_sanity.py",
             "tests/models/test_mahalanobis.py",
+            "tests/models/test_autoencoder.py",
             "project/issues.json",
         )
         missing = [
@@ -217,6 +226,10 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertEqual(issues["ARGUS-021"]["status"], "done")
         self.assertEqual(issues["ARGUS-022"]["status"], "done")
         self.assertEqual(issues["ARGUS-023"]["status"], "done")
+        self.assertEqual(
+            issues["ARGUS-024"]["status"],
+            "implementation_complete_pending_commit",
+        )
 
     def test_every_completed_issue_evidence_path_exists(self) -> None:
         tracker = json.loads(
@@ -1296,6 +1309,56 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertFalse(scope["target_adaptation_accessed"])
         self.assertFalse(scope["final_source_test_accessed"])
         self.assertFalse(scope["final_target_test_accessed"])
+        serialized = report_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_eighteen_autoencoder_is_synthetic_and_reproducible(self) -> None:
+        report_path = (
+            PROJECT_ROOT / "results/checkpoints/day18_autoencoder_smoke_v1/report.json"
+        )
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        self.assertEqual(
+            hashlib.sha256(report_path.read_bytes()).hexdigest(),
+            DAY18_REPORT_SHA256,
+        )
+        self.assertEqual(
+            report["evidence_type"], "synthetic_software_verification_only"
+        )
+        architecture = report["architecture"]
+        self.assertEqual(architecture["layer_widths"], [166, 64, 16, 64, 166])
+        self.assertEqual(architecture["bottleneck_width"], 16)
+        self.assertEqual(architecture["parameter_count"], 23_606)
+        self.assertEqual(architecture["fixed_epochs"], 50)
+        training = report["training_evidence"]
+        self.assertEqual(training["training_role"], "synthetic_normal_only")
+        self.assertEqual(training["training_vector_count"], 512)
+        self.assertEqual(training["epochs_completed"], 50)
+        self.assertLess(
+            training["final_half_squared_error_loss"],
+            training["initial_half_squared_error_loss"],
+        )
+        self.assertEqual(len(training["learned_array_sha256"]), 10)
+        acceptance = report["acceptance"]
+        self.assertTrue(acceptance["all_checks_passed"])
+        self.assertTrue(all(acceptance["checks"].values()))
+        diagnostic = report["synthetic_diagnostic"]
+        self.assertGreaterEqual(diagnostic["shifted_to_normal_mean_score_ratio"], 2.0)
+        self.assertGreaterEqual(diagnostic["synthetic_roc_auc"], 0.95)
+        self.assertFalse(report["builder"]["accepted_committed_builder_rerun"])
+        scope = report["scope_guard"]
+        self.assertFalse(scope["dataset_manifest_loaded"])
+        self.assertFalse(scope["audio_loaded"])
+        self.assertFalse(scope["feature_cache_loaded"])
+        self.assertFalse(scope["mimii_metrics_calculated"])
+        self.assertFalse(scope["threshold_fitted"])
+        self.assertFalse(scope["architecture_selected"])
+        self.assertFalse(scope["hyperparameters_selected"])
+        self.assertFalse(scope["normal_validation_accessed"])
+        self.assertFalse(scope["target_adaptation_accessed"])
+        self.assertFalse(scope["final_source_test_accessed"])
+        self.assertFalse(scope["final_target_test_accessed"])
+        self.assertFalse(scope["benchmark_performance_claimed"])
         serialized = report_path.read_text(encoding="utf-8")
         self.assertNotIn("C:\\Users\\", serialized)
         self.assertNotIn("C:/Users/", serialized)

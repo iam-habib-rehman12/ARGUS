@@ -75,6 +75,7 @@ See `docs/source_registry.md` and `THIRD_PARTY_DATA.md`.
 | Day 16 calibration diagnostic | ROC-AUC 0.5936; pAUC@0.1 0.5073; TN 54, FP 6, FN 53, TP 7 | Overall ranking improvement but weak low-FPR recall; not final performance |
 | Day 17 uncertainty audit | 4 aligned methods × 240 recording scores; 5,000 paired replicates | Recording-level role/section/class-stratified development resampling; no training or protected-role access |
 | Day 17 paired conclusion | 18/18 candidate-minus-OCSVM intervals include zero | No stable baseline advantage; exploratory reused-development evidence only |
+| Day 18 autoencoder software gate | 512 synthetic normal training vectors; 128 synthetic normal and 128 shifted diagnostics | Generated software fixture only; no dataset, target or final measurement |
 
 ## Manifest requirements
 

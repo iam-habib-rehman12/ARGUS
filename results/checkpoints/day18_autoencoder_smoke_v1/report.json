@@ -1,0 +1,162 @@
+{
+  "acceptance": {
+    "all_checks_passed": true,
+    "checks": {
+      "exact_repeat_fingerprint": true,
+      "exact_repeat_scores": true,
+      "finite_loss_curve": true,
+      "full_fixed_epochs": true,
+      "shifted_to_normal_mean_score_ratio_at_least_minimum": true,
+      "synthetic_roc_auc_at_least_minimum": true
+    },
+    "minimum_score_ratio": 2.0,
+    "minimum_synthetic_roc_auc": 0.95
+  },
+  "architecture": {
+    "activation": "relu",
+    "bottleneck_width": 16,
+    "fixed_epochs": 50,
+    "layer_widths": [
+      166,
+      64,
+      16,
+      64,
+      166
+    ],
+    "output_activation": "identity",
+    "parameter_count": 23606,
+    "random_seed": 18082125
+  },
+  "builder": {
+    "accepted_committed_builder_rerun": false,
+    "builder_paths": [
+      "src/argus/models/autoencoder.py",
+      "scripts/validate_autoencoder.py",
+      "configs/models/dense_autoencoder_v1.toml",
+      "configs/experiments/day18_autoencoder_smoke_v1.toml",
+      "docs/autoencoder_protocol.md"
+    ],
+    "builder_sha256": {
+      "configs/experiments/day18_autoencoder_smoke_v1.toml": "1c1609f0f39a5ace996b4e9ae81dd66c35d690edff82074928010567d13557dc",
+      "configs/models/dense_autoencoder_v1.toml": "9349db0dd6995fbe48915c106ea8e122af57e34959b0c7861f83ca62c2540ae8",
+      "docs/autoencoder_protocol.md": "e25c81550c215a4c777a4f2b69f6075cb203bb56220c432050d48a267cda819d",
+      "scripts/validate_autoencoder.py": "68210021197e7152f61b67af299860f75330e5c62994826f33bb00e01ceeed64",
+      "src/argus/models/autoencoder.py": "0e020fa90b41a748f963dd13a86e2f2d0fb0fcd29ee09201a518b9401e3640fa"
+    },
+    "day18_builders_match_git_commit": false,
+    "git_commit_at_run": "dbe67dfa3d28aeca85c45893344a4d6c7fa3d299",
+    "git_commit_contains_all_day18_builders": false,
+    "preserved_unrelated_dirty_paths": [
+      "LICENSE"
+    ],
+    "unexpected_dirty_paths_at_run": [
+      "README.md",
+      "configs/README.md",
+      "configs/experiments/day18_autoencoder_smoke_v1.toml",
+      "configs/models/dense_autoencoder_v1.toml",
+      "docs/autoencoder_protocol.md",
+      "docs/data_card.md",
+      "docs/day18_review.md",
+      "docs/decision_log.md",
+      "docs/definition_of_done.md",
+      "docs/issue_tracker.md",
+      "docs/source_registry.md",
+      "project/issues.json",
+      "results/checkpoints/day18_autoencoder_smoke_v1/report.json",
+      "scripts/README.md",
+      "scripts/validate_autoencoder.py",
+      "src/argus/models/autoencoder.py",
+      "tests/models/test_autoencoder.py",
+      "tests/test_repository_smoke.py"
+    ]
+  },
+  "conclusion": "The fixed feature-autoencoder core passed deterministic synthetic software verification. No dataset effectiveness conclusion is permitted.",
+  "configuration": {
+    "experiment_path": "configs/experiments/day18_autoencoder_smoke_v1.toml",
+    "experiment_sha256": "1c1609f0f39a5ace996b4e9ae81dd66c35d690edff82074928010567d13557dc",
+    "model_path": "configs/models/dense_autoencoder_v1.toml",
+    "model_sha256": "9349db0dd6995fbe48915c106ea8e122af57e34959b0c7861f83ca62c2540ae8"
+  },
+  "date": "2026-08-24",
+  "environment": {
+    "numpy": "2.3.5",
+    "python": "3.12.13",
+    "scikit_learn": "1.9.0"
+  },
+  "evidence_type": "synthetic_software_verification_only",
+  "experiment_id": "day18-autoencoder-synthetic-smoke-v1",
+  "question": "Does the frozen B3 training and scoring core execute deterministically before dataset evaluation?",
+  "schema_version": 1,
+  "scope_guard": {
+    "architecture_selected": false,
+    "audio_loaded": false,
+    "benchmark_performance_claimed": false,
+    "dataset_manifest_loaded": false,
+    "edge_readiness_claimed": false,
+    "feature_cache_loaded": false,
+    "final_source_test_accessed": false,
+    "final_target_test_accessed": false,
+    "hyperparameters_selected": false,
+    "mimii_metrics_calculated": false,
+    "normal_validation_accessed": false,
+    "synthetic_data_generated": true,
+    "target_adaptation_accessed": false,
+    "threshold_fitted": false
+  },
+  "synthetic_diagnostic": {
+    "normal_count": 128,
+    "normal_mean_reconstruction_mse": 0.038480543296092164,
+    "normal_scores_sha256": "cedc9907a1f3005012049a64b16ebcf86e30ffd7e9948bcdf5766a48089b9822",
+    "shifted_count": 128,
+    "shifted_mean_reconstruction_mse": 1.52253273516133,
+    "shifted_scores_sha256": "1f76e4eecd092b275256c61c42370658bcf69ca1acce1d585398d7707ec88c48",
+    "shifted_to_normal_mean_score_ratio": 39.56630038838222,
+    "synthetic_roc_auc": 1.0
+  },
+  "synthetic_fixture": {
+    "data_random_seed": 18082026,
+    "diagnostic_normal_sha256": "ed7adc90d8a592375f95901ffb53d8cb0fdd9bc757d0b47c39acd57ac5dbcdd9",
+    "diagnostic_normal_shape": [
+      128,
+      166
+    ],
+    "diagnostic_shifted_sha256": "b9dcc0ac4c588ddc22911fd87c8f43d51c39b93deab4d71030405f37153556d7",
+    "diagnostic_shifted_shape": [
+      128,
+      166
+    ],
+    "latent_dimension": 8,
+    "projection_sha256": "e1264eced8c92fd0c141edcd73340d8914a0c199637bce5c944ba891a783baa6",
+    "purpose": "software verification; not a machine fault or benchmark",
+    "shift_standard_deviations": 3.0,
+    "shifted_feature_count": 24,
+    "train_normal_sha256": "898a840b03bfb90baf94ec5ffb99f45bb3f45dd83030c05e3287fb5b80489dfb",
+    "train_normal_shape": [
+      512,
+      166
+    ]
+  },
+  "training_evidence": {
+    "epochs_completed": 50,
+    "final_half_squared_error_loss": 0.01666038446460562,
+    "initial_half_squared_error_loss": 0.5327529105936326,
+    "learned_array_sha256": {
+      "bias_0": "976c486826b9563960b353c48bb43dfdcaf54a190b73363167860581a6c1b6e4",
+      "bias_1": "eaa178a97890ca39e0137405fcae4b86dfe9b9b526e80ba5891c1393207edcbb",
+      "bias_2": "3ada137477e94c19d4ca99907492d14c6deb5f1ee3e70d79e8c3f8b3bce85428",
+      "bias_3": "e30431cabc9728ade3858ce3437ce48d30674ccde1918426fc1ac6c7a4b8aafa",
+      "standardizer_mean": "fa0b5bd15efbc1cd22ec41ba750a36d81e587b80ea3c37d81358d79b65e4d4ac",
+      "standardizer_scale": "246209cbf25ac7e1b18f5b04cda15ec551d0ae4ce5aa19f8b06a099b74558d62",
+      "weight_0": "d7d591fc928782301b53307bdc96bf932168289bd5529667b93235f2a375120b",
+      "weight_1": "ed0d5d966fb0f0c2764e9aacd012c511a4751d8a4a1ef723a04b5d113112abaf",
+      "weight_2": "2ec2fa6c47282f037fb7da3365f416db016ab9fed2b7fb9e678514e3dfdade56",
+      "weight_3": "d12aa8b63cd9522338cceb0960fa0e1bfbf9c542962c6f2d996223dafc41d19f"
+    },
+    "loss_curve_sha256": "483ed68af5b3f00858ff25029b90277165787dc8d1d9e5be0fd04c41afaec920",
+    "minimum_half_squared_error_loss": 0.01666038446460562,
+    "model_fingerprint_sha256": "c0eecd7ed27ce311b44665b3da83aa1640b94800d5d71a3001c8e5d579f58b46",
+    "training_role": "synthetic_normal_only",
+    "training_vector_count": 512,
+    "zero_scale_feature_count": 0
+  }
+}

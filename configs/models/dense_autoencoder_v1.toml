@@ -1,0 +1,68 @@
+schema_version = 1
+model_config_id = "argus-dense-feature-autoencoder-v1"
+baseline_id = "B3"
+model_family = "normal_only_dense_feature_autoencoder"
+
+[representation]
+input_feature_count = 166
+hidden_layer_sizes = [64, 16, 64]
+bottleneck_layer_index = 1
+bottleneck_width = 16
+activation = "relu"
+output_activation = "identity"
+fit_one_model_per_section = true
+sections = ["00", "01", "02"]
+
+[standardization]
+fit_role = "model_train_source_normal"
+mean = "training_feature_mean"
+scale = "training_feature_population_standard_deviation"
+zero_scale_fallback = 1.0
+
+[training]
+implementation = "sklearn.neural_network.MLPRegressor"
+loss = "squared_error"
+solver = "adam"
+alpha = 0.0001
+batch_size = 256
+learning_rate = "constant"
+learning_rate_init = 0.001
+max_iter = 50
+shuffle = true
+tol = 0.0
+n_iter_no_change = 51
+early_stopping = false
+warm_start = false
+beta_1 = 0.9
+beta_2 = 0.999
+epsilon = 1e-8
+random_seed_base = 18082026
+section_seed_offsets = { "00" = 0, "01" = 1, "02" = 2 }
+smoke_seed_offset = 99
+
+[scoring]
+window_score = "mean_squared_reconstruction_error_in_training_standardized_feature_space"
+recording_aggregation = "arithmetic_mean_over_exactly_five_windows"
+higher_score_more_anomalous = true
+threshold_fit_role = "threshold_calibration_source_normal_only"
+
+[selection]
+architecture_search = false
+optimizer_search = false
+epoch_search = false
+feature_selection = false
+seed_selection = false
+day18_dataset_evaluation = false
+
+[runtime]
+python_constraint = ">=3.12,<3.13"
+numpy_version = "2.3.5"
+scikit_learn_version = "1.9.0"
+
+[scope]
+normal_only_training = true
+allow_anomalies_in_training = false
+allow_target_in_training = false
+allow_final_in_training = false
+claim_convolutional_autoencoder = false
+claim_edge_model = false
