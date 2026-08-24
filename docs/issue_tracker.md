@@ -81,6 +81,11 @@ Every issue has exactly one scope label. Status is independent of scope.
   training-only covariance hashes, section metrics and a frozen baseline
   comparison. No feature search, protected role, augmentation or raw audio was
   accessed; the weak low-FPR and section-dependent result remains explicit.
+- `ARGUS-023`: Day 17 paired baseline uncertainty audit — implementation
+  complete, pending commit and committed-builder rerun. All 18 paired
+  candidate-minus-OCSVM intervals were inconclusive under the prospectively
+  frozen recording-level procedure; no winner or protected-data result is
+  claimed.
 
 ## Team ownership and execution contingency
 

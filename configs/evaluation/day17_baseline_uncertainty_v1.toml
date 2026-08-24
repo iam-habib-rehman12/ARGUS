@@ -1,0 +1,83 @@
+schema_version = 1
+comparison_id = "day17-baseline-uncertainty-v1"
+protocol_family = "source_only_domain_generalisation"
+
+[sources.ocsvm]
+baseline_id = "B1"
+display_name = "Handcrafted OCSVM"
+method_id = "handcrafted_ocsvm"
+score_csv_path = "results/baselines/day12_ocsvm_development_v1/development_scores.csv"
+score_csv_sha256 = "4ebb1675db626ea872d3bd410286bfbcd50d98780b6066a90885b94b97a340e0"
+metric_csv_path = "results/baselines/day13_ocsvm_evaluation_v1/section_metrics.csv"
+metric_csv_sha256 = "06edcd5cbf26930d4e21ed7594adb91b9886fd08864a84c58aa9f50914cc6f1e"
+source_method_id = ""
+
+[sources.energy]
+baseline_id = "B0"
+display_name = "Energy deviation"
+method_id = "energy_abs_robust_z"
+score_csv_path = "results/baselines/day15_statistical_sanity_v1/development_scores.csv"
+score_csv_sha256 = "7e3074fd8074c04e355b29ba45cc7a6cf1420033d1f231ea9986c3396fe7ae9d"
+metric_csv_path = "results/baselines/day15_statistical_sanity_v1/section_metrics.csv"
+metric_csv_sha256 = "ad5ae9cbc687649fcdc67d779cbb2cef5a5ec3197552d9f241a7026538b5ae17"
+source_method_id = "energy_abs_robust_z"
+
+[sources.six_feature]
+baseline_id = "B0"
+display_name = "Six-feature diagonal distance"
+method_id = "transparent_stats_diagonal_rms_z"
+score_csv_path = "results/baselines/day15_statistical_sanity_v1/development_scores.csv"
+score_csv_sha256 = "7e3074fd8074c04e355b29ba45cc7a6cf1420033d1f231ea9986c3396fe7ae9d"
+metric_csv_path = "results/baselines/day15_statistical_sanity_v1/section_metrics.csv"
+metric_csv_sha256 = "ad5ae9cbc687649fcdc67d779cbb2cef5a5ec3197552d9f241a7026538b5ae17"
+source_method_id = "transparent_stats_diagonal_rms_z"
+
+[sources.mahalanobis]
+baseline_id = "B2"
+display_name = "All-feature shrinkage Mahalanobis"
+method_id = "all_features_ledoit_wolf_mahalanobis_sq"
+score_csv_path = "results/baselines/day16_mahalanobis_development_v1/development_scores.csv"
+score_csv_sha256 = "210c70a649bb744e167c588d3a98f299b1ffa302c473de65f2e7033e530c987d"
+metric_csv_path = "results/baselines/day16_mahalanobis_development_v1/section_metrics.csv"
+metric_csv_sha256 = "35b9aa70643f932dfd34b723439c62b1bdbd253bec6c39b8793ec0b9fb0cf815"
+source_method_id = "all_features_ledoit_wolf_mahalanobis_sq"
+
+[analysis]
+allowed_roles = ["model_selection_source", "threshold_calibration_source"]
+sections = ["00", "01", "02"]
+labels = [0, 1]
+expected_recordings_per_role = 120
+expected_recordings_per_section_label_role = 20
+expected_windows_per_recording = 5
+reference_method_id = "handcrafted_ocsvm"
+estimands = ["roc_auc", "standardized_pauc_at_0_1", "macro_section_roc_auc"]
+primary_estimand = "roc_auc"
+maximum_false_positive_rate = 0.1
+bootstrap_resamples = 5000
+random_seed = 17082026
+confidence_level = 0.95
+interval_method = "percentile_linear"
+resampling_unit = "recording"
+stratification = ["split_role", "section", "label"]
+paired_across_methods = true
+stable_advantage_rule = "positive_primary_difference_interval_in_both_roles"
+multiple_comparison_status = "exploratory_no_adjustment"
+
+[output]
+point_estimates_csv_path = "results/baselines/day17_baseline_uncertainty_v1/point_estimates.csv"
+method_intervals_csv_path = "results/baselines/day17_baseline_uncertainty_v1/method_intervals.csv"
+paired_differences_csv_path = "results/baselines/day17_baseline_uncertainty_v1/paired_differences.csv"
+report_path = "results/baselines/day17_baseline_uncertainty_v1/report.json"
+
+[scope]
+train_model = false
+fit_hyperparameters = false
+fit_threshold = false
+select_features = false
+select_model = false
+load_audio = false
+load_feature_cache = false
+access_normal_validation = false
+access_target_adaptation = false
+access_final_source_test = false
+access_final_target_test = false

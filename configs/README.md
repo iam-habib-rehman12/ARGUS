@@ -61,3 +61,9 @@ standardization, squared Mahalanobis score and no-search policy.
 `experiments/day16_mahalanobis_development_v1.toml` pins the Day 12 cache plus
 Day 13 and Day 15 comparison hashes and prohibits every non-source-development
 role. It contains no feature, PCA, shrinkage or contamination search.
+
+`evaluation/day17_baseline_uncertainty_v1.toml` hash-pins the frozen B0/B1/B2
+score and metric inputs and fixes a 5,000-replicate, recording-level paired
+bootstrap stratified by role, section and class. It permits uncertainty
+analysis only: no fitting, thresholding, model selection, audio, cache, target
+or final access.

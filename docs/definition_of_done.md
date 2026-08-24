@@ -130,3 +130,16 @@ review arrangement.
 - section heterogeneity and weak low-FPR behaviour are reported without post-hoc tuning;
 - protected roles, raw audio and augmentation remain inaccessible;
 - a committed-builder rerun, full tests and repository policy pass.
+
+## Day 17 baseline uncertainty audit is done when
+
+- all frozen score and metric inputs pass exact hash checks;
+- the four methods contain identical recording identities, roles, sections and labels;
+- recording, not window, is the bootstrap unit;
+- each replicate is stratified by role, section and class and paired across methods;
+- ROC-AUC, standardised pAUC@0.1 and macro-section ROC-AUC intervals are retained;
+- point estimates reconcile exactly with the prior frozen metric tables;
+- paired differences use the prospectively fixed OCSVM reference and rule;
+- inconclusive or negative intervals remain visible without method selection;
+- protected roles, raw audio and feature caches remain inaccessible;
+- a committed-builder deterministic rerun, full tests and repository policy pass.

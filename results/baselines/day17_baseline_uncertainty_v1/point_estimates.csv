@@ -1,0 +1,9 @@
+baseline_id,method_id,display_name,split_role,recording_count,normal_count,anomaly_count,roc_auc,standardized_pauc_at_0_1,macro_section_roc_auc
+B1,handcrafted_ocsvm,Handcrafted OCSVM,model_selection_source,120,60,60,0.5947222222222223,0.5818713450292398,0.5925000000000001
+B1,handcrafted_ocsvm,Handcrafted OCSVM,threshold_calibration_source,120,60,60,0.5505555555555557,0.5248538011695907,0.5675
+B0,energy_abs_robust_z,Energy deviation,model_selection_source,120,60,60,0.5180555555555555,0.543859649122807,0.51
+B0,energy_abs_robust_z,Energy deviation,threshold_calibration_source,120,60,60,0.48583333333333334,0.5146198830409356,0.4816666666666667
+B0,transparent_stats_diagonal_rms_z,Six-feature diagonal distance,model_selection_source,120,60,60,0.6377777777777778,0.5701754385964912,0.6266666666666666
+B0,transparent_stats_diagonal_rms_z,Six-feature diagonal distance,threshold_calibration_source,120,60,60,0.4847222222222222,0.5350877192982456,0.48916666666666675
+B2,all_features_ledoit_wolf_mahalanobis_sq,All-feature shrinkage Mahalanobis,model_selection_source,120,60,60,0.6305555555555555,0.5482456140350878,0.6391666666666667
+B2,all_features_ledoit_wolf_mahalanobis_sq,All-feature shrinkage Mahalanobis,threshold_calibration_source,120,60,60,0.5936111111111111,0.5073099415204678,0.6108333333333333

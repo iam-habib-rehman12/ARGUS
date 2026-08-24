@@ -501,6 +501,35 @@
         "results/baselines/day16_mahalanobis_development_v1/report.json",
         "docs/day16_review.md"
       ]
+    },
+    {
+      "id": "ARGUS-023",
+      "title": "Audit uncertainty across frozen development baselines",
+      "scope": "essential",
+      "status": "implementation_complete_pending_commit",
+      "owner": "Habib",
+      "acceptance": [
+        "All input score and metric files pass exact frozen hash checks",
+        "Every method contains the same recording identities, roles, sections and labels",
+        "Resampling uses recordings rather than windows and is paired across methods",
+        "Every bootstrap replicate is stratified by role, section and class",
+        "ROC-AUC, standardized pAUC at FPR 0.1 and macro-section ROC-AUC intervals are retained",
+        "Paired differences use the prospectively fixed OCSVM reference and decision rule",
+        "Development reuse and multiplicity limitations remain explicit",
+        "No model fitting, selection, normal-validation, target or final-test access occurs"
+      ],
+      "evidence": [
+        "configs/evaluation/day17_baseline_uncertainty_v1.toml",
+        "docs/baseline_uncertainty_protocol.md",
+        "src/argus/evaluation/baseline_uncertainty.py",
+        "scripts/compare_baseline_uncertainty.py",
+        "tests/evaluation/test_baseline_uncertainty.py",
+        "results/baselines/day17_baseline_uncertainty_v1/point_estimates.csv",
+        "results/baselines/day17_baseline_uncertainty_v1/method_intervals.csv",
+        "results/baselines/day17_baseline_uncertainty_v1/paired_differences.csv",
+        "results/baselines/day17_baseline_uncertainty_v1/report.json",
+        "docs/day17_review.md"
+      ]
     }
   ]
 }

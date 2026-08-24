@@ -181,6 +181,18 @@ calibration-normal threshold and compares with hash-pinned Day 13–15 metrics.
 It performs no feature/hyperparameter search and cannot access raw,
 normal-validation, target-adaptation or final data.
 
+Day 17 paired baseline uncertainty command:
+
+```powershell
+python scripts/compare_baseline_uncertainty.py
+```
+
+The command hash-checks and exactly aligns frozen B0/B1/B2 recording scores,
+reconciles their point estimates with published metric tables, and runs the
+fixed paired role/section/class-stratified recording bootstrap. It performs no
+model, feature or threshold fitting and cannot load audio, feature caches,
+target or final data.
+
 Repository acceptance remains:
 
 ```powershell

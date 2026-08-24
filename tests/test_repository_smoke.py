@@ -32,6 +32,7 @@ DAY13_REPORT_SHA256 = "2c31976c28387fe8344f20c78f85db21c0c5d50ff1160161b3ecc3157
 DAY14_REPORT_SHA256 = "c25fb5c54a702ea67d66d00e2250c8c331fd6879a9facca8e2e7785c7ddad484"
 DAY15_REPORT_SHA256 = "6cdac94b5f0534decd7ab67b9cc0ed669e8f8f8f22b6aba223123260df11ec50"
 DAY16_REPORT_SHA256 = "2259e560bd8f75c6ec2b1dba4cd1f9b6f1f0ebca4589ac32c9f477165da8a115"
+DAY17_REPORT_SHA256 = "a846f73f9939f71297b91827ea1a386560b7eebef7f40b6e4ead8fbe3c42798e"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -74,6 +75,8 @@ class RepositorySmokeTest(unittest.TestCase):
             "docs/day15_review.md",
             "docs/mahalanobis_baseline_protocol.md",
             "docs/day16_review.md",
+            "docs/baseline_uncertainty_protocol.md",
+            "docs/day17_review.md",
             "docs/reproducibility_protocol.md",
             "docs/decisions/ADR-004-solo-execution.md",
             "docs/decisions/ADR-007-psd-v2-team-and-title-alignment.md",
@@ -103,6 +106,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "configs/experiments/day15_statistical_sanity_v1.toml",
             "configs/models/shrinkage_mahalanobis_v1.toml",
             "configs/experiments/day16_mahalanobis_development_v1.toml",
+            "configs/evaluation/day17_baseline_uncertainty_v1.toml",
             "results/baselines/day12_ocsvm_development_v1/development_scores.csv",
             "results/baselines/day12_ocsvm_development_v1/report.json",
             "results/baselines/day13_ocsvm_evaluation_v1/report.json",
@@ -122,6 +126,10 @@ class RepositorySmokeTest(unittest.TestCase):
             "results/baselines/day16_mahalanobis_development_v1/section_metrics.csv",
             "results/baselines/day16_mahalanobis_development_v1/frozen_baseline_comparison.csv",
             "results/baselines/day16_mahalanobis_development_v1/report.json",
+            "results/baselines/day17_baseline_uncertainty_v1/point_estimates.csv",
+            "results/baselines/day17_baseline_uncertainty_v1/method_intervals.csv",
+            "results/baselines/day17_baseline_uncertainty_v1/paired_differences.csv",
+            "results/baselines/day17_baseline_uncertainty_v1/report.json",
             "scripts/extract_features.py",
             "scripts/generate_visual_sanity.py",
             "scripts/evaluate_synthetic.py",
@@ -130,10 +138,12 @@ class RepositorySmokeTest(unittest.TestCase):
             "scripts/run_reproducibility_checkpoint.py",
             "scripts/run_statistical_sanity.py",
             "scripts/run_mahalanobis_baseline.py",
+            "scripts/compare_baseline_uncertainty.py",
             "src/argus/features/logmel.py",
             "src/argus/audio/visualization.py",
             "src/argus/evaluation/metrics.py",
             "src/argus/evaluation/baseline_report.py",
+            "src/argus/evaluation/baseline_uncertainty.py",
             "src/argus/governance/reproducibility.py",
             "src/argus/models/ocsvm.py",
             "src/argus/models/statistical_sanity.py",
@@ -142,6 +152,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "tests/audio/test_visualization.py",
             "tests/evaluation/test_metrics.py",
             "tests/evaluation/test_baseline_report.py",
+            "tests/evaluation/test_baseline_uncertainty.py",
             "tests/governance/test_reproducibility.py",
             "tests/models/test_ocsvm.py",
             "tests/models/test_statistical_sanity.py",
@@ -205,6 +216,10 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertEqual(issues["ARGUS-020"]["status"], "done")
         self.assertEqual(issues["ARGUS-021"]["status"], "done")
         self.assertEqual(issues["ARGUS-022"]["status"], "done")
+        self.assertEqual(
+            issues["ARGUS-023"]["status"],
+            "implementation_complete_pending_commit",
+        )
 
     def test_every_completed_issue_evidence_path_exists(self) -> None:
         tracker = json.loads(
@@ -1209,6 +1224,69 @@ class RepositorySmokeTest(unittest.TestCase):
                 report["artifacts"][f"{name}_sha256"],
             )
         scope = report["scope_guard"]
+        self.assertFalse(scope["normal_validation_accessed"])
+        self.assertFalse(scope["target_adaptation_accessed"])
+        self.assertFalse(scope["final_source_test_accessed"])
+        self.assertFalse(scope["final_target_test_accessed"])
+        serialized = report_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_seventeen_uncertainty_is_paired_and_development_only(self) -> None:
+        import csv
+
+        root = PROJECT_ROOT / "results/baselines/day17_baseline_uncertainty_v1"
+        report_path = root / "report.json"
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        with (root / "point_estimates.csv").open(encoding="utf-8", newline="") as stream:
+            points = list(csv.DictReader(stream))
+        with (root / "method_intervals.csv").open(encoding="utf-8", newline="") as stream:
+            intervals = list(csv.DictReader(stream))
+        with (root / "paired_differences.csv").open(encoding="utf-8", newline="") as stream:
+            differences = list(csv.DictReader(stream))
+
+        self.assertEqual(
+            hashlib.sha256(report_path.read_bytes()).hexdigest(),
+            DAY17_REPORT_SHA256,
+        )
+        self.assertEqual(
+            report["evidence_type"],
+            "development_baseline_paired_bootstrap_uncertainty",
+        )
+        self.assertEqual(report["input_validation"]["recordings_per_method"], 240)
+        self.assertEqual(report["input_validation"]["recordings_per_role"], 120)
+        self.assertTrue(report["input_validation"]["identical_recording_alignment"])
+        self.assertTrue(report["input_validation"]["published_metrics_reconciled"])
+        design = report["resampling_design"]
+        self.assertEqual(design["unit"], "recording")
+        self.assertEqual(design["strata"], ["split_role", "section", "label"])
+        self.assertTrue(design["paired_across_methods"])
+        self.assertEqual(design["bootstrap_resamples"], 5_000)
+        self.assertEqual(design["random_seed"], 17_082_026)
+        self.assertEqual(len(points), 8)
+        self.assertEqual(len(intervals), 24)
+        self.assertEqual(len(differences), 18)
+        self.assertEqual(
+            {row["evidence_classification"] for row in differences},
+            {"inconclusive"},
+        )
+        self.assertEqual(
+            report["comparison_summary"]["stable_primary_advantage_methods"], []
+        )
+        self.assertFalse(report["builder"]["accepted_committed_builder_rerun"])
+        for artifact in (
+            "point_estimates_csv",
+            "method_intervals_csv",
+            "paired_differences_csv",
+        ):
+            path = PROJECT_ROOT / report["artifacts"][f"{artifact}_path"]
+            self.assertEqual(
+                hashlib.sha256(path.read_bytes()).hexdigest(),
+                report["artifacts"][f"{artifact}_sha256"],
+            )
+        scope = report["scope_guard"]
+        self.assertFalse(scope["model_trained"])
+        self.assertFalse(scope["model_selected"])
         self.assertFalse(scope["normal_validation_accessed"])
         self.assertFalse(scope["target_adaptation_accessed"])
         self.assertFalse(scope["final_source_test_accessed"])

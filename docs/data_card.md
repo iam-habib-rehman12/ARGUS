@@ -73,6 +73,8 @@ See `docs/source_registry.md` and `THIRD_PARTY_DATA.md`.
 | Day 15 six-feature calibration diagnostic | ROC-AUC 0.4847; TN 54, FP 6, FN 52, TP 8 | Secondary diagnostic; model-selection advantage did not repeat |
 | Day 16 Mahalanobis score rows | 240 recording scores from all 166 frozen features | Training-normal covariance fit; no feature search or protected-role access |
 | Day 16 calibration diagnostic | ROC-AUC 0.5936; pAUC@0.1 0.5073; TN 54, FP 6, FN 53, TP 7 | Overall ranking improvement but weak low-FPR recall; not final performance |
+| Day 17 uncertainty audit | 4 aligned methods × 240 recording scores; 5,000 paired replicates | Recording-level role/section/class-stratified development resampling; no training or protected-role access |
+| Day 17 paired conclusion | 18/18 candidate-minus-OCSVM intervals include zero | No stable baseline advantage; exploratory reused-development evidence only |
 
 ## Manifest requirements
 
