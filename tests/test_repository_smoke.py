@@ -45,6 +45,7 @@ DAY20_INTERVAL_SHA256 = "559e572763769fa4ced196e415e57d71c5e4423199921adf9004a21
 DAY20_DIFFERENCE_SHA256 = "74b14e72fa8be7c9c100efb5d49ecf8dcdb627513b3f54beb452164c9e0c7557"
 DAY20_SVG_SHA256 = "d3967fcc024c89e7e6bb17dd9be070875074f4d97959e11a4018e67d6771b683"
 DAY20_REPORT_SHA256 = "6a2152e2ee62506d40eec0a930705957644325bdf6220c48094e9c78cee00daf"
+DAY21_REPORT_SHA256 = "acd9ac50e54a93db54f250200094ca209067b0fc4f95d5c7830d4502740d6069"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -238,7 +239,7 @@ class RepositorySmokeTest(unittest.TestCase):
         issues = {issue["id"]: issue for issue in tracker["issues"]}
         self.assertEqual(issues["ARGUS-001"]["status"], "done")
 
-    def test_days_two_through_twenty_are_complete(self) -> None:
+    def test_days_two_through_twenty_one_are_complete(self) -> None:
         tracker = json.loads(
             (PROJECT_ROOT / "project/issues.json").read_text(encoding="utf-8")
         )
@@ -262,6 +263,7 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertEqual(issues["ARGUS-024"]["status"], "done")
         self.assertEqual(issues["ARGUS-025"]["status"], "done")
         self.assertEqual(issues["ARGUS-026"]["status"], "done")
+        self.assertEqual(issues["ARGUS-027"]["status"], "done")
 
     def test_every_completed_issue_evidence_path_exists(self) -> None:
         tracker = json.loads(
@@ -1597,15 +1599,26 @@ class RepositorySmokeTest(unittest.TestCase):
         )
         report = json.loads(report_path.read_text(encoding="utf-8"))
         self.assertEqual(
+            hashlib.sha256(report_path.read_bytes()).hexdigest(),
+            DAY21_REPORT_SHA256,
+        )
+        self.assertEqual(
             report["evidence_type"],
             "full_source_development_logmel_cache_validation",
         )
-        self.assertIn(
+        self.assertEqual(
             report["run_status"],
-            {
-                "complete_pending_committed_builder_rerun",
-                "accepted_committed_builder_rerun",
-            },
+            "accepted_committed_builder_rerun",
+        )
+        self.assertTrue(report["builder"]["accepted_committed_builder_rerun"])
+        self.assertTrue(report["builder"]["day21_builders_match_git_commit"])
+        self.assertEqual(
+            report["builder"]["git_commit_at_run"],
+            "6468b565080aa8e4243f1d62d0a20da7f8de437e",
+        )
+        self.assertEqual(report["builder"]["unexpected_dirty_paths_at_run"], [])
+        self.assertEqual(
+            report["builder"]["preserved_unrelated_dirty_paths"], ["LICENSE"]
         )
         selection = report["selection"]
         self.assertEqual(selection["recording_count"], 2_940)

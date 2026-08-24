@@ -1,7 +1,7 @@
 # Day 21 review — full source-development 2D log-mel cache
 
 - Date: 2026-08-24 (Asia/Karachi)
-- Gate: implementation complete; committed-builder rerun pending
+- Gate: accepted after committed-builder rerun
 - Issue: `ARGUS-027`
 - Cache: `day21-logmel-cache-v1`
 
@@ -68,7 +68,14 @@ metric-learning loss, augmentation or domain-generalisation method works.
 - [x] memory-mapped read-back and independent hash verification passed;
 - [x] no normalization, augmentation, model, threshold or score was fitted;
 - [x] normal-validation, target and final roles remained inaccessible;
-- [ ] committed-builder rerun, final report identity, full tests and repository policy pass.
+- [x] committed-builder rerun, final report identity, full tests and repository policy pass.
+
+The accepted report SHA-256 is
+`acd9ac50e54a93db54f250200094ca209067b0fc4f95d5c7830d4502740d6069`.
+It was generated from builder commit
+`6468b565080aa8e4243f1d62d0a20da7f8de437e`; all four builders matched that
+commit, no unexpected dirty path entered the run, and the unrelated user
+`LICENSE` modification remained excluded.
 
 ## Storage and recovery
 

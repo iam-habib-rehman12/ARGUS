@@ -103,8 +103,9 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 21 cache construction and parity validation are locally complete and await
-a committed-builder rerun. No CNN architecture may be selected or trained
-until that acceptance is recorded. Normal-validation, target, final-test,
-augmentation, edge and dashboard work remain prohibited until their protocols
-are approved.
+Day 21 is accepted after an unchanged full-cache rerun from builder commit
+`6468b565080aa8e4243f1d62d0a20da7f8de437e`. The next gate may define one
+compact 2D CNN software contract, but no dataset training begins before its
+architecture, normalization, loss, seed and schedule are frozen.
+Normal-validation, target, final-test, augmentation, edge and dashboard work
+remain prohibited until their protocols are approved.

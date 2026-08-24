@@ -100,11 +100,11 @@ Every issue has exactly one scope label. Status is independent of scope.
   section-02 residual failure. The committed-builder rerun retained every
   artifact identity without retraining choice, fault inference or protected-
   data access.
-- `ARGUS-027`: Day 21 full 2D log-mel cache — implementation complete;
-  committed-builder acceptance pending. The 14,700 finite `198 x 64` tensors
-  and their lineage reproduced across two full builds with exact Day 9/12
-  parity. No normalization, augmentation, training, scoring or protected-role
-  access occurred.
+- `ARGUS-027`: Day 21 full 2D log-mel cache — accepted. The 14,700
+  finite `198 x 64` tensors and their lineage reproduced across repeated full
+  builds and the committed-builder rerun with exact Day 9/12 parity. No
+  normalization, augmentation, training, scoring or protected-role access
+  occurred.
 
 ## Team ownership and execution contingency
 

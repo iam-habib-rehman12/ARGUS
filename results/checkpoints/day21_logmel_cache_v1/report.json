@@ -1,6 +1,6 @@
 {
   "builder": {
-    "accepted_committed_builder_rerun": false,
+    "accepted_committed_builder_rerun": true,
     "builder_paths": [
       "src/argus/features/logmel_cache.py",
       "scripts/build_logmel_cache.py",
@@ -13,30 +13,13 @@
       "scripts/build_logmel_cache.py": "57ee9aefe17d142e9647a2d1878a8e712b3b8b140307f28ccb96e030506ad7ce",
       "src/argus/features/logmel_cache.py": "dd854b6cc831aa6afeb33ab911731cc699f3924dce12195cd36ff85beb380597"
     },
-    "day21_builders_match_git_commit": false,
-    "git_commit_at_run": "98423789e05efa2b027c08b12ab44534d8b554b8",
-    "git_commit_contains_all_day21_builders": false,
+    "day21_builders_match_git_commit": true,
+    "git_commit_at_run": "6468b565080aa8e4243f1d62d0a20da7f8de437e",
+    "git_commit_contains_all_day21_builders": true,
     "preserved_unrelated_dirty_paths": [
       "LICENSE"
     ],
-    "unexpected_dirty_paths_at_run": [
-      "README.md",
-      "configs/README.md",
-      "configs/preprocessing/day21_logmel_cache_v1.toml",
-      "docs/data_card.md",
-      "docs/day21_review.md",
-      "docs/decision_log.md",
-      "docs/definition_of_done.md",
-      "docs/issue_tracker.md",
-      "docs/logmel_cache_protocol.md",
-      "project/issues.json",
-      "results/checkpoints/day21_logmel_cache_v1/report.json",
-      "scripts/README.md",
-      "scripts/build_logmel_cache.py",
-      "src/argus/features/logmel_cache.py",
-      "tests/features/test_logmel_cache.py",
-      "tests/test_repository_smoke.py"
-    ]
+    "unexpected_dirty_paths_at_run": []
   },
   "cache_id": "day21-logmel-cache-v1",
   "configuration": {
@@ -133,7 +116,7 @@
     "orientation": "time_frames_by_mel_bands",
     "storage_dtype": "<f4"
   },
-  "run_status": "complete_pending_committed_builder_rerun",
+  "run_status": "accepted_committed_builder_rerun",
   "runtime": {
     "numpy": "2.3.5",
     "python": "3.12.13"

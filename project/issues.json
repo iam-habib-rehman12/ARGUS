@@ -623,7 +623,7 @@
       "id": "ARGUS-027",
       "title": "Build and validate the full source-development 2D log-mel cache",
       "scope": "essential",
-      "status": "in_progress",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "All feature, waveform, leakage, split, audit and Day 12 cache inputs pass exact hash checks",
