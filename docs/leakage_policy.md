@@ -100,6 +100,21 @@ experiment configuration paths/hashes; and an explicit final-access flag.
 The guard verifies paths and hashes against actual files before accepting the
 record.
 
+## First real integration
+
+Day 8 produced the first real derivative manifest. Thirty window rows from six
+`model_train_source_normal` recordings passed parent ID, hash, role,
+access-class, lineage, and operation authorization checks. This evidence is in
+`data/manifests/mimii_due_pump_waveform_smoke_v1.meta.json`. The Day 7 report
+remains a historical zero-derivative snapshot; it is not rewritten to pretend
+the Day 8 artifacts existed earlier.
+
+Day 9 produced the first real feature derivative manifest. Every one of its 30
+feature rows names exactly one Day 8 parent window and inherits the original
+recording ID, hash, role, access class and unknown-lineage value. The builder
+revalidates both the reloaded window rows and the feature rows through the Day
+7 `development_cache_write` authorization. No final role is present.
+
 ## Limits of verification
 
 Hash checks can prove exact file identity but cannot by themselves detect excerpts from the same longer recording, independently encoded duplicates, or acoustically near-identical recordings. If the dataset lacks parent-recording metadata, that uncertainty must be recorded rather than declared solved.

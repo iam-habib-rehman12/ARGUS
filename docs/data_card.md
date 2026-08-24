@@ -2,10 +2,11 @@
 
 ## Status
 
-Day 4 per-file manifesting, Day 5 decoded-audio auditing, and Day 6
-recording-role assignment are complete. Published statements, filename/path
-observations, local decoder measurements, and project protocol decisions must
-remain distinguishable.
+Day 4 per-file manifesting, Day 5 decoded-audio auditing, Day 6 recording-role
+assignment, Day 7 leakage guards, a Day 8 six-recording waveform smoke
+validation, and Day 9 feature smoke extraction are complete. Published
+statements, filename/path observations, local decoder measurements, and
+project protocol decisions must remain distinguishable.
 
 The Day 2 storage, immutability, lineage, redistribution, and incident rules
 are frozen in `docs/data_governance.md`. Day 4 observations are limited to
@@ -53,6 +54,9 @@ See `docs/source_registry.md` and `THIRD_PARTY_DATA.md`.
 | Parent-recording lineage | Unknown | Official metadata and filename audit |
 | Frozen recording-role rows | 4,209 | Day 6 split metadata |
 | Protected final source/target rows | 360 / 600 | Day 6 split metadata |
+| Day 8 waveform smoke selection | 6 source-normal training recordings; 2 per section | Deterministic assignment-rank selection |
+| Day 8 window smoke manifest | 30 non-overlapping 2-second windows; 5 per recording | Guarded window manifest and metadata |
+| Day 9 feature smoke manifest | 30 lineage-preserving rows; 166 finite numeric features per window | Deterministic feature CSV and metadata |
 
 ## Manifest requirements
 

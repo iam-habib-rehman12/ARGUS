@@ -1,0 +1,70 @@
+schema_version = 1
+preprocessing_id = "mimii-due-pump-waveform-v1"
+builder_id = "argus-waveform-window-builder-v1"
+
+[source]
+split_csv_path = "data/splits/mimii_due_pump_primary_v1.csv"
+split_metadata_path = "data/splits/mimii_due_pump_primary_v1.meta.json"
+leakage_config_path = "configs/leakage/mimii_due_pump_primary_v1.toml"
+leakage_report_path = "data/splits/mimii_due_pump_primary_v1.leakage.json"
+audio_audit_csv_path = "data/manifests/mimii_due_pump_audio_audit_v1.csv"
+audio_audit_metadata_path = "data/manifests/mimii_due_pump_audio_audit_v1.meta.json"
+raw_root_path = "data/raw/mimii_due/pump"
+
+[selection]
+split_role = "model_train_source_normal"
+records_per_section = 2
+ordering = "assignment_rank_then_file_id"
+expected_sections = ["00", "01", "02"]
+
+[integrity]
+hash_algorithm = "sha256"
+hash_chunk_bytes = 8388608
+verify_file_size = true
+verify_file_sha256 = true
+require_audit_status_verified_ok = true
+
+[decode]
+decoder = "python-wave-pcm16le-v1"
+expected_container = "WAV_RIFF"
+expected_pcm_subtype = "PCM_S16LE"
+expected_sample_width_bytes = 2
+channel_policy = "require_mono"
+expected_channels = 1
+scaling = "signed_pcm16_divide_by_32768"
+output_sample_type = "float32_array"
+
+[resampling]
+target_sample_rate_hz = 16000
+method = "none_require_exact_rate"
+
+[amplitude]
+require_finite = true
+require_normalized_range = true
+near_full_scale_fraction = 0.999
+digital_endpoint_policy = "report"
+near_full_scale_policy = "report"
+silence_policy = "report"
+
+[window]
+duration_seconds = 2.0
+hop_seconds = 2.0
+tail_policy = "drop"
+artifact_kind = "window"
+operation = "development_cache_write"
+protocol_family = "source_only_domain_generalisation"
+
+[output]
+manifest_csv_path = "data/manifests/mimii_due_pump_waveform_smoke_v1.csv"
+metadata_path = "data/manifests/mimii_due_pump_waveform_smoke_v1.meta.json"
+
+[scope]
+create_window_manifest = true
+cache_waveform_samples = false
+extract_features = false
+fit_normalization = false
+perform_augmentation = false
+fit_threshold = false
+calculate_model_scores = false
+train_model = false
+access_final_test = false

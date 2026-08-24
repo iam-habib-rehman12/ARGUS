@@ -10,6 +10,8 @@ defined and tested:
 - `audit_audio.py` on Day 5;
 - `build_split.py` on Day 6;
 - `check_leakage.py` on Day 7;
+- `validate_waveforms.py` on Day 8;
+- `extract_features.py` on Day 9;
 - `run_experiment.py` after the preprocessing and evaluation gates pass.
 
 Scripts must accept versioned configuration rather than relying on personal
@@ -66,6 +68,28 @@ The guard independently revalidates the split and publishes a deterministic
 machine-readable report. Its library functions must later validate real
 windows, caches, operation inputs, and experiment records before those
 artifacts can count as evidence.
+
+Day 8 waveform smoke command:
+
+```powershell
+python scripts/validate_waveforms.py
+```
+
+The command hash-checks six deterministic source-normal training recordings,
+decodes them with the reviewed PCM policy, and writes metadata-only window
+identities. It does not commit waveform samples, extract features, fit any
+statistics, or access final data.
+
+Day 9 feature smoke command:
+
+```powershell
+python scripts/extract_features.py
+```
+
+The command revalidates the Day 8 windows and their parent recordings, then
+writes one 166-value deterministic feature row per window. It does not fit
+dataset normalization, cache frame matrices, calculate anomaly scores, train a
+model, create plots, or access final data.
 
 Repository acceptance remains:
 

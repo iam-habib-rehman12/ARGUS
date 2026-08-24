@@ -268,7 +268,7 @@
       "id": "ARGUS-014",
       "title": "Implement deterministic waveform preprocessing and window lineage",
       "scope": "essential",
-      "status": "todo_day_8",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "Waveforms load deterministically from verified parent recordings",
@@ -277,6 +277,54 @@
         "Fixed-duration windows retain exact parent identity, role and sample bounds",
         "Every real window manifest passes the Day 7 derivative guard",
         "No log-mel extraction, model training or final-test access occurs"
+      ],
+      "evidence": [
+        "configs/preprocessing/mimii_due_pump_waveform_v1.toml",
+        "data/manifests/mimii_due_pump_waveform_smoke_v1.csv",
+        "data/manifests/mimii_due_pump_waveform_smoke_v1.meta.json",
+        "docs/waveform_protocol.md",
+        "src/argus/audio/waveform.py",
+        "scripts/validate_waveforms.py",
+        "tests/audio/test_waveform.py",
+        "docs/day8_review.md"
+      ]
+    },
+    {
+      "id": "ARGUS-015",
+      "title": "Implement deterministic log-mel and audio summary features",
+      "scope": "essential",
+      "status": "done",
+      "owner": "Habib",
+      "acceptance": [
+        "Log-mel extraction parameters and numerical conventions are versioned",
+        "Feature frames retain exact parent and window identities",
+        "Initial handcrafted summary features are deterministic and finite",
+        "Synthetic numeric fixtures and representative training outputs pass",
+        "No model training, final-test access or test-fitted normalization occurs"
+      ],
+      "evidence": [
+        "configs/preprocessing/mimii_due_pump_features_v1.toml",
+        "data/manifests/mimii_due_pump_feature_smoke_v1.csv",
+        "data/manifests/mimii_due_pump_feature_smoke_v1.meta.json",
+        "docs/feature_protocol.md",
+        "src/argus/features/logmel.py",
+        "scripts/extract_features.py",
+        "tests/features/test_logmel.py",
+        "docs/day9_review.md"
+      ]
+    },
+    {
+      "id": "ARGUS-016",
+      "title": "Perform representative waveform and spectrogram visual sanity inspection",
+      "scope": "essential",
+      "status": "todo_day_10",
+      "owner": "Habib",
+      "acceptance": [
+        "Representative approved training windows and synthetic references are selected with recorded provenance",
+        "Waveform, spectrum and log-mel plots use fixed documented axes and units",
+        "Human inspection findings and any unexpected behavior are recorded",
+        "Plot generation is deterministic and does not access final data",
+        "No model training, threshold fitting or performance claim occurs"
       ],
       "evidence": []
     }

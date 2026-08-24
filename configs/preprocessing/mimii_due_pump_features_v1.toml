@@ -1,0 +1,75 @@
+schema_version = 1
+feature_config_id = "mimii-due-pump-features-v1"
+builder_id = "argus-logmel-summary-builder-v1"
+
+[runtime]
+numpy_version = "2.3.5"
+calculation_dtype = "float64"
+serialization_decimal_places = 9
+
+[source]
+waveform_config_path = "configs/preprocessing/mimii_due_pump_waveform_v1.toml"
+window_manifest_csv_path = "data/manifests/mimii_due_pump_waveform_smoke_v1.csv"
+window_manifest_metadata_path = "data/manifests/mimii_due_pump_waveform_smoke_v1.meta.json"
+leakage_config_path = "configs/leakage/mimii_due_pump_primary_v1.toml"
+
+[stft]
+sample_rate_hz = 16000
+n_fft = 1024
+window_length_samples = 400
+hop_length_samples = 160
+window = "periodic_hann"
+center = false
+pad = false
+power = 2.0
+power_normalization = "divide_by_window_energy"
+
+[mel]
+band_count = 64
+minimum_frequency_hz = 0.0
+maximum_frequency_hz = 8000.0
+scale = "htk"
+filter_shape = "triangular_peak_one"
+area_normalization = "none"
+
+[log]
+conversion = "10_log10_power"
+minimum_power = 1e-10
+reference_power = 1.0
+top_db = "none"
+
+[mfcc]
+coefficient_count = 13
+dct_type = 2
+normalization = "ortho"
+include_coefficient_zero = true
+
+[summary]
+statistics = ["mean", "std"]
+standard_deviation_ddof = 0
+spectral_rolloff_fraction = 0.85
+spectral_epsilon = 1e-12
+frame_features = [
+  "rms",
+  "zero_crossing_rate",
+  "spectral_centroid_hz",
+  "spectral_bandwidth_hz",
+  "spectral_rolloff_85_hz",
+  "spectral_flatness",
+]
+
+[output]
+feature_csv_path = "data/manifests/mimii_due_pump_feature_smoke_v1.csv"
+metadata_path = "data/manifests/mimii_due_pump_feature_smoke_v1.meta.json"
+
+[scope]
+extract_log_mel = true
+extract_handcrafted_summary = true
+cache_log_mel_matrices = false
+fit_dataset_normalization = false
+perform_augmentation = false
+fit_threshold = false
+calculate_anomaly_scores = false
+train_model = false
+create_plots = false
+access_final_test = false

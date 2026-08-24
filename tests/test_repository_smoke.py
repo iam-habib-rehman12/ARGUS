@@ -20,6 +20,10 @@ from argus.data.manifest import sha256_text_lf  # noqa: E402
 
 CHARTER_SHA256 = "dc9dd2af39497f4e5351d68f696afbaee8a1c75915b2b63fc0f356caceee437f"
 DAY7_REPORT_SHA256 = "a96547812ccf4d35dbabed3a05643bc6352234f32c54d8f78c7db48a6677d0e5"
+DAY8_WINDOW_SHA256 = "d0c2f8eba52d6d5b3affc2734f1558f81ccb09f5d3dfe2781a76b7639a69c716"
+DAY8_METADATA_SHA256 = "a16bcf5bed617c2b38f6cd96bad0b171c752fdcd2338a57c03a46d15cea00072"
+DAY9_FEATURE_SHA256 = "2f97fba99681a53ed6429e772b7d65219300ee338bd9a373ca2dabfd2762b163"
+DAY9_METADATA_SHA256 = "654f2e9a75843cef62558ebc38bf0255a54775eb95c637ef01c74cd874f0386a"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -47,6 +51,10 @@ class RepositorySmokeTest(unittest.TestCase):
             "docs/day6_review.md",
             "docs/leakage_policy.md",
             "docs/day7_review.md",
+            "docs/waveform_protocol.md",
+            "docs/day8_review.md",
+            "docs/feature_protocol.md",
+            "docs/day9_review.md",
             "docs/decisions/ADR-004-solo-execution.md",
             "docs/decisions/ADR-007-psd-v2-team-and-title-alignment.md",
             "data/manifests/mimii_due_pump_recordings_v1.csv",
@@ -56,6 +64,15 @@ class RepositorySmokeTest(unittest.TestCase):
             "data/splits/mimii_due_pump_primary_v1.meta.json",
             "configs/leakage/mimii_due_pump_primary_v1.toml",
             "data/splits/mimii_due_pump_primary_v1.leakage.json",
+            "configs/preprocessing/mimii_due_pump_waveform_v1.toml",
+            "data/manifests/mimii_due_pump_waveform_smoke_v1.csv",
+            "data/manifests/mimii_due_pump_waveform_smoke_v1.meta.json",
+            "configs/preprocessing/mimii_due_pump_features_v1.toml",
+            "data/manifests/mimii_due_pump_feature_smoke_v1.csv",
+            "data/manifests/mimii_due_pump_feature_smoke_v1.meta.json",
+            "scripts/extract_features.py",
+            "src/argus/features/logmel.py",
+            "tests/features/test_logmel.py",
             "project/issues.json",
         )
         missing = [
@@ -95,7 +112,7 @@ class RepositorySmokeTest(unittest.TestCase):
         issues = {issue["id"]: issue for issue in tracker["issues"]}
         self.assertEqual(issues["ARGUS-001"]["status"], "done")
 
-    def test_days_two_through_seven_are_complete_and_day_eight_is_pending(self) -> None:
+    def test_days_two_through_nine_are_complete_and_day_ten_is_pending(self) -> None:
         tracker = json.loads(
             (PROJECT_ROOT / "project/issues.json").read_text(encoding="utf-8")
         )
@@ -106,7 +123,9 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertEqual(issues["ARGUS-009"]["status"], "done")
         self.assertEqual(issues["ARGUS-012"]["status"], "done")
         self.assertEqual(issues["ARGUS-013"]["status"], "done")
-        self.assertEqual(issues["ARGUS-014"]["status"], "todo_day_8")
+        self.assertEqual(issues["ARGUS-014"]["status"], "done")
+        self.assertEqual(issues["ARGUS-015"]["status"], "done")
+        self.assertEqual(issues["ARGUS-016"]["status"], "todo_day_10")
 
     def test_every_completed_issue_evidence_path_exists(self) -> None:
         tracker = json.loads(
@@ -417,6 +436,158 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertIs(report["scope_guard"]["model_trained"], False)
         self.assertIs(report["scope_guard"]["final_test_accessed"], False)
         serialized = report_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_eight_waveform_smoke_identity_and_scope_are_frozen(self) -> None:
+        import csv
+
+        window_path = (
+            PROJECT_ROOT
+            / "data/manifests/mimii_due_pump_waveform_smoke_v1.csv"
+        )
+        metadata_path = (
+            PROJECT_ROOT
+            / "data/manifests/mimii_due_pump_waveform_smoke_v1.meta.json"
+        )
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        with window_path.open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+
+        self.assertEqual(
+            hashlib.sha256(window_path.read_bytes()).hexdigest(),
+            DAY8_WINDOW_SHA256,
+        )
+        self.assertEqual(
+            hashlib.sha256(metadata_path.read_bytes()).hexdigest(),
+            DAY8_METADATA_SHA256,
+        )
+        self.assertEqual(
+            metadata["evidence_type"],
+            "waveform_preprocessing_smoke_metadata",
+        )
+        self.assertEqual(
+            metadata["preprocessing_id"], "mimii-due-pump-waveform-v1"
+        )
+        self.assertEqual(len(rows), 30)
+        self.assertEqual(len({row["artifact_id"] for row in rows}), 30)
+        self.assertEqual(len({row["parent_file_id"] for row in rows}), 6)
+        self.assertEqual(
+            {row["inherited_split_role"] for row in rows},
+            {"model_train_source_normal"},
+        )
+        self.assertEqual({row["sample_rate_hz"] for row in rows}, {"16000"})
+        self.assertEqual({row["window_samples"] for row in rows}, {"32000"})
+        self.assertEqual({row["hop_samples"] for row in rows}, {"32000"})
+        self.assertEqual({row["padding_sample_count"] for row in rows}, {"0"})
+        self.assertEqual(metadata["selection"]["recording_count"], 6)
+        self.assertEqual(
+            metadata["selection"]["section_counts"],
+            {"00": 2, "01": 2, "02": 2},
+        )
+        self.assertEqual(metadata["selection"]["final_test_recording_count"], 0)
+        self.assertEqual(metadata["observed_summary"]["window_count"], 30)
+        self.assertEqual(
+            metadata["leakage_guard"]["derivative_row_count"], 30
+        )
+        self.assertEqual(
+            metadata["leakage_guard"]["operation_authorization"]["role_counts"],
+            {"model_train_source_normal": 6},
+        )
+        self.assertEqual(
+            sha256_text_lf(PROJECT_ROOT / metadata["builder"]["config_path"]),
+            metadata["builder"]["config_sha256"],
+        )
+        self.assertEqual(
+            sha256_text_lf(PROJECT_ROOT / metadata["builder"]["module_path"]),
+            metadata["builder"]["module_sha256"],
+        )
+        self.assertEqual(
+            metadata["builder"]["third_party_runtime_dependencies"], []
+        )
+        self.assertIs(metadata["scope_guard"]["features_extracted"], False)
+        self.assertIs(metadata["scope_guard"]["model_trained"], False)
+        self.assertIs(metadata["scope_guard"]["final_test_accessed"], False)
+        serialized = metadata_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_nine_feature_smoke_identity_and_scope_are_frozen(self) -> None:
+        import csv
+        import math
+
+        feature_path = (
+            PROJECT_ROOT
+            / "data/manifests/mimii_due_pump_feature_smoke_v1.csv"
+        )
+        metadata_path = (
+            PROJECT_ROOT
+            / "data/manifests/mimii_due_pump_feature_smoke_v1.meta.json"
+        )
+        window_path = (
+            PROJECT_ROOT
+            / "data/manifests/mimii_due_pump_waveform_smoke_v1.csv"
+        )
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        with feature_path.open(encoding="utf-8", newline="") as stream:
+            reader = csv.DictReader(stream)
+            headers = tuple(reader.fieldnames or ())
+            rows = list(reader)
+        with window_path.open(encoding="utf-8", newline="") as stream:
+            windows = {
+                row["artifact_id"]: row for row in csv.DictReader(stream)
+            }
+
+        self.assertEqual(
+            hashlib.sha256(feature_path.read_bytes()).hexdigest(),
+            DAY9_FEATURE_SHA256,
+        )
+        self.assertEqual(
+            hashlib.sha256(metadata_path.read_bytes()).hexdigest(),
+            DAY9_METADATA_SHA256,
+        )
+        self.assertEqual(metadata["evidence_type"], "audio_feature_smoke_metadata")
+        self.assertEqual(metadata["feature_config_id"], "mimii-due-pump-features-v1")
+        self.assertEqual(len(rows), 30)
+        self.assertEqual(len(headers), 185)
+        self.assertEqual(metadata["feature_schema"]["numeric_feature_count"], 166)
+        self.assertEqual(len({row["artifact_id"] for row in rows}), 30)
+        self.assertEqual(len({row["parent_window_id"] for row in rows}), 30)
+        self.assertEqual(len({row["parent_file_id"] for row in rows}), 6)
+        self.assertEqual({row["inherited_split_role"] for row in rows}, {"model_train_source_normal"})
+        self.assertEqual({row["domain"] for row in rows}, {"source"})
+        self.assertEqual({row["condition_label"] for row in rows}, {"normal"})
+        self.assertEqual({row["stft_frame_count"] for row in rows}, {"198"})
+        self.assertEqual({row["mel_band_count"] for row in rows}, {"64"})
+        self.assertEqual({row["mfcc_coefficient_count"] for row in rows}, {"13"})
+        for row in rows:
+            parent = windows[row["parent_window_id"]]
+            self.assertEqual(row["parent_file_id"], parent["parent_file_id"])
+            self.assertEqual(row["start_sample"], parent["start_sample"])
+            self.assertEqual(row["end_sample"], parent["end_sample"])
+        numeric_names = metadata["feature_schema"]["numeric_feature_names"]
+        numeric_values = [float(row[name]) for row in rows for name in numeric_names]
+        self.assertEqual(len(numeric_values), 4_980)
+        self.assertTrue(all(math.isfinite(value) for value in numeric_values))
+        self.assertEqual(metadata["observed_summary"]["log_mel_shape_counts"], {"198x64": 30})
+        self.assertEqual(metadata["observed_summary"]["mfcc_shape_counts"], {"198x13": 30})
+        self.assertEqual(metadata["observed_summary"]["non_finite_value_count"], 0)
+        self.assertEqual(metadata["builder"]["runtime_dependencies"], ["numpy==2.3.5"])
+        self.assertEqual(
+            sha256_text_lf(PROJECT_ROOT / metadata["builder"]["config_path"]),
+            metadata["builder"]["config_sha256"],
+        )
+        self.assertEqual(
+            sha256_text_lf(PROJECT_ROOT / metadata["builder"]["module_path"]),
+            metadata["builder"]["module_sha256"],
+        )
+        self.assertTrue(metadata["scope_guard"]["real_window_features_extracted"])
+        self.assertFalse(metadata["scope_guard"]["dataset_normalization_fitted"])
+        self.assertFalse(metadata["scope_guard"]["anomaly_scores_calculated"])
+        self.assertFalse(metadata["scope_guard"]["model_trained"])
+        self.assertFalse(metadata["scope_guard"]["plots_created"])
+        self.assertFalse(metadata["scope_guard"]["final_test_accessed"])
+        serialized = metadata_path.read_text(encoding="utf-8")
         self.assertNotIn("C:\\Users\\", serialized)
         self.assertNotIn("C:/Users/", serialized)
 

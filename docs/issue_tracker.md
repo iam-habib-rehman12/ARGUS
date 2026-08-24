@@ -2,10 +2,9 @@
 
 The canonical machine-readable tracker is `project/issues.json`.
 
-There is currently no configured Git remote, so Day 1 uses a committed local
-tracker rather than pretending GitHub labels were created. If a GitHub remote
-is added later, these labels and issue IDs can be synchronized without changing
-their meanings.
+The committed JSON record remains authoritative even when these IDs are later
+synchronized with a GitHub tracker. Remote issue state must not silently
+replace repository evidence.
 
 ## Scope labels
 
@@ -43,8 +42,14 @@ Every issue has exactly one scope label. Status is independent of scope.
   positive/failure tests, deterministic report regeneration, and independent
   report reconciliation. No waveform preprocessing or model training was
   performed.
-- `ARGUS-014`: Day 8 deterministic waveform preprocessing — next technical
-  gate; log-mel extraction and model training remain blocked.
+- `ARGUS-014`: Day 8 deterministic waveform preprocessing — done after
+  synthetic failure tests, deterministic real smoke regeneration, independent
+  window-parent reconciliation, and full acceptance.
+- `ARGUS-015`: Day 9 deterministic log-mel and audio feature representation —
+  done after synthetic known-answer tests, lineage checks, deterministic real
+  smoke regeneration and independent finite-value/parent reconciliation.
+- `ARGUS-016`: Day 10 visual sanity inspection — next technical gate; model
+  training remains blocked.
 
 ## Team ownership and execution contingency
 

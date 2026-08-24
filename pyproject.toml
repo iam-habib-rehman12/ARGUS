@@ -12,7 +12,9 @@ license = { file = "LICENSE" }
 authors = [
   { name = "Habib" }
 ]
-dependencies = []
+dependencies = [
+  "numpy==2.3.5",
+]
 
 [project.optional-dependencies]
 dev = [

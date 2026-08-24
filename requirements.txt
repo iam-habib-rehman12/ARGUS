@@ -1,5 +1,5 @@
-# Day 1 runtime environment
-#
-# No third-party runtime dependencies have been approved yet. Dependencies for
-# dataset inspection and audio processing will be selected, justified, and
-# pinned before they are used.
+# Runtime dependencies approved through Day 9.
+# NumPy is required for deterministic FFT, mel-filterbank, MFCC and feature
+# calculations. No audio decoder, ML framework or plotting package is yet
+# approved.
+numpy==2.3.5

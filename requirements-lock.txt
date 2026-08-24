@@ -1,5 +1,6 @@
-# Official FYP Day 1 environment lock (repository codename: Argus)
+# Official FYP environment lock through Day 9 (repository codename: Argus)
 # Verified Codex interpreter: CPython 3.12.13
 # Supported local interpreter: CPython >=3.12,<3.13 (see pyproject.toml)
-# Third-party packages: none
-# Generated: 2026-08-17 (Asia/Karachi)
+# Verified runtime dependency: NumPy 2.3.5
+# Updated: 2026-08-24 (Asia/Karachi)
+numpy==2.3.5

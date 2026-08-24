@@ -1,0 +1,240 @@
+{
+  "builder": {
+    "builder_id": "argus-waveform-window-builder-v1",
+    "command": "python scripts/validate_waveforms.py",
+    "config_path": "configs/preprocessing/mimii_due_pump_waveform_v1.toml",
+    "config_sha256": "1f8e08b54caf33cd68dab4078d7c64f0806350d38370ef66b9ed3d531278177b",
+    "deterministic_runtime_timestamp_omitted": true,
+    "module_path": "src/argus/audio/waveform.py",
+    "module_sha256": "4a05a88cb7919b613a25c7d85fe980abec030a9e4d0b406e56b5577417cf81de",
+    "python_constraint": ">=3.12,<3.13",
+    "third_party_runtime_dependencies": []
+  },
+  "decode_policy": {
+    "channel_policy": "require_mono",
+    "decoder": "python-wave-pcm16le-v1",
+    "expected_channels": 1,
+    "recordings_resampled": 0,
+    "resampling_method": "none_require_exact_rate",
+    "sample_type": "float32_array",
+    "sample_width_bytes": 2,
+    "scaling": "signed_pcm16_divide_by_32768",
+    "target_sample_rate_hz": 16000
+  },
+  "evidence_type": "waveform_preprocessing_smoke_metadata",
+  "known_limitations": [
+    "smoke evidence covers six deterministic source-normal training recordings",
+    "no non-16-kHz research resampler is approved because this dataset is uniformly 16 kHz",
+    "two-second windows are a frozen v1 candidate and later duration changes require a new preprocessing ID",
+    "no waveform samples or feature caches are committed",
+    "parent-recording lineage remains unknown"
+  ],
+  "leakage_guard": {
+    "artifact_kind_counts": {
+      "window": 30
+    },
+    "derivative_row_count": 30,
+    "operation_authorization": {
+      "condition_counts": {
+        "normal": 6
+      },
+      "final_test_accessed": false,
+      "input_file_count": 6,
+      "input_file_ids_sha256": "ce8cd2dcd657a3b652445ef4e6a4d22daa1e9cf19c87d126f51a6f8c7ed5ba27",
+      "operation": "development_cache_write",
+      "protocol_family": "source_only_domain_generalisation",
+      "role_counts": {
+        "model_train_source_normal": 6
+      }
+    },
+    "unique_parent_recording_count": 6
+  },
+  "observed_summary": {
+    "digital_endpoint_hit_count": 0,
+    "frame_count_counts": {
+      "160000": 6
+    },
+    "near_full_scale_candidate_count": 0,
+    "peak_fraction_full_scale": {
+      "maximum": 0.134338379,
+      "mean": 0.08972168,
+      "minimum": 0.066925049
+    },
+    "recording_count": 6,
+    "recordings": [
+      {
+        "digital_endpoint_hit": false,
+        "file_id": "mddp-0b5bf1fabe770af82d26c5f7b706bf5442482df75f67a768453b55676d504f0d",
+        "frame_count": 160000,
+        "near_full_scale_candidate": false,
+        "peak_fraction_full_scale": 0.067565918,
+        "rms_fraction_full_scale": 0.014835277,
+        "sample_rate_hz": 16000,
+        "section": "02",
+        "silent_candidate": false,
+        "window_count": 5
+      },
+      {
+        "digital_endpoint_hit": false,
+        "file_id": "mddp-3219670f1519811a36d844a3d717d1ca1eded273e03d1abda6cc33d8d6a582cf",
+        "frame_count": 160000,
+        "near_full_scale_candidate": false,
+        "peak_fraction_full_scale": 0.081878662,
+        "rms_fraction_full_scale": 0.015862126,
+        "sample_rate_hz": 16000,
+        "section": "02",
+        "silent_candidate": false,
+        "window_count": 5
+      },
+      {
+        "digital_endpoint_hit": false,
+        "file_id": "mddp-3ed8d061cfa48b18563ab286be2c8ac9e81769bd008f87eddc2743dbd6927637",
+        "frame_count": 160000,
+        "near_full_scale_candidate": false,
+        "peak_fraction_full_scale": 0.087615967,
+        "rms_fraction_full_scale": 0.020179716,
+        "sample_rate_hz": 16000,
+        "section": "01",
+        "silent_candidate": false,
+        "window_count": 5
+      },
+      {
+        "digital_endpoint_hit": false,
+        "file_id": "mddp-5bbaa9e544b9aebde4c006c5af8451aac1ede3d7d6f97937d259d014ed0fa13a",
+        "frame_count": 160000,
+        "near_full_scale_candidate": false,
+        "peak_fraction_full_scale": 0.134338379,
+        "rms_fraction_full_scale": 0.014713613,
+        "sample_rate_hz": 16000,
+        "section": "00",
+        "silent_candidate": false,
+        "window_count": 5
+      },
+      {
+        "digital_endpoint_hit": false,
+        "file_id": "mddp-8ff530afb766a9880840a3a31620e55a3487e7ece33a052722260d07b785353a",
+        "frame_count": 160000,
+        "near_full_scale_candidate": false,
+        "peak_fraction_full_scale": 0.100006104,
+        "rms_fraction_full_scale": 0.020631226,
+        "sample_rate_hz": 16000,
+        "section": "01",
+        "silent_candidate": false,
+        "window_count": 5
+      },
+      {
+        "digital_endpoint_hit": false,
+        "file_id": "mddp-d020f0f7a1f36737ee8d5d300eb53e96b6dead411123b8651b0eaff8cf554664",
+        "frame_count": 160000,
+        "near_full_scale_candidate": false,
+        "peak_fraction_full_scale": 0.066925049,
+        "rms_fraction_full_scale": 0.014747711,
+        "sample_rate_hz": 16000,
+        "section": "00",
+        "silent_candidate": false,
+        "window_count": 5
+      }
+    ],
+    "rms_fraction_full_scale": {
+      "maximum": 0.020631226,
+      "mean": 0.016828278,
+      "minimum": 0.014713613
+    },
+    "sample_rate_hz_counts": {
+      "16000": 6
+    },
+    "silent_candidate_count": 0,
+    "window_count": 30,
+    "windows_per_recording_counts": {
+      "5": 6
+    }
+  },
+  "preprocessing_id": "mimii-due-pump-waveform-v1",
+  "schema_version": 1,
+  "scope_guard": {
+    "augmentation_performed": false,
+    "features_extracted": false,
+    "final_test_accessed": false,
+    "model_scores_calculated": false,
+    "model_trained": false,
+    "normalization_fitted": false,
+    "real_training_recordings_decoded": true,
+    "real_window_manifest_created": true,
+    "real_window_rows_checked_by_day7_guard": 30,
+    "threshold_fitted": false,
+    "waveform_samples_cached": false
+  },
+  "selection": {
+    "final_test_recording_count": 0,
+    "recording_count": 6,
+    "records_per_section": 2,
+    "section_counts": {
+      "00": 2,
+      "01": 2,
+      "02": 2
+    },
+    "selected_file_ids": [
+      "mddp-0b5bf1fabe770af82d26c5f7b706bf5442482df75f67a768453b55676d504f0d",
+      "mddp-3219670f1519811a36d844a3d717d1ca1eded273e03d1abda6cc33d8d6a582cf",
+      "mddp-3ed8d061cfa48b18563ab286be2c8ac9e81769bd008f87eddc2743dbd6927637",
+      "mddp-5bbaa9e544b9aebde4c006c5af8451aac1ede3d7d6f97937d259d014ed0fa13a",
+      "mddp-8ff530afb766a9880840a3a31620e55a3487e7ece33a052722260d07b785353a",
+      "mddp-d020f0f7a1f36737ee8d5d300eb53e96b6dead411123b8651b0eaff8cf554664"
+    ],
+    "selected_file_ids_sha256": "ce8cd2dcd657a3b652445ef4e6a4d22daa1e9cf19c87d126f51a6f8c7ed5ba27",
+    "split_role": "model_train_source_normal"
+  },
+  "source": {
+    "audio_audit_csv_path": "data/manifests/mimii_due_pump_audio_audit_v1.csv",
+    "audio_audit_csv_sha256": "49d22cd93c68444acb2dd16edb5d23bebfc0a1b326be3a2604225af0c90ee5f8",
+    "audio_audit_metadata_path": "data/manifests/mimii_due_pump_audio_audit_v1.meta.json",
+    "audio_audit_metadata_sha256": "b7a0dfb1d1b5bd16c4547eaa972b98724780b87b6e896cef9cdc8805d0668395",
+    "leakage_config_path": "configs/leakage/mimii_due_pump_primary_v1.toml",
+    "leakage_config_sha256": "cc03c2f74c941984370523511c36c3042760a66789746701b333d474aa8b2c31",
+    "leakage_report_path": "data/splits/mimii_due_pump_primary_v1.leakage.json",
+    "leakage_report_sha256": "a96547812ccf4d35dbabed3a05643bc6352234f32c54d8f78c7db48a6677d0e5",
+    "raw_root_path": "data/raw/mimii_due/pump",
+    "split_csv_path": "data/splits/mimii_due_pump_primary_v1.csv",
+    "split_csv_sha256": "80325ac404ba4989bb526a8e48ccd172e175f2a867cbca44566a95aa2db2bb8e",
+    "split_metadata_path": "data/splits/mimii_due_pump_primary_v1.meta.json",
+    "split_metadata_sha256": "e26c0a273c20b1e8d9369a68d08ab58a2ab1eda46d9cb65ba77e6627ae20369d"
+  },
+  "window_manifest": {
+    "columns": [
+      "artifact_id",
+      "artifact_kind",
+      "preprocessing_id",
+      "parent_file_id",
+      "parent_file_sha256",
+      "parent_recording_lineage",
+      "inherited_split_role",
+      "inherited_access_class",
+      "section",
+      "domain",
+      "condition_label",
+      "window_index",
+      "start_sample",
+      "end_sample",
+      "actual_sample_count",
+      "padding_sample_count",
+      "sample_rate_hz",
+      "window_samples",
+      "hop_samples",
+      "tail_policy"
+    ],
+    "csv_path": "data/manifests/mimii_due_pump_waveform_smoke_v1.csv",
+    "csv_sha256": "d0c2f8eba52d6d5b3affc2734f1558f81ccb09f5d3dfe2781a76b7639a69c716",
+    "encoding": "utf-8",
+    "line_ending": "LF",
+    "ordering": "section, assignment-rank-selected parent, then window index",
+    "row_count": 30
+  },
+  "window_policy": {
+    "hop_samples": 32000,
+    "hop_seconds": 2.0,
+    "overlap_samples": 0,
+    "tail_policy": "drop",
+    "window_samples": 32000,
+    "window_seconds": 2.0
+  }
+}
