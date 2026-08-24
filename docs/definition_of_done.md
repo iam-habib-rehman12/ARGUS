@@ -181,3 +181,16 @@ review arrangement.
 - negative and inconclusive results remain visible without selecting a method;
 - no raw, normal-validation, target, final or fault-type evidence is accessed or inferred;
 - a committed-builder deterministic rerun, full tests and repository policy pass.
+
+## Day 21 full 2D log-mel cache is done when
+
+- every feature, waveform, leakage, split, audit and Day 12 source passes its frozen hash;
+- exactly 2,940 approved recordings produce 14,700 traceable five-window tensors;
+- tensor shape is `198 x 64`, calculation is float64 and local storage is little-endian float32;
+- all 128 log-mel summary values per window reconcile with the frozen Day 12 cache;
+- 30 deterministic complete-pipeline references reconcile with Day 9;
+- float32 error, finite values, byte size, dtype and cache SHA-256 pass their contracts;
+- the local lineage table passes derivative inheritance and role authorization;
+- no normalization, augmentation, model, threshold, score or protected role is accessed;
+- two complete builds reproduce the cache and lineage identities;
+- a committed-builder deterministic rerun, full tests and repository policy pass.

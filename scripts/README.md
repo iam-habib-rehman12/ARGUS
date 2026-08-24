@@ -229,6 +229,19 @@ threshold errors and runs the fixed paired recording bootstrap. It cannot
 change B3, fit a threshold, select a method, infer fault types, load raw audio
 or access normal-validation, target or final roles.
 
+Day 21 full log-mel cache commands:
+
+```powershell
+python scripts/build_logmel_cache.py
+python scripts/build_logmel_cache.py --verify-existing
+```
+
+The first command hash-checks every frozen source, rebuilds the complete local
+`198 x 64` float32 cache and lineage table, and runs all-window plus sampled
+complete-pipeline parity checks. The second verifies the existing cache by
+hash and memory-mapped read-back without decoding audio. Neither command fits
+normalization, augmentation, a model, a threshold or anomaly scores.
+
 Repository acceptance remains:
 
 ```powershell

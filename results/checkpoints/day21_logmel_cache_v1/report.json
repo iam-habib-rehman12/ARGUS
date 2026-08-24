@@ -1,0 +1,238 @@
+{
+  "builder": {
+    "accepted_committed_builder_rerun": false,
+    "builder_paths": [
+      "src/argus/features/logmel_cache.py",
+      "scripts/build_logmel_cache.py",
+      "configs/preprocessing/day21_logmel_cache_v1.toml",
+      "docs/logmel_cache_protocol.md"
+    ],
+    "builder_sha256": {
+      "configs/preprocessing/day21_logmel_cache_v1.toml": "bf6e5e71aea06df66268d2e8b05cec1a20ae8c5421bb9c98a18531799c948b05",
+      "docs/logmel_cache_protocol.md": "f9a51ff34f3095477a8c70991041cd57ff92cbf22ebdfc5f774c28c6f640da4b",
+      "scripts/build_logmel_cache.py": "57ee9aefe17d142e9647a2d1878a8e712b3b8b140307f28ccb96e030506ad7ce",
+      "src/argus/features/logmel_cache.py": "dd854b6cc831aa6afeb33ab911731cc699f3924dce12195cd36ff85beb380597"
+    },
+    "day21_builders_match_git_commit": false,
+    "git_commit_at_run": "98423789e05efa2b027c08b12ab44534d8b554b8",
+    "git_commit_contains_all_day21_builders": false,
+    "preserved_unrelated_dirty_paths": [
+      "LICENSE"
+    ],
+    "unexpected_dirty_paths_at_run": [
+      "README.md",
+      "configs/README.md",
+      "configs/preprocessing/day21_logmel_cache_v1.toml",
+      "docs/data_card.md",
+      "docs/day21_review.md",
+      "docs/decision_log.md",
+      "docs/definition_of_done.md",
+      "docs/issue_tracker.md",
+      "docs/logmel_cache_protocol.md",
+      "project/issues.json",
+      "results/checkpoints/day21_logmel_cache_v1/report.json",
+      "scripts/README.md",
+      "scripts/build_logmel_cache.py",
+      "src/argus/features/logmel_cache.py",
+      "tests/features/test_logmel_cache.py",
+      "tests/test_repository_smoke.py"
+    ]
+  },
+  "cache_id": "day21-logmel-cache-v1",
+  "configuration": {
+    "path": "configs/preprocessing/day21_logmel_cache_v1.toml",
+    "sha256": "bf6e5e71aea06df66268d2e8b05cec1a20ae8c5421bb9c98a18531799c948b05"
+  },
+  "date": "2026-08-24",
+  "evidence_type": "full_source_development_logmel_cache_validation",
+  "interpretation": "This validates representation identity and storage only; it provides no CNN, anomaly-detection, domain-generalisation or noise result.",
+  "lineage": {
+    "columns": [
+      "row_index",
+      "artifact_id",
+      "parent_day12_artifact_id",
+      "parent_file_id",
+      "parent_file_sha256",
+      "parent_recording_lineage",
+      "inherited_split_role",
+      "inherited_access_class",
+      "section",
+      "domain",
+      "condition_label",
+      "label",
+      "window_index",
+      "start_sample",
+      "end_sample",
+      "time_frame_count",
+      "mel_band_count",
+      "storage_dtype"
+    ],
+    "derivative_validation": {
+      "artifact_kind_counts": {
+        "log_mel_tensor": 14700
+      },
+      "derivative_row_count": 14700,
+      "operation_authorization": {
+        "condition_counts": {
+          "anomaly": 120,
+          "normal": 2820
+        },
+        "final_test_accessed": false,
+        "input_file_count": 2940,
+        "input_file_ids_sha256": "2096f63681782e6b5f71351b7fb2915f92ed30ee209efe5674b4f2c2534dc403",
+        "operation": "development_cache_write",
+        "protocol_family": "source_only_domain_generalisation",
+        "role_counts": {
+          "model_selection_source": 120,
+          "model_train_source_normal": 2700,
+          "threshold_calibration_source": 120
+        }
+      },
+      "unique_parent_recording_count": 2940
+    },
+    "path": "outputs/representations/day21_logmel_cache_v1/lineage.csv",
+    "row_count": 14700,
+    "sha256": "69e8b40c99b9431712f8fc967f6849cc2a62b3de748702f2a2b9937716a1267d"
+  },
+  "local_cache": {
+    "byte_count": 745113728,
+    "dtype": "<f4",
+    "maximum_db": 5.848299503326416,
+    "memory_mappable": true,
+    "minimum_db": -70.43399047851562,
+    "non_finite_value_count": 0,
+    "npy_format_version": "1.0",
+    "path": "outputs/representations/day21_logmel_cache_v1/logmel_float32.npy",
+    "sha256": "104e3edabeabe42874c5183f2f092a702d0869c61d10c754dd164710b14773ad",
+    "shape": [
+      14700,
+      198,
+      64
+    ]
+  },
+  "parity": {
+    "all_checks_passed": true,
+    "all_window_summary_comparisons": 14700,
+    "all_window_summary_max_abs_error": 0.0,
+    "all_window_summary_tolerance": 1e-09,
+    "complete_reference_max_abs_error": 0.0,
+    "complete_reference_tolerance": 1e-12,
+    "complete_reference_window_count": 30,
+    "float32_roundtrip_max_abs_error": 3.809752513461717e-06,
+    "float32_roundtrip_tolerance": 1e-05,
+    "summary_feature_count_per_window": 128,
+    "worst_reference_artifact_id": null,
+    "worst_storage_artifact_id": "argus-logmel-71a716d53133d8536f2e80006e55d71a58c2c33ed6a501e1ecf34639e031742d",
+    "worst_summary_artifact_id": null
+  },
+  "question": "Can all approved source-development windows be represented as a deterministic, traceable 198x64 log-mel cache before model training?",
+  "representation": {
+    "augmentation_applied": false,
+    "calculation_dtype": "float64",
+    "normalization_fitted": false,
+    "orientation": "time_frames_by_mel_bands",
+    "storage_dtype": "<f4"
+  },
+  "run_status": "complete_pending_committed_builder_rerun",
+  "runtime": {
+    "numpy": "2.3.5",
+    "python": "3.12.13"
+  },
+  "schema_version": 1,
+  "scope_guard": {
+    "anomaly_scores_calculated": false,
+    "architecture_selected": false,
+    "augmentation_applied": false,
+    "benchmark_performance_claimed": false,
+    "final_source_test_accessed": false,
+    "final_target_test_accessed": false,
+    "hyperparameters_selected": false,
+    "model_trained": false,
+    "normal_validation_accessed": false,
+    "normalization_fitted": false,
+    "source_development_audio_loaded": true,
+    "target_adaptation_accessed": false,
+    "threshold_fitted": false
+  },
+  "selection": {
+    "condition_window_counts": {
+      "anomaly": 600,
+      "normal": 14100
+    },
+    "operation_authorization": {
+      "condition_counts": {
+        "anomaly": 120,
+        "normal": 2820
+      },
+      "final_test_accessed": false,
+      "input_file_count": 2940,
+      "input_file_ids_sha256": "2096f63681782e6b5f71351b7fb2915f92ed30ee209efe5674b4f2c2534dc403",
+      "operation": "development_cache_write",
+      "protocol_family": "source_only_domain_generalisation",
+      "role_counts": {
+        "model_selection_source": 120,
+        "model_train_source_normal": 2700,
+        "threshold_calibration_source": 120
+      }
+    },
+    "recording_count": 2940,
+    "recording_ids_sha256": "2096f63681782e6b5f71351b7fb2915f92ed30ee209efe5674b4f2c2534dc403",
+    "role_recording_counts": {
+      "model_selection_source": 120,
+      "model_train_source_normal": 2700,
+      "threshold_calibration_source": 120
+    },
+    "role_window_counts": {
+      "model_selection_source": 600,
+      "model_train_source_normal": 13500,
+      "threshold_calibration_source": 600
+    },
+    "section_window_counts": {
+      "00": 4900,
+      "01": 4900,
+      "02": 4900
+    },
+    "window_count": 14700,
+    "windows_per_recording_counts": {
+      "5": 2940
+    }
+  },
+  "sources": {
+    "audio_audit_csv": {
+      "path": "data/manifests/mimii_due_pump_audio_audit_v1.csv",
+      "sha256": "49d22cd93c68444acb2dd16edb5d23bebfc0a1b326be3a2604225af0c90ee5f8"
+    },
+    "audio_audit_metadata": {
+      "path": "data/manifests/mimii_due_pump_audio_audit_v1.meta.json",
+      "sha256": "b7a0dfb1d1b5bd16c4547eaa972b98724780b87b6e896cef9cdc8805d0668395"
+    },
+    "day12_cache": {
+      "path": "outputs/experiments/day12_ocsvm_development_v1/development_features.npz",
+      "sha256": "3cbb4a406e1776e3cbb855b1ffe16ffe6797b849327e36cbca298929ef27e8c2"
+    },
+    "day12_cache_metadata": {
+      "path": "outputs/experiments/day12_ocsvm_development_v1/development_features.meta.json",
+      "sha256": "73fb526f24295910d99b1656ea22b91f31766d057cfeb554c41f80f312fc4f8a"
+    },
+    "feature_config": {
+      "path": "configs/preprocessing/mimii_due_pump_features_v1.toml",
+      "sha256": "2b764ffad795e7bb6447126243ed349613bf92435f33aa2cc8661e663832cc11"
+    },
+    "leakage_config": {
+      "path": "configs/leakage/mimii_due_pump_primary_v1.toml",
+      "sha256": "cc03c2f74c941984370523511c36c3042760a66789746701b333d474aa8b2c31"
+    },
+    "split_csv": {
+      "path": "data/splits/mimii_due_pump_primary_v1.csv",
+      "sha256": "80325ac404ba4989bb526a8e48ccd172e175f2a867cbca44566a95aa2db2bb8e"
+    },
+    "split_metadata": {
+      "path": "data/splits/mimii_due_pump_primary_v1.meta.json",
+      "sha256": "e26c0a273c20b1e8d9369a68d08ab58a2ab1eda46d9cb65ba77e6627ae20369d"
+    },
+    "waveform_config": {
+      "path": "configs/preprocessing/mimii_due_pump_waveform_v1.toml",
+      "sha256": "1f8e08b54caf33cd68dab4078d7c64f0806350d38370ef66b9ed3d531278177b"
+    }
+  }
+}

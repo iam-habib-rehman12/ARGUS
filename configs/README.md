@@ -78,3 +78,9 @@ verification; it cannot load project data or calculate benchmark metrics.
 analysis over hash-pinned B1/B2/B3 source-development evidence. Exact B3 replay
 is allowed only for per-feature residuals; model changes, selection, fault
 claims and normal-validation/target/final access are prohibited.
+
+`preprocessing/day21_logmel_cache_v1.toml` freezes the full 14,700-window
+source-development 2D log-mel cache, float32 storage contract, exact input
+hashes and three parity limits. It permits representation caching only; all
+normalization, augmentation, training, selection and protected roles remain
+disabled.

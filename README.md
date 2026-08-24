@@ -18,12 +18,12 @@ failure prevention, or safety certification.
 
 ## Current status
 
-Day 20 diagnosed the frozen B3 result without changing it. Paired recording
-intervals found no stable B3 ROC-AUC difference from B1, an inconclusive
-ranking-role difference from B2, but lower B3 calibration ROC-AUC than B2.
-Section 02 missed 19/20 calibration anomalies and showed widespread residual
-sign reversal. These reused source-development findings motivate the next 2D
-log-mel representation gate; target and final data remain untouched.
+Day 21 built the full governed 2D log-mel representation for the 14,700
+approved source-development windows. Every `198 x 64` tensor reproduced the
+frozen Day 12 log-mel summaries exactly; 30 complete Day 9 parity checks were
+also exact. The 745,113,728-byte float32 cache and its 14,700-row lineage table
+reproduced across two builds. No normalization, CNN, target or final data was
+used.
 
 ## Current governance
 
@@ -103,8 +103,8 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 20 is accepted after an unchanged rerun from builder commit
-`31a3179b6f786159e3acc2ffd8d58cadc98c0f52`. B3 remains frozen. The next gate
-is deterministic full 2D log-mel caching and parity validation—not CNN
-training. Normal-validation, target, final-test, augmentation, edge and
-dashboard work remain prohibited until their protocols are approved.
+Day 21 cache construction and parity validation are locally complete and await
+a committed-builder rerun. No CNN architecture may be selected or trained
+until that acceptance is recorded. Normal-validation, target, final-test,
+augmentation, edge and dashboard work remain prohibited until their protocols
+are approved.

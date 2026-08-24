@@ -618,6 +618,32 @@
         "results/diagnostics/day20_b3_failure_analysis_v1/report.json",
         "docs/day20_review.md"
       ]
+    },
+    {
+      "id": "ARGUS-027",
+      "title": "Build and validate the full source-development 2D log-mel cache",
+      "scope": "essential",
+      "status": "in_progress",
+      "owner": "Habib",
+      "acceptance": [
+        "All feature, waveform, leakage, split, audit and Day 12 cache inputs pass exact hash checks",
+        "Exactly 2940 permitted source-development recordings produce 14700 traceable windows",
+        "Every tensor has shape 198 by 64 and inherits one parent recording identity and split role",
+        "All-window log-mel means and standard deviations reproduce the frozen Day 12 summaries",
+        "Thirty deterministic reference windows reproduce the complete Day 9 implementation",
+        "Float32 storage error, finite values, file size, dtype and cache hash are retained",
+        "A deterministic lineage table and leakage-guard receipt are retained",
+        "No normalization, augmentation, model training, threshold fitting, target or final access occurs"
+      ],
+      "evidence": [
+        "configs/preprocessing/day21_logmel_cache_v1.toml",
+        "docs/logmel_cache_protocol.md",
+        "src/argus/features/logmel_cache.py",
+        "scripts/build_logmel_cache.py",
+        "tests/features/test_logmel_cache.py",
+        "results/checkpoints/day21_logmel_cache_v1/report.json",
+        "docs/day21_review.md"
+      ]
     }
   ]
 }

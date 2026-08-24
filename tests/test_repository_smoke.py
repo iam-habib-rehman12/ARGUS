@@ -93,6 +93,8 @@ class RepositorySmokeTest(unittest.TestCase):
             "docs/day19_review.md",
             "docs/autoencoder_failure_analysis_protocol.md",
             "docs/day20_review.md",
+            "docs/logmel_cache_protocol.md",
+            "docs/day21_review.md",
             "docs/autoencoder_protocol.md",
             "docs/day18_review.md",
             "docs/reproducibility_protocol.md",
@@ -128,6 +130,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "configs/models/dense_autoencoder_v1.toml",
             "configs/experiments/day18_autoencoder_smoke_v1.toml",
             "configs/evaluation/day20_b3_failure_analysis_v1.toml",
+            "configs/preprocessing/day21_logmel_cache_v1.toml",
             "results/baselines/day12_ocsvm_development_v1/development_scores.csv",
             "results/baselines/day12_ocsvm_development_v1/report.json",
             "results/baselines/day13_ocsvm_evaluation_v1/report.json",
@@ -159,6 +162,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "results/diagnostics/day20_b3_failure_analysis_v1/paired_differences.csv",
             "results/diagnostics/day20_b3_failure_analysis_v1/score_distributions.svg",
             "results/diagnostics/day20_b3_failure_analysis_v1/report.json",
+            "results/checkpoints/day21_logmel_cache_v1/report.json",
             "scripts/extract_features.py",
             "scripts/generate_visual_sanity.py",
             "scripts/evaluate_synthetic.py",
@@ -170,6 +174,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "scripts/compare_baseline_uncertainty.py",
             "scripts/validate_autoencoder.py",
             "scripts/analyze_autoencoder_failures.py",
+            "scripts/build_logmel_cache.py",
             "src/argus/features/logmel.py",
             "src/argus/audio/visualization.py",
             "src/argus/evaluation/metrics.py",
@@ -181,6 +186,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "src/argus/models/mahalanobis.py",
             "src/argus/models/autoencoder.py",
             "src/argus/evaluation/autoencoder_failure.py",
+            "src/argus/features/logmel_cache.py",
             "tests/features/test_logmel.py",
             "tests/audio/test_visualization.py",
             "tests/evaluation/test_metrics.py",
@@ -192,6 +198,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "tests/models/test_mahalanobis.py",
             "tests/models/test_autoencoder.py",
             "tests/evaluation/test_autoencoder_failure.py",
+            "tests/features/test_logmel_cache.py",
             "project/issues.json",
         )
         missing = [
@@ -1578,6 +1585,87 @@ class RepositorySmokeTest(unittest.TestCase):
             "fault_type_inferred",
             "statistical_superiority_claimed",
             "independent_test_claimed",
+        ):
+            self.assertFalse(scope[prohibited], prohibited)
+        serialized = report_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_twenty_one_logmel_cache_report_is_complete_and_scope_limited(self) -> None:
+        report_path = (
+            PROJECT_ROOT / "results/checkpoints/day21_logmel_cache_v1/report.json"
+        )
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        self.assertEqual(
+            report["evidence_type"],
+            "full_source_development_logmel_cache_validation",
+        )
+        self.assertIn(
+            report["run_status"],
+            {
+                "complete_pending_committed_builder_rerun",
+                "accepted_committed_builder_rerun",
+            },
+        )
+        selection = report["selection"]
+        self.assertEqual(selection["recording_count"], 2_940)
+        self.assertEqual(selection["window_count"], 14_700)
+        self.assertEqual(
+            selection["role_recording_counts"],
+            {
+                "model_selection_source": 120,
+                "model_train_source_normal": 2_700,
+                "threshold_calibration_source": 120,
+            },
+        )
+        self.assertEqual(
+            selection["section_window_counts"],
+            {"00": 4_900, "01": 4_900, "02": 4_900},
+        )
+        cache = report["local_cache"]
+        self.assertEqual(cache["shape"], [14_700, 198, 64])
+        self.assertEqual(cache["dtype"], "<f4")
+        self.assertEqual(cache["byte_count"], 745_113_728)
+        self.assertEqual(cache["non_finite_value_count"], 0)
+        self.assertTrue(cache["memory_mappable"])
+        self.assertEqual(
+            cache["sha256"],
+            "104e3edabeabe42874c5183f2f092a702d0869c61d10c754dd164710b14773ad",
+        )
+        self.assertEqual(
+            report["lineage"]["sha256"],
+            "69e8b40c99b9431712f8fc967f6849cc2a62b3de748702f2a2b9937716a1267d",
+        )
+        self.assertEqual(report["lineage"]["row_count"], 14_700)
+        self.assertEqual(
+            report["lineage"]["derivative_validation"]["derivative_row_count"],
+            14_700,
+        )
+        parity = report["parity"]
+        self.assertTrue(parity["all_checks_passed"])
+        self.assertEqual(parity["all_window_summary_comparisons"], 14_700)
+        self.assertEqual(parity["all_window_summary_max_abs_error"], 0.0)
+        self.assertEqual(parity["complete_reference_window_count"], 30)
+        self.assertEqual(parity["complete_reference_max_abs_error"], 0.0)
+        self.assertLessEqual(
+            parity["float32_roundtrip_max_abs_error"],
+            parity["float32_roundtrip_tolerance"],
+        )
+        scope = report["scope_guard"]
+        self.assertTrue(scope["source_development_audio_loaded"])
+        for prohibited in (
+            "normalization_fitted",
+            "augmentation_applied",
+            "model_trained",
+            "threshold_fitted",
+            "anomaly_scores_calculated",
+            "architecture_selected",
+            "hyperparameters_selected",
+            "normal_validation_accessed",
+            "target_adaptation_accessed",
+            "final_source_test_accessed",
+            "final_target_test_accessed",
+            "benchmark_performance_claimed",
         ):
             self.assertFalse(scope[prohibited], prohibited)
         serialized = report_path.read_text(encoding="utf-8")

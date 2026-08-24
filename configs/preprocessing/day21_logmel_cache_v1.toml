@@ -1,0 +1,87 @@
+schema_version = 1
+cache_id = "day21-logmel-cache-v1"
+builder_id = "argus-development-logmel-cache-builder-v1"
+protocol_family = "source_only_domain_generalisation"
+
+[runtime]
+numpy_version = "2.3.5"
+calculation_dtype = "float64"
+storage_dtype = "little_endian_float32"
+npy_format_version = "1.0"
+
+[source]
+feature_config_path = "configs/preprocessing/mimii_due_pump_features_v1.toml"
+feature_config_sha256 = "2b764ffad795e7bb6447126243ed349613bf92435f33aa2cc8661e663832cc11"
+waveform_config_path = "configs/preprocessing/mimii_due_pump_waveform_v1.toml"
+waveform_config_sha256 = "1f8e08b54caf33cd68dab4078d7c64f0806350d38370ef66b9ed3d531278177b"
+leakage_config_path = "configs/leakage/mimii_due_pump_primary_v1.toml"
+leakage_config_sha256 = "cc03c2f74c941984370523511c36c3042760a66789746701b333d474aa8b2c31"
+split_csv_path = "data/splits/mimii_due_pump_primary_v1.csv"
+split_csv_sha256 = "80325ac404ba4989bb526a8e48ccd172e175f2a867cbca44566a95aa2db2bb8e"
+split_metadata_path = "data/splits/mimii_due_pump_primary_v1.meta.json"
+split_metadata_sha256 = "e26c0a273c20b1e8d9369a68d08ab58a2ab1eda46d9cb65ba77e6627ae20369d"
+audio_audit_csv_path = "data/manifests/mimii_due_pump_audio_audit_v1.csv"
+audio_audit_csv_sha256 = "49d22cd93c68444acb2dd16edb5d23bebfc0a1b326be3a2604225af0c90ee5f8"
+audio_audit_metadata_path = "data/manifests/mimii_due_pump_audio_audit_v1.meta.json"
+audio_audit_metadata_sha256 = "b7a0dfb1d1b5bd16c4547eaa972b98724780b87b6e896cef9cdc8805d0668395"
+day12_cache_path = "outputs/experiments/day12_ocsvm_development_v1/development_features.npz"
+day12_cache_sha256 = "3cbb4a406e1776e3cbb855b1ffe16ffe6797b849327e36cbca298929ef27e8c2"
+day12_cache_metadata_path = "outputs/experiments/day12_ocsvm_development_v1/development_features.meta.json"
+day12_cache_metadata_sha256 = "73fb526f24295910d99b1656ea22b91f31766d057cfeb554c41f80f312fc4f8a"
+
+[selection]
+roles = [
+  "model_train_source_normal",
+  "model_selection_source",
+  "threshold_calibration_source",
+]
+prohibited_roles = [
+  "normal_validation_source",
+  "reserved_target_adaptation_normal",
+  "final_source_test",
+  "final_target_test",
+]
+sections = ["00", "01", "02"]
+expected_recording_count = 2940
+expected_window_count = 14700
+expected_windows_per_recording = 5
+expected_role_recording_counts = [2700, 120, 120]
+expected_section_window_count = 4900
+
+[representation]
+orientation = "time_frames_by_mel_bands"
+time_frame_count = 198
+mel_band_count = 64
+cache_shape = [14700, 198, 64]
+expected_npy_file_bytes = 745113728
+normalization = "none"
+
+[parity]
+summary_feature_count = 128
+all_window_summary_max_abs_error = 1e-9
+reference_windows_per_available_stratum = 2
+expected_reference_window_count = 30
+reference_logmel_max_abs_error = 1e-12
+float32_roundtrip_max_abs_error = 1e-5
+
+[output]
+cache_path = "outputs/representations/day21_logmel_cache_v1/logmel_float32.npy"
+lineage_csv_path = "outputs/representations/day21_logmel_cache_v1/lineage.csv"
+metadata_path = "outputs/representations/day21_logmel_cache_v1/metadata.json"
+report_path = "results/checkpoints/day21_logmel_cache_v1/report.json"
+
+[scope]
+load_source_development_audio = true
+extract_log_mel = true
+write_local_cache = true
+fit_normalization = false
+perform_augmentation = false
+train_model = false
+fit_threshold = false
+calculate_anomaly_scores = false
+select_architecture = false
+select_hyperparameters = false
+access_normal_validation = false
+access_target_adaptation = false
+access_final_source_test = false
+access_final_target_test = false
