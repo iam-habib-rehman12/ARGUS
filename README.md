@@ -104,8 +104,8 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 16 is implementation-complete pending commit and a committed-builder
-rerun. Day 17 must be specified prospectively after that gate; it may not use
-Day 16 calibration anomalies to choose a feature subset or covariance variant.
-Final-test access, target adaptation, augmentation, edge work, and dashboard
-work remain prohibited.
+Day 16 is accepted after a deterministic rerun from committed builder commit
+`d7f150fb47236ecd5b7852b7d34d769cd6d2d00d`. Day 17 must be specified
+prospectively; it may not use Day 16 calibration anomalies to choose a feature
+subset or covariance variant. Final-test access, target adaptation,
+augmentation, edge work, and dashboard work remain prohibited.

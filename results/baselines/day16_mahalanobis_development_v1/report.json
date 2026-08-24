@@ -8,10 +8,10 @@
     "score_csv_sha256": "210c70a649bb744e167c588d3a98f299b1ffa302c473de65f2e7033e530c987d"
   },
   "builder": {
-    "accepted_committed_builder_rerun": false,
-    "day16_builders_match_git_commit": false,
-    "git_commit_at_run": "3042b0286b8b82050662f2e1027009ceb93d2833",
-    "git_commit_contains_all_day16_builders": false,
+    "accepted_committed_builder_rerun": true,
+    "day16_builders_match_git_commit": true,
+    "git_commit_at_run": "d7f150fb47236ecd5b7852b7d34d769cd6d2d00d",
+    "git_commit_contains_all_day16_builders": true,
     "module_path": "src/argus/models/mahalanobis.py",
     "module_sha256": "be4461a9c24d47f36833146e9888d3d47863bec4cf4b6d4a6fc5a91f0772bd28",
     "preserved_unrelated_dirty_paths": [
@@ -19,28 +19,7 @@
     ],
     "script_path": "scripts/run_mahalanobis_baseline.py",
     "script_sha256": "3975ee77142a75f1bbd5ea8a00ca4b51f9938591deceabf242e63a3e7481634b",
-    "unexpected_dirty_paths_at_run": [
-      "README.md",
-      "configs/README.md",
-      "configs/experiments/day16_mahalanobis_development_v1.toml",
-      "configs/models/shrinkage_mahalanobis_v1.toml",
-      "docs/data_card.md",
-      "docs/day16_review.md",
-      "docs/decision_log.md",
-      "docs/definition_of_done.md",
-      "docs/issue_tracker.md",
-      "docs/mahalanobis_baseline_protocol.md",
-      "project/issues.json",
-      "results/baselines/day16_mahalanobis_development_v1/development_scores.csv",
-      "results/baselines/day16_mahalanobis_development_v1/frozen_baseline_comparison.csv",
-      "results/baselines/day16_mahalanobis_development_v1/report.json",
-      "results/baselines/day16_mahalanobis_development_v1/section_metrics.csv",
-      "scripts/README.md",
-      "scripts/run_mahalanobis_baseline.py",
-      "src/argus/models/mahalanobis.py",
-      "tests/models/test_mahalanobis.py",
-      "tests/test_repository_smoke.py"
-    ]
+    "unexpected_dirty_paths_at_run": []
   },
   "cache_validation": {
     "domains_present": [

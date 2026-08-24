@@ -77,10 +77,10 @@ Every issue has exactly one scope label. Status is independent of scope.
   with the frozen OCSVM. The weak/inconsistent result is retained without
   post-hoc method selection or protected-role access.
 - `ARGUS-022`: Day 16 all-feature shrinkage Mahalanobis baseline —
-  implementation complete, pending commit and committed-builder rerun. The
-  pre-commit evidence contains 240 recording scores, training-only covariance
-  hashes, section metrics and a four-method comparison. No feature search,
-  protected role, augmentation or raw audio was accessed.
+  done. The accepted committed-builder evidence contains 240 recording scores,
+  training-only covariance hashes, section metrics and a frozen baseline
+  comparison. No feature search, protected role, augmentation or raw audio was
+  accessed; the weak low-FPR and section-dependent result remains explicit.
 
 ## Team ownership and execution contingency
 

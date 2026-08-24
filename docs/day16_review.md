@@ -1,7 +1,7 @@
 # Day 16 review — shrinkage Mahalanobis baseline
 
 - Date: 2026-08-24 (Asia/Karachi)
-- Gate: implementation complete; pending commit and committed-builder rerun
+- Gate: accepted after committed-builder rerun
 - Issue: `ARGUS-022`
 - Experiment: `day16-mahalanobis-development-v1`
 
@@ -63,19 +63,20 @@ feature retuning or a superiority claim.
 - [x] no protected role, raw audio, augmentation or deep model was accessed;
 - [x] section and low-FPR weaknesses are retained without post-hoc changes.
 
-## Pre-commit artifact identities
+## Final committed-run artifact identities
 
 | Artifact | SHA-256 |
 |---|---|
 | `development_scores.csv` | `210c70a649bb744e167c588d3a98f299b1ffa302c473de65f2e7033e530c987d` |
 | `section_metrics.csv` | `35b9aa70643f932dfd34b723439c62b1bdbd253bec6c39b8793ec0b9fb0cf815` |
 | `frozen_baseline_comparison.csv` | `c29966ba5fde20f8683609cbb52335a94a4602636a24c2d7ac096cda7feed15d` |
-| `report.json` | `43a2e0891226873bc57168b4d78cab7571fa5ed6618f334ac1452e69514c181e` |
+| `report.json` | `2259e560bd8f75c6ec2b1dba4cd1f9b6f1f0ebca4589ac32c9f477165da8a115` |
 
 ## Claim boundary
 
 This is source-domain development evidence using reused ranking and threshold
 roles. It does not measure target-domain generalisation, unseen-noise
-robustness, edge suitability or final performance. The current report honestly
-records that commit `3042b02` predates the uncommitted Day 16 builders. A
-committed-builder rerun is required before the issue becomes done.
+robustness, edge suitability or final performance. The accepted report records
+builder commit `d7f150fb47236ecd5b7852b7d34d769cd6d2d00d`, verifies that all four Day 16
+builder files match that commit, and records no unexpected dirty paths. The
+unrelated user `LICENSE` modification remained preserved and excluded.

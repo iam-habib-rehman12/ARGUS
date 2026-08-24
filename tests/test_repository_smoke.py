@@ -31,7 +31,7 @@ DAY12_SCORE_SHA256 = "4ebb1675db626ea872d3bd410286bfbcd50d98780b6066a90885b94b97
 DAY13_REPORT_SHA256 = "2c31976c28387fe8344f20c78f85db21c0c5d50ff1160161b3ecc31573d318f8"
 DAY14_REPORT_SHA256 = "c25fb5c54a702ea67d66d00e2250c8c331fd6879a9facca8e2e7785c7ddad484"
 DAY15_REPORT_SHA256 = "6cdac94b5f0534decd7ab67b9cc0ed669e8f8f8f22b6aba223123260df11ec50"
-DAY16_REPORT_SHA256 = "43a2e0891226873bc57168b4d78cab7571fa5ed6618f334ac1452e69514c181e"
+DAY16_REPORT_SHA256 = "2259e560bd8f75c6ec2b1dba4cd1f9b6f1f0ebca4589ac32c9f477165da8a115"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -185,7 +185,7 @@ class RepositorySmokeTest(unittest.TestCase):
         issues = {issue["id"]: issue for issue in tracker["issues"]}
         self.assertEqual(issues["ARGUS-001"]["status"], "done")
 
-    def test_days_two_through_fifteen_are_complete(self) -> None:
+    def test_days_two_through_sixteen_are_complete(self) -> None:
         tracker = json.loads(
             (PROJECT_ROOT / "project/issues.json").read_text(encoding="utf-8")
         )
@@ -204,10 +204,7 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertEqual(issues["ARGUS-019"]["status"], "done")
         self.assertEqual(issues["ARGUS-020"]["status"], "done")
         self.assertEqual(issues["ARGUS-021"]["status"], "done")
-        self.assertEqual(
-            issues["ARGUS-022"]["status"],
-            "implementation_complete_pending_commit",
-        )
+        self.assertEqual(issues["ARGUS-022"]["status"], "done")
 
     def test_every_completed_issue_evidence_path_exists(self) -> None:
         tracker = json.loads(
@@ -1183,7 +1180,15 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertTrue(policy["all_166_features_used"])
         self.assertFalse(policy["feature_selection_performed"])
         self.assertFalse(policy["hyperparameter_selection_performed"])
-        self.assertFalse(report["builder"]["accepted_committed_builder_rerun"])
+        self.assertTrue(report["builder"]["accepted_committed_builder_rerun"])
+        self.assertEqual(
+            report["builder"]["git_commit_at_run"],
+            "d7f150fb47236ecd5b7852b7d34d769cd6d2d00d",
+        )
+        self.assertEqual(report["builder"]["unexpected_dirty_paths_at_run"], [])
+        self.assertEqual(
+            report["builder"]["preserved_unrelated_dirty_paths"], ["LICENSE"]
+        )
         self.assertAlmostEqual(
             report["development_results"]["model_selection_source"]["roc_auc"],
             0.6305555555555555,

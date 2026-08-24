@@ -476,7 +476,7 @@
       "id": "ARGUS-022",
       "title": "Build the all-feature shrinkage Mahalanobis baseline",
       "scope": "essential",
-      "status": "implementation_complete_pending_commit",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "All 166 frozen features and the no-search estimator are declared before result inspection",
