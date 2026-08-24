@@ -168,6 +168,19 @@ development metrics with the unchanged Day 13 OCSVM table. It cannot load raw
 audio, select between methods, tune a feature set, or access normal-validation,
 target-adaptation or final roles.
 
+Day 16 shrinkage Mahalanobis command:
+
+```powershell
+python scripts/run_mahalanobis_baseline.py
+```
+
+The command hash-checks the frozen feature cache, fits training-only
+section-specific standardizers and Ledoit-Wolf covariance estimators over all
+166 features, calculates squared Mahalanobis recording scores, fits a
+calibration-normal threshold and compares with hash-pinned Day 13–15 metrics.
+It performs no feature/hyperparameter search and cannot access raw,
+normal-validation, target-adaptation or final data.
+
 Repository acceptance remains:
 
 ```powershell

@@ -471,6 +471,36 @@
         "results/baselines/day15_statistical_sanity_v1/report.json",
         "docs/day15_review.md"
       ]
+    },
+    {
+      "id": "ARGUS-022",
+      "title": "Build the all-feature shrinkage Mahalanobis baseline",
+      "scope": "essential",
+      "status": "implementation_complete_pending_commit",
+      "owner": "Habib",
+      "acceptance": [
+        "All 166 frozen features and the no-search estimator are declared before result inspection",
+        "Section standardizers and covariance estimators use normal training windows only",
+        "Analytic shrinkage and covariance, precision, scaler identities are finite and recorded",
+        "Recording scores preserve exactly five windows and parent role provenance",
+        "Threshold fitting uses calibration-normal recordings only",
+        "Overall and section metrics compare against hash-pinned Day 13 and Day 15 evidence",
+        "Weak low-FPR and section results are retained without post-hoc feature or covariance tuning",
+        "No raw, normal-validation, target-adaptation or final-test data is accessed"
+      ],
+      "evidence": [
+        "configs/models/shrinkage_mahalanobis_v1.toml",
+        "configs/experiments/day16_mahalanobis_development_v1.toml",
+        "docs/mahalanobis_baseline_protocol.md",
+        "src/argus/models/mahalanobis.py",
+        "scripts/run_mahalanobis_baseline.py",
+        "tests/models/test_mahalanobis.py",
+        "results/baselines/day16_mahalanobis_development_v1/development_scores.csv",
+        "results/baselines/day16_mahalanobis_development_v1/section_metrics.csv",
+        "results/baselines/day16_mahalanobis_development_v1/frozen_baseline_comparison.csv",
+        "results/baselines/day16_mahalanobis_development_v1/report.json",
+        "docs/day16_review.md"
+      ]
     }
   ]
 }

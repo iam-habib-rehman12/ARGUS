@@ -6,7 +6,8 @@ Day 4 per-file manifesting, Day 5 decoded-audio auditing, Day 6 recording-role
 assignment, Day 7 leakage guards, a Day 8 six-recording waveform smoke
 validation, Day 9 feature smoke extraction, Day 10 visual sanity inspection,
 Day 11 synthetic metric validation, a Day 12 development-only OCSVM run, and
-Day 15 transparent statistical sanity baselines are complete. Published
+Day 15 transparent statistical sanity baselines are complete, and the Day 16
+shrinkage Mahalanobis implementation has a pre-commit development run. Published
 statements, filename/path observations, local decoder measurements, and
 project protocol decisions must remain distinguishable.
 
@@ -70,6 +71,8 @@ See `docs/source_registry.md` and `THIRD_PARTY_DATA.md`.
 | Day 15 statistical scores | 480 recording scores; 240 per pre-declared method | Frozen Day 12 cache only; no raw, target or final access |
 | Day 15 energy calibration diagnostic | ROC-AUC 0.4858; TN 54, FP 6, FN 55, TP 5 | Primary sanity baseline; weak development result |
 | Day 15 six-feature calibration diagnostic | ROC-AUC 0.4847; TN 54, FP 6, FN 52, TP 8 | Secondary diagnostic; model-selection advantage did not repeat |
+| Day 16 Mahalanobis score rows | 240 recording scores from all 166 frozen features | Training-normal covariance fit; no feature search or protected-role access |
+| Day 16 calibration diagnostic | ROC-AUC 0.5936; pAUC@0.1 0.5073; TN 54, FP 6, FN 53, TP 7 | Overall ranking improvement but weak low-FPR recall; not final performance |
 
 ## Manifest requirements
 

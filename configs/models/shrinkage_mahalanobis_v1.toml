@@ -1,0 +1,69 @@
+schema_version = 1
+model_config_id = "argus-shrinkage-mahalanobis-v1"
+protocol_family = "source_only_domain_generalisation"
+estimator = "sklearn.covariance.LedoitWolf"
+
+[runtime]
+numpy_version = "2.3.5"
+scipy_version = "1.18.1"
+scikit_learn_version = "1.9.0"
+calculation_dtype = "float64"
+deterministic_algorithm = true
+random_seed_not_applicable = true
+
+[representation]
+feature_count = 166
+use_all_frozen_features = true
+feature_subset_selection = false
+window_duration_seconds = 2.0
+recording_score_aggregation = "arithmetic_mean_of_window_scores"
+per_section_reference = true
+
+[normalization]
+method = "standard_score"
+fit_role = "model_train_source_normal"
+fit_condition = "normal"
+fit_domain = "source"
+per_section = true
+population_standard_deviation_ddof = 0
+zero_variance_scale = 1.0
+
+[covariance]
+method = "ledoit_wolf_analytic_shrinkage"
+store_precision = true
+assume_centered_after_training_standardization = true
+block_size = 1000
+manual_shrinkage_hyperparameter = false
+per_section = true
+
+[score]
+method_id = "all_features_ledoit_wolf_mahalanobis_sq"
+window_score = "squared_mahalanobis_distance"
+score_direction = "higher_is_more_anomalous"
+recording_aggregation = "arithmetic_mean"
+
+[threshold]
+method = "conservative_empirical_normal_fpr"
+fit_role = "threshold_calibration_source"
+fit_condition = "normal"
+fit_domain = "source"
+maximum_normal_false_positive_rate = 0.1
+comparison = "score_greater_than_or_equal"
+
+[evaluation]
+ranking_roles = ["model_selection_source", "threshold_calibration_source"]
+maximum_false_positive_rate = 0.1
+report_overall_and_section = true
+
+[scope]
+fit_training_standardizer = true
+fit_training_covariance = true
+calculate_development_scores = true
+compare_frozen_baselines = true
+perform_hyperparameter_selection = false
+perform_feature_selection = false
+perform_augmentation = false
+access_raw_audio = false
+access_normal_validation = false
+access_target_adaptation = false
+access_final_test = false

@@ -31,6 +31,7 @@ DAY12_SCORE_SHA256 = "4ebb1675db626ea872d3bd410286bfbcd50d98780b6066a90885b94b97
 DAY13_REPORT_SHA256 = "2c31976c28387fe8344f20c78f85db21c0c5d50ff1160161b3ecc31573d318f8"
 DAY14_REPORT_SHA256 = "c25fb5c54a702ea67d66d00e2250c8c331fd6879a9facca8e2e7785c7ddad484"
 DAY15_REPORT_SHA256 = "6cdac94b5f0534decd7ab67b9cc0ed669e8f8f8f22b6aba223123260df11ec50"
+DAY16_REPORT_SHA256 = "43a2e0891226873bc57168b4d78cab7571fa5ed6618f334ac1452e69514c181e"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -71,6 +72,8 @@ class RepositorySmokeTest(unittest.TestCase):
             "docs/day14_review.md",
             "docs/statistical_sanity_protocol.md",
             "docs/day15_review.md",
+            "docs/mahalanobis_baseline_protocol.md",
+            "docs/day16_review.md",
             "docs/reproducibility_protocol.md",
             "docs/decisions/ADR-004-solo-execution.md",
             "docs/decisions/ADR-007-psd-v2-team-and-title-alignment.md",
@@ -98,6 +101,8 @@ class RepositorySmokeTest(unittest.TestCase):
             "configs/reproducibility/day14_checkpoint_v1.toml",
             "configs/models/statistical_sanity_v1.toml",
             "configs/experiments/day15_statistical_sanity_v1.toml",
+            "configs/models/shrinkage_mahalanobis_v1.toml",
+            "configs/experiments/day16_mahalanobis_development_v1.toml",
             "results/baselines/day12_ocsvm_development_v1/development_scores.csv",
             "results/baselines/day12_ocsvm_development_v1/report.json",
             "results/baselines/day13_ocsvm_evaluation_v1/report.json",
@@ -113,6 +118,10 @@ class RepositorySmokeTest(unittest.TestCase):
             "results/baselines/day15_statistical_sanity_v1/section_metrics.csv",
             "results/baselines/day15_statistical_sanity_v1/ocsvm_comparison.csv",
             "results/baselines/day15_statistical_sanity_v1/report.json",
+            "results/baselines/day16_mahalanobis_development_v1/development_scores.csv",
+            "results/baselines/day16_mahalanobis_development_v1/section_metrics.csv",
+            "results/baselines/day16_mahalanobis_development_v1/frozen_baseline_comparison.csv",
+            "results/baselines/day16_mahalanobis_development_v1/report.json",
             "scripts/extract_features.py",
             "scripts/generate_visual_sanity.py",
             "scripts/evaluate_synthetic.py",
@@ -120,6 +129,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "scripts/report_ocsvm_baseline.py",
             "scripts/run_reproducibility_checkpoint.py",
             "scripts/run_statistical_sanity.py",
+            "scripts/run_mahalanobis_baseline.py",
             "src/argus/features/logmel.py",
             "src/argus/audio/visualization.py",
             "src/argus/evaluation/metrics.py",
@@ -127,6 +137,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "src/argus/governance/reproducibility.py",
             "src/argus/models/ocsvm.py",
             "src/argus/models/statistical_sanity.py",
+            "src/argus/models/mahalanobis.py",
             "tests/features/test_logmel.py",
             "tests/audio/test_visualization.py",
             "tests/evaluation/test_metrics.py",
@@ -134,6 +145,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "tests/governance/test_reproducibility.py",
             "tests/models/test_ocsvm.py",
             "tests/models/test_statistical_sanity.py",
+            "tests/models/test_mahalanobis.py",
             "project/issues.json",
         )
         missing = [
@@ -192,6 +204,10 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertEqual(issues["ARGUS-019"]["status"], "done")
         self.assertEqual(issues["ARGUS-020"]["status"], "done")
         self.assertEqual(issues["ARGUS-021"]["status"], "done")
+        self.assertEqual(
+            issues["ARGUS-022"]["status"],
+            "implementation_complete_pending_commit",
+        )
 
     def test_every_completed_issue_evidence_path_exists(self) -> None:
         tracker = json.loads(
@@ -1132,6 +1148,66 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertFalse(scope["final_source_test_accessed"])
         self.assertFalse(scope["final_target_test_accessed"])
         self.assertFalse(scope["final_performance_claimed"])
+        serialized = report_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_sixteen_mahalanobis_result_is_frozen_and_development_only(self) -> None:
+        import csv
+
+        root = PROJECT_ROOT / "results/baselines/day16_mahalanobis_development_v1"
+        report_path = root / "report.json"
+        score_path = root / "development_scores.csv"
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        with score_path.open(encoding="utf-8", newline="") as stream:
+            scores = list(csv.DictReader(stream))
+
+        self.assertEqual(
+            hashlib.sha256(report_path.read_bytes()).hexdigest(),
+            DAY16_REPORT_SHA256,
+        )
+        self.assertEqual(
+            report["evidence_type"], "development_shrinkage_mahalanobis_baseline"
+        )
+        self.assertEqual(report["cache_validation"]["feature_matrix_shape"], [14_700, 166])
+        self.assertEqual(report["cache_validation"]["final_or_target_recording_count"], 0)
+        self.assertEqual(len(scores), 240)
+        self.assertEqual({row["method_id"] for row in scores}, {
+            "all_features_ledoit_wolf_mahalanobis_sq"
+        })
+        self.assertEqual(sum(row["domain"] == "target" for row in scores), 0)
+        self.assertEqual(
+            sum(row["split_role"].startswith("final_") for row in scores), 0
+        )
+        policy = report["method_policy"]
+        self.assertTrue(policy["all_166_features_used"])
+        self.assertFalse(policy["feature_selection_performed"])
+        self.assertFalse(policy["hyperparameter_selection_performed"])
+        self.assertFalse(report["builder"]["accepted_committed_builder_rerun"])
+        self.assertAlmostEqual(
+            report["development_results"]["model_selection_source"]["roc_auc"],
+            0.6305555555555555,
+        )
+        self.assertAlmostEqual(
+            report["development_results"]["threshold_calibration_source"]["roc_auc"],
+            0.5936111111111111,
+        )
+        for section in ("00", "01", "02"):
+            evidence = report["training_only_reference_evidence"][section]
+            self.assertEqual(evidence["training_window_count"], 4_500)
+            self.assertEqual(evidence["feature_count"], 166)
+            self.assertGreater(evidence["covariance_minimum_eigenvalue"], 0.0)
+        for name in ("score_csv", "metric_csv", "comparison_csv"):
+            path = PROJECT_ROOT / report["artifacts"][f"{name}_path"]
+            self.assertEqual(
+                hashlib.sha256(path.read_bytes()).hexdigest(),
+                report["artifacts"][f"{name}_sha256"],
+            )
+        scope = report["scope_guard"]
+        self.assertFalse(scope["normal_validation_accessed"])
+        self.assertFalse(scope["target_adaptation_accessed"])
+        self.assertFalse(scope["final_source_test_accessed"])
+        self.assertFalse(scope["final_target_test_accessed"])
         serialized = report_path.read_text(encoding="utf-8")
         self.assertNotIn("C:\\Users\\", serialized)
         self.assertNotIn("C:/Users/", serialized)

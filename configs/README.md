@@ -54,3 +54,10 @@ pre-declared diagnostic and cannot be promoted through post-hoc selection.
 `experiments/day15_statistical_sanity_v1.toml` pins the frozen Day 12 cache and
 Day 13 OCSVM evidence hashes, permits only the three source development roles,
 and writes recording-level comparison artifacts without loading raw audio.
+
+`models/shrinkage_mahalanobis_v1.toml` fixes Day 16's all-166-feature,
+section-specific Ledoit-Wolf covariance estimator, training-only
+standardization, squared Mahalanobis score and no-search policy.
+`experiments/day16_mahalanobis_development_v1.toml` pins the Day 12 cache plus
+Day 13 and Day 15 comparison hashes and prohibits every non-source-development
+role. It contains no feature, PCA, shrinkage or contamination search.

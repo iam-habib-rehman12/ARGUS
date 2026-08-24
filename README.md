@@ -18,13 +18,13 @@ failure prevention, or safety certification.
 
 ## Current status
 
-Day 15 added two transparent, training-normal statistical sanity baselines.
-Robust energy deviation was near chance, while a fixed six-feature diagonal
-distance improved on the OCSVM only on the model-selection role and failed to
-repeat that advantage on threshold calibration. The inconsistent result is
-retained without post-hoc tuning. The frozen OCSVM remains weak but is the more
-stable reference across these development roles. No target/final data was
-accessed, and none of these values is final performance.
+Day 16 implemented a no-search, all-feature Ledoit-Wolf Mahalanobis baseline.
+Its overall ROC-AUC was more consistent than the frozen OCSVM across the two
+reused development roles, but low-FPR pAUC and fixed-threshold recall remained
+weak. Calibration performance was strong only for section 01; sections 00 and
+02 were near chance. The result is retained as a useful covariance baseline,
+not an effective detector or final-performance claim. No target/final data was
+accessed.
 
 ## Current governance
 
@@ -104,8 +104,8 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 16 may begin the prospectively defined PCA/covariance or
-Mahalanobis-style normality baseline. It must reuse the frozen split and
-evaluator and must not tune a feature subset using Day 15 results. Final-test
-access, target adaptation, deep models, augmentation, edge work, and dashboard
+Day 16 is implementation-complete pending commit and a committed-builder
+rerun. Day 17 must be specified prospectively after that gate; it may not use
+Day 16 calibration anomalies to choose a feature subset or covariance variant.
+Final-test access, target adaptation, augmentation, edge work, and dashboard
 work remain prohibited.

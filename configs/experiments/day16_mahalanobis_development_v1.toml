@@ -1,0 +1,51 @@
+schema_version = 1
+experiment_id = "day16-mahalanobis-development-v1"
+protocol_family = "source_only_domain_generalisation"
+
+[source]
+model_config_path = "configs/models/shrinkage_mahalanobis_v1.toml"
+feature_cache_path = "outputs/experiments/day12_ocsvm_development_v1/development_features.npz"
+feature_cache_sha256 = "3cbb4a406e1776e3cbb855b1ffe16ffe6797b849327e36cbca298929ef27e8c2"
+feature_cache_metadata_path = "outputs/experiments/day12_ocsvm_development_v1/development_features.meta.json"
+feature_cache_metadata_sha256 = "73fb526f24295910d99b1656ea22b91f31766d057cfeb554c41f80f312fc4f8a"
+frozen_ocsvm_metrics_path = "results/baselines/day13_ocsvm_evaluation_v1/section_metrics.csv"
+frozen_ocsvm_metrics_sha256 = "06edcd5cbf26930d4e21ed7594adb91b9886fd08864a84c58aa9f50914cc6f1e"
+frozen_day15_metrics_path = "results/baselines/day15_statistical_sanity_v1/section_metrics.csv"
+frozen_day15_metrics_sha256 = "ad5ae9cbc687649fcdc67d779cbb2cef5a5ec3197552d9f241a7026538b5ae17"
+
+[expected_cache]
+matrix_rows = 14700
+matrix_columns = 166
+recording_count = 2940
+windows_per_recording = 5
+sections = ["00", "01", "02"]
+feature_names_sha256 = "affa643a5dc52a8019486098814ad539e47ac62c525fc1494130e1cd7169e1ec"
+
+[roles]
+model_fit = ["model_train_source_normal"]
+ranking_diagnostics = ["model_selection_source"]
+threshold_fit_and_diagnostics = ["threshold_calibration_source"]
+prohibited = [
+  "normal_validation_source",
+  "reserved_target_adaptation_normal",
+  "final_source_test",
+  "final_target_test",
+]
+
+[output]
+score_csv_path = "results/baselines/day16_mahalanobis_development_v1/development_scores.csv"
+metric_csv_path = "results/baselines/day16_mahalanobis_development_v1/section_metrics.csv"
+comparison_csv_path = "results/baselines/day16_mahalanobis_development_v1/frozen_baseline_comparison.csv"
+report_path = "results/baselines/day16_mahalanobis_development_v1/report.json"
+
+[scope]
+reuse_frozen_development_features = true
+fit_training_normal_standardizer_and_covariance = true
+fit_normal_calibration_threshold = true
+calculate_development_metrics = true
+select_hyperparameters = false
+select_features = false
+access_raw_audio = false
+access_normal_validation = false
+access_target_adaptation = false
+access_final_test = false

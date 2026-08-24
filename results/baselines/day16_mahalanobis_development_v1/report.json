@@ -1,0 +1,212 @@
+{
+  "artifacts": {
+    "comparison_csv_path": "results/baselines/day16_mahalanobis_development_v1/frozen_baseline_comparison.csv",
+    "comparison_csv_sha256": "c29966ba5fde20f8683609cbb52335a94a4602636a24c2d7ac096cda7feed15d",
+    "metric_csv_path": "results/baselines/day16_mahalanobis_development_v1/section_metrics.csv",
+    "metric_csv_sha256": "35b9aa70643f932dfd34b723439c62b1bdbd253bec6c39b8793ec0b9fb0cf815",
+    "score_csv_path": "results/baselines/day16_mahalanobis_development_v1/development_scores.csv",
+    "score_csv_sha256": "210c70a649bb744e167c588d3a98f299b1ffa302c473de65f2e7033e530c987d"
+  },
+  "builder": {
+    "accepted_committed_builder_rerun": false,
+    "day16_builders_match_git_commit": false,
+    "git_commit_at_run": "3042b0286b8b82050662f2e1027009ceb93d2833",
+    "git_commit_contains_all_day16_builders": false,
+    "module_path": "src/argus/models/mahalanobis.py",
+    "module_sha256": "be4461a9c24d47f36833146e9888d3d47863bec4cf4b6d4a6fc5a91f0772bd28",
+    "preserved_unrelated_dirty_paths": [
+      "LICENSE"
+    ],
+    "script_path": "scripts/run_mahalanobis_baseline.py",
+    "script_sha256": "3975ee77142a75f1bbd5ea8a00ca4b51f9938591deceabf242e63a3e7481634b",
+    "unexpected_dirty_paths_at_run": [
+      "README.md",
+      "configs/README.md",
+      "configs/experiments/day16_mahalanobis_development_v1.toml",
+      "configs/models/shrinkage_mahalanobis_v1.toml",
+      "docs/data_card.md",
+      "docs/day16_review.md",
+      "docs/decision_log.md",
+      "docs/definition_of_done.md",
+      "docs/issue_tracker.md",
+      "docs/mahalanobis_baseline_protocol.md",
+      "project/issues.json",
+      "results/baselines/day16_mahalanobis_development_v1/development_scores.csv",
+      "results/baselines/day16_mahalanobis_development_v1/frozen_baseline_comparison.csv",
+      "results/baselines/day16_mahalanobis_development_v1/report.json",
+      "results/baselines/day16_mahalanobis_development_v1/section_metrics.csv",
+      "scripts/README.md",
+      "scripts/run_mahalanobis_baseline.py",
+      "src/argus/models/mahalanobis.py",
+      "tests/models/test_mahalanobis.py",
+      "tests/test_repository_smoke.py"
+    ]
+  },
+  "cache_validation": {
+    "domains_present": [
+      "source"
+    ],
+    "feature_matrix_shape": [
+      14700,
+      166
+    ],
+    "final_or_target_recording_count": 0,
+    "recording_count": 2940,
+    "roles_present": [
+      "model_selection_source",
+      "model_train_source_normal",
+      "threshold_calibration_source"
+    ],
+    "windows_per_recording": 5
+  },
+  "development_results": {
+    "model_selection_source": {
+      "accuracy_non_headline": 0.55,
+      "anomaly_count": 60,
+      "domain": "source",
+      "f1": 0.2894736842105263,
+      "false_negative": 49,
+      "false_positive": 5,
+      "false_positive_rate": 0.08333333333333333,
+      "interpretation_warning": "reused ranking diagnostic; not an unbiased estimate",
+      "method_id": "all_features_ledoit_wolf_mahalanobis_sq",
+      "normal_count": 60,
+      "precision": 0.6875,
+      "raw_pauc_at_0_1": 0.014166666666666668,
+      "recall": 0.18333333333333332,
+      "roc_auc": 0.6305555555555555,
+      "section": "overall",
+      "split_role": "model_selection_source",
+      "standardized_pauc_at_0_1": 0.5482456140350878,
+      "threshold": 267.52447599322545,
+      "true_negative": 55,
+      "true_positive": 11
+    },
+    "threshold_calibration_source": {
+      "accuracy_non_headline": 0.5083333333333333,
+      "anomaly_count": 60,
+      "domain": "source",
+      "f1": 0.1917808219178082,
+      "false_negative": 53,
+      "false_positive": 6,
+      "false_positive_rate": 0.1,
+      "interpretation_warning": "threshold-fit diagnostic; not final performance",
+      "method_id": "all_features_ledoit_wolf_mahalanobis_sq",
+      "normal_count": 60,
+      "precision": 0.5384615384615384,
+      "raw_pauc_at_0_1": 0.006388888888888889,
+      "recall": 0.11666666666666667,
+      "roc_auc": 0.5936111111111111,
+      "section": "overall",
+      "split_role": "threshold_calibration_source",
+      "standardized_pauc_at_0_1": 0.5073099415204678,
+      "threshold": 267.52447599322545,
+      "true_negative": 54,
+      "true_positive": 7
+    }
+  },
+  "evidence_type": "development_shrinkage_mahalanobis_baseline",
+  "experiment_id": "day16-mahalanobis-development-v1",
+  "inputs": {
+    "experiment_config_path": "configs/experiments/day16_mahalanobis_development_v1.toml",
+    "experiment_config_sha256": "09db15ab1ad0892e9fb8452688b578f22c556e8e4b97eaaa0c3cad3cf949bdc8",
+    "feature_cache_metadata_sha256": "73fb526f24295910d99b1656ea22b91f31766d057cfeb554c41f80f312fc4f8a",
+    "feature_cache_sha256": "3cbb4a406e1776e3cbb855b1ffe16ffe6797b849327e36cbca298929ef27e8c2",
+    "frozen_day15_metrics_sha256": "ad5ae9cbc687649fcdc67d779cbb2cef5a5ec3197552d9f241a7026538b5ae17",
+    "frozen_ocsvm_metrics_sha256": "06edcd5cbf26930d4e21ed7594adb91b9886fd08864a84c58aa9f50914cc6f1e",
+    "model_config_path": "configs/models/shrinkage_mahalanobis_v1.toml",
+    "model_config_sha256": "833b64162d026acd9b894ab831cacade25c51e29e14d17d978a4761fe47c71fe"
+  },
+  "interpretation": "Metrics are reused-role source development diagnostics. They do not establish target-domain, final-test, or statistical superiority.",
+  "method_policy": {
+    "all_166_features_used": true,
+    "analytic_shrinkage": true,
+    "feature_selection_performed": false,
+    "hyperparameter_selection_performed": false,
+    "method_id": "all_features_ledoit_wolf_mahalanobis_sq",
+    "per_section_fit": true,
+    "recording_aggregation": "arithmetic_mean_of_five_window_scores"
+  },
+  "question": "Does a training-normal full-covariance distance capture useful development anomaly structure beyond simpler frozen baselines?",
+  "run_status": "complete",
+  "runtime": {
+    "calculation_dtype": "float64",
+    "numpy": "2.3.5",
+    "python": "3.12.13",
+    "scikit_learn": "1.9.0",
+    "scipy": "1.18.1",
+    "seed": "not_applicable_deterministic_covariance"
+  },
+  "schema_version": 1,
+  "scope_guard": {
+    "final_performance_claimed": false,
+    "final_source_test_accessed": false,
+    "final_target_test_accessed": false,
+    "normal_validation_accessed": false,
+    "raw_audio_accessed": false,
+    "statistical_significance_claimed": false,
+    "target_adaptation_accessed": false
+  },
+  "threshold_fit": {
+    "allowed_false_positive_count": 6,
+    "calibration_record_count": 60,
+    "comparison": "score_greater_than_or_equal",
+    "final_test_accessed": false,
+    "input_condition_counts": {
+      "normal": 60
+    },
+    "input_domain_counts": {
+      "source": 60
+    },
+    "input_record_ids_sha256": "ce2c4898fcb6abb0f8f324774bc64576cb6a6e1036eae6a3ffe9e17b1f3f5dfd",
+    "input_role_counts": {
+      "threshold_calibration_source": 60
+    },
+    "maximum_normal_false_positive_rate": 0.1,
+    "method": "conservative_empirical_normal_fpr",
+    "observed_false_positive_count": 6,
+    "observed_false_positive_rate": 0.1,
+    "threshold": 267.52447599322545
+  },
+  "training_only_reference_evidence": {
+    "00": {
+      "covariance_condition_number": 3669.7455172409473,
+      "covariance_maximum_eigenvalue": 36.9600449321742,
+      "covariance_minimum_eigenvalue": 0.010071555305001681,
+      "covariance_sha256": "bf2928c17a1e30d420b22d9b800d13c7699a64a01afa51515fde8b10afe7c29d",
+      "feature_count": 166,
+      "ledoit_wolf_shrinkage": 0.010071555305002802,
+      "mean_sha256": "6e884db8b9356236b15bfe702ab228b857090f340ca09c854324698ecb2f2664",
+      "precision_sha256": "db43e3ddce713951862dac15756573ab800fd56a0b52646baae876ba45fbb8f6",
+      "scale_sha256": "bda7b9c3204be7820c631d39f34d4f6ed92be2a9b6bab964bbcf973d1e4e059f",
+      "training_window_count": 4500,
+      "zero_variance_feature_count": 0
+    },
+    "01": {
+      "covariance_condition_number": 4147.754974870814,
+      "covariance_maximum_eigenvalue": 36.4765004964415,
+      "covariance_minimum_eigenvalue": 0.008794275630415608,
+      "covariance_sha256": "c8b2ec95bd9351591dc47c1ebf33ab72b2f436642195d9a2825ea27b2be4eb1c",
+      "feature_count": 166,
+      "ledoit_wolf_shrinkage": 0.00879427563041724,
+      "mean_sha256": "5ae8c62c26e9e0fa7bdf370467c6f4a68a8414699c0ba7fecc0f60acfa36f964",
+      "precision_sha256": "4d8369a8b67879787ae05ea8f5e7c12172aab50e2bad69ed15483650b03663f1",
+      "scale_sha256": "72b994f5909fa1c7c2fa90848d1e7d66988e5a493f6593445922b693474f1c5f",
+      "training_window_count": 4500,
+      "zero_variance_feature_count": 0
+    },
+    "02": {
+      "covariance_condition_number": 2501.6617392380226,
+      "covariance_maximum_eigenvalue": 35.66824359758614,
+      "covariance_minimum_eigenvalue": 0.014257820327239875,
+      "covariance_sha256": "de34d7fed561ce5d77600d1ba8f2e63d8ce5a1e90af183a8c549be30eb38aaa4",
+      "feature_count": 166,
+      "ledoit_wolf_shrinkage": 0.014257820327241764,
+      "mean_sha256": "b154ffaddd0512e62c10db066fff62340c6f04059afffe9f257f23093614e169",
+      "precision_sha256": "6e060e5ca57fe9a926f2899a36ca0d01d75884e6555a83b1c3575d27cbd85ec8",
+      "scale_sha256": "f8f6cb26abc66750f6200d92ea2e91ab42e92f61ff20ab2b04490727780444e2",
+      "training_window_count": 4500,
+      "zero_variance_feature_count": 0
+    }
+  }
+}

@@ -76,6 +76,11 @@ Every issue has exactly one scope label. Status is independent of scope.
   threshold fitting, 480 recording scores, section metrics and comparison
   with the frozen OCSVM. The weak/inconsistent result is retained without
   post-hoc method selection or protected-role access.
+- `ARGUS-022`: Day 16 all-feature shrinkage Mahalanobis baseline —
+  implementation complete, pending commit and committed-builder rerun. The
+  pre-commit evidence contains 240 recording scores, training-only covariance
+  hashes, section metrics and a four-method comparison. No feature search,
+  protected role, augmentation or raw audio was accessed.
 
 ## Team ownership and execution contingency
 

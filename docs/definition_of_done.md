@@ -117,3 +117,16 @@ review arrangement.
 - inconsistent or negative results are retained without selecting or tuning a method post hoc;
 - normal-validation, target-adaptation and final-test roles remain inaccessible;
 - the full tests and repository policy pass.
+
+## Day 16 shrinkage Mahalanobis baseline is done when
+
+- all 166 frozen features and a no-search covariance method are declared before results;
+- per-section standardization and covariance fitting use training-normal windows only;
+- analytic shrinkage, covariance, precision, mean and scale evidence is finite and hashed;
+- recording scores preserve complete five-window parent provenance;
+- the operating threshold uses calibration-normal recordings only;
+- overall and section ROC-AUC, pAUC and fixed-threshold metrics are retained;
+- frozen Day 13–15 comparison inputs pass exact hash checks;
+- section heterogeneity and weak low-FPR behaviour are reported without post-hoc tuning;
+- protected roles, raw audio and augmentation remain inaccessible;
+- a committed-builder rerun, full tests and repository policy pass.
