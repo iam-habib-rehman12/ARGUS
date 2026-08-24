@@ -27,7 +27,7 @@
     }
   },
   "builder": {
-    "accepted_committed_builder_rerun": false,
+    "accepted_committed_builder_rerun": true,
     "builder_paths": [
       "src/argus/evaluation/autoencoder_failure.py",
       "scripts/analyze_autoencoder_failures.py",
@@ -35,45 +35,22 @@
       "docs/autoencoder_failure_analysis_protocol.md"
     ],
     "builder_sha256": {
-      "configs/evaluation/day20_b3_failure_analysis_v1.toml": "110d0bf50f46d09c686297281ebcbd2fabd1244cd7fb451f2e5e8c1381123d31",
-      "docs/autoencoder_failure_analysis_protocol.md": "b18367ee7b801e140897968fe232f47a95163457b88423659d7fdb0de9076b9e",
+      "configs/evaluation/day20_b3_failure_analysis_v1.toml": "807915385ad5fb1fcc67a1d13dd3bd441bad99f29e57814621ddd932e87ebd4b",
+      "docs/autoencoder_failure_analysis_protocol.md": "2852baa43b003f8cadf468a02138c7b1d347ead8223dc415768c9ad0d24fcfdf",
       "scripts/analyze_autoencoder_failures.py": "ea48fa8a36047e9b7f5923ac5f8ff8246eab4131072a3a8f6ec702a692460c30",
-      "src/argus/evaluation/autoencoder_failure.py": "20a8156f71df991183ffebb5bfff92e6a7d86c7c4e1c49a12565cc4f30d124a7"
+      "src/argus/evaluation/autoencoder_failure.py": "deb28f802f2030f4b273dcad7012745352938eb950936ec023022a1246b9a5b5"
     },
-    "day20_builders_match_git_commit": false,
-    "git_commit_at_run": "dc5e2c0bf3e39c53b35b9eee81fb0114ce2047f7",
-    "git_commit_contains_all_day20_builders": false,
+    "day20_builders_match_git_commit": true,
+    "git_commit_at_run": "31a3179b6f786159e3acc2ffd8d58cadc98c0f52",
+    "git_commit_contains_all_day20_builders": true,
     "preserved_unrelated_dirty_paths": [
       "LICENSE"
     ],
-    "unexpected_dirty_paths_at_run": [
-      "README.md",
-      "configs/README.md",
-      "configs/evaluation/day20_b3_failure_analysis_v1.toml",
-      "docs/autoencoder_failure_analysis_protocol.md",
-      "docs/data_card.md",
-      "docs/day20_review.md",
-      "docs/decision_log.md",
-      "docs/definition_of_done.md",
-      "docs/issue_tracker.md",
-      "project/issues.json",
-      "results/diagnostics/day20_b3_failure_analysis_v1/failure_records.csv",
-      "results/diagnostics/day20_b3_failure_analysis_v1/feature_residuals.csv",
-      "results/diagnostics/day20_b3_failure_analysis_v1/method_intervals.csv",
-      "results/diagnostics/day20_b3_failure_analysis_v1/paired_differences.csv",
-      "results/diagnostics/day20_b3_failure_analysis_v1/report.json",
-      "results/diagnostics/day20_b3_failure_analysis_v1/score_distributions.csv",
-      "results/diagnostics/day20_b3_failure_analysis_v1/score_distributions.svg",
-      "scripts/README.md",
-      "scripts/analyze_autoencoder_failures.py",
-      "src/argus/evaluation/autoencoder_failure.py",
-      "tests/evaluation/test_autoencoder_failure.py",
-      "tests/test_repository_smoke.py"
-    ]
+    "unexpected_dirty_paths_at_run": []
   },
   "configuration": {
     "path": "configs/evaluation/day20_b3_failure_analysis_v1.toml",
-    "sha256": "110d0bf50f46d09c686297281ebcbd2fabd1244cd7fb451f2e5e8c1381123d31"
+    "sha256": "807915385ad5fb1fcc67a1d13dd3bd441bad99f29e57814621ddd932e87ebd4b"
   },
   "date": "2026-08-24",
   "evidence_type": "retrospective_frozen_b3_source_development_diagnostic",
@@ -314,7 +291,7 @@
     ],
     "unit": "recording"
   },
-  "run_status": "complete_pending_committed_builder_rerun",
+  "run_status": "accepted_committed_builder_rerun",
   "runtime": {
     "calculation_dtype": "float64",
     "numpy": "2.3.5",

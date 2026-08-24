@@ -1,7 +1,7 @@
 # Day 20 review — frozen B3 failure and uncertainty analysis
 
 - Date: 2026-08-24 (Asia/Karachi)
-- Gate: implementation complete; committed-builder rerun pending
+- Gate: accepted after committed-builder rerun
 - Issue: `ARGUS-026`
 - Analysis: `day20-b3-failure-analysis-v1`
 
@@ -74,9 +74,9 @@ authorize changing B3 or claiming B2 final superiority.
 - [x] 18 method intervals and 12 paired differences are retained;
 - [x] negative and inconclusive outcomes remain visible;
 - [x] no model, feature, threshold, fault, target or final selection occurred;
-- [ ] committed-builder rerun, final report identity, full tests and repository policy pass.
+- [x] committed-builder rerun, final report identity, full tests and repository policy pass.
 
-## Pre-commit artifact identities
+## Accepted artifact identities
 
 | Artifact | SHA-256 |
 |---|---|
@@ -86,6 +86,12 @@ authorize changing B3 or claiming B2 final superiority.
 | `method_intervals.csv` | `559e572763769fa4ced196e415e57d71c5e4423199921adf9004a21a45032ed0` |
 | `paired_differences.csv` | `74b14e72fa8be7c9c100efb5d49ecf8dcdb627513b3f54beb452164c9e0c7557` |
 | `score_distributions.svg` | `d3967fcc024c89e7e6bb17dd9be070875074f4d97959e11a4018e67d6771b683` |
+| `report.json` | `6a2152e2ee62506d40eec0a930705957644325bdf6220c48094e9c78cee00daf` |
+
+The accepted report was generated from builder commit
+`31a3179b6f786159e3acc2ffd8d58cadc98c0f52`. All Day 20 builders matched that
+commit, no unexpected dirty path entered the run, and the unrelated user
+`LICENSE` modification remained excluded.
 
 ## Limits and next gate
 

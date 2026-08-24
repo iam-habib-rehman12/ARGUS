@@ -103,8 +103,8 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 20 diagnostics are locally complete and await a committed-builder rerun.
-B3 remains frozen. After acceptance, the next gate is deterministic full 2D
-log-mel caching and parity validation—not CNN training. Normal-validation,
-target, final-test, augmentation, edge and dashboard work remain prohibited
-until their protocols are approved.
+Day 20 is accepted after an unchanged rerun from builder commit
+`31a3179b6f786159e3acc2ffd8d58cadc98c0f52`. B3 remains frozen. The next gate
+is deterministic full 2D log-mel caching and parity validation—not CNN
+training. Normal-validation, target, final-test, augmentation, edge and
+dashboard work remain prohibited until their protocols are approved.
