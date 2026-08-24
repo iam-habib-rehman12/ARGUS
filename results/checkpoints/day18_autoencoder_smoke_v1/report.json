@@ -28,7 +28,7 @@
     "random_seed": 18082125
   },
   "builder": {
-    "accepted_committed_builder_rerun": false,
+    "accepted_committed_builder_rerun": true,
     "builder_paths": [
       "src/argus/models/autoencoder.py",
       "scripts/validate_autoencoder.py",
@@ -43,32 +43,13 @@
       "scripts/validate_autoencoder.py": "68210021197e7152f61b67af299860f75330e5c62994826f33bb00e01ceeed64",
       "src/argus/models/autoencoder.py": "0e020fa90b41a748f963dd13a86e2f2d0fb0fcd29ee09201a518b9401e3640fa"
     },
-    "day18_builders_match_git_commit": false,
-    "git_commit_at_run": "dbe67dfa3d28aeca85c45893344a4d6c7fa3d299",
-    "git_commit_contains_all_day18_builders": false,
+    "day18_builders_match_git_commit": true,
+    "git_commit_at_run": "6934e800eab371991233a978dd45c0d3259fd974",
+    "git_commit_contains_all_day18_builders": true,
     "preserved_unrelated_dirty_paths": [
       "LICENSE"
     ],
-    "unexpected_dirty_paths_at_run": [
-      "README.md",
-      "configs/README.md",
-      "configs/experiments/day18_autoencoder_smoke_v1.toml",
-      "configs/models/dense_autoencoder_v1.toml",
-      "docs/autoencoder_protocol.md",
-      "docs/data_card.md",
-      "docs/day18_review.md",
-      "docs/decision_log.md",
-      "docs/definition_of_done.md",
-      "docs/issue_tracker.md",
-      "docs/source_registry.md",
-      "project/issues.json",
-      "results/checkpoints/day18_autoencoder_smoke_v1/report.json",
-      "scripts/README.md",
-      "scripts/validate_autoencoder.py",
-      "src/argus/models/autoencoder.py",
-      "tests/models/test_autoencoder.py",
-      "tests/test_repository_smoke.py"
-    ]
+    "unexpected_dirty_paths_at_run": []
   },
   "conclusion": "The fixed feature-autoencoder core passed deterministic synthetic software verification. No dataset effectiveness conclusion is permitted.",
   "configuration": {

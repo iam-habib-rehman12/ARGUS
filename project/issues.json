@@ -535,7 +535,7 @@
       "id": "ARGUS-024",
       "title": "Validate the frozen normal-only autoencoder training core",
       "scope": "essential",
-      "status": "implementation_complete_pending_commit",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "The B3 architecture, optimizer, fixed epochs, scoring rule and seeds are declared before dataset evaluation",

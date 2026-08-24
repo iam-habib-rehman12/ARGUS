@@ -1,7 +1,7 @@
 # Day 18 review — normal-only autoencoder software gate
 
 - Date: 2026-08-24 (Asia/Karachi)
-- Gate: implementation complete; pending commit and committed-builder rerun
+- Gate: accepted after committed-builder rerun
 - Issue: `ARGUS-024`
 - Experiment: `day18-autoencoder-synthetic-smoke-v1`
 
@@ -48,11 +48,11 @@ the model after seeing results.
 - [x] no manifest, audio, feature cache, threshold or MIMII metric was accessed;
 - [x] no convolutional, edge-readiness or benchmark-performance claim is made.
 
-## Pre-commit artifact identity
+## Final committed-run artifact identity
 
 | Artifact | SHA-256 |
 |---|---|
-| `report.json` | `3088df83c66e8464072f5e04d7441962c3265c31ba5cd393c78a94eda28ff3ee` |
+| `report.json` | `c4cfc721d26c97d89a31a3ca8f9facafa7228be1191769844d4205de1d636447` |
 
 The model fingerprint is
 `c0eecd7ed27ce311b44665b3da83aa1640b94800d5d71a3001c8e5d579f58b46` and
@@ -66,7 +66,9 @@ a verified fault nor a realistic noise model. It does not establish MIMII
 ROC-AUC, pAUC, false-alarm behaviour, source-target generalisation, training
 seed stability, edge suitability or superiority to B1/B2.
 
-The current Git commit predates the Day 18 builders. A deterministic rerun from
-committed builders is required before `ARGUS-024` becomes done. Day 19 must use
+The accepted report records builder commit
+`6934e800eab371991233a978dd45c0d3259fd974`, verifies that all five builder
+files match that commit, and records no unexpected dirty paths. The unrelated
+user `LICENSE` modification remained preserved and excluded. Day 19 must use
 the frozen architecture and may access only the hash-pinned source-development
 cache and its already approved roles.

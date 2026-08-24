@@ -102,8 +102,9 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 18 is implementation-complete pending commit and a committed-builder
-rerun. Day 19 may run the frozen B3 model against the hash-pinned
-source-development feature cache; architecture, optimizer, epochs, features
-and seeds may not change after seeing results. Normal-validation, target,
-final-test, augmentation, edge and dashboard work remain prohibited.
+Day 18 is accepted after a deterministic rerun from committed builder commit
+`6934e800eab371991233a978dd45c0d3259fd974`. Day 19 may run the frozen B3
+model against the hash-pinned source-development feature cache; architecture,
+optimizer, epochs, features and seeds may not change after seeing results.
+Normal-validation, target, final-test, augmentation, edge and dashboard work
+remain prohibited.

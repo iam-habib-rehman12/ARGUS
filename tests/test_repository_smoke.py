@@ -33,7 +33,7 @@ DAY14_REPORT_SHA256 = "c25fb5c54a702ea67d66d00e2250c8c331fd6879a9facca8e2e7785c7
 DAY15_REPORT_SHA256 = "6cdac94b5f0534decd7ab67b9cc0ed669e8f8f8f22b6aba223123260df11ec50"
 DAY16_REPORT_SHA256 = "2259e560bd8f75c6ec2b1dba4cd1f9b6f1f0ebca4589ac32c9f477165da8a115"
 DAY17_REPORT_SHA256 = "f0a4bbb22b607fe00fa15e71a87b5f7f82518f1d7a294850f052347ebce983eb"
-DAY18_REPORT_SHA256 = "3088df83c66e8464072f5e04d7441962c3265c31ba5cd393c78a94eda28ff3ee"
+DAY18_REPORT_SHA256 = "c4cfc721d26c97d89a31a3ca8f9facafa7228be1191769844d4205de1d636447"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -205,7 +205,7 @@ class RepositorySmokeTest(unittest.TestCase):
         issues = {issue["id"]: issue for issue in tracker["issues"]}
         self.assertEqual(issues["ARGUS-001"]["status"], "done")
 
-    def test_days_two_through_seventeen_are_complete(self) -> None:
+    def test_days_two_through_eighteen_are_complete(self) -> None:
         tracker = json.loads(
             (PROJECT_ROOT / "project/issues.json").read_text(encoding="utf-8")
         )
@@ -226,10 +226,7 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertEqual(issues["ARGUS-021"]["status"], "done")
         self.assertEqual(issues["ARGUS-022"]["status"], "done")
         self.assertEqual(issues["ARGUS-023"]["status"], "done")
-        self.assertEqual(
-            issues["ARGUS-024"]["status"],
-            "implementation_complete_pending_commit",
-        )
+        self.assertEqual(issues["ARGUS-024"]["status"], "done")
 
     def test_every_completed_issue_evidence_path_exists(self) -> None:
         tracker = json.loads(
@@ -1345,7 +1342,15 @@ class RepositorySmokeTest(unittest.TestCase):
         diagnostic = report["synthetic_diagnostic"]
         self.assertGreaterEqual(diagnostic["shifted_to_normal_mean_score_ratio"], 2.0)
         self.assertGreaterEqual(diagnostic["synthetic_roc_auc"], 0.95)
-        self.assertFalse(report["builder"]["accepted_committed_builder_rerun"])
+        self.assertTrue(report["builder"]["accepted_committed_builder_rerun"])
+        self.assertEqual(
+            report["builder"]["git_commit_at_run"],
+            "6934e800eab371991233a978dd45c0d3259fd974",
+        )
+        self.assertEqual(report["builder"]["unexpected_dirty_paths_at_run"], [])
+        self.assertEqual(
+            report["builder"]["preserved_unrelated_dirty_paths"], ["LICENSE"]
+        )
         scope = report["scope_guard"]
         self.assertFalse(scope["dataset_manifest_loaded"])
         self.assertFalse(scope["audio_loaded"])

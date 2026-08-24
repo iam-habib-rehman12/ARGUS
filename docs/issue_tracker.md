@@ -85,10 +85,10 @@ Every issue has exactly one scope label. Status is independent of scope.
   committed-builder rerun reproduced all three CSV identities and all 18 paired
   candidate-minus-OCSVM intervals remained inconclusive. No winner or
   protected-data result is claimed.
-- `ARGUS-024`: Day 18 normal-only autoencoder software gate — implementation
-  complete, pending commit and committed-builder rerun. Exact repeat weights
-  and scores passed on the synthetic fixture; no dataset effectiveness or
-  protected-role result is claimed.
+- `ARGUS-024`: Day 18 normal-only autoencoder software gate — done. The
+  accepted committed-builder rerun reproduced exact weights, losses and scores
+  on the synthetic fixture; no dataset effectiveness or protected-role result
+  is claimed.
 
 ## Team ownership and execution contingency
 
