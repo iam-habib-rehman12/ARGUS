@@ -120,11 +120,11 @@ Every issue has exactly one scope label. Status is independent of scope.
   identities. All 18 pooled differences remain inconclusive, the two
   unadjusted non-zero section intervals point in opposite directions, and all
   107 B5 errors remain traceable without tuning or protected-role access.
-- `ARGUS-031`: Day 25 deterministic additive-noise software gate — pre-commit
-  run complete. Four synthetic candidate-SNR mixes repeat exactly, achieve the
-  requested RMS SNR within tolerance and exercise shared-gain clipping
-  prevention. No environmental source or final H1 policy is selected;
-  acceptance still requires an unchanged committed-builder replay.
+- `ARGUS-031`: Day 25 deterministic additive-noise software gate — accepted.
+  The unchanged committed-builder replay reproduced the measurement identity.
+  Four synthetic candidate-SNR mixes achieve the requested RMS SNR within
+  tolerance and exercise shared-gain clipping prevention. No environmental
+  source, final H1 policy, model result or robustness claim is selected.
 - `ARGUS-003`: the controlled noise-augmentation model comparison is now
   blocked by environmental-noise source governance rather than missing
   baselines. Day 25 software evidence does not complete that research issue.

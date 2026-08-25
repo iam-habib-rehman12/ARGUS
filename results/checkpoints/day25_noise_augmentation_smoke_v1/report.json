@@ -17,7 +17,7 @@
   },
   "augmentation_id": "argus-additive-waveform-noise-v1",
   "builder": {
-    "accepted_committed_builder_rerun": false,
+    "accepted_committed_builder_rerun": true,
     "builder_paths": [
       "src/argus/audio/noise_augmentation.py",
       "scripts/validate_noise_augmentation.py",
@@ -32,9 +32,9 @@
       "scripts/validate_noise_augmentation.py": "b78227a13a4105acbcd466976f874d6c3013d9bc675d94f5322a785528d5047d",
       "src/argus/audio/noise_augmentation.py": "33d8d16411f20b5af931d98759f621b881d6b685ec7b8289e5f9839ec992c7ff"
     },
-    "day25_builders_match_git_commit": false,
-    "git_commit_at_run": "11b07961d9a50ffd9f7d45faa00315d1f0b071d6",
-    "git_commit_contains_all_day25_builders": false,
+    "day25_builders_match_git_commit": true,
+    "git_commit_at_run": "96dcf13cd73a8c1b9ac01e157a89e3f2df5c93d3",
+    "git_commit_contains_all_day25_builders": true,
     "preserved_unrelated_dirty_paths": [
       "LICENSE"
     ],
@@ -151,7 +151,7 @@
     "minimum_observed_db": -5.278714235910811,
     "seed": 25082027
   },
-  "run_status": "complete_precommit_software_gate",
+  "run_status": "accepted_committed_builder_rerun",
   "schema_version": 1,
   "scope_guard": {
     "augmentation_software_exercised": true,

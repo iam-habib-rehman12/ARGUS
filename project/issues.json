@@ -744,7 +744,7 @@
       "id": "ARGUS-031",
       "title": "Verify deterministic additive-noise augmentation software",
       "scope": "research",
-      "status": "in_progress",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "Linear-waveform RMS-SNR mixing and shared-gain clipping prevention are frozen",

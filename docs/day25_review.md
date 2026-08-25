@@ -1,7 +1,7 @@
 # Day 25 review — deterministic additive-noise software gate
 
 - Date: 2026-08-25 (Asia/Karachi)
-- Gate: complete, pending unchanged committed-builder replay
+- Gate: accepted after unchanged committed-builder replay
 - Issue: `ARGUS-031`
 - Experiment: `day25-additive-noise-synthetic-smoke-v1`
 
@@ -54,15 +54,20 @@ calculated.
 - [x] no environmental-noise source or final H1 policy is invented;
 - [x] no real audio augmentation, model training, metric or protected access occurs;
 - [x] no robustness, DG, fault-type or edge claim is made;
-- [ ] unchanged committed-builder replay reproduces the measurement identity;
-- [ ] complete tests and repository policy pass after the committed replay.
+- [x] unchanged committed-builder replay reproduces the measurement identity;
+- [x] complete tests and repository policy pass after the committed replay.
 
-## Pre-commit artifact identities
+## Final committed-run artifact identities
 
 | Artifact | SHA-256 |
 |---|---|
 | `mix_measurements.csv` | `d883fa9793be71b729d0300ad39347a4da13724f6f83059afedf8ed9317320f6` |
-| `report.json` | `c7eb7f51942d4304965fabab1f5b6fd6203a619046e9ffee46866e64a72d6f03` |
+| `report.json` | `c9aff8c6e0904ef088cd0226b412542e57db5bfdda2a9c1c3f26bab2e7466564` |
+
+The accepted report records builder commit
+`96dcf13cd73a8c1b9ac01e157a89e3f2df5c93d3`. All five Day 25 builders
+match that commit, no unexpected dirty path entered the replay, and the
+unrelated user `LICENSE` modification remained excluded.
 
 ## Interpretation limits and next gate
 

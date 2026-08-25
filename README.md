@@ -24,8 +24,8 @@ the requested levels within `0.000000009704` dB and peak-limited every mixture
 with a shared gain that preserves SNR. This is software evidence only: no
 environmental-noise corpus is selected, and no dataset audio, model training,
 benchmark metric, target/final role or robustness claim entered the gate. An
-unchanged committed-builder replay is still required before Day 25 is
-accepted.
+unchanged replay from committed builder `96dcf13` reproduced the measurement
+identity, so Day 25 is accepted and frozen.
 
 ## Current governance
 
@@ -114,8 +114,7 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 25 is complete pending an unchanged replay from its committed builder. The
-environmental-noise source and final H1 augmentation policy remain unselected.
-Real dataset augmentation, B5 retraining, target/final access, edge and
-dashboard work remain prohibited until their later gates are explicitly
-approved.
+Day 25 is accepted. The next gate is environmental-noise source governance;
+the final H1 augmentation policy remains unselected. Real dataset augmentation,
+B5 retraining, target/final access, edge and dashboard work remain prohibited
+until their later gates are explicitly approved.
