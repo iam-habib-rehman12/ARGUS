@@ -502,7 +502,12 @@ def _git_builder_state(repository_root: Path) -> Mapping[str, object]:
             committed[path] = process.stdout
     contained = len(committed) == len(builder_paths)
     match = contained and all(
-        (repository_root / path).read_bytes() == committed[path]
+        subprocess.run(
+            ["git", "diff", "--quiet", commit, "--", path],
+            cwd=repository_root,
+            check=False,
+        ).returncode
+        == 0
         for path in builder_paths
     )
     status = subprocess.run(
@@ -542,7 +547,9 @@ def _git_builder_state(repository_root: Path) -> Mapping[str, object]:
         "unexpected_dirty_paths_at_run": unexpected,
         "builder_paths": list(builder_paths),
         "builder_sha256": {
-            path: _sha256_file(repository_root / path)
+            path: hashlib.sha256(committed[path]).hexdigest()
+            if path in committed and match
+            else _sha256_file(repository_root / path)
             for path in builder_paths
             if (repository_root / path).exists()
         },
