@@ -66,7 +66,7 @@
     "stem_output_channels": 16
   },
   "builder": {
-    "accepted_committed_builder_rerun": false,
+    "accepted_committed_builder_rerun": true,
     "builder_paths": [
       "src/argus/models/compact_cnn.py",
       "scripts/validate_compact_cnn.py",
@@ -83,9 +83,9 @@
       "scripts/validate_compact_cnn.py": "8ad676c875100ce2cedde85c298c49c8dba45a428f779690fcc299ef2aea0f69",
       "src/argus/models/compact_cnn.py": "0ef800c584b01e857b31f5820a99a5cad892a29418b68370ad7e3fc98dd93d7c"
     },
-    "day22_builders_match_git_commit": false,
-    "git_commit_at_run": "33297e2f16496c422c95362c8176d0bf8f06fe99",
-    "git_commit_contains_all_day22_builders": false,
+    "day22_builders_match_git_commit": true,
+    "git_commit_at_run": "0fe2af97bee3f356a70b5355813ce9357de29557",
+    "git_commit_contains_all_day22_builders": true,
     "preserved_unrelated_dirty_paths": [
       "LICENSE"
     ],
@@ -128,7 +128,7 @@
   "evidence_type": "synthetic_software_verification_only",
   "experiment_id": "day22-compact-cnn-synthetic-smoke-v1",
   "question": "Does the prospectively frozen B5 compact-CNN training, embedding, and scoring core execute deterministically before dataset training?",
-  "run_status": "complete_precommit_software_gate",
+  "run_status": "accepted_committed_builder_rerun",
   "schema_version": 1,
   "scope_guard": {
     "architecture_selected": false,

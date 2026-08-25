@@ -649,7 +649,7 @@
       "id": "ARGUS-028",
       "title": "Validate the frozen B5 compact CNN training and scoring core",
       "scope": "research",
-      "status": "acceptance_pending",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "The B5 architecture, normalizer, objective, optimizer, schedule, score and seed are declared before dataset training",

@@ -1,7 +1,7 @@
 # Day 22 review — frozen compact CNN software gate
 
 - Date: 2026-08-25 (Asia/Karachi)
-- Gate: implementation complete; committed-builder acceptance pending
+- Gate: accepted after committed-builder replay
 - Issue: `ARGUS-028`
 - Experiment: `day22-compact-cnn-synthetic-smoke-v1`
 
@@ -37,10 +37,9 @@ be obvious. They are software known answers, not pump anomaly-detection
 metrics and not evidence that B5 improves on B1-B3.
 
 **Conclusion.** The frozen B5 implementation is internally consistent,
-deterministic in the verified runtime, numerically finite and ready for a
-committed-builder replay. Dataset training is not yet authorised. After the
-replay, the unchanged contract may be composed with the hash-pinned Day 21
-source-development cache.
+deterministic in the verified runtime and numerically finite. The committed
+builder replay reproduced every scientific identity, so the unchanged contract
+may now be composed with the hash-pinned Day 21 source-development cache.
 
 ## Runtime compatibility evidence
 
@@ -62,17 +61,18 @@ successfully and passed the focused and complete gates, so the project now pins
 - [x] configuration mutations and protected permissions are rejected by tests;
 - [x] no manifest, audio, Day 21 cache, dataset normalizer, threshold or MIMII metric was accessed;
 - [x] no normal-validation, target, final, augmentation, DG or edge claim entered the gate;
-- [ ] committed-builder replay, full test suite and repository policy acceptance.
+- [x] committed-builder replay, full test suite and repository policy acceptance.
 
-## Pre-commit artifact identity
+## Accepted artifact identity
 
 | Artifact | SHA-256 |
 |---|---|
-| `report.json` | `041a567962d7891008ea35ac95d37436632b4511da0eb1310ee2fe18d11fe4a2` |
+| `report.json` | `11337d742ce0567dd3976d62c0477084e9206c4ce79077127a287e340a45a40d` |
 
-The report records no unexpected dirty path and preserves the unrelated user
-`LICENSE` modification separately. It correctly records that the current Git
-commit does not yet contain the six Day 22 builder files.
+The report records builder commit
+`0fe2af97bee3f356a70b5355813ce9357de29557`, confirms that all six Day 22
+builder files match that commit, records no unexpected dirty path and preserves
+the unrelated user `LICENSE` modification separately.
 
 ## What this does not prove
 
@@ -83,7 +83,7 @@ verified machine fault.
 
 ## Next gate
 
-Commit only the Day 22 paths, replay the unchanged synthetic gate from that
-commit, and require identical scientific identities. Only then define the
-source-development B5 dataset run. Noise augmentation, ArcFace, DANN, target
-access, final testing, ONNX, Raspberry Pi and dashboard work remain blocked.
+Define the source-development B5 dataset run without changing the accepted
+architecture, normalization, objective, schedule, seed or scoring method.
+Noise augmentation, ArcFace, DANN, target access, final testing, ONNX,
+Raspberry Pi and dashboard work remain blocked.

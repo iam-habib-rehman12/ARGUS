@@ -24,8 +24,9 @@ training. The 45,131-parameter depthwise-separable encoder maps the accepted
 normal section identity in this gate, and uses a section-conditional shrinkage
 Mahalanobis score. Repeated synthetic runs reproduced exact model, embedding,
 reference and score identities. No Day 21 cache, MIMII metric, threshold,
-augmentation, target or final role was accessed. Committed-builder acceptance
-is still required before the dataset run.
+augmentation, target or final role was accessed. The committed-builder replay
+is accepted; the unchanged B5 contract may now proceed to a governed
+source-development dataset run.
 
 ## Current governance
 
@@ -114,9 +115,8 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 22 passes its pre-commit synthetic software checks. A committed-builder
-rerun must reproduce the same model, loss, embedding, covariance-reference and
-score identities before any dataset training. The next permitted dataset run
+Day 22 is accepted after an unchanged synthetic replay from builder commit
+`0fe2af97bee3f356a70b5355813ce9357de29557`. The next permitted dataset run
 must use the unchanged B5 contract and only hash-pinned source-development
 roles. Normal-validation, target, final-test, augmentation, edge and dashboard
 work remain prohibited until their later gates are approved.
