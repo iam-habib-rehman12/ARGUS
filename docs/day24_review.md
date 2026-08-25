@@ -1,7 +1,7 @@
 # Day 24 review — B5 paired uncertainty and frozen-threshold failures
 
 - Date: 2026-08-25 (Asia/Karachi)
-- Gate: complete, pending unchanged committed-builder replay
+- Gate: accepted after unchanged committed-builder replay
 - Issue: `ARGUS-030`
 - Analysis: `day24-b5-uncertainty-failure-v1`
 
@@ -71,10 +71,10 @@ threshold remain unchanged after Day 24.
 - [x] threshold outcomes matched every frozen Day 23 confusion row;
 - [x] no training, threshold fitting, selection, audio/cache or protected role was accessed;
 - [x] no independent-test, publication-superiority or fault-type claim was made;
-- [ ] unchanged committed-builder replay reproduces every artifact identity;
-- [ ] complete tests and repository policy pass after the committed replay.
+- [x] unchanged committed-builder replay reproduces every artifact identity;
+- [x] complete tests and repository policy pass after the committed replay.
 
-## Pre-commit artifact identities
+## Final committed-run artifact identities
 
 | Artifact | SHA-256 |
 |---|---|
@@ -84,7 +84,12 @@ threshold remain unchanged after Day 24.
 | `section_differences.csv` | `6542c7200e4b50bda8e3214eeaf8033d60229bd8ea8a277cd3bf353a36982f8a` |
 | `failure_records.csv` | `2f570456839b1d8508ad515f13ade35d270045506114a71340a7b68fc6af55b2` |
 | `score_distributions.csv` | `f144762575a70126c4094f59da1e3cfafd1efd55189cf20b3470cb8ccc83baa8` |
-| `report.json` | `a6cf17af9b6a1fb2e22c000f16444e1cf376c5db7536a41257955c30d56de16e` |
+| `report.json` | `9f6a1ca2dc3047b44cf645bcd9cc11f4cbdef10c36d12cb5a38a9710f8e0b3f7` |
+
+The accepted report records builder commit
+`29a760655e78ed80fba46d24007a4ad9955ca4c0`. All Day 24 builders match that
+commit, no unexpected dirty path entered the replay, and the unrelated user
+`LICENSE` modification remained excluded.
 
 ## Interpretation limits and next gate
 
@@ -94,6 +99,6 @@ parent-session variability. Recording independence cannot be proven, and no
 multiplicity adjustment was applied. Day 24 therefore cannot select the main
 model or authorize target/final evaluation.
 
-The next gate is acceptance through an unchanged committed replay. Only after
-that may a prospective robustness contribution be designed around the frozen
-B5 control; the Day 24 errors cannot be used for silent post-hoc tuning.
+The next gate is a separately prospective robustness contribution designed
+around the frozen B5 control. The Day 24 errors cannot be used for silent
+post-hoc tuning.

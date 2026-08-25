@@ -115,11 +115,11 @@ Every issue has exactly one scope label. Status is independent of scope.
   unchanged committed-builder replay reproduced the model, loss, references,
   all 240 scores and metric identities. Mixed ROC-AUC 0.6292/0.5611 and weak
   low-FPR recall remain frozen without tuning or protected-role access.
-- `ARGUS-030`: Day 24 B5 uncertainty and failure audit — pre-commit run
-  complete. All 18 pooled differences are inconclusive; the two unadjusted
-  non-zero section intervals point in opposite directions, and all 107 B5
-  errors remain traceable. Acceptance still requires an unchanged committed-
-  builder replay.
+- `ARGUS-030`: Day 24 B5 uncertainty and failure audit — accepted. The
+  unchanged committed-builder replay reproduced all six scientific artifact
+  identities. All 18 pooled differences remain inconclusive, the two
+  unadjusted non-zero section intervals point in opposite directions, and all
+  107 B5 errors remain traceable without tuning or protected-role access.
 
 ## Team ownership and execution contingency
 

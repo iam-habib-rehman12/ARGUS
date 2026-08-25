@@ -24,8 +24,9 @@ so B5 has no stable development advantage. Its unchanged threshold produced
 97 false negatives and 10 false positives across the two reused roles;
 calibration sections 01 and 02 detected no anomalies. These outcomes are
 retained without retraining, threshold fitting or model selection. No audio,
-target, final or edge operation entered the audit. An unchanged committed-
-builder replay is still required before Day 24 is accepted.
+target, final or edge operation entered the audit. The unchanged replay from
+committed builder `29a7606` reproduced every scientific artifact identity, so
+Day 24 is accepted and frozen.
 
 ## Current governance
 
@@ -114,7 +115,7 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 24 is complete pending an unchanged replay from its committed builder. B5,
-its anomaly score and its threshold remain frozen. Normal-validation, target,
-final-test, augmentation, edge and dashboard work remain prohibited until
-later gates are prospectively approved.
+Day 24 is accepted. B5, its anomaly score and its threshold remain frozen. The
+next research experiment must be declared prospectively; normal-validation,
+target, final-test, augmentation, edge and dashboard work remain prohibited
+until their later gates are explicitly approved.

@@ -708,7 +708,7 @@
       "id": "ARGUS-030",
       "title": "Audit B5 paired uncertainty and frozen-threshold failures",
       "scope": "research",
-      "status": "in_progress",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "Accepted B1/B2/B3/B5 score, metric and report inputs pass exact hash checks",

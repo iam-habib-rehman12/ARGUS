@@ -15,7 +15,7 @@
     "section_differences_csv_sha256": "6542c7200e4b50bda8e3214eeaf8033d60229bd8ea8a277cd3bf353a36982f8a"
   },
   "builder": {
-    "accepted_committed_builder_rerun": false,
+    "accepted_committed_builder_rerun": true,
     "builder_paths": [
       "src/argus/evaluation/compact_cnn_uncertainty.py",
       "scripts/analyze_compact_cnn_uncertainty.py",
@@ -28,9 +28,9 @@
       "scripts/analyze_compact_cnn_uncertainty.py": "3e079dd7623cf4ad1c3d5196e614cf4d7ddb4303005cd8cae06beb4bf655f1f7",
       "src/argus/evaluation/compact_cnn_uncertainty.py": "6e4eec88d133739a6f66ce82f8076ad111812732716a1ca559691990f565823d"
     },
-    "day24_builders_match_git_commit": false,
-    "git_commit_at_run": "56a30f11031b548eb51e2c59535edb18b66bd22a",
-    "git_commit_contains_all_day24_builders": false,
+    "day24_builders_match_git_commit": true,
+    "git_commit_at_run": "29a760655e78ed80fba46d24007a4ad9955ca4c0",
+    "git_commit_contains_all_day24_builders": true,
     "preserved_unrelated_dirty_paths": [
       "LICENSE"
     ],
@@ -372,7 +372,7 @@
     ],
     "unit": "recording"
   },
-  "run_status": "complete_pending_committed_builder_rerun",
+  "run_status": "accepted_committed_builder_rerun",
   "schema_version": 1,
   "scope_guard": {
     "fault_type_inferred": false,
