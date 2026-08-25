@@ -100,3 +100,9 @@ streaming normalization/training, permits only source-normal fitting and the
 two source diagnostic roles, and reuses the calibration-normal threshold rule.
 It contains no architecture, epoch, seed, score, augmentation, target, final
 or edge selection.
+
+`evaluation/day24_b5_uncertainty_failure_v1.toml` hash-pins the accepted
+B1/B2/B3/B5 recording scores, metric tables and reports. It fixes 5,000 paired
+role/section/label-stratified recording bootstraps, B5-minus-reference and
+section intervals, and a failure audit at the unchanged Day 23 threshold. It
+permits no fitting, selection, audio/cache loading or protected-role access.

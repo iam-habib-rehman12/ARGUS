@@ -52,6 +52,12 @@ DAY23_SCORE_SHA256 = "1c2ba5faf8b35b80b17f0a6dd5f64cb9b6716b7449e01573c804d366b0
 DAY23_METRIC_SHA256 = "be1216400742ef423cee6a77a3da953c9c651b7b002402ac186ae7c5a9b50ddb"
 DAY23_COMPARISON_SHA256 = "89ae9db469e0a04e0049919deba90386c0830c1cd1ca04dc11345043a5e41d66"
 DAY23_REPORT_SHA256 = "18d9690a36dd382a29be8a8e03cd5633737ee060da770c4d30a5fd73753a1a0c"
+DAY24_POINT_SHA256 = "2032dbac6bd69fb78a4015ee2997ff5697a86393a99fbccf776ce3f2cd6bc126"
+DAY24_INTERVAL_SHA256 = "e405d41d0980cdc3d77a84638816ccb3668ec07b6948c874fccfb239024d565c"
+DAY24_DIFFERENCE_SHA256 = "f280d736571b7489af68be5223d4c0b98aad8e570b2c10db9f7bc071d6d9dc43"
+DAY24_SECTION_SHA256 = "6542c7200e4b50bda8e3214eeaf8033d60229bd8ea8a277cd3bf353a36982f8a"
+DAY24_FAILURE_SHA256 = "2f570456839b1d8508ad515f13ade35d270045506114a71340a7b68fc6af55b2"
+DAY24_DISTRIBUTION_SHA256 = "f144762575a70126c4094f59da1e3cfafd1efd55189cf20b3470cb8ccc83baa8"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -328,6 +334,119 @@ class RepositorySmokeTest(unittest.TestCase):
 
         serialized = receipt_path.read_text(encoding="utf-8")
         self.assertNotIn("C:\\\\Users\\\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_twenty_four_b5_uncertainty_is_paired_and_scope_limited(self) -> None:
+        output = PROJECT_ROOT / "results/diagnostics/day24_b5_uncertainty_failure_v1"
+        paths = {
+            "point": output / "point_estimates.csv",
+            "interval": output / "method_intervals.csv",
+            "difference": output / "paired_differences.csv",
+            "section": output / "section_differences.csv",
+            "failure": output / "failure_records.csv",
+            "distribution": output / "score_distributions.csv",
+        }
+        expected_hashes = {
+            "point": DAY24_POINT_SHA256,
+            "interval": DAY24_INTERVAL_SHA256,
+            "difference": DAY24_DIFFERENCE_SHA256,
+            "section": DAY24_SECTION_SHA256,
+            "failure": DAY24_FAILURE_SHA256,
+            "distribution": DAY24_DISTRIBUTION_SHA256,
+        }
+        for name, path in paths.items():
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), expected_hashes[name])
+        report_path = output / "report.json"
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        self.assertEqual(
+            report["evidence_type"],
+            "development_b5_paired_uncertainty_and_failure_audit",
+        )
+        self.assertEqual(report["run_status"], "complete_pending_committed_builder_rerun")
+        self.assertFalse(report["builder"]["accepted_committed_builder_rerun"])
+        self.assertFalse(report["builder"]["git_commit_contains_all_day24_builders"])
+        self.assertEqual(report["builder"]["unexpected_dirty_paths_at_run"], [])
+        self.assertEqual(report["builder"]["preserved_unrelated_dirty_paths"], ["LICENSE"])
+        validation = report["input_validation"]
+        self.assertEqual(validation["recordings_per_method"], 240)
+        self.assertEqual(validation["recordings_per_role_section_label"], 20)
+        self.assertTrue(validation["identical_recording_alignment"])
+        self.assertTrue(validation["published_metrics_reconciled"])
+        self.assertTrue(validation["accepted_day23_threshold_reconciled"])
+        design = report["resampling_design"]
+        self.assertEqual(design["unit"], "recording")
+        self.assertEqual(design["bootstrap_resamples"], 5000)
+        self.assertEqual(design["random_seed"], 24082026)
+        self.assertTrue(design["paired_across_methods"])
+        summary = report["comparison_summary"]
+        self.assertEqual(summary["stable_primary_advantage_against"], [])
+        self.assertEqual(summary["classification_counts"], {"inconclusive": 18})
+        self.assertEqual(
+            summary["section_classification_counts"],
+            {"higher": 1, "inconclusive": 16, "lower": 1},
+        )
+        self.assertEqual(len(report["primary_paired_differences"]), 6)
+        self.assertEqual(
+            {row["evidence_classification"] for row in report["primary_paired_differences"]},
+            {"inconclusive"},
+        )
+        failure = report["failure_audit"]
+        self.assertEqual(failure["threshold"], 120.02521644045348)
+        self.assertEqual(failure["failure_count"], 107)
+        self.assertEqual(
+            failure["outcome_counts"],
+            {
+                "false_negative": 97,
+                "false_positive": 10,
+                "true_negative": 110,
+                "true_positive": 23,
+            },
+        )
+        expected_rows = {
+            "point": 8,
+            "interval": 24,
+            "difference": 18,
+            "section": 18,
+            "failure": 107,
+            "distribution": 16,
+        }
+        loaded = {}
+        for name, path in paths.items():
+            with path.open("r", encoding="utf-8", newline="") as stream:
+                loaded[name] = tuple(csv.DictReader(stream))
+            self.assertEqual(len(loaded[name]), expected_rows[name])
+        nonzero_sections = [
+            row
+            for row in loaded["section"]
+            if row["evidence_classification"] != "inconclusive"
+        ]
+        self.assertEqual(
+            [(row["section"], row["evidence_classification"]) for row in nonzero_sections],
+            [("00", "higher"), ("01", "lower")],
+        )
+        self.assertEqual({row["window_count"] for row in loaded["failure"]}, {"5"})
+        self.assertEqual({row["domain"] for row in loaded["failure"]}, {"source"})
+        scope = report["scope_guard"]
+        for prohibited in (
+            "model_trained",
+            "model_retrained",
+            "hyperparameters_fitted",
+            "threshold_fitted",
+            "model_selected",
+            "score_selected",
+            "raw_audio_accessed",
+            "feature_cache_accessed",
+            "normal_validation_accessed",
+            "target_adaptation_accessed",
+            "final_source_test_accessed",
+            "final_target_test_accessed",
+            "independent_test_claimed",
+            "publication_quality_superiority_claimed",
+            "fault_type_inferred",
+        ):
+            self.assertFalse(scope[prohibited], prohibited)
+        serialized = report_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", serialized)
         self.assertNotIn("C:/Users/", serialized)
 
     def test_day_four_manifest_identity_and_scope_are_frozen(self) -> None:

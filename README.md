@@ -18,15 +18,14 @@ failure prevention, or safety certification.
 
 ## Current status
 
-Day 23 completed the first frozen B5 dataset run. The unchanged 45,131-parameter
-compact CNN trained on 13,500 source-normal log-mel windows and produced mixed
-source-development evidence: ROC-AUC 0.6292 on the ranking diagnostic and
-0.5611 on the calibration diagnostic, with fixed-threshold recall 0.2833 and
-0.1000. All 240 recording scores and section failures are retained without
-tuning or a superiority claim. No raw audio, augmentation, normal-validation,
-target, final or edge operation entered the run. The unchanged replay from
-committed builder `2aeb564` reproduced every scientific identity, so Day 23 is
-accepted and frozen.
+Day 24 completed a frozen score-only uncertainty and failure audit over B1,
+B2, B3 and B5. All 18 pooled B5-minus-reference intervals were inconclusive,
+so B5 has no stable development advantage. Its unchanged threshold produced
+97 false negatives and 10 false positives across the two reused roles;
+calibration sections 01 and 02 detected no anomalies. These outcomes are
+retained without retraining, threshold fitting or model selection. No audio,
+target, final or edge operation entered the audit. An unchanged committed-
+builder replay is still required before Day 24 is accepted.
 
 ## Current governance
 
@@ -115,7 +114,7 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 23 is accepted and its B5 result is frozen. The next experiment must be
-prospectively declared and cannot silently tune B5 from these scores.
-Normal-validation, target, final-test, augmentation, edge and dashboard work
-remain prohibited until later gates are approved.
+Day 24 is complete pending an unchanged replay from its committed builder. B5,
+its anomaly score and its threshold remain frozen. Normal-validation, target,
+final-test, augmentation, edge and dashboard work remain prohibited until
+later gates are prospectively approved.

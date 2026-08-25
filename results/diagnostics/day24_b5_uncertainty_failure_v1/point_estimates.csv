@@ -1,0 +1,9 @@
+baseline_id,method_id,display_name,split_role,recording_count,normal_count,anomaly_count,roc_auc,standardized_pauc_at_0_1,macro_section_roc_auc
+B1,handcrafted_ocsvm,Handcrafted OCSVM,model_selection_source,120,60,60,0.5947222222222223,0.5818713450292398,0.5925000000000001
+B1,handcrafted_ocsvm,Handcrafted OCSVM,threshold_calibration_source,120,60,60,0.5505555555555557,0.5248538011695907,0.5675
+B2,all_features_ledoit_wolf_mahalanobis_sq,All-feature shrinkage Mahalanobis,model_selection_source,120,60,60,0.6305555555555555,0.5482456140350878,0.6391666666666667
+B2,all_features_ledoit_wolf_mahalanobis_sq,All-feature shrinkage Mahalanobis,threshold_calibration_source,120,60,60,0.5936111111111111,0.5073099415204678,0.6108333333333333
+B3,dense_feature_autoencoder_reconstruction_mse,Dense feature autoencoder,model_selection_source,120,60,60,0.6186111111111111,0.5102339181286549,0.6258333333333334
+B3,dense_feature_autoencoder_reconstruction_mse,Dense feature autoencoder,threshold_calibration_source,120,60,60,0.5544444444444445,0.4926900584795322,0.5633333333333334
+B5,compact_cnn_section_encoder_ledoit_wolf_mahalanobis_sq,Compact CNN embedding,model_selection_source,120,60,60,0.6291666666666667,0.5862573099415205,0.6316666666666666
+B5,compact_cnn_section_encoder_ledoit_wolf_mahalanobis_sq,Compact CNN embedding,threshold_calibration_source,120,60,60,0.5611111111111111,0.5233918128654971,0.5708333333333333

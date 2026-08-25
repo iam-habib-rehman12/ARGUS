@@ -703,6 +703,39 @@
         "results/baselines/day23_compact_cnn_development_v1/report.json",
         "docs/day23_review.md"
       ]
+    },
+    {
+      "id": "ARGUS-030",
+      "title": "Audit B5 paired uncertainty and frozen-threshold failures",
+      "scope": "research",
+      "status": "in_progress",
+      "owner": "Habib",
+      "acceptance": [
+        "Accepted B1/B2/B3/B5 score, metric and report inputs pass exact hash checks",
+        "All methods align to the same 240 source-development recording identities and strata",
+        "Five thousand fixed-seed bootstrap replicates resample recordings and remain paired across methods",
+        "Pooled ROC-AUC, standardized pAUC and macro-section ROC-AUC intervals are retained",
+        "B5-minus-B1/B2/B3 paired and section ROC-AUC differences are retained without cherry-picking",
+        "The unchanged Day 23 threshold produces 107 traceable false-positive and false-negative records",
+        "Frozen point estimates and threshold outcomes reconcile exactly",
+        "No training, threshold fitting, model selection, protected-role access or fault inference occurs",
+        "An unchanged committed-builder replay reproduces all scientific artifact identities"
+      ],
+      "evidence": [
+        "configs/evaluation/day24_b5_uncertainty_failure_v1.toml",
+        "docs/compact_cnn_uncertainty_failure_protocol.md",
+        "src/argus/evaluation/compact_cnn_uncertainty.py",
+        "scripts/analyze_compact_cnn_uncertainty.py",
+        "tests/evaluation/test_compact_cnn_uncertainty.py",
+        "results/diagnostics/day24_b5_uncertainty_failure_v1/point_estimates.csv",
+        "results/diagnostics/day24_b5_uncertainty_failure_v1/method_intervals.csv",
+        "results/diagnostics/day24_b5_uncertainty_failure_v1/paired_differences.csv",
+        "results/diagnostics/day24_b5_uncertainty_failure_v1/section_differences.csv",
+        "results/diagnostics/day24_b5_uncertainty_failure_v1/failure_records.csv",
+        "results/diagnostics/day24_b5_uncertainty_failure_v1/score_distributions.csv",
+        "results/diagnostics/day24_b5_uncertainty_failure_v1/report.json",
+        "docs/day24_review.md"
+      ]
     }
   ]
 }

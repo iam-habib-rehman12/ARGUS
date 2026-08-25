@@ -79,6 +79,9 @@ See `docs/source_registry.md` and `THIRD_PARTY_DATA.md`.
 | Day 19 B3 autoencoder scores | 240 recording scores from three section models; 4,500 source-normal training windows per section | Reused source-development roles only; mixed result, no target/final or superiority claim |
 | Day 20 B3 failure analysis | 240 aligned B1/B2/B3 recordings; 996 feature-residual rows; 5,000 paired bootstrap replicates | Retrospective reused-source diagnostic; exact B3 replay only, no model selection or protected data |
 | Day 21 full log-mel cache | 2,940 source-development recordings; 14,700 windows; `198 x 64` float32 tensors | Representation/storage evidence only; local cache is ignored, hash-retained and contains no protected role |
+| Day 22 compact CNN software gate | 72 synthetic normal training tensors plus 48 synthetic diagnostics | Software/determinism evidence only; no dataset score or protected role |
+| Day 23 B5 compact CNN scores | 13,500 source-normal training windows; 240 source-development recording scores | Single fixed seed; mixed result and weak fixed-threshold recall; no target/final score |
+| Day 24 B5 uncertainty/failure audit | 4 aligned methods × 240 recordings; 5,000 paired replicates; 107 B5 error records | Reused source-development evidence; no fitting, selection or protected-role access |
 
 ## Manifest requirements
 

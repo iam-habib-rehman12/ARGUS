@@ -187,6 +187,12 @@ Day 17 paired baseline uncertainty command:
 python scripts/compare_baseline_uncertainty.py
 ```
 
+Day 24 B5 paired uncertainty and fixed-threshold failure audit:
+
+```powershell
+python scripts/analyze_compact_cnn_uncertainty.py
+```
+
 The command hash-checks and exactly aligns frozen B0/B1/B2 recording scores,
 reconciles their point estimates with published metric tables, and runs the
 fixed paired role/section/class-stratified recording bootstrap. It performs no

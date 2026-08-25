@@ -220,3 +220,16 @@ review arrangement.
 - no raw audio, augmentation, normal-validation, target, final or edge operation occurs;
 - a weak or negative single-seed result remains visible without post-hoc tuning;
 - an unchanged committed-builder rerun, full tests and repository policy pass.
+
+## Day 24 B5 uncertainty and frozen-threshold audit is done when
+
+- accepted B1/B2/B3/B5 score, metric and report identities pass exact hashes;
+- all four methods align to the same 240 source-development recordings;
+- every bootstrap replicate resamples recordings within role/section/label strata and remains paired across methods;
+- 5,000 fixed-seed intervals cover pooled ROC-AUC, pAUC and macro-section ROC-AUC;
+- B5-minus-B1/B2/B3 section ROC-AUC intervals are retained without cherry-picking;
+- all 10 false positives and 97 false negatives at the unchanged B5 threshold remain traceable;
+- point estimates and threshold outcomes reconcile with frozen metric tables;
+- no model, threshold, score, target, final, fault-type or edge selection occurs;
+- negative and inconclusive intervals remain visible;
+- an unchanged committed-builder rerun, full tests and repository policy pass.

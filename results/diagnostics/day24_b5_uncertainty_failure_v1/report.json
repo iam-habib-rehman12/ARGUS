@@ -1,0 +1,397 @@
+{
+  "analysis_id": "day24-b5-uncertainty-failure-v1",
+  "artifacts": {
+    "failure_records_csv_path": "results/diagnostics/day24_b5_uncertainty_failure_v1/failure_records.csv",
+    "failure_records_csv_sha256": "2f570456839b1d8508ad515f13ade35d270045506114a71340a7b68fc6af55b2",
+    "method_intervals_csv_path": "results/diagnostics/day24_b5_uncertainty_failure_v1/method_intervals.csv",
+    "method_intervals_csv_sha256": "e405d41d0980cdc3d77a84638816ccb3668ec07b6948c874fccfb239024d565c",
+    "paired_differences_csv_path": "results/diagnostics/day24_b5_uncertainty_failure_v1/paired_differences.csv",
+    "paired_differences_csv_sha256": "f280d736571b7489af68be5223d4c0b98aad8e570b2c10db9f7bc071d6d9dc43",
+    "point_estimates_csv_path": "results/diagnostics/day24_b5_uncertainty_failure_v1/point_estimates.csv",
+    "point_estimates_csv_sha256": "2032dbac6bd69fb78a4015ee2997ff5697a86393a99fbccf776ce3f2cd6bc126",
+    "score_distributions_csv_path": "results/diagnostics/day24_b5_uncertainty_failure_v1/score_distributions.csv",
+    "score_distributions_csv_sha256": "f144762575a70126c4094f59da1e3cfafd1efd55189cf20b3470cb8ccc83baa8",
+    "section_differences_csv_path": "results/diagnostics/day24_b5_uncertainty_failure_v1/section_differences.csv",
+    "section_differences_csv_sha256": "6542c7200e4b50bda8e3214eeaf8033d60229bd8ea8a277cd3bf353a36982f8a"
+  },
+  "builder": {
+    "accepted_committed_builder_rerun": false,
+    "builder_paths": [
+      "src/argus/evaluation/compact_cnn_uncertainty.py",
+      "scripts/analyze_compact_cnn_uncertainty.py",
+      "configs/evaluation/day24_b5_uncertainty_failure_v1.toml",
+      "docs/compact_cnn_uncertainty_failure_protocol.md"
+    ],
+    "builder_sha256": {
+      "configs/evaluation/day24_b5_uncertainty_failure_v1.toml": "5557d35fe8cdcec61fba95ad0d6e2b0a0abd7b89f5c920ebdecf9cdae0322152",
+      "docs/compact_cnn_uncertainty_failure_protocol.md": "6c2f09561107a9bc0aeb4e63a6eeb012ac455ef27f891c2565e7e2f7803b6760",
+      "scripts/analyze_compact_cnn_uncertainty.py": "3e079dd7623cf4ad1c3d5196e614cf4d7ddb4303005cd8cae06beb4bf655f1f7",
+      "src/argus/evaluation/compact_cnn_uncertainty.py": "6e4eec88d133739a6f66ce82f8076ad111812732716a1ca559691990f565823d"
+    },
+    "day24_builders_match_git_commit": false,
+    "git_commit_at_run": "56a30f11031b548eb51e2c59535edb18b66bd22a",
+    "git_commit_contains_all_day24_builders": false,
+    "preserved_unrelated_dirty_paths": [
+      "LICENSE"
+    ],
+    "unexpected_dirty_paths_at_run": []
+  },
+  "comparison_summary": {
+    "candidate_method_id": "compact_cnn_section_encoder_ledoit_wolf_mahalanobis_sq",
+    "classification_counts": {
+      "inconclusive": 18
+    },
+    "classification_rule": "higher if lower > 0; lower if upper < 0; otherwise inconclusive",
+    "section_classification_counts": {
+      "higher": 1,
+      "inconclusive": 16,
+      "lower": 1
+    },
+    "stable_advantage_rule": "B5 ROC-AUC difference interval higher in both roles",
+    "stable_primary_advantage_against": [],
+    "stable_primary_advantage_by_reference": {
+      "all_features_ledoit_wolf_mahalanobis_sq": false,
+      "dense_feature_autoencoder_reconstruction_mse": false,
+      "handcrafted_ocsvm": false
+    }
+  },
+  "configuration": {
+    "path": "configs/evaluation/day24_b5_uncertainty_failure_v1.toml",
+    "sha256": "5557d35fe8cdcec61fba95ad0d6e2b0a0abd7b89f5c920ebdecf9cdae0322152"
+  },
+  "date": "2026-08-25",
+  "environment": {
+    "numpy": "2.3.5",
+    "python": "3.12.10"
+  },
+  "evidence_type": "development_b5_paired_uncertainty_and_failure_audit",
+  "failure_audit": {
+    "comparison": "score_greater_than_or_equal",
+    "failure_count": 107,
+    "outcome_counts": {
+      "false_negative": 97,
+      "false_positive": 10,
+      "true_negative": 110,
+      "true_positive": 23
+    },
+    "section_role_outcome_counts": {
+      "model_selection_source__00__false_negative": 10,
+      "model_selection_source__00__false_positive": 2,
+      "model_selection_source__00__true_negative": 18,
+      "model_selection_source__00__true_positive": 10,
+      "model_selection_source__01__false_negative": 19,
+      "model_selection_source__01__true_negative": 20,
+      "model_selection_source__01__true_positive": 1,
+      "model_selection_source__02__false_negative": 14,
+      "model_selection_source__02__false_positive": 2,
+      "model_selection_source__02__true_negative": 18,
+      "model_selection_source__02__true_positive": 6,
+      "threshold_calibration_source__00__false_negative": 14,
+      "threshold_calibration_source__00__false_positive": 3,
+      "threshold_calibration_source__00__true_negative": 17,
+      "threshold_calibration_source__00__true_positive": 6,
+      "threshold_calibration_source__01__false_negative": 20,
+      "threshold_calibration_source__01__true_negative": 20,
+      "threshold_calibration_source__02__false_negative": 20,
+      "threshold_calibration_source__02__false_positive": 3,
+      "threshold_calibration_source__02__true_negative": 17
+    },
+    "threshold": 120.02521644045348
+  },
+  "input_validation": {
+    "accepted_day23_threshold_reconciled": true,
+    "identical_recording_alignment": true,
+    "method_order": [
+      "handcrafted_ocsvm",
+      "all_features_ledoit_wolf_mahalanobis_sq",
+      "dense_feature_autoencoder_reconstruction_mse",
+      "compact_cnn_section_encoder_ledoit_wolf_mahalanobis_sq"
+    ],
+    "published_metrics_reconciled": true,
+    "recordings_per_method": 240,
+    "recordings_per_role": 120,
+    "recordings_per_role_section_label": 20,
+    "sources": [
+      {
+        "accepted_report_sha256": "2c31976c28387fe8344f20c78f85db21c0c5d50ff1160161b3ecc31573d318f8",
+        "method_id": "handcrafted_ocsvm",
+        "metric_csv_sha256": "06edcd5cbf26930d4e21ed7594adb91b9886fd08864a84c58aa9f50914cc6f1e",
+        "score_csv_sha256": "4ebb1675db626ea872d3bd410286bfbcd50d98780b6066a90885b94b97a340e0"
+      },
+      {
+        "accepted_report_sha256": "2259e560bd8f75c6ec2b1dba4cd1f9b6f1f0ebca4589ac32c9f477165da8a115",
+        "method_id": "all_features_ledoit_wolf_mahalanobis_sq",
+        "metric_csv_sha256": "35b9aa70643f932dfd34b723439c62b1bdbd253bec6c39b8793ec0b9fb0cf815",
+        "score_csv_sha256": "210c70a649bb744e167c588d3a98f299b1ffa302c473de65f2e7033e530c987d"
+      },
+      {
+        "accepted_report_sha256": "e66aec3726ff911670e88669a8f6c1740310f07991d8b68eba373bca05bc3eec",
+        "method_id": "dense_feature_autoencoder_reconstruction_mse",
+        "metric_csv_sha256": "3f2ea3410225ec6ac3ec0f32ae3dacc4bdc86cb3b8ca4691e8431ebf6bd51f64",
+        "score_csv_sha256": "8fd4033b2992ac63a1f9a1da116de475c290722524ddb5ecc9111d33c44519c8"
+      },
+      {
+        "accepted_report_sha256": "18d9690a36dd382a29be8a8e03cd5633737ee060da770c4d30a5fd73753a1a0c",
+        "method_id": "compact_cnn_section_encoder_ledoit_wolf_mahalanobis_sq",
+        "metric_csv_sha256": "be1216400742ef423cee6a77a3da953c9c651b7b002402ac186ae7c5a9b50ddb",
+        "score_csv_sha256": "1c2ba5faf8b35b80b17f0a6dd5f64cb9b6716b7449e01573c804d366b069ebd9"
+      }
+    ],
+    "windows_per_recording": 5
+  },
+  "interpretation": "Day 24 diagnoses frozen B5 evidence only; it neither selects nor changes a model.",
+  "limitations": [
+    "Both roles are reused source-domain development data.",
+    "Intervals condition on these recordings and do not include training-seed variability.",
+    "Physical machine/session parent lineage is unknown, so independence cannot be proven.",
+    "Comparisons are exploratory and have no multiplicity adjustment.",
+    "No target-domain, new-machine, noise or final-test variability is measured.",
+    "Anomaly labels do not identify physical fault type."
+  ],
+  "point_estimates": [
+    {
+      "anomaly_count": 60,
+      "baseline_id": "B1",
+      "display_name": "Handcrafted OCSVM",
+      "macro_section_roc_auc": 0.5925000000000001,
+      "method_id": "handcrafted_ocsvm",
+      "normal_count": 60,
+      "recording_count": 120,
+      "roc_auc": 0.5947222222222223,
+      "split_role": "model_selection_source",
+      "standardized_pauc_at_0_1": 0.5818713450292398
+    },
+    {
+      "anomaly_count": 60,
+      "baseline_id": "B1",
+      "display_name": "Handcrafted OCSVM",
+      "macro_section_roc_auc": 0.5675,
+      "method_id": "handcrafted_ocsvm",
+      "normal_count": 60,
+      "recording_count": 120,
+      "roc_auc": 0.5505555555555557,
+      "split_role": "threshold_calibration_source",
+      "standardized_pauc_at_0_1": 0.5248538011695907
+    },
+    {
+      "anomaly_count": 60,
+      "baseline_id": "B2",
+      "display_name": "All-feature shrinkage Mahalanobis",
+      "macro_section_roc_auc": 0.6391666666666667,
+      "method_id": "all_features_ledoit_wolf_mahalanobis_sq",
+      "normal_count": 60,
+      "recording_count": 120,
+      "roc_auc": 0.6305555555555555,
+      "split_role": "model_selection_source",
+      "standardized_pauc_at_0_1": 0.5482456140350878
+    },
+    {
+      "anomaly_count": 60,
+      "baseline_id": "B2",
+      "display_name": "All-feature shrinkage Mahalanobis",
+      "macro_section_roc_auc": 0.6108333333333333,
+      "method_id": "all_features_ledoit_wolf_mahalanobis_sq",
+      "normal_count": 60,
+      "recording_count": 120,
+      "roc_auc": 0.5936111111111111,
+      "split_role": "threshold_calibration_source",
+      "standardized_pauc_at_0_1": 0.5073099415204678
+    },
+    {
+      "anomaly_count": 60,
+      "baseline_id": "B3",
+      "display_name": "Dense feature autoencoder",
+      "macro_section_roc_auc": 0.6258333333333334,
+      "method_id": "dense_feature_autoencoder_reconstruction_mse",
+      "normal_count": 60,
+      "recording_count": 120,
+      "roc_auc": 0.6186111111111111,
+      "split_role": "model_selection_source",
+      "standardized_pauc_at_0_1": 0.5102339181286549
+    },
+    {
+      "anomaly_count": 60,
+      "baseline_id": "B3",
+      "display_name": "Dense feature autoencoder",
+      "macro_section_roc_auc": 0.5633333333333334,
+      "method_id": "dense_feature_autoencoder_reconstruction_mse",
+      "normal_count": 60,
+      "recording_count": 120,
+      "roc_auc": 0.5544444444444445,
+      "split_role": "threshold_calibration_source",
+      "standardized_pauc_at_0_1": 0.4926900584795322
+    },
+    {
+      "anomaly_count": 60,
+      "baseline_id": "B5",
+      "display_name": "Compact CNN embedding",
+      "macro_section_roc_auc": 0.6316666666666666,
+      "method_id": "compact_cnn_section_encoder_ledoit_wolf_mahalanobis_sq",
+      "normal_count": 60,
+      "recording_count": 120,
+      "roc_auc": 0.6291666666666667,
+      "split_role": "model_selection_source",
+      "standardized_pauc_at_0_1": 0.5862573099415205
+    },
+    {
+      "anomaly_count": 60,
+      "baseline_id": "B5",
+      "display_name": "Compact CNN embedding",
+      "macro_section_roc_auc": 0.5708333333333333,
+      "method_id": "compact_cnn_section_encoder_ledoit_wolf_mahalanobis_sq",
+      "normal_count": 60,
+      "recording_count": 120,
+      "roc_auc": 0.5611111111111111,
+      "split_role": "threshold_calibration_source",
+      "standardized_pauc_at_0_1": 0.5233918128654971
+    }
+  ],
+  "primary_paired_differences": [
+    {
+      "bootstrap_resamples": 5000,
+      "candidate_baseline_id": "B5",
+      "candidate_display_name": "Compact CNN embedding",
+      "candidate_method_id": "compact_cnn_section_encoder_ledoit_wolf_mahalanobis_sq",
+      "candidate_minus_reference": 0.03444444444444439,
+      "confidence_level": 0.95,
+      "estimand": "roc_auc",
+      "evidence_classification": "inconclusive",
+      "lower": -0.03972916666666684,
+      "reference_baseline_id": "B1",
+      "reference_display_name": "Handcrafted OCSVM",
+      "reference_method_id": "handcrafted_ocsvm",
+      "split_role": "model_selection_source",
+      "stable_primary_advantage_against_reference": false,
+      "upper": 0.11166666666666669
+    },
+    {
+      "bootstrap_resamples": 5000,
+      "candidate_baseline_id": "B5",
+      "candidate_display_name": "Compact CNN embedding",
+      "candidate_method_id": "compact_cnn_section_encoder_ledoit_wolf_mahalanobis_sq",
+      "candidate_minus_reference": 0.01055555555555543,
+      "confidence_level": 0.95,
+      "estimand": "roc_auc",
+      "evidence_classification": "inconclusive",
+      "lower": -0.07472222222222202,
+      "reference_baseline_id": "B1",
+      "reference_display_name": "Handcrafted OCSVM",
+      "reference_method_id": "handcrafted_ocsvm",
+      "split_role": "threshold_calibration_source",
+      "stable_primary_advantage_against_reference": false,
+      "upper": 0.0969444444444445
+    },
+    {
+      "bootstrap_resamples": 5000,
+      "candidate_baseline_id": "B5",
+      "candidate_display_name": "Compact CNN embedding",
+      "candidate_method_id": "compact_cnn_section_encoder_ledoit_wolf_mahalanobis_sq",
+      "candidate_minus_reference": -0.001388888888888884,
+      "confidence_level": 0.95,
+      "estimand": "roc_auc",
+      "evidence_classification": "inconclusive",
+      "lower": -0.07388888888888889,
+      "reference_baseline_id": "B2",
+      "reference_display_name": "All-feature shrinkage Mahalanobis",
+      "reference_method_id": "all_features_ledoit_wolf_mahalanobis_sq",
+      "split_role": "model_selection_source",
+      "stable_primary_advantage_against_reference": false,
+      "upper": 0.07140972222222197
+    },
+    {
+      "bootstrap_resamples": 5000,
+      "candidate_baseline_id": "B5",
+      "candidate_display_name": "Compact CNN embedding",
+      "candidate_method_id": "compact_cnn_section_encoder_ledoit_wolf_mahalanobis_sq",
+      "candidate_minus_reference": -0.03249999999999997,
+      "confidence_level": 0.95,
+      "estimand": "roc_auc",
+      "evidence_classification": "inconclusive",
+      "lower": -0.11501388888888893,
+      "reference_baseline_id": "B2",
+      "reference_display_name": "All-feature shrinkage Mahalanobis",
+      "reference_method_id": "all_features_ledoit_wolf_mahalanobis_sq",
+      "split_role": "threshold_calibration_source",
+      "stable_primary_advantage_against_reference": false,
+      "upper": 0.04805555555555552
+    },
+    {
+      "bootstrap_resamples": 5000,
+      "candidate_baseline_id": "B5",
+      "candidate_display_name": "Compact CNN embedding",
+      "candidate_method_id": "compact_cnn_section_encoder_ledoit_wolf_mahalanobis_sq",
+      "candidate_minus_reference": 0.01055555555555554,
+      "confidence_level": 0.95,
+      "estimand": "roc_auc",
+      "evidence_classification": "inconclusive",
+      "lower": -0.06667361111111096,
+      "reference_baseline_id": "B3",
+      "reference_display_name": "Dense feature autoencoder",
+      "reference_method_id": "dense_feature_autoencoder_reconstruction_mse",
+      "split_role": "model_selection_source",
+      "stable_primary_advantage_against_reference": false,
+      "upper": 0.08889583333333335
+    },
+    {
+      "bootstrap_resamples": 5000,
+      "candidate_baseline_id": "B5",
+      "candidate_display_name": "Compact CNN embedding",
+      "candidate_method_id": "compact_cnn_section_encoder_ledoit_wolf_mahalanobis_sq",
+      "candidate_minus_reference": 0.006666666666666599,
+      "confidence_level": 0.95,
+      "estimand": "roc_auc",
+      "evidence_classification": "inconclusive",
+      "lower": -0.08361111111111103,
+      "reference_baseline_id": "B3",
+      "reference_display_name": "Dense feature autoencoder",
+      "reference_method_id": "dense_feature_autoencoder_reconstruction_mse",
+      "split_role": "threshold_calibration_source",
+      "stable_primary_advantage_against_reference": false,
+      "upper": 0.09279166666666654
+    }
+  ],
+  "question": "Are frozen B5-minus-B1/B2/B3 differences stable, and which fixed-threshold errors limit B5?",
+  "resampling_design": {
+    "bootstrap_resamples": 5000,
+    "confidence_level": 0.95,
+    "estimands": [
+      "roc_auc",
+      "standardized_pauc_at_0_1",
+      "macro_section_roc_auc"
+    ],
+    "interval_method": "percentile_linear",
+    "maximum_false_positive_rate": 0.1,
+    "multiple_comparison_status": "exploratory_no_adjustment",
+    "paired_across_methods": true,
+    "random_seed": 24082026,
+    "section_estimand": "roc_auc",
+    "strata": [
+      "split_role",
+      "section",
+      "label"
+    ],
+    "unit": "recording"
+  },
+  "run_status": "complete_pending_committed_builder_rerun",
+  "schema_version": 1,
+  "scope_guard": {
+    "fault_type_inferred": false,
+    "feature_cache_accessed": false,
+    "final_source_test_accessed": false,
+    "final_target_test_accessed": false,
+    "frozen_source_scores_reused": true,
+    "frozen_threshold_failures_audited": true,
+    "hyperparameters_fitted": false,
+    "independent_test_claimed": false,
+    "model_retrained": false,
+    "model_selected": false,
+    "model_trained": false,
+    "normal_validation_accessed": false,
+    "paired_uncertainty_calculated": true,
+    "publication_quality_superiority_claimed": false,
+    "raw_audio_accessed": false,
+    "score_selected": false,
+    "target_adaptation_accessed": false,
+    "threshold_fitted": false
+  }
+}
