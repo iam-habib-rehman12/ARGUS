@@ -10,7 +10,7 @@
     "unknown_audio_properties_retained": true
   },
   "builder": {
-    "accepted_committed_builder_rerun": false,
+    "accepted_committed_builder_rerun": true,
     "builder_paths": [
       "src/argus/data/noise_source.py",
       "scripts/verify_noise_source.py",
@@ -20,16 +20,16 @@
       "THIRD_PARTY_DATA.md"
     ],
     "builder_sha256": {
-      "THIRD_PARTY_DATA.md": "6e4688ae952262bd9f0391489d91463ffe8cdf728f0665edb4a8cec61a8303a9",
+      "THIRD_PARTY_DATA.md": "04c5dcf828668b60aaea92366cc7a826d1638b51db8d8992a3afd624cae57d65",
       "configs/data/demand_noise_source_v1.toml": "07969e7a7b00ee638c96d4d68a72c843388d33fcdd42c1cbfba66b16fc6c01a8",
       "docs/noise_source_governance_protocol.md": "402a836dd232dac02633a3c40607e1aa21d4b6260030baf914a7e9fe350df5e1",
       "docs/noise_source_registry.md": "a881fea210e898bac05b25ce25d6d81f302eeda04565a211fbd172804a17a7b5",
       "scripts/verify_noise_source.py": "88962e1a289d1f517f4b0aa9c6c9ff94d30580ea39eae8fd197b4b70ee6efcd5",
-      "src/argus/data/noise_source.py": "87ada49550938aa216ed9c337abd270d5043df89929cb7da1ad01c02fc4c17f5"
+      "src/argus/data/noise_source.py": "ccb7787a92c23b04e80d025fc25cb44c15f59bb11bbb80dbb71ff761bc2d5b9f"
     },
-    "day26_builders_match_git_commit": false,
-    "git_commit_at_run": "ef8d624ff572e5dee44bf0b9daee1817fbbba68e",
-    "git_commit_contains_all_day26_builders": false,
+    "day26_builders_match_git_commit": true,
+    "git_commit_at_run": "24215949b10ebcb63ab8b327ecf287349bb02ff7",
+    "git_commit_contains_all_day26_builders": true,
     "preserved_unrelated_dirty_paths": [
       "LICENSE"
     ],
@@ -83,7 +83,7 @@
     "version": "1.0"
   },
   "question": "Can a real environmental-noise source be selected from exact official metadata without downloading audio or inventing licence resolution?",
-  "run_status": "complete_precommit_source_verification",
+  "run_status": "accepted_committed_builder_rerun",
   "schema_version": 1,
   "scope_guard": {
     "archives_extracted": false,

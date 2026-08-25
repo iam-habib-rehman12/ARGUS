@@ -126,10 +126,10 @@ Every issue has exactly one scope label. Status is independent of scope.
   tolerance and exercise shared-gain clipping prevention. No environmental
   source, final H1 policy, model result or robustness claim is selected.
 - `ARGUS-032`: Day 26 official environmental-noise source governance —
-  complete before commit. DEMAND version 1.0 is selected prospectively through
-  all 17 current official 16 kHz archive objects. Exact object identities and
-  official count/licence discrepancies are retained; no audio was acquired,
-  audited or admitted. Acceptance requires committed-builder replay.
+  accepted. The unchanged committed-builder replay selected all 17 current
+  official 16 kHz archive objects and reproduced their exact metadata
+  identities. Official count/licence discrepancies remain explicit; no audio
+  was acquired, audited or admitted.
 - `ARGUS-003`: the controlled noise-augmentation model comparison is now
   blocked by reproducible DEMAND acquisition, checksum verification and audio
   audit rather than source selection. Days 25–26 do not complete that research

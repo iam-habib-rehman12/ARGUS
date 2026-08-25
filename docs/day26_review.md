@@ -20,7 +20,8 @@ Each name, content URL, published size and MD5 is frozen in configuration.
 
 The canonical verified official-metadata identity is
 `0cb4bccfeeea9596dd22f66a87e2a170670e7e2468fa36878b5bd20c073d4b43`.
-The exact verification-report SHA-256 is recorded by the repository smoke test.
+The final accepted verification-report SHA-256 is
+`42b99cc1529cbcf5b3b96b13a1cd4039b76dbb8379168ffd3592261ed3f3f3e8`.
 
 ## Retained discrepancies
 
@@ -37,6 +38,8 @@ sample properties, local SHA-256 values, channel choice and file-level noise
 manifest remain unknown. No pump audio was augmented; no model, threshold,
 benchmark metric, target/final data or robustness claim entered this gate.
 
-Day 26 is complete before commit, but not accepted until an unchanged replay
-from committed builders reproduces this receipt. Only then may the separate
-DEMAND acquisition and audio-audit gate begin.
+Day 26 is accepted after the unchanged replay from committed builder
+`24215949b10ebcb63ab8b327ecf287349bb02ff7`. All builder identities matched,
+no unexpected dirty path entered the run and the unrelated `LICENSE` change
+remained excluded. A separate DEMAND acquisition and audio-audit gate may now
+begin; real augmentation is still prohibited.

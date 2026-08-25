@@ -24,7 +24,9 @@ current 16 kHz archive identities. The official prose/API recording-count and
 licence-field discrepancies remain explicit. No DEMAND audio was downloaded,
 decoded, audited or admitted; no augmentation, model, metric, target/final
 access or robustness claim occurred. Committed-builder replay is still needed
-before Day 26 is accepted.
+before Day 26 is accepted. The unchanged replay from committed builder
+`2421594` reproduced the selection and metadata identity, so Day 26 is now
+accepted and frozen.
 
 ## Current governance
 
@@ -113,7 +115,7 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 26 source governance is complete before commit. The next gate after its
-committed replay is reproducible DEMAND acquisition and audio audit; the final
-H1 augmentation policy remains unselected. Real dataset augmentation, B5
-retraining, target/final access, edge and dashboard work remain prohibited.
+Day 26 source governance is accepted. The next gate is reproducible DEMAND
+acquisition and audio audit; the final H1 augmentation policy remains
+unselected. Real dataset augmentation, B5 retraining, target/final access,
+edge and dashboard work remain prohibited.

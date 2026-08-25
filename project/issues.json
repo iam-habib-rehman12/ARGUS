@@ -775,7 +775,7 @@
       "id": "ARGUS-032",
       "title": "Govern the official environmental-noise source",
       "scope": "research",
-      "status": "in_progress_pending_committed_replay",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "Official DEMAND record identity, DOI, version, date and creators match exactly",

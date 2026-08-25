@@ -61,7 +61,7 @@ DAY24_DISTRIBUTION_SHA256 = "f144762575a70126c4094f59da1e3cfafd1efd55189cf20b347
 DAY24_REPORT_SHA256 = "9f6a1ca2dc3047b44cf645bcd9cc11f4cbdef10c36d12cb5a38a9710f8e0b3f7"
 DAY25_MEASUREMENT_SHA256 = "d883fa9793be71b729d0300ad39347a4da13724f6f83059afedf8ed9317320f6"
 DAY25_REPORT_SHA256 = "c9aff8c6e0904ef088cd0226b412542e57db5bfdda2a9c1c3f26bab2e7466564"
-DAY26_REPORT_SHA256 = "29513fb048120e999f8021cb2b34050534b2f978c73d69c8d84f8c6435c7b0e5"
+DAY26_REPORT_SHA256 = "42b99cc1529cbcf5b3b96b13a1cd4039b76dbb8379168ffd3592261ed3f3f3e8"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -595,14 +595,16 @@ class RepositorySmokeTest(unittest.TestCase):
             report["evidence_type"],
             "official_noise_source_metadata_verification",
         )
-        self.assertEqual(
-            report["run_status"], "complete_precommit_source_verification"
-        )
-        self.assertFalse(report["builder"]["accepted_committed_builder_rerun"])
-        self.assertFalse(
+        self.assertEqual(report["run_status"], "accepted_committed_builder_rerun")
+        self.assertTrue(report["builder"]["accepted_committed_builder_rerun"])
+        self.assertTrue(
             report["builder"]["git_commit_contains_all_day26_builders"]
         )
-        self.assertFalse(report["builder"]["day26_builders_match_git_commit"])
+        self.assertTrue(report["builder"]["day26_builders_match_git_commit"])
+        self.assertEqual(
+            report["builder"]["git_commit_at_run"],
+            "24215949b10ebcb63ab8b327ecf287349bb02ff7",
+        )
         self.assertEqual(report["builder"]["unexpected_dirty_paths_at_run"], [])
         self.assertEqual(
             report["builder"]["preserved_unrelated_dirty_paths"], ["LICENSE"]
