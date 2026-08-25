@@ -59,6 +59,8 @@ DAY24_SECTION_SHA256 = "6542c7200e4b50bda8e3214eeaf8033d60229bd8ea8a277cd3bf353a
 DAY24_FAILURE_SHA256 = "2f570456839b1d8508ad515f13ade35d270045506114a71340a7b68fc6af55b2"
 DAY24_DISTRIBUTION_SHA256 = "f144762575a70126c4094f59da1e3cfafd1efd55189cf20b3470cb8ccc83baa8"
 DAY24_REPORT_SHA256 = "9f6a1ca2dc3047b44cf645bcd9cc11f4cbdef10c36d12cb5a38a9710f8e0b3f7"
+DAY25_MEASUREMENT_SHA256 = "d883fa9793be71b729d0300ad39347a4da13724f6f83059afedf8ed9317320f6"
+DAY25_REPORT_SHA256 = "c7eb7f51942d4304965fabab1f5b6fd6203a619046e9ffee46866e64a72d6f03"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -112,6 +114,9 @@ class RepositorySmokeTest(unittest.TestCase):
             "docs/day21_review.md",
             "docs/compact_cnn_protocol.md",
             "docs/day22_review.md",
+            "docs/noise_augmentation_protocol.md",
+            "docs/noise_source_registry.md",
+            "docs/day25_review.md",
             "docs/autoencoder_protocol.md",
             "docs/day18_review.md",
             "docs/reproducibility_protocol.md",
@@ -150,6 +155,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "configs/preprocessing/day21_logmel_cache_v1.toml",
             "configs/models/compact_cnn_v1.toml",
             "configs/experiments/day22_compact_cnn_smoke_v1.toml",
+            "configs/augmentation/day25_additive_noise_smoke_v1.toml",
             "results/baselines/day12_ocsvm_development_v1/development_scores.csv",
             "results/baselines/day12_ocsvm_development_v1/report.json",
             "results/baselines/day13_ocsvm_evaluation_v1/report.json",
@@ -183,6 +189,8 @@ class RepositorySmokeTest(unittest.TestCase):
             "results/diagnostics/day20_b3_failure_analysis_v1/report.json",
             "results/checkpoints/day21_logmel_cache_v1/report.json",
             "results/checkpoints/day22_compact_cnn_smoke_v1/report.json",
+            "results/checkpoints/day25_noise_augmentation_smoke_v1/mix_measurements.csv",
+            "results/checkpoints/day25_noise_augmentation_smoke_v1/report.json",
             "scripts/extract_features.py",
             "scripts/generate_visual_sanity.py",
             "scripts/evaluate_synthetic.py",
@@ -195,6 +203,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "scripts/validate_autoencoder.py",
             "scripts/analyze_autoencoder_failures.py",
             "scripts/build_logmel_cache.py",
+            "scripts/validate_noise_augmentation.py",
             "src/argus/features/logmel.py",
             "src/argus/audio/visualization.py",
             "src/argus/evaluation/metrics.py",
@@ -207,6 +216,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "src/argus/models/autoencoder.py",
             "src/argus/evaluation/autoencoder_failure.py",
             "src/argus/features/logmel_cache.py",
+            "src/argus/audio/noise_augmentation.py",
             "tests/features/test_logmel.py",
             "tests/audio/test_visualization.py",
             "tests/evaluation/test_metrics.py",
@@ -219,6 +229,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "tests/models/test_autoencoder.py",
             "tests/evaluation/test_autoencoder_failure.py",
             "tests/features/test_logmel_cache.py",
+            "tests/audio/test_noise_augmentation.py",
             "project/issues.json",
         )
         missing = [
@@ -453,6 +464,105 @@ class RepositorySmokeTest(unittest.TestCase):
             "independent_test_claimed",
             "publication_quality_superiority_claimed",
             "fault_type_inferred",
+        ):
+            self.assertFalse(scope[prohibited], prohibited)
+        serialized = report_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_twenty_five_noise_augmentation_is_synthetic_and_scope_limited(self) -> None:
+        output = PROJECT_ROOT / "results/checkpoints/day25_noise_augmentation_smoke_v1"
+        measurement_path = output / "mix_measurements.csv"
+        report_path = output / "report.json"
+        self.assertEqual(
+            hashlib.sha256(measurement_path.read_bytes()).hexdigest(),
+            DAY25_MEASUREMENT_SHA256,
+        )
+        self.assertEqual(
+            hashlib.sha256(report_path.read_bytes()).hexdigest(),
+            DAY25_REPORT_SHA256,
+        )
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        self.assertEqual(
+            report["evidence_type"],
+            "synthetic_augmentation_software_verification_only",
+        )
+        self.assertEqual(report["run_status"], "complete_precommit_software_gate")
+        self.assertFalse(report["builder"]["accepted_committed_builder_rerun"])
+        self.assertFalse(
+            report["builder"]["git_commit_contains_all_day25_builders"]
+        )
+        self.assertFalse(report["builder"]["day25_builders_match_git_commit"])
+        self.assertEqual(report["builder"]["unexpected_dirty_paths_at_run"], [])
+        self.assertEqual(
+            report["builder"]["preserved_unrelated_dirty_paths"], ["LICENSE"]
+        )
+        self.assertEqual(
+            report["mixing_contract"]["candidate_snr_db"],
+            [-6.0, 0.0, 6.0, 12.0],
+        )
+        self.assertEqual(
+            report["mixing_contract"]["candidate_status"],
+            "software_gate_values_not_final_h1_policy",
+        )
+        self.assertEqual(
+            report["mixing_contract"]["future_training_input_role"],
+            "model_train_source_normal",
+        )
+        self.assertEqual(
+            report["mixing_contract"]["future_permitted_noise_source_roles"],
+            ["augmentation_noise_train_only"],
+        )
+        measurements = report["measurements"]
+        self.assertEqual(measurements["sha256"], DAY25_MEASUREMENT_SHA256)
+        self.assertEqual(measurements["row_count"], 4)
+        self.assertLessEqual(
+            measurements["maximum_absolute_snr_error_db"], 0.00001
+        )
+        self.assertEqual(measurements["shared_gain_exercised_count"], 4)
+        with measurement_path.open("r", encoding="utf-8", newline="") as stream:
+            rows = tuple(csv.DictReader(stream))
+        self.assertEqual(len(rows), 4)
+        self.assertEqual(
+            [float(row["requested_snr_db"]) for row in rows],
+            [-6.0, 0.0, 6.0, 12.0],
+        )
+        self.assertTrue(
+            all(float(row["absolute_snr_error_db"]) <= 0.00001 for row in rows)
+        )
+        self.assertTrue(
+            all(float(row["peak_after_shared_gain"]) <= 0.99 for row in rows)
+        )
+        governance = report["noise_source_governance"]
+        self.assertEqual(governance["environmental_noise_source_status"], "not_selected")
+        self.assertEqual(governance["official_source"], "unknown")
+        self.assertEqual(governance["licence"], "unknown")
+        self.assertFalse(governance["dataset_noise_augmentation_authorized"])
+        self.assertTrue(report["acceptance"]["all_checks_passed"])
+        self.assertTrue(all(report["acceptance"]["checks"].values()))
+        scope = report["scope_guard"]
+        self.assertTrue(scope["synthetic_waveforms_generated"])
+        self.assertTrue(scope["augmentation_software_exercised"])
+        for prohibited in (
+            "dataset_manifest_loaded",
+            "dataset_audio_loaded",
+            "logmel_cache_loaded",
+            "environmental_noise_source_selected",
+            "real_training_data_augmented",
+            "dataset_normalization_fitted",
+            "model_trained",
+            "threshold_fitted",
+            "mimii_metrics_calculated",
+            "snr_policy_selected",
+            "model_selected",
+            "normal_validation_accessed",
+            "target_adaptation_accessed",
+            "final_source_test_accessed",
+            "final_target_test_accessed",
+            "noise_robustness_claimed",
+            "domain_generalisation_claimed",
+            "fault_type_claimed",
+            "edge_readiness_claimed",
         ):
             self.assertFalse(scope[prohibited], prohibited)
         serialized = report_path.read_text(encoding="utf-8")

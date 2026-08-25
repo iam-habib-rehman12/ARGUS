@@ -1,0 +1,70 @@
+schema_version = 1
+augmentation_id = "argus-additive-waveform-noise-v1"
+experiment_id = "day25-additive-noise-synthetic-smoke-v1"
+evidence_type = "synthetic_augmentation_software_verification_only"
+
+[policy]
+mixing_domain = "linear_waveform"
+snr_definition = "20_log10_clean_rms_over_added_noise_rms"
+remove_noise_mean = true
+clipping_prevention = "shared_post_mix_gain"
+peak_limit = 0.99
+epsilon = 1.0e-12
+candidate_snr_db = [-6.0, 0.0, 6.0, 12.0]
+random_snr_min_db = -6.0
+random_snr_max_db = 12.0
+random_snr_draw_count = 16
+random_snr_seed = 25082027
+training_input_role = "model_train_source_normal"
+permitted_noise_source_roles = ["augmentation_noise_train_only"]
+environmental_noise_source_status = "not_selected"
+dataset_noise_augmentation_authorized = false
+
+[synthetic_fixture]
+sample_rate_hz = 16000
+duration_seconds = 2.0
+clean_frequencies_hz = [233.0, 677.0]
+clean_amplitudes = [0.50, 0.20]
+clean_phases_radians = [0.0, 0.35]
+clean_peak = 0.70
+noise_distribution = "standard_normal_white_noise"
+noise_seed = 25082026
+noise_input_peak = 0.95
+
+[acceptance]
+maximum_absolute_snr_error_db = 0.00001
+require_exact_repeat_fixture = true
+require_exact_repeat_mixes = true
+require_exact_repeat_random_snr_draws = true
+require_all_candidate_levels = true
+require_finite_outputs = true
+require_peak_at_or_below_limit = true
+require_shared_gain_exercised = true
+require_environmental_source_unselected = true
+
+[output]
+measurements_path = "results/checkpoints/day25_noise_augmentation_smoke_v1/mix_measurements.csv"
+report_path = "results/checkpoints/day25_noise_augmentation_smoke_v1/report.json"
+
+[scope]
+generate_synthetic_waveforms = true
+exercise_augmentation_software = true
+load_dataset_manifest = false
+load_dataset_audio = false
+load_logmel_cache = false
+select_environmental_noise_source = false
+augment_real_training_data = false
+fit_dataset_normalization = false
+train_model = false
+fit_threshold = false
+calculate_mimii_metrics = false
+select_snr_policy = false
+select_model = false
+access_normal_validation = false
+access_target_adaptation = false
+access_final_source_test = false
+access_final_target_test = false
+claim_noise_robustness = false
+claim_domain_generalisation = false
+claim_fault_type = false
+claim_edge_readiness = false

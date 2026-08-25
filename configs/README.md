@@ -106,3 +106,11 @@ B1/B2/B3/B5 recording scores, metric tables and reports. It fixes 5,000 paired
 role/section/label-stratified recording bootstraps, B5-minus-reference and
 section intervals, and a failure audit at the unchanged Day 23 threshold. It
 permits no fitting, selection, audio/cache loading or protected-role access.
+
+`augmentation/day25_additive_noise_smoke_v1.toml` freezes a synthetic-only
+software gate for linear-waveform RMS-SNR mixing, zero-mean noise preparation,
+shared-gain clipping prevention, deterministic random-SNR draws and explicit
+provenance restrictions. Its four candidate SNR values are software stress
+values rather than the selected H1 policy. It cannot load dataset audio,
+select an environmental source, train B5, calculate benchmark metrics or open
+target/final roles.

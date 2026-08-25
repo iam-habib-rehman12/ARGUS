@@ -62,9 +62,12 @@
       "id": "ARGUS-003",
       "title": "Run controlled noise-augmentation comparison",
       "scope": "research",
-      "status": "blocked_by_baselines",
+      "status": "blocked_by_noise_source_governance",
       "owner": "Habib",
-      "evidence": []
+      "evidence": [
+        "docs/noise_source_registry.md",
+        "docs/noise_augmentation_protocol.md"
+      ]
     },
     {
       "id": "ARGUS-004",
@@ -735,6 +738,35 @@
         "results/diagnostics/day24_b5_uncertainty_failure_v1/score_distributions.csv",
         "results/diagnostics/day24_b5_uncertainty_failure_v1/report.json",
         "docs/day24_review.md"
+      ]
+    },
+    {
+      "id": "ARGUS-031",
+      "title": "Verify deterministic additive-noise augmentation software",
+      "scope": "research",
+      "status": "in_progress",
+      "owner": "Habib",
+      "acceptance": [
+        "Linear-waveform RMS-SNR mixing and shared-gain clipping prevention are frozen",
+        "Synthetic clean and noise fixtures reproduce exact array identities",
+        "All four candidate SNR levels are achieved within the fixed tolerance",
+        "Repeated float32 mixes and fixed-seed random-SNR draws are byte-identical",
+        "Finite values, peak limits and separately measurable components are enforced",
+        "Invalid waveform and protected-scope mutations fail closed",
+        "Environmental source, licence, version and checksum remain explicitly unknown",
+        "No real augmentation, model training, MIMII metric, protected access or robustness claim occurs",
+        "An unchanged committed-builder replay reproduces the scientific artifact identity"
+      ],
+      "evidence": [
+        "configs/augmentation/day25_additive_noise_smoke_v1.toml",
+        "docs/noise_augmentation_protocol.md",
+        "docs/noise_source_registry.md",
+        "src/argus/audio/noise_augmentation.py",
+        "scripts/validate_noise_augmentation.py",
+        "tests/audio/test_noise_augmentation.py",
+        "results/checkpoints/day25_noise_augmentation_smoke_v1/mix_measurements.csv",
+        "results/checkpoints/day25_noise_augmentation_smoke_v1/report.json",
+        "docs/day25_review.md"
       ]
     }
   ]

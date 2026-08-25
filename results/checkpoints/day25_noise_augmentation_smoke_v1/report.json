@@ -1,0 +1,190 @@
+{
+  "acceptance": {
+    "all_checks_passed": true,
+    "checks": {
+      "all_candidate_levels": true,
+      "environmental_source_remains_unselected": true,
+      "exact_repeat_fixture": true,
+      "exact_repeat_mixes": true,
+      "exact_repeat_random_snr_draws": true,
+      "finite_outputs": true,
+      "peaks_at_or_below_limit": true,
+      "random_snr_draws_in_bounds": true,
+      "shared_gain_exercised": true,
+      "snr_error_within_tolerance": true
+    },
+    "maximum_absolute_snr_error_db": 1e-05
+  },
+  "augmentation_id": "argus-additive-waveform-noise-v1",
+  "builder": {
+    "accepted_committed_builder_rerun": false,
+    "builder_paths": [
+      "src/argus/audio/noise_augmentation.py",
+      "scripts/validate_noise_augmentation.py",
+      "configs/augmentation/day25_additive_noise_smoke_v1.toml",
+      "docs/noise_augmentation_protocol.md",
+      "docs/noise_source_registry.md"
+    ],
+    "builder_sha256": {
+      "configs/augmentation/day25_additive_noise_smoke_v1.toml": "7300bf90127fbac599651e671cf7cc56d35d64b5dcf5a7ccc927d8ce5392f344",
+      "docs/noise_augmentation_protocol.md": "428ae825185b42de3fb924d8dd308223ad84e140ae5f9ef5e26f1eb6a4623ff0",
+      "docs/noise_source_registry.md": "54c528e89863c4081c718db568defdd65ba2a9d5ce1e7bff1583c7e5fafbfd8f",
+      "scripts/validate_noise_augmentation.py": "b78227a13a4105acbcd466976f874d6c3013d9bc675d94f5322a785528d5047d",
+      "src/argus/audio/noise_augmentation.py": "33d8d16411f20b5af931d98759f621b881d6b685ec7b8289e5f9839ec992c7ff"
+    },
+    "day25_builders_match_git_commit": false,
+    "git_commit_at_run": "11b07961d9a50ffd9f7d45faa00315d1f0b071d6",
+    "git_commit_contains_all_day25_builders": false,
+    "preserved_unrelated_dirty_paths": [
+      "LICENSE"
+    ],
+    "unexpected_dirty_paths_at_run": []
+  },
+  "conclusion": "The deterministic additive-noise software primitive passed synthetic SNR and clipping checks. No environmental source, H1 policy, model training, benchmark performance, domain generalisation, or edge result has been established.",
+  "configuration": {
+    "path": "configs/augmentation/day25_additive_noise_smoke_v1.toml",
+    "sha256": "7300bf90127fbac599651e671cf7cc56d35d64b5dcf5a7ccc927d8ce5392f344"
+  },
+  "date": "2026-08-25",
+  "environment": {
+    "dtype": "float32",
+    "numpy": "2.3.5",
+    "python": "3.12.10",
+    "random_generator": "numpy.random.PCG64"
+  },
+  "evidence_type": "synthetic_augmentation_software_verification_only",
+  "experiment_id": "day25-additive-noise-synthetic-smoke-v1",
+  "measurements": {
+    "maximum_absolute_snr_error_db": 9.704436365609581e-09,
+    "path": "results/checkpoints/day25_noise_augmentation_smoke_v1/mix_measurements.csv",
+    "row_count": 4,
+    "rows": [
+      {
+        "absolute_snr_error_db": "0.000000003168",
+        "achieved_snr_db": "-5.999999996832",
+        "clean_rms_before_mix": "0.380871225069",
+        "mixture_sha256": "60455072884d0da10660a980eeb07d089cbfe352f7c5baa46116bb5308294fe6",
+        "noise_rms_before_scale": "0.230497821644",
+        "noise_scale_before_shared_gain": "3.296942230586",
+        "peak_after_shared_gain": "0.989999890327",
+        "peak_before_shared_gain": "3.692509907393",
+        "requested_snr_db": "-6.000000",
+        "shared_post_mix_gain": "0.268110287120",
+        "snr_index": "0"
+      },
+      {
+        "absolute_snr_error_db": "0.000000002161",
+        "achieved_snr_db": "0.000000002161",
+        "clean_rms_before_mix": "0.380871225069",
+        "mixture_sha256": "022e0b10d6059bd70df2e88bccae53a5f05390d2835eba8bbd6da6af160224ba",
+        "noise_rms_before_scale": "0.230497821644",
+        "noise_scale_before_shared_gain": "1.652385355977",
+        "peak_after_shared_gain": "0.989999890327",
+        "peak_before_shared_gain": "2.191695708731",
+        "requested_snr_db": "0.000000",
+        "shared_post_mix_gain": "0.451704991491",
+        "snr_index": "1"
+      },
+      {
+        "absolute_snr_error_db": "0.000000003418",
+        "achieved_snr_db": "6.000000003418",
+        "clean_rms_before_mix": "0.380871225069",
+        "mixture_sha256": "93da1cae0f575c4fa3b6b0d7b7f4074e182f27cd1a83342f982482f802231ad0",
+        "noise_rms_before_scale": "0.230497821644",
+        "noise_scale_before_shared_gain": "0.828154445448",
+        "peak_after_shared_gain": "0.989999890327",
+        "peak_before_shared_gain": "1.439506792316",
+        "requested_snr_db": "6.000000",
+        "shared_post_mix_gain": "0.687735477698",
+        "snr_index": "2"
+      },
+      {
+        "absolute_snr_error_db": "0.000000009704",
+        "achieved_snr_db": "11.999999990296",
+        "clean_rms_before_mix": "0.380871225069",
+        "mixture_sha256": "75eb7333e6f85573ad1ec2b1514d69b484b5b21664fa523f90b33e4a97912a9a",
+        "noise_rms_before_scale": "0.230497821644",
+        "noise_scale_before_shared_gain": "0.415060435530",
+        "peak_after_shared_gain": "0.989999890327",
+        "peak_before_shared_gain": "1.062519310132",
+        "requested_snr_db": "12.000000",
+        "shared_post_mix_gain": "0.931747669923",
+        "snr_index": "3"
+      }
+    ],
+    "sha256": "d883fa9793be71b729d0300ad39347a4da13724f6f83059afedf8ed9317320f6",
+    "shared_gain_exercised_count": 4
+  },
+  "mixing_contract": {
+    "candidate_snr_db": [
+      -6.0,
+      0.0,
+      6.0,
+      12.0
+    ],
+    "candidate_status": "software_gate_values_not_final_h1_policy",
+    "clipping_prevention": "shared_post_mix_gain",
+    "domain": "linear_waveform",
+    "future_permitted_noise_source_roles": [
+      "augmentation_noise_train_only"
+    ],
+    "future_training_input_role": "model_train_source_normal",
+    "peak_limit": 0.99,
+    "remove_noise_mean": true,
+    "snr_definition": "20_log10_clean_rms_over_added_noise_rms"
+  },
+  "noise_source_governance": {
+    "checksum": "unknown",
+    "dataset_noise_augmentation_authorized": false,
+    "environmental_noise_source_status": "not_selected",
+    "licence": "unknown",
+    "official_source": "unknown",
+    "version": "unknown"
+  },
+  "question": "Can the proposed additive-noise primitive achieve requested RMS SNRs deterministically and prevent clipping before any real noise source or model experiment is authorized?",
+  "random_snr_software_check": {
+    "draw_count": 16,
+    "draws_sha256": "cc543e58aecd0ba599ab5f881393ecab4cb02df8143876329ab6c1b7890031ab",
+    "maximum_db_exclusive": 12.0,
+    "maximum_observed_db": 11.194611679118243,
+    "minimum_db": -6.0,
+    "minimum_observed_db": -5.278714235910811,
+    "seed": 25082027
+  },
+  "run_status": "complete_precommit_software_gate",
+  "schema_version": 1,
+  "scope_guard": {
+    "augmentation_software_exercised": true,
+    "dataset_audio_loaded": false,
+    "dataset_manifest_loaded": false,
+    "dataset_normalization_fitted": false,
+    "domain_generalisation_claimed": false,
+    "edge_readiness_claimed": false,
+    "environmental_noise_source_selected": false,
+    "fault_type_claimed": false,
+    "final_source_test_accessed": false,
+    "final_target_test_accessed": false,
+    "logmel_cache_loaded": false,
+    "mimii_metrics_calculated": false,
+    "model_selected": false,
+    "model_trained": false,
+    "noise_robustness_claimed": false,
+    "normal_validation_accessed": false,
+    "real_training_data_augmented": false,
+    "snr_policy_selected": false,
+    "synthetic_waveforms_generated": true,
+    "target_adaptation_accessed": false,
+    "threshold_fitted": false
+  },
+  "synthetic_fixture": {
+    "clean_sha256": "887db23e7dd8f687f56c22939c2e6bd52b41a20301b168d060f850486e699f69",
+    "clean_source_id": "synthetic_two_tone_clean_v1",
+    "duration_seconds": 2.0,
+    "noise_seed": 25082026,
+    "noise_sha256": "4eb4b20fbf391735399551d879d5ee9e505c369ed8e41811ff2bcefafe24e73c",
+    "noise_source_id": "synthetic_gaussian_white_noise_v1",
+    "purpose": "software verification; not environmental or machine-fault audio",
+    "sample_count": 32000,
+    "sample_rate_hz": 16000
+  }
+}

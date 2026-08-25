@@ -18,15 +18,14 @@ failure prevention, or safety certification.
 
 ## Current status
 
-Day 24 completed a frozen score-only uncertainty and failure audit over B1,
-B2, B3 and B5. All 18 pooled B5-minus-reference intervals were inconclusive,
-so B5 has no stable development advantage. Its unchanged threshold produced
-97 false negatives and 10 false positives across the two reused roles;
-calibration sections 01 and 02 detected no anomalies. These outcomes are
-retained without retraining, threshold fitting or model selection. No audio,
-target, final or edge operation entered the audit. The unchanged replay from
-committed builder `29a7606` reproduced every scientific artifact identity, so
-Day 24 is accepted and frozen.
+Day 25 implemented a deterministic additive-waveform-noise software gate. On
+synthetic signals it reproduced all four candidate SNR mixes exactly, achieved
+the requested levels within `0.000000009704` dB and peak-limited every mixture
+with a shared gain that preserves SNR. This is software evidence only: no
+environmental-noise corpus is selected, and no dataset audio, model training,
+benchmark metric, target/final role or robustness claim entered the gate. An
+unchanged committed-builder replay is still required before Day 25 is
+accepted.
 
 ## Current governance
 
@@ -115,7 +114,8 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 24 is accepted. B5, its anomaly score and its threshold remain frozen. The
-next research experiment must be declared prospectively; normal-validation,
-target, final-test, augmentation, edge and dashboard work remain prohibited
-until their later gates are explicitly approved.
+Day 25 is complete pending an unchanged replay from its committed builder. The
+environmental-noise source and final H1 augmentation policy remain unselected.
+Real dataset augmentation, B5 retraining, target/final access, edge and
+dashboard work remain prohibited until their later gates are explicitly
+approved.

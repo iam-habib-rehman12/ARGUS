@@ -199,6 +199,18 @@ fixed paired role/section/class-stratified recording bootstrap. It performs no
 model, feature or threshold fitting and cannot load audio, feature caches,
 target or final data.
 
+Day 25 additive-noise software gate:
+
+```powershell
+python scripts/validate_noise_augmentation.py
+```
+
+The command generates only deterministic synthetic tones and white noise,
+mixes four candidate SNR levels twice, checks achieved RMS SNR and shared-gain
+clipping prevention, and records exact identities. It does not select a real
+noise source or final H1 policy and cannot load dataset audio/cache, train a
+model, calculate MIMII metrics or access target/final roles.
+
 Day 18 autoencoder software-gate command:
 
 ```powershell

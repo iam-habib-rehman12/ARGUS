@@ -233,3 +233,16 @@ review arrangement.
 - no model, threshold, score, target, final, fault-type or edge selection occurs;
 - negative and inconclusive intervals remain visible;
 - an unchanged committed-builder rerun, full tests and repository policy pass.
+
+## Day 25 additive-noise software gate is done when
+
+- the mixing domain, RMS-SNR equation, mean-removal and clipping policy are frozen;
+- two generated synthetic clean/noise fixtures reproduce exact array identities;
+- all four candidate SNR values are achieved within the declared tolerance;
+- deterministic random-SNR draws and repeated float32 mixtures reproduce exactly;
+- every output is finite, peak-limited and retains separately measurable clean/noise components;
+- at least one mixture exercises shared-gain clipping prevention without changing SNR;
+- invalid shapes, lengths, silence, range, non-finite values and unsafe scope mutations fail closed;
+- the future environmental-noise source, licence, version and checksum remain explicitly unknown;
+- no real dataset augmentation, model training, benchmark metric, target/final access or robustness claim occurs;
+- an unchanged committed-builder rerun, full tests and repository policy pass.
