@@ -18,15 +18,14 @@ failure prevention, or safety certification.
 
 ## Current status
 
-Day 22 froze and verified the B5 compact-CNN software core before dataset
-training. The 45,131-parameter depthwise-separable encoder maps the accepted
-`198 x 64` log-mel input to a 128-dimensional embedding, learns only synthetic
-normal section identity in this gate, and uses a section-conditional shrinkage
-Mahalanobis score. Repeated synthetic runs reproduced exact model, embedding,
-reference and score identities. No Day 21 cache, MIMII metric, threshold,
-augmentation, target or final role was accessed. The committed-builder replay
-is accepted; the unchanged B5 contract may now proceed to a governed
-source-development dataset run.
+Day 23 completed the first frozen B5 dataset run. The unchanged 45,131-parameter
+compact CNN trained on 13,500 source-normal log-mel windows and produced mixed
+source-development evidence: ROC-AUC 0.6292 on the ranking diagnostic and
+0.5611 on the calibration diagnostic, with fixed-threshold recall 0.2833 and
+0.1000. All 240 recording scores and section failures are retained without
+tuning or a superiority claim. No raw audio, augmentation, normal-validation,
+target, final or edge operation entered the run. An unchanged committed-builder
+replay is still required before Day 23 is accepted.
 
 ## Current governance
 
@@ -115,8 +114,7 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 22 is accepted after an unchanged synthetic replay from builder commit
-`0fe2af97bee3f356a70b5355813ce9357de29557`. The next permitted dataset run
-must use the unchanged B5 contract and only hash-pinned source-development
-roles. Normal-validation, target, final-test, augmentation, edge and dashboard
-work remain prohibited until their later gates are approved.
+Day 23 is complete pending an unchanged replay from its committed builder. The
+first run must not be used to tune B5. Normal-validation, target, final-test,
+augmentation, edge and dashboard work remain prohibited until later gates are
+prospectively approved.

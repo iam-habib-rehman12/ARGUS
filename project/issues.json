@@ -673,6 +673,36 @@
         "results/checkpoints/day22_compact_cnn_smoke_v1/report.json",
         "docs/day22_review.md"
       ]
+    },
+    {
+      "id": "ARGUS-029",
+      "title": "Run the frozen B5 compact CNN source-development baseline",
+      "scope": "research",
+      "status": "in_progress",
+      "owner": "Habib",
+      "acceptance": [
+        "The accepted Day 21 cache and lineage, Day 22 gate and model, and B1-B3 metrics pass exact hash checks",
+        "Only 13500 source-normal training windows fit normalization, the unchanged CNN and section references",
+        "Streaming float64 normalization and float32 training preserve the frozen memory-safe execution rule",
+        "All recordings preserve parent provenance and aggregate exactly five window scores",
+        "The threshold fits exactly 60 calibration-normal recordings",
+        "Overall and section ROC-AUC, pAUC and fixed-threshold metrics are retained for both permitted source roles",
+        "B1-B3/B5 comparison is descriptive and selects no winner",
+        "No raw audio, augmentation, normal-validation, target, final, significance or edge claim enters the run",
+        "A committed-builder replay reproduces all model and scientific artifact identities"
+      ],
+      "evidence": [
+        "configs/experiments/day23_compact_cnn_development_v1.toml",
+        "docs/compact_cnn_development_protocol.md",
+        "src/argus/models/compact_cnn_development.py",
+        "scripts/run_compact_cnn_baseline.py",
+        "tests/models/test_compact_cnn_development.py",
+        "results/baselines/day23_compact_cnn_development_v1/development_scores.csv",
+        "results/baselines/day23_compact_cnn_development_v1/section_metrics.csv",
+        "results/baselines/day23_compact_cnn_development_v1/frozen_baseline_comparison.csv",
+        "results/baselines/day23_compact_cnn_development_v1/report.json",
+        "docs/day23_review.md"
+      ]
     }
   ]
 }

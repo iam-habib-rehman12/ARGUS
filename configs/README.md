@@ -93,3 +93,10 @@ same-shape synthetic software verification and explicitly blocks the Day 21
 cache, benchmark metrics, augmentation, threshold fitting and protected roles.
 The associated CPU runtime is pinned in `requirements-day22-cnn-lock.txt`
 without rewriting the historical Day 14 environment lock.
+
+`experiments/day23_compact_cnn_development_v1.toml` composes that unchanged B5
+contract with the hash-pinned Day 21 memory-mapped cache and lineage. It fixes
+streaming normalization/training, permits only source-normal fitting and the
+two source diagnostic roles, and reuses the calibration-normal threshold rule.
+It contains no architecture, epoch, seed, score, augmentation, target, final
+or edge selection.

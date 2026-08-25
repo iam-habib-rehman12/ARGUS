@@ -1,0 +1,96 @@
+schema_version = 1
+experiment_id = "day23-compact-cnn-development-v1"
+protocol_family = "source_only_domain_generalisation"
+baseline_id = "B5"
+
+[source]
+model_config_path = "configs/models/compact_cnn_v1.toml"
+model_config_sha256 = "db73d84fbc43590aa2748f4c33fbf5c8c3fc0210837cf2ee025ba6adbfb0b2ca"
+day22_gate_report_path = "results/checkpoints/day22_compact_cnn_smoke_v1/report.json"
+day22_gate_report_sha256 = "11337d742ce0567dd3976d62c0477084e9206c4ce79077127a287e340a45a40d"
+day21_cache_report_path = "results/checkpoints/day21_logmel_cache_v1/report.json"
+day21_cache_report_sha256 = "acd9ac50e54a93db54f250200094ca209067b0fc4f95d5c7830d4502740d6069"
+logmel_cache_path = "outputs/representations/day21_logmel_cache_v1/logmel_float32.npy"
+logmel_cache_sha256 = "104e3edabeabe42874c5183f2f092a702d0869c61d10c754dd164710b14773ad"
+lineage_csv_path = "outputs/representations/day21_logmel_cache_v1/lineage.csv"
+lineage_csv_sha256 = "69e8b40c99b9431712f8fc967f6849cc2a62b3de748702f2a2b9937716a1267d"
+frozen_ocsvm_metrics_path = "results/baselines/day13_ocsvm_evaluation_v1/section_metrics.csv"
+frozen_ocsvm_metrics_sha256 = "06edcd5cbf26930d4e21ed7594adb91b9886fd08864a84c58aa9f50914cc6f1e"
+frozen_mahalanobis_metrics_path = "results/baselines/day16_mahalanobis_development_v1/section_metrics.csv"
+frozen_mahalanobis_metrics_sha256 = "35b9aa70643f932dfd34b723439c62b1bdbd253bec6c39b8793ec0b9fb0cf815"
+frozen_autoencoder_metrics_path = "results/baselines/day19_autoencoder_development_v1/section_metrics.csv"
+frozen_autoencoder_metrics_sha256 = "3f2ea3410225ec6ac3ec0f32ae3dacc4bdc86cb3b8ca4691e8431ebf6bd51f64"
+
+[roles]
+model_fit = ["model_train_source_normal"]
+ranking_diagnostics = ["model_selection_source"]
+threshold_fit_and_diagnostics = ["threshold_calibration_source"]
+prohibited = [
+  "normal_validation_source",
+  "reserved_target_adaptation_normal",
+  "final_source_test",
+  "final_target_test",
+]
+
+[expected]
+cache_shape = [14700, 198, 64]
+cache_dtype = "<f4"
+lineage_rows = 14700
+recordings = 2940
+windows_per_recording = 5
+training_windows = 13500
+training_windows_per_section = 4500
+scoring_windows_per_role_per_section = 200
+scoring_normal_windows_per_role_per_section = 100
+scoring_anomaly_windows_per_role_per_section = 100
+
+[execution]
+normalizer_streaming_chunk_size = 64
+embedding_streaming_batch_size = 64
+normalizer_algorithm = "deterministic_chunk_combined_population_moments_float64"
+model_state_persisted = false
+run_single_predeclared_seed = true
+
+[evaluation]
+maximum_false_positive_rate = 0.1
+maximum_normal_false_positive_rate = 0.1
+threshold_comparison = "score_greater_than_or_equal"
+report_overall_and_sections = true
+comparison_methods = [
+  "handcrafted_rbf_ocsvm_frozen_day13",
+  "all_features_ledoit_wolf_mahalanobis_sq",
+  "dense_feature_autoencoder_reconstruction_mse",
+  "compact_cnn_section_encoder_ledoit_wolf_mahalanobis_sq",
+]
+comparison_status = "descriptive_reused_development_roles_no_superiority_claim"
+
+[output]
+score_csv_path = "results/baselines/day23_compact_cnn_development_v1/development_scores.csv"
+metric_csv_path = "results/baselines/day23_compact_cnn_development_v1/section_metrics.csv"
+comparison_csv_path = "results/baselines/day23_compact_cnn_development_v1/frozen_baseline_comparison.csv"
+report_path = "results/baselines/day23_compact_cnn_development_v1/report.json"
+
+[scope]
+load_hash_pinned_logmel_cache = true
+fit_training_normal_normalizer = true
+train_frozen_compact_cnn = true
+fit_training_normal_section_references = true
+fit_calibration_normal_threshold = true
+calculate_source_development_metrics = true
+select_architecture = false
+select_optimizer = false
+select_epochs = false
+select_seed = false
+select_score = false
+select_threshold_policy = false
+apply_augmentation = false
+access_raw_audio = false
+access_normal_validation = false
+access_target_adaptation = false
+access_final_source_test = false
+access_final_target_test = false
+claim_final_performance = false
+claim_statistical_superiority = false
+claim_domain_generalisation = false
+claim_noise_robustness = false
+claim_edge_readiness = false

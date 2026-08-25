@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import csv
 import json
 import sys
 import unittest
@@ -47,6 +48,9 @@ DAY20_SVG_SHA256 = "d3967fcc024c89e7e6bb17dd9be070875074f4d97959e11a4018e67d6771
 DAY20_REPORT_SHA256 = "6a2152e2ee62506d40eec0a930705957644325bdf6220c48094e9c78cee00daf"
 DAY21_REPORT_SHA256 = "acd9ac50e54a93db54f250200094ca209067b0fc4f95d5c7830d4502740d6069"
 DAY22_REPORT_SHA256 = "11337d742ce0567dd3976d62c0477084e9206c4ce79077127a287e340a45a40d"
+DAY23_SCORE_SHA256 = "1c2ba5faf8b35b80b17f0a6dd5f64cb9b6716b7449e01573c804d366b069ebd9"
+DAY23_METRIC_SHA256 = "be1216400742ef423cee6a77a3da953c9c651b7b002402ac186ae7c5a9b50ddb"
+DAY23_COMPARISON_SHA256 = "89ae9db469e0a04e0049919deba90386c0830c1cd1ca04dc11345043a5e41d66"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -1762,6 +1766,100 @@ class RepositorySmokeTest(unittest.TestCase):
             "final_source_test_accessed",
             "final_target_test_accessed",
             "benchmark_performance_claimed",
+            "edge_readiness_claimed",
+        ):
+            self.assertFalse(scope[prohibited], prohibited)
+        serialized = report_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_twenty_three_compact_cnn_result_is_complete_and_scope_limited(self) -> None:
+        output = PROJECT_ROOT / "results/baselines/day23_compact_cnn_development_v1"
+        report_path = output / "report.json"
+        score_path = output / "development_scores.csv"
+        metric_path = output / "section_metrics.csv"
+        comparison_path = output / "frozen_baseline_comparison.csv"
+        self.assertEqual(hashlib.sha256(score_path.read_bytes()).hexdigest(), DAY23_SCORE_SHA256)
+        self.assertEqual(hashlib.sha256(metric_path.read_bytes()).hexdigest(), DAY23_METRIC_SHA256)
+        self.assertEqual(
+            hashlib.sha256(comparison_path.read_bytes()).hexdigest(),
+            DAY23_COMPARISON_SHA256,
+        )
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        self.assertEqual(report["evidence_type"], "source_development_compact_cnn_baseline")
+        self.assertEqual(report["run_status"], "complete_pending_committed_builder_rerun")
+        self.assertFalse(report["builder"]["accepted_committed_builder_rerun"])
+        self.assertFalse(report["builder"]["git_commit_contains_all_day23_builders"])
+        self.assertEqual(report["builder"]["unexpected_dirty_paths_at_run"], [])
+        self.assertEqual(report["builder"]["preserved_unrelated_dirty_paths"], ["LICENSE"])
+        lineage = report["lineage_validation"]
+        self.assertEqual(lineage["row_count"], 14700)
+        self.assertEqual(lineage["recording_count"], 2940)
+        self.assertEqual(
+            lineage["role_window_counts"],
+            {
+                "model_selection_source": 600,
+                "model_train_source_normal": 13500,
+                "threshold_calibration_source": 600,
+            },
+        )
+        self.assertEqual(lineage["protected_recording_count"], 0)
+        training = report["training_evidence"]
+        self.assertEqual(training["epochs_completed"], 12)
+        self.assertEqual(training["learned_array_count"], 84)
+        self.assertTrue(training["finite_gradients"])
+        self.assertEqual(training["normalizer_zero_scale_mel_count"], 0)
+        self.assertEqual(
+            training["model_fingerprint_sha256"],
+            "a5638d460cf4dad80724c15b103f408e1bec824b7e660ee22a47bc08f8909ef1",
+        )
+        self.assertEqual(
+            training["reference_training_counts"],
+            {"00": 4500, "01": 4500, "02": 4500},
+        )
+        threshold = report["threshold_fit"]
+        self.assertEqual(threshold["calibration_record_count"], 60)
+        self.assertEqual(threshold["input_condition_counts"], {"normal": 60})
+        self.assertEqual(threshold["input_role_counts"], {"threshold_calibration_source": 60})
+        self.assertFalse(threshold["final_test_accessed"])
+        results = report["development_results"]
+        self.assertAlmostEqual(results["model_selection_source"]["roc_auc"], 0.6291666666666667)
+        self.assertAlmostEqual(results["threshold_calibration_source"]["roc_auc"], 0.5611111111111111)
+        self.assertAlmostEqual(results["model_selection_source"]["recall"], 0.2833333333333333)
+        self.assertAlmostEqual(results["threshold_calibration_source"]["recall"], 0.1)
+        with score_path.open("r", encoding="utf-8", newline="") as stream:
+            scores = tuple(csv.DictReader(stream))
+        self.assertEqual(len(scores), 240)
+        self.assertEqual({int(row["window_count"]) for row in scores}, {5})
+        self.assertEqual({row["domain"] for row in scores}, {"source"})
+        with metric_path.open("r", encoding="utf-8", newline="") as stream:
+            metrics = tuple(csv.DictReader(stream))
+        self.assertEqual(len(metrics), 8)
+        section_02 = next(
+            row
+            for row in metrics
+            if row["split_role"] == "threshold_calibration_source"
+            and row["section"] == "02"
+        )
+        self.assertAlmostEqual(float(section_02["roc_auc"]), 0.4675)
+        self.assertEqual(float(section_02["recall"]), 0.0)
+        scope = report["scope_guard"]
+        for prohibited in (
+            "raw_audio_accessed",
+            "augmentation_applied",
+            "architecture_selected",
+            "optimizer_selected",
+            "epochs_selected",
+            "seed_selected",
+            "score_selected",
+            "normal_validation_accessed",
+            "target_adaptation_accessed",
+            "final_source_test_accessed",
+            "final_target_test_accessed",
+            "final_performance_claimed",
+            "statistical_superiority_claimed",
+            "domain_generalisation_claimed",
+            "noise_robustness_claimed",
             "edge_readiness_claimed",
         ):
             self.assertFalse(scope[prohibited], prohibited)

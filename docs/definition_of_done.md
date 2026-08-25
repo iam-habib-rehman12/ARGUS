@@ -207,3 +207,16 @@ review arrangement.
 - the Day 21 cache, dataset normalization, threshold and all protected roles remain inaccessible;
 - the result is labelled software verification rather than benchmark or edge evidence;
 - a committed-builder deterministic rerun, full tests and repository policy pass.
+
+## Day 23 compact CNN source-development baseline is done when
+
+- the accepted Day 21 cache/lineage and Day 22 gate/model pass exact hashes;
+- lineage admits only the three declared source-development roles and preserves five-window parents;
+- the per-mel normalizer, CNN and section references fit exactly 13,500 source-normal training windows;
+- the accepted architecture, optimizer, 12 epochs, seed, embedding and score remain unchanged;
+- the threshold fits only 60 calibration-normal recording scores;
+- 240 traceable recording scores and eight overall/section metric rows are retained;
+- B1-B3/B5 are compared descriptively without winner, significance or final-performance claims;
+- no raw audio, augmentation, normal-validation, target, final or edge operation occurs;
+- a weak or negative single-seed result remains visible without post-hoc tuning;
+- an unchanged committed-builder rerun, full tests and repository policy pass.

@@ -111,6 +111,11 @@ Every issue has exactly one scope label. Status is independent of scope.
   128-dimensional embedding and section-conditional covariance score pass the
   synthetic determinism checks from committed builder `0fe2af9`. No dataset
   cache or benchmark role was opened.
+- `ARGUS-029`: Day 23 frozen B5 source-development baseline — pre-commit run
+  complete. The unchanged model produced mixed source-development evidence
+  (ROC-AUC 0.6292/0.5611), all 240 scores and low-recall threshold diagnostics
+  are retained, and no protected role was accessed. Acceptance still requires
+  an unchanged committed-builder replay.
 
 ## Team ownership and execution contingency
 
