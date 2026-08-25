@@ -84,3 +84,12 @@ source-development 2D log-mel cache, float32 storage contract, exact input
 hashes and three parity limits. It permits representation caching only; all
 normalization, augmentation, training, selection and protected roles remain
 disabled.
+
+`models/compact_cnn_v1.toml` freezes B5's small depthwise-separable encoder,
+training-normal per-mel normalization, normal-only section-identity objective,
+128-dimensional embedding, fixed CPU schedule and section-conditional
+Ledoit-Wolf score. `experiments/day22_compact_cnn_smoke_v1.toml` permits only
+same-shape synthetic software verification and explicitly blocks the Day 21
+cache, benchmark metrics, augmentation, threshold fitting and protected roles.
+The associated CPU runtime is pinned in `requirements-day22-cnn-lock.txt`
+without rewriting the historical Day 14 environment lock.

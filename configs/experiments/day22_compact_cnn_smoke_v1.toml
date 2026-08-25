@@ -1,0 +1,53 @@
+schema_version = 1
+experiment_id = "day22-compact-cnn-synthetic-smoke-v1"
+evidence_type = "synthetic_software_verification_only"
+
+[source]
+model_config_path = "configs/models/compact_cnn_v1.toml"
+model_config_sha256 = "db73d84fbc43590aa2748f4c33fbf5c8c3fc0210837cf2ee025ba6adbfb0b2ca"
+
+[synthetic]
+section_count = 3
+train_normal_per_section = 24
+diagnostic_normal_per_section = 8
+diagnostic_shifted_per_section = 8
+noise_standard_deviation = 0.08
+shift_mel_bins = 7
+shift_strength = 1.5
+data_random_seed = 22082026
+
+[training_override]
+batch_size = 12
+fixed_epochs = 12
+
+[acceptance]
+require_exact_repeat_model_fingerprint = true
+require_exact_repeat_loss_curve = true
+require_exact_repeat_embeddings = true
+require_exact_repeat_scores = true
+require_finite_gradients_parameters_losses_embeddings_and_scores = true
+require_full_fixed_epochs = 12
+minimum_synthetic_training_accuracy = 0.90
+require_final_loss_below_initial_loss = true
+minimum_shifted_to_normal_mean_score_ratio = 1.10
+minimum_synthetic_roc_auc = 0.70
+maximum_trainable_parameter_count = 5000000
+
+[output]
+report_path = "results/checkpoints/day22_compact_cnn_smoke_v1/report.json"
+
+[scope]
+generate_synthetic_logmel = true
+load_dataset_manifest = false
+load_audio = false
+load_logmel_cache = false
+fit_dataset_normalization = false
+calculate_mimii_metrics = false
+fit_threshold = false
+select_architecture = false
+select_hyperparameters = false
+apply_augmentation = false
+access_normal_validation = false
+access_target_adaptation = false
+access_final_source_test = false
+access_final_target_test = false

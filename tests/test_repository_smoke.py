@@ -46,6 +46,7 @@ DAY20_DIFFERENCE_SHA256 = "74b14e72fa8be7c9c100efb5d49ecf8dcdb627513b3f54beb4521
 DAY20_SVG_SHA256 = "d3967fcc024c89e7e6bb17dd9be070875074f4d97959e11a4018e67d6771b683"
 DAY20_REPORT_SHA256 = "6a2152e2ee62506d40eec0a930705957644325bdf6220c48094e9c78cee00daf"
 DAY21_REPORT_SHA256 = "acd9ac50e54a93db54f250200094ca209067b0fc4f95d5c7830d4502740d6069"
+DAY22_REPORT_SHA256 = "041a567962d7891008ea35ac95d37436632b4511da0eb1310ee2fe18d11fe4a2"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -59,6 +60,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "README.md",
             "LICENSE",
             "pyproject.toml",
+            "requirements-day22-cnn-lock.txt",
             "docs/charter/Argus_Project_Charter_v1.0.pdf",
             "docs/project_charter.md",
             "docs/decision_log.md",
@@ -96,6 +98,8 @@ class RepositorySmokeTest(unittest.TestCase):
             "docs/day20_review.md",
             "docs/logmel_cache_protocol.md",
             "docs/day21_review.md",
+            "docs/compact_cnn_protocol.md",
+            "docs/day22_review.md",
             "docs/autoencoder_protocol.md",
             "docs/day18_review.md",
             "docs/reproducibility_protocol.md",
@@ -132,6 +136,8 @@ class RepositorySmokeTest(unittest.TestCase):
             "configs/experiments/day18_autoencoder_smoke_v1.toml",
             "configs/evaluation/day20_b3_failure_analysis_v1.toml",
             "configs/preprocessing/day21_logmel_cache_v1.toml",
+            "configs/models/compact_cnn_v1.toml",
+            "configs/experiments/day22_compact_cnn_smoke_v1.toml",
             "results/baselines/day12_ocsvm_development_v1/development_scores.csv",
             "results/baselines/day12_ocsvm_development_v1/report.json",
             "results/baselines/day13_ocsvm_evaluation_v1/report.json",
@@ -164,6 +170,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "results/diagnostics/day20_b3_failure_analysis_v1/score_distributions.svg",
             "results/diagnostics/day20_b3_failure_analysis_v1/report.json",
             "results/checkpoints/day21_logmel_cache_v1/report.json",
+            "results/checkpoints/day22_compact_cnn_smoke_v1/report.json",
             "scripts/extract_features.py",
             "scripts/generate_visual_sanity.py",
             "scripts/evaluate_synthetic.py",
@@ -1679,6 +1686,76 @@ class RepositorySmokeTest(unittest.TestCase):
             "final_source_test_accessed",
             "final_target_test_accessed",
             "benchmark_performance_claimed",
+        ):
+            self.assertFalse(scope[prohibited], prohibited)
+        serialized = report_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_twenty_two_compact_cnn_report_is_complete_and_scope_limited(self) -> None:
+        report_path = (
+            PROJECT_ROOT
+            / "results/checkpoints/day22_compact_cnn_smoke_v1/report.json"
+        )
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        self.assertEqual(
+            hashlib.sha256(report_path.read_bytes()).hexdigest(),
+            DAY22_REPORT_SHA256,
+        )
+        self.assertEqual(
+            report["evidence_type"], "synthetic_software_verification_only"
+        )
+        self.assertEqual(report["run_status"], "complete_precommit_software_gate")
+        self.assertFalse(report["builder"]["accepted_committed_builder_rerun"])
+        self.assertFalse(report["builder"]["day22_builders_match_git_commit"])
+        self.assertEqual(report["builder"]["unexpected_dirty_paths_at_run"], [])
+        self.assertEqual(
+            report["builder"]["preserved_unrelated_dirty_paths"], ["LICENSE"]
+        )
+        self.assertEqual(report["environment"]["torch"], "2.7.1+cpu")
+        architecture = report["architecture"]
+        self.assertEqual(architecture["input_shape"], [1, 198, 64])
+        self.assertEqual(architecture["embedding_dimension"], 128)
+        self.assertEqual(architecture["parameter_count"], 45_131)
+        self.assertLessEqual(
+            architecture["parameter_count"],
+            architecture["maximum_planning_parameter_count"],
+        )
+        training = report["training_evidence"]
+        self.assertEqual(training["epochs_completed"], 12)
+        self.assertEqual(training["synthetic_training_accuracy"], 1.0)
+        self.assertEqual(training["learned_array_count"], 84)
+        self.assertEqual(
+            training["model_fingerprint_sha256"],
+            "1340c415a2e8947d80dc81f5d48a40a76ce021269dd16eba28756bb4483033f1",
+        )
+        scoring = report["embedding_and_scoring_evidence"]
+        self.assertEqual(scoring["embedding_shape"], [72, 128])
+        self.assertGreater(
+            scoring["shifted_to_normal_mean_score_ratio"],
+            report["acceptance"]["minimum_score_ratio"],
+        )
+        self.assertAlmostEqual(scoring["synthetic_roc_auc"], 1.0, places=12)
+        self.assertTrue(report["acceptance"]["all_checks_passed"])
+        self.assertTrue(all(report["acceptance"]["checks"].values()))
+        scope = report["scope_guard"]
+        self.assertTrue(scope["synthetic_logmel_generated"])
+        for prohibited in (
+            "dataset_manifest_loaded",
+            "audio_loaded",
+            "logmel_cache_loaded",
+            "dataset_normalization_fitted",
+            "mimii_metrics_calculated",
+            "threshold_fitted",
+            "architecture_selected",
+            "hyperparameters_selected",
+            "augmentation_applied",
+            "normal_validation_accessed",
+            "target_adaptation_accessed",
+            "final_source_test_accessed",
+            "final_target_test_accessed",
+            "benchmark_performance_claimed",
+            "edge_readiness_claimed",
         ):
             self.assertFalse(scope[prohibited], prohibited)
         serialized = report_path.read_text(encoding="utf-8")

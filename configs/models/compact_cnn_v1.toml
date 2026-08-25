@@ -1,0 +1,98 @@
+schema_version = 1
+model_config_id = "argus-compact-cnn-v1"
+baseline_id = "B5"
+model_family = "normal_only_depthwise_separable_section_encoder"
+
+[input]
+representation = "frozen_logmel_db"
+channels = 1
+time_frames = 198
+mel_bins = 64
+dtype = "float32"
+axis_order = "batch_channel_time_mel"
+
+[normalization]
+fit_role = "model_train_source_normal"
+statistic = "per_mel_mean_and_population_standard_deviation_over_training_windows_and_time"
+zero_scale_fallback = 1.0
+apply_before_encoder = true
+
+[architecture]
+stem_output_channels = 16
+stem_kernel_size = [3, 3]
+stem_stride = [2, 2]
+depthwise_separable_output_channels = [24, 32, 48, 64, 96, 128]
+depthwise_separable_strides = [[1, 1], [2, 2], [1, 1], [2, 2], [1, 1], [2, 2]]
+depthwise_kernel_size = [3, 3]
+convolution_bias = false
+batch_normalization = true
+batch_normalization_epsilon = 0.00001
+batch_normalization_momentum = 0.1
+activation = "relu6"
+global_pooling = "adaptive_average_to_1x1"
+embedding_dimension = 128
+embedding_activation = "identity"
+classifier_class_count = 3
+classifier_bias = true
+sections = ["00", "01", "02"]
+section_to_class = { "00" = 0, "01" = 1, "02" = 2 }
+
+[training]
+implementation = "torch"
+device = "cpu"
+objective = "normal_only_section_identity_cross_entropy"
+optimizer = "adamw"
+learning_rate = 0.001
+weight_decay = 0.0001
+beta_1 = 0.9
+beta_2 = 0.999
+epsilon = 0.00000001
+batch_size = 64
+fixed_epochs = 12
+shuffle = true
+early_stopping = false
+scheduler = "none"
+gradient_clipping = "none"
+random_seed = 22082026
+cpu_threads = 1
+deterministic_algorithms = true
+
+[scoring]
+embedding = "pre_classifier_linear_output"
+reference_fit_role = "model_train_source_normal"
+reference_model = "section_conditional_ledoit_wolf_covariance"
+window_score = "squared_mahalanobis_distance_to_known_section_normal_reference"
+higher_score_more_anomalous = true
+recording_aggregation = "arithmetic_mean_over_exactly_five_windows"
+threshold_fit_role = "threshold_calibration_source_normal_only"
+
+[selection]
+architecture_search = false
+width_search = false
+embedding_dimension_search = false
+objective_search = false
+optimizer_search = false
+epoch_search = false
+seed_search = false
+score_search = false
+day22_dataset_training = false
+
+[runtime]
+python_constraint = ">=3.12,<3.13"
+numpy_version = "2.3.5"
+scikit_learn_version = "1.9.0"
+torch_version = "2.7.1+cpu"
+
+[scope]
+normal_only_training = true
+allow_anomalies_in_training = false
+allow_target_in_training = false
+allow_final_in_training = false
+apply_noise_augmentation = false
+apply_specaugment = false
+apply_mixup = false
+apply_domain_balancing = false
+apply_domain_adversarial_training = false
+apply_arcface = false
+claim_edge_ready = false
+claim_benchmark_effectiveness = false

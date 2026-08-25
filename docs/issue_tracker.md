@@ -105,6 +105,11 @@ Every issue has exactly one scope label. Status is independent of scope.
   builds and the committed-builder rerun with exact Day 9/12 parity. No
   normalization, augmentation, training, scoring or protected-role access
   occurred.
+- `ARGUS-028`: Day 22 compact CNN software gate — implementation complete,
+  committed-builder acceptance pending. The frozen 45,131-parameter B5 core,
+  training-only per-mel normalization, section-identity objective,
+  128-dimensional embedding and section-conditional covariance score pass the
+  synthetic determinism checks. No dataset cache or benchmark role was opened.
 
 ## Team ownership and execution contingency
 

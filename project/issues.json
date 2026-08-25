@@ -644,6 +644,35 @@
         "results/checkpoints/day21_logmel_cache_v1/report.json",
         "docs/day21_review.md"
       ]
+    },
+    {
+      "id": "ARGUS-028",
+      "title": "Validate the frozen B5 compact CNN training and scoring core",
+      "scope": "research",
+      "status": "acceptance_pending",
+      "owner": "Habib",
+      "acceptance": [
+        "The B5 architecture, normalizer, objective, optimizer, schedule, score and seed are declared before dataset training",
+        "Only synthetic normal log-mel-shaped matrices fit normalization, the encoder and section references",
+        "Gradients, parameters, losses, embeddings, covariance references and scores are finite",
+        "Two identical runs reproduce exact model, loss, embedding, reference and score identities",
+        "Input and embedding shapes and the five-million-parameter planning ceiling are enforced",
+        "The artificial shifted-band fixture passes prospective software checks without a pump-performance claim",
+        "No architecture, hyperparameter, seed, score, augmentation or DG selection occurs",
+        "No dataset cache, threshold, normal-validation, target or final role is accessed",
+        "The report labels the result synthetic software verification rather than benchmark or edge evidence"
+      ],
+      "evidence": [
+        "configs/models/compact_cnn_v1.toml",
+        "configs/experiments/day22_compact_cnn_smoke_v1.toml",
+        "requirements-day22-cnn-lock.txt",
+        "docs/compact_cnn_protocol.md",
+        "src/argus/models/compact_cnn.py",
+        "scripts/validate_compact_cnn.py",
+        "tests/models/test_compact_cnn.py",
+        "results/checkpoints/day22_compact_cnn_smoke_v1/report.json",
+        "docs/day22_review.md"
+      ]
     }
   ]
 }

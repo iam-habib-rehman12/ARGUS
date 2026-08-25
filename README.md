@@ -18,12 +18,14 @@ failure prevention, or safety certification.
 
 ## Current status
 
-Day 21 built the full governed 2D log-mel representation for the 14,700
-approved source-development windows. Every `198 x 64` tensor reproduced the
-frozen Day 12 log-mel summaries exactly; 30 complete Day 9 parity checks were
-also exact. The 745,113,728-byte float32 cache and its 14,700-row lineage table
-reproduced across two builds. No normalization, CNN, target or final data was
-used.
+Day 22 froze and verified the B5 compact-CNN software core before dataset
+training. The 45,131-parameter depthwise-separable encoder maps the accepted
+`198 x 64` log-mel input to a 128-dimensional embedding, learns only synthetic
+normal section identity in this gate, and uses a section-conditional shrinkage
+Mahalanobis score. Repeated synthetic runs reproduced exact model, embedding,
+reference and score identities. No Day 21 cache, MIMII metric, threshold,
+augmentation, target or final role was accessed. Committed-builder acceptance
+is still required before the dataset run.
 
 ## Current governance
 
@@ -93,9 +95,18 @@ rules are in `docs/data_governance.md`, `docs/repository_policy.md`, and
 ## Python environment
 
 The student's Day 1 environment evidence records Python 3.12.10 and a passing
-53-test run. NumPy 2.3.5, Pillow 12.3.0, and scikit-learn 1.9.0 are the approved
-direct runtime dependencies. Pillow is used solely for deterministic diagnostic
-PNGs; scikit-learn supplies the reviewed classical One-Class SVM.
+53-test run. The frozen Day 14 core remains NumPy 2.3.5, Pillow 12.3.0 and
+scikit-learn 1.9.0. Day 22 adds CPU PyTorch 2.7.1 through the separate
+`requirements-day22-cnn-lock.txt` environment so the historical Day 14 lock
+remains reproducible. Pillow renders deterministic diagnostics; scikit-learn
+supplies classical models and covariance scoring; PyTorch supplies the compact
+CNN.
+
+Install the verified CPU CNN environment with:
+
+```powershell
+python -m pip install -r requirements-day22-cnn-lock.txt
+```
 
 ```powershell
 python -m unittest discover -s tests -v
@@ -103,9 +114,9 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 21 is accepted after an unchanged full-cache rerun from builder commit
-`6468b565080aa8e4243f1d62d0a20da7f8de437e`. The next gate may define one
-compact 2D CNN software contract, but no dataset training begins before its
-architecture, normalization, loss, seed and schedule are frozen.
-Normal-validation, target, final-test, augmentation, edge and dashboard work
-remain prohibited until their protocols are approved.
+Day 22 passes its pre-commit synthetic software checks. A committed-builder
+rerun must reproduce the same model, loss, embedding, covariance-reference and
+score identities before any dataset training. The next permitted dataset run
+must use the unchanged B5 contract and only hash-pinned source-development
+roles. Normal-validation, target, final-test, augmentation, edge and dashboard
+work remain prohibited until their later gates are approved.

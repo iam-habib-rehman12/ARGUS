@@ -22,6 +22,9 @@ dependencies = [
 dev = [
   "pytest>=8,<9",
 ]
+cnn = [
+  "torch==2.7.1",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

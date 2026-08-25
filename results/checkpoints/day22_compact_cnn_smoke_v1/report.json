@@ -1,0 +1,282 @@
+{
+  "acceptance": {
+    "all_checks_passed": true,
+    "checks": {
+      "exact_repeat_embeddings": true,
+      "exact_repeat_loss_curve": true,
+      "exact_repeat_model_fingerprint": true,
+      "exact_repeat_reference": true,
+      "exact_repeat_scores": true,
+      "final_loss_below_initial_loss": true,
+      "finite_gradients_parameters_losses_embeddings_and_scores": true,
+      "full_fixed_epochs": true,
+      "parameter_count_at_most_planning_limit": true,
+      "shifted_to_normal_mean_score_ratio_at_least_minimum": true,
+      "synthetic_roc_auc_at_least_minimum": true,
+      "synthetic_training_accuracy_at_least_minimum": true
+    },
+    "minimum_score_ratio": 1.1,
+    "minimum_synthetic_roc_auc": 0.7,
+    "minimum_synthetic_training_accuracy": 0.9
+  },
+  "architecture": {
+    "block_output_channels": [
+      24,
+      32,
+      48,
+      64,
+      96,
+      128
+    ],
+    "block_strides": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "class_count": 3,
+    "embedding_dimension": 128,
+    "input_shape": [
+      1,
+      198,
+      64
+    ],
+    "maximum_planning_parameter_count": 5000000,
+    "parameter_count": 45131,
+    "stem_output_channels": 16
+  },
+  "builder": {
+    "accepted_committed_builder_rerun": false,
+    "builder_paths": [
+      "src/argus/models/compact_cnn.py",
+      "scripts/validate_compact_cnn.py",
+      "configs/models/compact_cnn_v1.toml",
+      "configs/experiments/day22_compact_cnn_smoke_v1.toml",
+      "docs/compact_cnn_protocol.md",
+      "requirements-day22-cnn-lock.txt"
+    ],
+    "builder_sha256": {
+      "configs/experiments/day22_compact_cnn_smoke_v1.toml": "d68615c18540a7f614498740161991f65c5cb6898aec6de48e638aaf0c16156d",
+      "configs/models/compact_cnn_v1.toml": "db73d84fbc43590aa2748f4c33fbf5c8c3fc0210837cf2ee025ba6adbfb0b2ca",
+      "docs/compact_cnn_protocol.md": "f2c1a7f14bd9af2c3ecc58eb8c6c60784d91519578824b332e0fd55545021ea0",
+      "requirements-day22-cnn-lock.txt": "a57b0dd676bf753f7c3f3dabffe3a62baeeadf6c1815719bc0d668099482d768",
+      "scripts/validate_compact_cnn.py": "8ad676c875100ce2cedde85c298c49c8dba45a428f779690fcc299ef2aea0f69",
+      "src/argus/models/compact_cnn.py": "0ef800c584b01e857b31f5820a99a5cad892a29418b68370ad7e3fc98dd93d7c"
+    },
+    "day22_builders_match_git_commit": false,
+    "git_commit_at_run": "33297e2f16496c422c95362c8176d0bf8f06fe99",
+    "git_commit_contains_all_day22_builders": false,
+    "preserved_unrelated_dirty_paths": [
+      "LICENSE"
+    ],
+    "unexpected_dirty_paths_at_run": []
+  },
+  "conclusion": "The fixed B5 compact-CNN core passed synthetic software verification. This does not establish pump anomaly detection, domain generalisation, noise robustness, threshold quality, or edge readiness.",
+  "configuration": {
+    "experiment_path": "configs/experiments/day22_compact_cnn_smoke_v1.toml",
+    "experiment_sha256": "d68615c18540a7f614498740161991f65c5cb6898aec6de48e638aaf0c16156d",
+    "model_path": "configs/models/compact_cnn_v1.toml",
+    "model_sha256": "db73d84fbc43590aa2748f4c33fbf5c8c3fc0210837cf2ee025ba6adbfb0b2ca"
+  },
+  "date": "2026-08-25",
+  "embedding_and_scoring_evidence": {
+    "embedding_shape": [
+      72,
+      128
+    ],
+    "normal_embeddings_sha256": "f119233bd3e537e263a9442f3be46f9e3cfa31ee7b131ad20a9507993656f8d4",
+    "normal_score_mean": 122.15254917999427,
+    "normal_scores_sha256": "406bff37fdee82c4b7c8290c550c4a6370fa9b89c77e39ef8104ca9ab1279c84",
+    "reference_fingerprint_sha256": "807ac6f68c9af28e68bc679d88fb76e91af5996c342dad9574f95ea3f6704acc",
+    "reference_model": "section_conditional_ledoit_wolf_covariance",
+    "shifted_embeddings_sha256": "302cae7765d2a48577115c4b49d108ef8268dad9334d724abe4173c5865d0c73",
+    "shifted_score_mean": 5392.174287771365,
+    "shifted_scores_sha256": "c8af055bc650c833fcace9d3ab17029761b07c9b3bdbcb58eb98ea5e3d087f24",
+    "shifted_to_normal_mean_score_ratio": 44.142953413324896,
+    "synthetic_roc_auc": 0.9999999999999999,
+    "train_embeddings_sha256": "93b36ce4bd74b815d382061f88fcb71982ce38c7b1a966673e8a07a4c3dded57"
+  },
+  "environment": {
+    "cpu_threads": 1,
+    "deterministic_algorithms": true,
+    "device": "cpu",
+    "numpy": "2.3.5",
+    "python": "3.12.10",
+    "scikit_learn": "1.9.0",
+    "torch": "2.7.1+cpu"
+  },
+  "evidence_type": "synthetic_software_verification_only",
+  "experiment_id": "day22-compact-cnn-synthetic-smoke-v1",
+  "question": "Does the prospectively frozen B5 compact-CNN training, embedding, and scoring core execute deterministically before dataset training?",
+  "run_status": "complete_precommit_software_gate",
+  "schema_version": 1,
+  "scope_guard": {
+    "architecture_selected": false,
+    "audio_loaded": false,
+    "augmentation_applied": false,
+    "benchmark_performance_claimed": false,
+    "dataset_manifest_loaded": false,
+    "dataset_normalization_fitted": false,
+    "edge_readiness_claimed": false,
+    "final_source_test_accessed": false,
+    "final_target_test_accessed": false,
+    "hyperparameters_selected": false,
+    "logmel_cache_loaded": false,
+    "mimii_metrics_calculated": false,
+    "normal_validation_accessed": false,
+    "synthetic_logmel_generated": true,
+    "target_adaptation_accessed": false,
+    "threshold_fitted": false
+  },
+  "synthetic_fixture": {
+    "artificial_shift_mel_bins": 7,
+    "artificial_shift_strength": 1.5,
+    "data_random_seed": 22082026,
+    "diagnostic_normal_sha256": "32820c3b16c960bc37af082eff5efbc348d232cdf8c751826905a3e48780bac3",
+    "diagnostic_normal_shape": [
+      24,
+      198,
+      64
+    ],
+    "diagnostic_shifted_sha256": "4f86f62d8a190e92e1692f476ef58a052329933ba2f83732071f0fb31f5dfd81",
+    "diagnostic_shifted_shape": [
+      24,
+      198,
+      64
+    ],
+    "purpose": "software verification; not a pump fault or realistic noise model",
+    "train_normal_sha256": "bee0ad89cba03964311cfa68efba7e2cf8bab1bab1cf2914141aac98d4064704",
+    "train_normal_shape": [
+      72,
+      198,
+      64
+    ]
+  },
+  "training_contract": {
+    "augmentation": "none",
+    "batch_size": 12,
+    "fixed_epochs": 12,
+    "normalization_fit_source": "synthetic training normal only",
+    "objective": "section_identity_cross_entropy",
+    "optimizer": "adamw",
+    "random_seed": 22082026,
+    "role": "synthetic_normal_only"
+  },
+  "training_evidence": {
+    "epochs_completed": 12,
+    "final_cross_entropy": 0.0014801807992625982,
+    "initial_cross_entropy": 1.0800230105717976,
+    "learned_array_count": 84,
+    "learned_array_sha256": {
+      "standardizer_mean": "eaccc64c317248bcc7772b0359c90ea8f58a29c8f09d9d650a36e0553d33f2a8",
+      "standardizer_scale": "6ad82b5df83c8cdd8d976854e7d9471bf1037eb5842933fa51595e4e702cba18",
+      "state.blocks.0.layers.0.weight": "8316d4614787d008e8813ab436c1a80ac8bb886b694120f04a5e12ce327bb240",
+      "state.blocks.0.layers.1.bias": "f32710d60406afc1ec0dde3e5f6bef162474043a9245c91e3e52b0148d2dc41c",
+      "state.blocks.0.layers.1.num_batches_tracked": "c4875f0bfefe4d715df1bed5af90ae7d08e330bb14b0b418b8b5c7019f842968",
+      "state.blocks.0.layers.1.running_mean": "529de76656a2dd828b009f233874d54e902a71f48eed31e7addf0c1489edaa9d",
+      "state.blocks.0.layers.1.running_var": "04dad43564eaf60043488777b76023a4b7ec3003617b6fe883ebf272eb6ea0ca",
+      "state.blocks.0.layers.1.weight": "59be791a8981c66c3aebf65064850574e58f37297e7e7f58fa8d6d1a51beda76",
+      "state.blocks.0.layers.3.weight": "dc1eaa14433c90280d90d61f162bd85ee35f1b1355fd64ef1eec28b3ef096599",
+      "state.blocks.0.layers.4.bias": "0a46d33bbeb857982ac26f50638a08c5684dd63aea11b32249c29cea3def0558",
+      "state.blocks.0.layers.4.num_batches_tracked": "13d0da29e1843b6d7a53895b5b8f4f19489e5323bfe2559ff5dc4af79224e160",
+      "state.blocks.0.layers.4.running_mean": "765dad267bee377c28a92de5be44cf97be753ced86683c9409ad059205797b63",
+      "state.blocks.0.layers.4.running_var": "91f0f8c9c5b5b1b49fae3e15e2fde81bcaffb564f5264ea80aaf78062cb850e8",
+      "state.blocks.0.layers.4.weight": "3d6213c1b025b834a0fb77bc90667ac05966f3606f13d3c5a6295387118a5f85",
+      "state.blocks.1.layers.0.weight": "89c6291c22171f5d34e53b904a0d9f0037426023c98a7d05358d2a50ceab8617",
+      "state.blocks.1.layers.1.bias": "61d496b279bd0c9a94352e1fa2994f5ab2e81a194b667b45beabe7dab729ad6d",
+      "state.blocks.1.layers.1.num_batches_tracked": "eb61908ca249615cb09bc0f70f153eb0b05787799679a2ec54421c21b3256392",
+      "state.blocks.1.layers.1.running_mean": "0d78177700c74da8bf73882151608ee889099e3ec42f059ff8f6f26445936ca0",
+      "state.blocks.1.layers.1.running_var": "96e653b39cac4f16c6ecc4399b717a94fec425d08d14a88cff6899a9b1ab62dd",
+      "state.blocks.1.layers.1.weight": "0cbd793b939b9810189d5cdff14e4442678e8ac84fbfb6536349586344f5ae17",
+      "state.blocks.1.layers.3.weight": "71764525772ee16255c3b06dc1985eac25c404786a3c4d881332b1bf40843b4c",
+      "state.blocks.1.layers.4.bias": "30bdbb5a72df623d1dab10f025906b1c701026ee43a82d8eca8336390ae90bb3",
+      "state.blocks.1.layers.4.num_batches_tracked": "cf954df6ae3d0eb4aa0305e1c508c4de40cc4b899d28bbf6f489917d7b2d75fb",
+      "state.blocks.1.layers.4.running_mean": "119793daa6713a87e0d90c7b87dc0b9a852ec8194e13efd59f75359a12c40ad9",
+      "state.blocks.1.layers.4.running_var": "2c06941fbabcb963086a8ce9b1d2e7220227363b9080500b59f049cdb4acc0fb",
+      "state.blocks.1.layers.4.weight": "5efe48d7ef336408a1b210066491a87862c747e52eacc3f249475a0bbca5a570",
+      "state.blocks.2.layers.0.weight": "9d1a6800c2e50c677b4bfc68054aea5aad15a45be255f928c464c368b27979c6",
+      "state.blocks.2.layers.1.bias": "8d8e170b799c4c069ef49d4da2aefca3530d5a71b6ebee38b60a2e2d6210b5a5",
+      "state.blocks.2.layers.1.num_batches_tracked": "259ad82c1a2610a82caf0ea28b390dd41be62a46e0bbb3a4597b9a586868aaa0",
+      "state.blocks.2.layers.1.running_mean": "8c2582c968022d1f544137c8909d495a2f582a70cee326f7eef6b1fccdab7b51",
+      "state.blocks.2.layers.1.running_var": "3e4663b22674a8b9d04c2d67705e21f18082af033e0bc87681cf74848e56846a",
+      "state.blocks.2.layers.1.weight": "4f5cb345bc6394353d26cfbc985391ca9e93326762d66c499845bab9d8c26f80",
+      "state.blocks.2.layers.3.weight": "edaa84eef52cd0bfa06423a008f6a6b0baca0771325e16687c302a9a0515f2c7",
+      "state.blocks.2.layers.4.bias": "ca1460a0ecddbd7d370bc17e54ca3a783d48bdd9086aa19e829b0c20bd651899",
+      "state.blocks.2.layers.4.num_batches_tracked": "406d8fe4505282470478a6de4d6e0875dad477f963f2f85b7634db47254cb9f3",
+      "state.blocks.2.layers.4.running_mean": "9a7a2fa09862fae52005485c982a6ec545c815f377d5b092e5a2e7d53c574594",
+      "state.blocks.2.layers.4.running_var": "0c23b2a42a7d4789532cb1dfb8067146e2df7452bd05dd75c9cae1283cd18108",
+      "state.blocks.2.layers.4.weight": "0d02888799790f2256598474584527511f7a38431ba5002b53192f138d22c476",
+      "state.blocks.3.layers.0.weight": "931ef163c3115e283e76a67ef6ee30e75e9f61fea287313ad8183ae3dcff8904",
+      "state.blocks.3.layers.1.bias": "5181dcd34ff788213b24c8e67ae83d563dade0194f339dbc76ffd09a9eed376b",
+      "state.blocks.3.layers.1.num_batches_tracked": "5c1980856f7e4c58974857d65e5b161668f465f1a9343cec2f9da7dd1de2cb7f",
+      "state.blocks.3.layers.1.running_mean": "4b65ab3b51b1cbb4a3ac4967abf6f7c741111ae6265f32b66c6727fbfdd15006",
+      "state.blocks.3.layers.1.running_var": "258b6511fca8698f8ee32d7eaede5e7481fc77910e59caea1cb06a932be89eb7",
+      "state.blocks.3.layers.1.weight": "c9e2ee6852638a71771982682332c016f01ba4a4f2adb42e8ba32adf08d14c4a",
+      "state.blocks.3.layers.3.weight": "8b09579e0e0512347c202fa0d1211649b7a2962f1d7da96b62b0732ddcb5f9d8",
+      "state.blocks.3.layers.4.bias": "9ed93099b39ff68e5fa63ff51602d66ef17ff3f8771177d4546273f6bc8ab773",
+      "state.blocks.3.layers.4.num_batches_tracked": "292ebd05ea572c11f049ea08e6d1c622a9c1cf5f4a1f286075c7236644efa056",
+      "state.blocks.3.layers.4.running_mean": "18913610c0a7385764325c50b95decf44d78b66d5bf9622ac9ba9d61401c9571",
+      "state.blocks.3.layers.4.running_var": "6c9365adaeb5953e13f7b4bb25a822c23c8db27fd7da86856b360549a0c62895",
+      "state.blocks.3.layers.4.weight": "244259713616bf1835010c3a8936287af7731b07107ca46af13439f1748c1cd6",
+      "state.blocks.4.layers.0.weight": "61a6ccec837d1a8aaf9f6d0273d1887adf7a4c4377b545fb6b38384aa39fe415",
+      "state.blocks.4.layers.1.bias": "361f44a44d689548ffb1e252cfeafee6b4c1ecb69a83d59f7519268f5626e6a0",
+      "state.blocks.4.layers.1.num_batches_tracked": "b23ab767bc2b93b746b6b2494844cd3bf5c9397dfdc53c6921077082506270b4",
+      "state.blocks.4.layers.1.running_mean": "ec508cd56b12ba479aec90a4c2552224f80b7879f4b584a7c77321fa0b2f3a52",
+      "state.blocks.4.layers.1.running_var": "4658430f93909f6437ff214d1125c50f221f2e85919cfb0fd0cca1a034e158d8",
+      "state.blocks.4.layers.1.weight": "1c992b5c88497019e95e07f72adc7c53ba122f35b3896352fb480bbffe22fe59",
+      "state.blocks.4.layers.3.weight": "65d14ebb7c0044f1d6986bf80a2bc20739962f0172ca5327fb94f95e9f684e38",
+      "state.blocks.4.layers.4.bias": "9c9a76265d8e22c9d4ba2f10e244b997631f77cdba5e6bacd5b515bd386e6814",
+      "state.blocks.4.layers.4.num_batches_tracked": "23aafee4fbc43b25e52a46713c4939c4c826004853979965071022b7d4acafd7",
+      "state.blocks.4.layers.4.running_mean": "97050ab6760fc162f28267ee51db0d5bb5196a87537f1093ef37b961ba345c8e",
+      "state.blocks.4.layers.4.running_var": "a8583ee62408ce817dde45b1d1a06e3ab9e63399943839c585209564dff85711",
+      "state.blocks.4.layers.4.weight": "567b8b0db130a7d25b0871314f7fee373f73942db8e25525c334adce54975071",
+      "state.blocks.5.layers.0.weight": "88f999648ebaad7eb3705d60516b777203461dbedccf9f3249d06b78762c7999",
+      "state.blocks.5.layers.1.bias": "4aef382406643f6d1ac2accdbcd862f80128c69ca897a7fd61cf549f5e28327b",
+      "state.blocks.5.layers.1.num_batches_tracked": "2037e73eb343b7ddb65935019cc1390feb37ac28652a5394a3f4263a858a9e7e",
+      "state.blocks.5.layers.1.running_mean": "a3b9e858e65ea848ab8a0cc9fdf8c49f08dcc7fc3848f801b999fbc9068efb8e",
+      "state.blocks.5.layers.1.running_var": "28015132dcd10d58d8bd30646c32f464bd3b2b21a5bc7302de47bac0268d39dc",
+      "state.blocks.5.layers.1.weight": "4b24379d4e0a52b92e295332efe08903566edf88a6a74f2d2fb51dfd1f6e1f71",
+      "state.blocks.5.layers.3.weight": "298f1ecc39b951f707af84c60f56c7313f56cafca741b25db854f1d7fa4eb08f",
+      "state.blocks.5.layers.4.bias": "533b91ec4cc8205c5aed291dabf4674c9eb76245117585dcbc2c2431789fd802",
+      "state.blocks.5.layers.4.num_batches_tracked": "6654bda6dacfc1c325eb6954653328a8bb47effce2eb1fe08ec761b39eeed56b",
+      "state.blocks.5.layers.4.running_mean": "9c1b21a8d5b7a380761d4586897c6bc6496b5b3c470e3c5fa9ebcea273b2203c",
+      "state.blocks.5.layers.4.running_var": "847afdec2958ffdd3bd7bc0e6043cd8d9c1c09db5f614ff586ab278e8e994db2",
+      "state.blocks.5.layers.4.weight": "d693e85f5954c28aed621e92514fd113f73c36264c9f95a9899071c1aad636f8",
+      "state.classifier.bias": "97390b8021936179c4cc2681a25afb9baba72c7fd36b28a3da5ee376f6e72fc1",
+      "state.classifier.weight": "2e58a63d2dce218ce849022a72b1f288ded883b2910c8d92bfd93375f6b073af",
+      "state.embedding.bias": "028ecf0870b6fb0b6cc855b1e155d307dfb83bd3d55998767b15418f540abee3",
+      "state.embedding.weight": "8c9173f37e116df2ff18710d08d1718a0aa39a642a97cea2ac798c5f2698b092",
+      "state.stem.0.weight": "8fcdb9871fbc2294a84641a9015c71f067f7fd46ecb83852c0cb77db79c21022",
+      "state.stem.1.bias": "ba58a9877e1a45ee9eedff0db90bc15ee53903bfe638e2815317aa62e8918410",
+      "state.stem.1.num_batches_tracked": "7f84b00d1744dfb7ddb456730e8473b3f3709d5d4167f026056cfd53f5cd4062",
+      "state.stem.1.running_mean": "a9084ac588f59b3ea63f8c0ece5a6f3da7f3f99fe344e998c2f7c11ed01052fa",
+      "state.stem.1.running_var": "6c6a08a1b9ed3d3bb8def1c246ea22436e6a130c7c50153a865ace2e47745786",
+      "state.stem.1.weight": "6a0227d9885cf07ef633157b25614503a82782ec7654a599c1db712c0a8db5b2"
+    },
+    "loss_curve_sha256": "ba1d7d900222d45a5ffe385fc7abde52ecd18da0f1e0037b9cffc40d6ea8bfae",
+    "minimum_cross_entropy": 0.0014801807992625982,
+    "model_fingerprint_sha256": "1340c415a2e8947d80dc81f5d48a40a76ce021269dd16eba28756bb4483033f1",
+    "synthetic_training_accuracy": 1.0,
+    "zero_scale_mel_count": 0
+  }
+}

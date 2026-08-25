@@ -194,3 +194,16 @@ review arrangement.
 - no normalization, augmentation, model, threshold, score or protected role is accessed;
 - two complete builds reproduce the cache and lineage identities;
 - a committed-builder deterministic rerun, full tests and repository policy pass.
+
+## Day 22 compact CNN software gate is done when
+
+- the B5 input, normalization, encoder, embedding, objective, optimizer, schedule, score and seed are frozen before dataset use;
+- only synthetic normal log-mel-shaped matrices fit normalization, the encoder and section references;
+- the complete input shape, embedding shape and parameter ceiling are code-checked;
+- gradients, parameters, losses, embeddings, covariance references and scores are finite;
+- identical inputs and seeds reproduce exact model, loss, embedding, reference and score identities;
+- deliberately shifted synthetic matrices pass the prospective software checks without being called pump anomalies;
+- no architecture, epoch, seed, score, noise or DG selection occurs;
+- the Day 21 cache, dataset normalization, threshold and all protected roles remain inaccessible;
+- the result is labelled software verification rather than benchmark or edge evidence;
+- a committed-builder deterministic rerun, full tests and repository policy pass.
