@@ -1,7 +1,7 @@
 # Day 23 review — frozen B5 source-development baseline
 
 - Date: 2026-08-25 (Asia/Karachi)
-- Gate: complete, pending unchanged committed-builder replay
+- Gate: accepted after unchanged committed-builder replay
 - Issue: `ARGUS-029`
 - Experiment: `day23-compact-cnn-development-v1`
 
@@ -68,17 +68,17 @@ from these scores.
 - [x] overall and section metrics and the weak low-FPR result are retained;
 - [x] B1-B3/B5 comparison is descriptive and selects no winner;
 - [x] raw, augmentation, normal-validation, target, final and edge work remained closed;
-- [ ] unchanged committed-builder replay reproduces model and artifact identities;
-- [ ] complete tests and repository policy pass after the committed replay.
+- [x] unchanged committed-builder replay reproduces model and artifact identities;
+- [x] complete tests and repository policy pass after the committed replay.
 
-## Pre-commit artifact identities
+## Final committed-run artifact identities
 
 | Artifact | SHA-256 |
 |---|---|
 | `development_scores.csv` | `1c2ba5faf8b35b80b17f0a6dd5f64cb9b6716b7449e01573c804d366b069ebd9` |
 | `section_metrics.csv` | `be1216400742ef423cee6a77a3da953c9c651b7b002402ac186ae7c5a9b50ddb` |
 | `frozen_baseline_comparison.csv` | `89ae9db469e0a04e0049919deba90386c0830c1cd1ca04dc11345043a5e41d66` |
-| `report.json` | `bf007845132358e6015cbee24f67d2747f86e54e2a8efd5d371d396666f7acb5` |
+| `report.json` | `18d9690a36dd382a29be8a8e03cd5633737ee060da770c4d30a5fd73753a1a0c` |
 
 The model, loss-curve and covariance-reference fingerprints are respectively
 `a5638d460cf4dad80724c15b103f408e1bec824b7e660ee22a47bc08f8909ef1`,
@@ -86,11 +86,17 @@ The model, loss-curve and covariance-reference fingerprints are respectively
 and `a758df11cfa31ad7bc2278549e9648d5d3b970949df84a3bce9b51316009d3e6`.
 No model object is committed.
 
+The accepted report records builder commit
+`2aeb564c17501a32db2de4b2501f329d8c3e34cf`, confirms that all six Day 23
+builder files match that commit, and records no unexpected dirty path. The
+unrelated user `LICENSE` modification remained preserved and excluded.
+
 ## Interpretation limits and next gate
 
 Both scored roles are reused source-development data, and only one fixed seed
 was run. Day 23 estimates neither target-domain generalisation nor noise
 robustness, final performance, statistical superiority, fault type or edge
 readiness. Its high training section accuracy cannot substitute for anomaly
-metrics. The next action is acceptance through an unchanged committed replay,
-not architecture tuning or protected-data access.
+metrics. Any next diagnostic or main-model experiment requires its own
+prospective contract; Day 23 does not authorize architecture tuning or
+protected-data access.

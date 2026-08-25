@@ -678,7 +678,7 @@
       "id": "ARGUS-029",
       "title": "Run the frozen B5 compact CNN source-development baseline",
       "scope": "research",
-      "status": "in_progress",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "The accepted Day 21 cache and lineage, Day 22 gate and model, and B1-B3 metrics pass exact hash checks",

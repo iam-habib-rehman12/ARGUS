@@ -51,6 +51,7 @@ DAY22_REPORT_SHA256 = "11337d742ce0567dd3976d62c0477084e9206c4ce79077127a287e340
 DAY23_SCORE_SHA256 = "1c2ba5faf8b35b80b17f0a6dd5f64cb9b6716b7449e01573c804d366b069ebd9"
 DAY23_METRIC_SHA256 = "be1216400742ef423cee6a77a3da953c9c651b7b002402ac186ae7c5a9b50ddb"
 DAY23_COMPARISON_SHA256 = "89ae9db469e0a04e0049919deba90386c0830c1cd1ca04dc11345043a5e41d66"
+DAY23_REPORT_SHA256 = "18d9690a36dd382a29be8a8e03cd5633737ee060da770c4d30a5fd73753a1a0c"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -1786,10 +1787,16 @@ class RepositorySmokeTest(unittest.TestCase):
             DAY23_COMPARISON_SHA256,
         )
         report = json.loads(report_path.read_text(encoding="utf-8"))
+        self.assertEqual(hashlib.sha256(report_path.read_bytes()).hexdigest(), DAY23_REPORT_SHA256)
         self.assertEqual(report["evidence_type"], "source_development_compact_cnn_baseline")
-        self.assertEqual(report["run_status"], "complete_pending_committed_builder_rerun")
-        self.assertFalse(report["builder"]["accepted_committed_builder_rerun"])
-        self.assertFalse(report["builder"]["git_commit_contains_all_day23_builders"])
+        self.assertEqual(report["run_status"], "accepted_committed_builder_rerun")
+        self.assertTrue(report["builder"]["accepted_committed_builder_rerun"])
+        self.assertTrue(report["builder"]["git_commit_contains_all_day23_builders"])
+        self.assertTrue(report["builder"]["day23_builders_match_git_commit"])
+        self.assertEqual(
+            report["builder"]["git_commit_at_run"],
+            "2aeb564c17501a32db2de4b2501f329d8c3e34cf",
+        )
         self.assertEqual(report["builder"]["unexpected_dirty_paths_at_run"], [])
         self.assertEqual(report["builder"]["preserved_unrelated_dirty_paths"], ["LICENSE"])
         lineage = report["lineage_validation"]

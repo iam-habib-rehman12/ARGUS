@@ -24,8 +24,9 @@ source-development evidence: ROC-AUC 0.6292 on the ranking diagnostic and
 0.5611 on the calibration diagnostic, with fixed-threshold recall 0.2833 and
 0.1000. All 240 recording scores and section failures are retained without
 tuning or a superiority claim. No raw audio, augmentation, normal-validation,
-target, final or edge operation entered the run. An unchanged committed-builder
-replay is still required before Day 23 is accepted.
+target, final or edge operation entered the run. The unchanged replay from
+committed builder `2aeb564` reproduced every scientific identity, so Day 23 is
+accepted and frozen.
 
 ## Current governance
 
@@ -114,7 +115,7 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 23 is complete pending an unchanged replay from its committed builder. The
-first run must not be used to tune B5. Normal-validation, target, final-test,
-augmentation, edge and dashboard work remain prohibited until later gates are
-prospectively approved.
+Day 23 is accepted and its B5 result is frozen. The next experiment must be
+prospectively declared and cannot silently tune B5 from these scores.
+Normal-validation, target, final-test, augmentation, edge and dashboard work
+remain prohibited until later gates are approved.

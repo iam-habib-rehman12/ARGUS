@@ -8,7 +8,7 @@
     "score_csv_sha256": "1c2ba5faf8b35b80b17f0a6dd5f64cb9b6716b7449e01573c804d366b069ebd9"
   },
   "builder": {
-    "accepted_committed_builder_rerun": false,
+    "accepted_committed_builder_rerun": true,
     "builder_paths": [
       "src/argus/models/compact_cnn_development.py",
       "scripts/run_compact_cnn_baseline.py",
@@ -25,9 +25,9 @@
       "scripts/run_compact_cnn_baseline.py": "6ce59c5f159af078c5c205a7a6d5bd338b4b5c09ccd1dae046fb0e8d292fe92f",
       "src/argus/models/compact_cnn_development.py": "95a6ad43559b8cdd3545faebbb0e2e0bc5df36769b6b0b0700e23c0866b2e355"
     },
-    "day23_builders_match_git_commit": false,
-    "git_commit_at_run": "011c695d7301a302f26a512a55791e835f5032ea",
-    "git_commit_contains_all_day23_builders": false,
+    "day23_builders_match_git_commit": true,
+    "git_commit_at_run": "2aeb564c17501a32db2de4b2501f329d8c3e34cf",
+    "git_commit_contains_all_day23_builders": true,
     "preserved_unrelated_dirty_paths": [
       "LICENSE"
     ],
@@ -141,7 +141,7 @@
     "training_window_count": 13500
   },
   "question": "Does frozen B5 provide useful source-development anomaly evidence relative to frozen B1-B3?",
-  "run_status": "complete_pending_committed_builder_rerun",
+  "run_status": "accepted_committed_builder_rerun",
   "runtime": {
     "cache_storage_dtype": "<f4",
     "cpu_threads": 1,
