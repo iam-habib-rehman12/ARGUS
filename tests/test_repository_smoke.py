@@ -61,6 +61,7 @@ DAY24_DISTRIBUTION_SHA256 = "f144762575a70126c4094f59da1e3cfafd1efd55189cf20b347
 DAY24_REPORT_SHA256 = "9f6a1ca2dc3047b44cf645bcd9cc11f4cbdef10c36d12cb5a38a9710f8e0b3f7"
 DAY25_MEASUREMENT_SHA256 = "d883fa9793be71b729d0300ad39347a4da13724f6f83059afedf8ed9317320f6"
 DAY25_REPORT_SHA256 = "c9aff8c6e0904ef088cd0226b412542e57db5bfdda2a9c1c3f26bab2e7466564"
+DAY26_REPORT_SHA256 = "29513fb048120e999f8021cb2b34050534b2f978c73d69c8d84f8c6435c7b0e5"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -117,6 +118,8 @@ class RepositorySmokeTest(unittest.TestCase):
             "docs/noise_augmentation_protocol.md",
             "docs/noise_source_registry.md",
             "docs/day25_review.md",
+            "docs/noise_source_governance_protocol.md",
+            "docs/day26_review.md",
             "docs/autoencoder_protocol.md",
             "docs/day18_review.md",
             "docs/reproducibility_protocol.md",
@@ -156,6 +159,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "configs/models/compact_cnn_v1.toml",
             "configs/experiments/day22_compact_cnn_smoke_v1.toml",
             "configs/augmentation/day25_additive_noise_smoke_v1.toml",
+            "configs/data/demand_noise_source_v1.toml",
             "results/baselines/day12_ocsvm_development_v1/development_scores.csv",
             "results/baselines/day12_ocsvm_development_v1/report.json",
             "results/baselines/day13_ocsvm_evaluation_v1/report.json",
@@ -191,6 +195,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "results/checkpoints/day22_compact_cnn_smoke_v1/report.json",
             "results/checkpoints/day25_noise_augmentation_smoke_v1/mix_measurements.csv",
             "results/checkpoints/day25_noise_augmentation_smoke_v1/report.json",
+            "data/manifests/demand_noise_source_verification_v1.json",
             "scripts/extract_features.py",
             "scripts/generate_visual_sanity.py",
             "scripts/evaluate_synthetic.py",
@@ -204,6 +209,9 @@ class RepositorySmokeTest(unittest.TestCase):
             "scripts/analyze_autoencoder_failures.py",
             "scripts/build_logmel_cache.py",
             "scripts/validate_noise_augmentation.py",
+            "scripts/verify_noise_source.py",
+            "src/argus/data/noise_source.py",
+            "tests/data/test_noise_source.py",
             "src/argus/features/logmel.py",
             "src/argus/audio/visualization.py",
             "src/argus/evaluation/metrics.py",
@@ -567,6 +575,86 @@ class RepositorySmokeTest(unittest.TestCase):
             "domain_generalisation_claimed",
             "fault_type_claimed",
             "edge_readiness_claimed",
+        ):
+            self.assertFalse(scope[prohibited], prohibited)
+        serialized = report_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_twenty_six_noise_source_metadata_is_complete_and_scope_limited(self) -> None:
+        report_path = (
+            PROJECT_ROOT
+            / "data/manifests/demand_noise_source_verification_v1.json"
+        )
+        self.assertEqual(
+            hashlib.sha256(report_path.read_bytes()).hexdigest(),
+            DAY26_REPORT_SHA256,
+        )
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        self.assertEqual(
+            report["evidence_type"],
+            "official_noise_source_metadata_verification",
+        )
+        self.assertEqual(
+            report["run_status"], "complete_precommit_source_verification"
+        )
+        self.assertFalse(report["builder"]["accepted_committed_builder_rerun"])
+        self.assertFalse(
+            report["builder"]["git_commit_contains_all_day26_builders"]
+        )
+        self.assertFalse(report["builder"]["day26_builders_match_git_commit"])
+        self.assertEqual(report["builder"]["unexpected_dirty_paths_at_run"], [])
+        self.assertEqual(
+            report["builder"]["preserved_unrelated_dirty_paths"], ["LICENSE"]
+        )
+        source = report["official_source"]
+        self.assertEqual(source["version"], "1.0")
+        self.assertEqual(source["doi"], "10.5281/zenodo.1227121")
+        self.assertEqual(
+            source["canonical_verified_metadata_sha256"],
+            "0cb4bccfeeea9596dd22f66a87e2a170670e7e2468fa36878b5bd20c073d4b43",
+        )
+        selection = report["selection"]
+        self.assertEqual(selection["selected_archive_count"], 17)
+        self.assertEqual(selection["selected_archive_total_bytes"], 1_767_129_401)
+        self.assertEqual(
+            selection["actual_audio_properties"],
+            "unknown_until_acquisition_audit",
+        )
+        self.assertEqual(
+            selection["channel_policy"], "unselected_until_acquisition_audit"
+        )
+        discrepancy = report["official_evidence_discrepancies"]
+        self.assertEqual(discrepancy["description_recording_count"], 15)
+        self.assertEqual(
+            discrepancy["current_api_16k_archive_object_count"], 17
+        )
+        self.assertFalse(discrepancy["recording_count_reconciled"])
+        self.assertEqual(discrepancy["record_prose_license"], "CC-BY-SA-3.0")
+        self.assertEqual(discrepancy["api_metadata_license_id"], "cc-by-4.0")
+        self.assertFalse(discrepancy["license_fields_agree"])
+        self.assertFalse(discrepancy["redistribution_authorized"])
+        self.assertTrue(report["acceptance"]["all_checks_passed"])
+        self.assertTrue(all(report["acceptance"].values()))
+        scope = report["scope_guard"]
+        self.assertTrue(scope["official_metadata_queried"])
+        for prohibited in (
+            "documentation_downloaded",
+            "noise_archives_downloaded",
+            "archives_extracted",
+            "audio_decoded",
+            "audio_channel_selected",
+            "noise_manifest_created",
+            "real_audio_augmented",
+            "model_trained",
+            "threshold_fitted",
+            "mimii_metrics_calculated",
+            "target_adaptation_accessed",
+            "final_source_test_accessed",
+            "final_target_test_accessed",
+            "noise_robustness_claimed",
+            "domain_generalisation_claimed",
+            "redistribution_authorized",
         ):
             self.assertFalse(scope[prohibited], prohibited)
         serialized = report_path.read_text(encoding="utf-8")

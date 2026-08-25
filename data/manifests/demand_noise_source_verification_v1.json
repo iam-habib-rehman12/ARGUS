@@ -1,0 +1,237 @@
+{
+  "acceptance": {
+    "all_checks_passed": true,
+    "all_current_16k_archives_selected": true,
+    "description_facts_present": true,
+    "documentation_identity_exact": true,
+    "licence_discrepancy_retained": true,
+    "record_identity_exact": true,
+    "selected_count_and_bytes_reconciled": true,
+    "unknown_audio_properties_retained": true
+  },
+  "builder": {
+    "accepted_committed_builder_rerun": false,
+    "builder_paths": [
+      "src/argus/data/noise_source.py",
+      "scripts/verify_noise_source.py",
+      "configs/data/demand_noise_source_v1.toml",
+      "docs/noise_source_governance_protocol.md",
+      "docs/noise_source_registry.md",
+      "THIRD_PARTY_DATA.md"
+    ],
+    "builder_sha256": {
+      "THIRD_PARTY_DATA.md": "6e4688ae952262bd9f0391489d91463ffe8cdf728f0665edb4a8cec61a8303a9",
+      "configs/data/demand_noise_source_v1.toml": "07969e7a7b00ee638c96d4d68a72c843388d33fcdd42c1cbfba66b16fc6c01a8",
+      "docs/noise_source_governance_protocol.md": "402a836dd232dac02633a3c40607e1aa21d4b6260030baf914a7e9fe350df5e1",
+      "docs/noise_source_registry.md": "a881fea210e898bac05b25ce25d6d81f302eeda04565a211fbd172804a17a7b5",
+      "scripts/verify_noise_source.py": "88962e1a289d1f517f4b0aa9c6c9ff94d30580ea39eae8fd197b4b70ee6efcd5",
+      "src/argus/data/noise_source.py": "87ada49550938aa216ed9c337abd270d5043df89929cb7da1ad01c02fc4c17f5"
+    },
+    "day26_builders_match_git_commit": false,
+    "git_commit_at_run": "ef8d624ff572e5dee44bf0b9daee1817fbbba68e",
+    "git_commit_contains_all_day26_builders": false,
+    "preserved_unrelated_dirty_paths": [
+      "LICENSE"
+    ],
+    "unexpected_dirty_paths_at_run": []
+  },
+  "conclusion": "DEMAND version 1.0 is selected for a future governed acquisition, using all current official 16 kHz archive objects. No audio has been admitted, and official recording-count and licence-field discrepancies remain explicit.",
+  "config_id": "demand-noise-source-verification-v1",
+  "configuration": {
+    "path": "configs/data/demand_noise_source_v1.toml",
+    "sha256": "07969e7a7b00ee638c96d4d68a72c843388d33fcdd42c1cbfba66b16fc6c01a8"
+  },
+  "date": "2026-08-25",
+  "evidence_type": "official_noise_source_metadata_verification",
+  "official_api_inventory": {
+    "documentation": {
+      "checksum_algorithm": "md5",
+      "expected_checksum": "a513afe131e08cdacf7c1854b174d5ab",
+      "name": "DEMAND.pdf",
+      "published_size_bytes": 87837,
+      "url": "https://zenodo.org/api/records/1227121/files/DEMAND.pdf/content"
+    },
+    "file_count": 37,
+    "total_bytes": 7363293564
+  },
+  "official_evidence_discrepancies": {
+    "api_metadata_license_id": "cc-by-4.0",
+    "current_api_16k_archive_object_count": 17,
+    "description_recording_count": 15,
+    "license_fields_agree": false,
+    "license_status": "official_record_conflict_retained",
+    "project_compliance_basis": "CC-BY-SA-3.0",
+    "record_prose_license": "CC-BY-SA-3.0",
+    "recording_count_reconciled": false,
+    "recording_count_status": "retained_unresolved",
+    "redistribution_authorized": false
+  },
+  "official_source": {
+    "api_url": "https://zenodo.org/api/records/1227121",
+    "canonical_verified_metadata_sha256": "0cb4bccfeeea9596dd22f66a87e2a170670e7e2468fa36878b5bd20c073d4b43",
+    "concept_doi": "10.5281/zenodo.1227120",
+    "creators": [
+      "Thiemann, Joachim",
+      "Ito, Nobutaka",
+      "Vincent, Emmanuel"
+    ],
+    "dataset_name": "DEMAND: a collection of multi-channel recordings of acoustic noise in diverse environments",
+    "doi": "10.5281/zenodo.1227121",
+    "publication_date": "2013-06-09",
+    "record_url": "https://zenodo.org/records/1227121",
+    "short_name": "DEMAND",
+    "version": "1.0"
+  },
+  "question": "Can a real environmental-noise source be selected from exact official metadata without downloading audio or inventing licence resolution?",
+  "run_status": "complete_precommit_source_verification",
+  "schema_version": 1,
+  "scope_guard": {
+    "archives_extracted": false,
+    "audio_channel_selected": false,
+    "audio_decoded": false,
+    "documentation_downloaded": false,
+    "domain_generalisation_claimed": false,
+    "final_source_test_accessed": false,
+    "final_target_test_accessed": false,
+    "mimii_metrics_calculated": false,
+    "model_trained": false,
+    "noise_archives_downloaded": false,
+    "noise_manifest_created": false,
+    "noise_robustness_claimed": false,
+    "official_metadata_queried": true,
+    "real_audio_augmented": false,
+    "redistribution_authorized": false,
+    "target_adaptation_accessed": false,
+    "threshold_fitted": false
+  },
+  "selection": {
+    "actual_audio_properties": "unknown_until_acquisition_audit",
+    "channel_policy": "unselected_until_acquisition_audit",
+    "filename_regex": "_16k\\.zip$",
+    "noise_role_after_future_file_audit": "augmentation_noise_train_only",
+    "rule": "all_current_official_api_file_keys_matching__16k_zip",
+    "selected_archive_count": 17,
+    "selected_archive_total_bytes": 1767129401,
+    "selected_archives": [
+      {
+        "checksum_algorithm": "md5",
+        "expected_checksum": "7ffbf52d7f4699f96927846103dc8788",
+        "name": "DKITCHEN_16k.zip",
+        "published_size_bytes": 110501049,
+        "url": "https://zenodo.org/api/records/1227121/files/DKITCHEN_16k.zip/content"
+      },
+      {
+        "checksum_algorithm": "md5",
+        "expected_checksum": "46741384d9e434a0bd8b3ec1830b6052",
+        "name": "DLIVING_16k.zip",
+        "published_size_bytes": 80170627,
+        "url": "https://zenodo.org/api/records/1227121/files/DLIVING_16k.zip/content"
+      },
+      {
+        "checksum_algorithm": "md5",
+        "expected_checksum": "7e5ee9437ce9409c5f9a779b6212a240",
+        "name": "DWASHING_16k.zip",
+        "published_size_bytes": 102343250,
+        "url": "https://zenodo.org/api/records/1227121/files/DWASHING_16k.zip/content"
+      },
+      {
+        "checksum_algorithm": "md5",
+        "expected_checksum": "a740046c6f4e174e16f5d568aaec5024",
+        "name": "NFIELD_16k.zip",
+        "published_size_bytes": 86536782,
+        "url": "https://zenodo.org/api/records/1227121/files/NFIELD_16k.zip/content"
+      },
+      {
+        "checksum_algorithm": "md5",
+        "expected_checksum": "80f1385a34d7f1705758926b57f138ce",
+        "name": "NPARK_16k.zip",
+        "published_size_bytes": 86029332,
+        "url": "https://zenodo.org/api/records/1227121/files/NPARK_16k.zip/content"
+      },
+      {
+        "checksum_algorithm": "md5",
+        "expected_checksum": "54264db61d3fe073fb81f2e40e0d19b5",
+        "name": "NRIVER_16k.zip",
+        "published_size_bytes": 98689565,
+        "url": "https://zenodo.org/api/records/1227121/files/NRIVER_16k.zip/content"
+      },
+      {
+        "checksum_algorithm": "md5",
+        "expected_checksum": "fe918bbb0e63e73d09ba7f4843ef33f1",
+        "name": "OHALLWAY_16k.zip",
+        "published_size_bytes": 77941854,
+        "url": "https://zenodo.org/api/records/1227121/files/OHALLWAY_16k.zip/content"
+      },
+      {
+        "checksum_algorithm": "md5",
+        "expected_checksum": "62f7cfe7fe6d30b7d8a215fe37c2dfd2",
+        "name": "OMEETING_16k.zip",
+        "published_size_bytes": 82703355,
+        "url": "https://zenodo.org/api/records/1227121/files/OMEETING_16k.zip/content"
+      },
+      {
+        "checksum_algorithm": "md5",
+        "expected_checksum": "7b61cc2d182d5a654cb9c3101ddd4041",
+        "name": "OOFFICE_16k.zip",
+        "published_size_bytes": 88995191,
+        "url": "https://zenodo.org/api/records/1227121/files/OOFFICE_16k.zip/content"
+      },
+      {
+        "checksum_algorithm": "md5",
+        "expected_checksum": "99927d148128254141a9417d051510bb",
+        "name": "PCAFETER_16k.zip",
+        "published_size_bytes": 107431494,
+        "url": "https://zenodo.org/api/records/1227121/files/PCAFETER_16k.zip/content"
+      },
+      {
+        "checksum_algorithm": "md5",
+        "expected_checksum": "b98d2e6854eeebb397f29a8ad7457092",
+        "name": "PRESTO_16k.zip",
+        "published_size_bytes": 111292815,
+        "url": "https://zenodo.org/api/records/1227121/files/PRESTO_16k.zip/content"
+      },
+      {
+        "checksum_algorithm": "md5",
+        "expected_checksum": "d7448009f6c2aeb6ba570375df1750a3",
+        "name": "PSTATION_16k.zip",
+        "published_size_bytes": 119441094,
+        "url": "https://zenodo.org/api/records/1227121/files/PSTATION_16k.zip/content"
+      },
+      {
+        "checksum_algorithm": "md5",
+        "expected_checksum": "205d0e7b8fe74504a2f8d252fc414b9e",
+        "name": "SPSQUARE_16k.zip",
+        "published_size_bytes": 110928528,
+        "url": "https://zenodo.org/api/records/1227121/files/SPSQUARE_16k.zip/content"
+      },
+      {
+        "checksum_algorithm": "md5",
+        "expected_checksum": "2efa87262f272bbf9ba578088e81939c",
+        "name": "STRAFFIC_16k.zip",
+        "published_size_bytes": 118572691,
+        "url": "https://zenodo.org/api/records/1227121/files/STRAFFIC_16k.zip/content"
+      },
+      {
+        "checksum_algorithm": "md5",
+        "expected_checksum": "706b11b0d8504f9f3b3f3211e91b3863",
+        "name": "TBUS_16k.zip",
+        "published_size_bytes": 128916709,
+        "url": "https://zenodo.org/api/records/1227121/files/TBUS_16k.zip/content"
+      },
+      {
+        "checksum_algorithm": "md5",
+        "expected_checksum": "4d930012796bd298932245a26189f973",
+        "name": "TCAR_16k.zip",
+        "published_size_bytes": 130045975,
+        "url": "https://zenodo.org/api/records/1227121/files/TCAR_16k.zip/content"
+      },
+      {
+        "checksum_algorithm": "md5",
+        "expected_checksum": "95daf4df678e13b120e14211e6d89571",
+        "name": "TMETRO_16k.zip",
+        "published_size_bytes": 126589090,
+        "url": "https://zenodo.org/api/records/1227121/files/TMETRO_16k.zip/content"
+      }
+    ]
+  }
+}

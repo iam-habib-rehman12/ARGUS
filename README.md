@@ -18,14 +18,13 @@ failure prevention, or safety certification.
 
 ## Current status
 
-Day 25 implemented a deterministic additive-waveform-noise software gate. On
-synthetic signals it reproduced all four candidate SNR mixes exactly, achieved
-the requested levels within `0.000000009704` dB and peak-limited every mixture
-with a shared gain that preserves SNR. This is software evidence only: no
-environmental-noise corpus is selected, and no dataset audio, model training,
-benchmark metric, target/final role or robustness claim entered the gate. An
-unchanged replay from committed builder `96dcf13` reproduced the measurement
-identity, so Day 25 is accepted and frozen.
+Day 26 selected DEMAND version 1.0 for future governed environmental-noise
+acquisition by verifying the official Zenodo metadata and freezing all 17
+current 16 kHz archive identities. The official prose/API recording-count and
+licence-field discrepancies remain explicit. No DEMAND audio was downloaded,
+decoded, audited or admitted; no augmentation, model, metric, target/final
+access or robustness claim occurred. Committed-builder replay is still needed
+before Day 26 is accepted.
 
 ## Current governance
 
@@ -114,7 +113,7 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 25 is accepted. The next gate is environmental-noise source governance;
-the final H1 augmentation policy remains unselected. Real dataset augmentation,
-B5 retraining, target/final access, edge and dashboard work remain prohibited
-until their later gates are explicitly approved.
+Day 26 source governance is complete before commit. The next gate after its
+committed replay is reproducible DEMAND acquisition and audio audit; the final
+H1 augmentation policy remains unselected. Real dataset augmentation, B5
+retraining, target/final access, edge and dashboard work remain prohibited.

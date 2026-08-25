@@ -62,11 +62,13 @@
       "id": "ARGUS-003",
       "title": "Run controlled noise-augmentation comparison",
       "scope": "research",
-      "status": "blocked_by_noise_source_governance",
+      "status": "blocked_by_noise_source_acquisition_and_audit",
       "owner": "Habib",
       "evidence": [
         "docs/noise_source_registry.md",
-        "docs/noise_augmentation_protocol.md"
+        "docs/noise_augmentation_protocol.md",
+        "configs/data/demand_noise_source_v1.toml",
+        "data/manifests/demand_noise_source_verification_v1.json"
       ]
     },
     {
@@ -767,6 +769,35 @@
         "results/checkpoints/day25_noise_augmentation_smoke_v1/mix_measurements.csv",
         "results/checkpoints/day25_noise_augmentation_smoke_v1/report.json",
         "docs/day25_review.md"
+      ]
+    },
+    {
+      "id": "ARGUS-032",
+      "title": "Govern the official environmental-noise source",
+      "scope": "research",
+      "status": "in_progress_pending_committed_replay",
+      "owner": "Habib",
+      "acceptance": [
+        "Official DEMAND record identity, DOI, version, date and creators match exactly",
+        "All and only current official API keys matching _16k.zip are selected",
+        "All 17 selected names, sizes, MD5 values and URLs reconcile",
+        "The selected compressed-byte total is exactly 1767129401",
+        "Official recording-count and licence-field discrepancies remain explicit",
+        "Unknown audio properties and channel policy remain unknown until audit",
+        "No download, extraction, decoding, augmentation, model, metric or protected role enters the gate",
+        "Redistribution remains unauthorized",
+        "An unchanged committed-builder replay reproduces the verification receipt"
+      ],
+      "evidence": [
+        "configs/data/demand_noise_source_v1.toml",
+        "docs/noise_source_governance_protocol.md",
+        "docs/noise_source_registry.md",
+        "THIRD_PARTY_DATA.md",
+        "src/argus/data/noise_source.py",
+        "scripts/verify_noise_source.py",
+        "tests/data/test_noise_source.py",
+        "data/manifests/demand_noise_source_verification_v1.json",
+        "docs/day26_review.md"
       ]
     }
   ]

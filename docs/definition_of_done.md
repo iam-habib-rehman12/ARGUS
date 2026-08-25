@@ -246,3 +246,16 @@ review arrangement.
 - the future environmental-noise source, licence, version and checksum remain explicitly unknown;
 - no real dataset augmentation, model training, benchmark metric, target/final access or robustness claim occurs;
 - an unchanged committed-builder rerun, full tests and repository policy pass.
+
+## Day 26 environmental-noise source governance is done when
+
+- the official DEMAND record identity, DOI, concept DOI, version, date and creators are exact;
+- all and only current official API objects matching `_16k.zip` are selected prospectively;
+- all 17 selected names, sizes, MD5 values and URLs reconcile to the official API;
+- the 17-object total reconciles to `1,767,129,401` compressed bytes;
+- the official prose/API recording-count and licence-field conflicts remain explicit;
+- CC BY-SA 3.0 is used only as a conservative project compliance basis, not a legal-resolution claim;
+- actual audio properties, local hashes, channel policy and admitted manifest remain unknown;
+- no documentation/audio download, extraction, decoding, augmentation, model, metric or protected-role access occurs;
+- redistribution remains unauthorized;
+- an unchanged committed-builder rerun, full tests and repository policy pass.

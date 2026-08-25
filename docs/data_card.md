@@ -83,6 +83,7 @@ See `docs/source_registry.md` and `THIRD_PARTY_DATA.md`.
 | Day 23 B5 compact CNN scores | 13,500 source-normal training windows; 240 source-development recording scores | Single fixed seed; mixed result and weak fixed-threshold recall; no target/final score |
 | Day 24 B5 uncertainty/failure audit | 4 aligned methods × 240 recordings; 5,000 paired replicates; 107 B5 error records | Reused source-development evidence; no fitting, selection or protected-role access |
 | Day 25 additive-noise software gate | 4 candidate SNR mixes over deterministic 32,000-sample synthetic fixtures | Software/SNR/clipping evidence only; no environmental source, dataset augmentation, model or benchmark result |
+| Day 26 DEMAND metadata gate | 17 current official 16 kHz archive objects; 1,767,129,401 compressed bytes | Official-metadata identity only; no DEMAND audio acquired, decoded, audited or admitted |
 
 ## Manifest requirements
 

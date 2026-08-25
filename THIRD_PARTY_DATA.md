@@ -20,3 +20,26 @@ as dataset provenance and uses the DCASE record as the Day 3 transfer source.
 The dataset is not included in this repository. Anyone acquiring or using it is responsible for complying with the official dataset terms. The project-code notice in `LICENSE` does not replace or modify the dataset licence.
 
 This file records provenance and is not legal advice. Any redistribution of original or adapted dataset material requires a separate licence review.
+
+## DEMAND environmental-noise candidate
+
+- Full name: DEMAND: a collection of multi-channel recordings of acoustic
+  noise in diverse environments
+- Official record: https://zenodo.org/records/1227121
+- DOI: https://doi.org/10.5281/zenodo.1227121
+- Version/date: 1.0; 2013-06-09
+- Creators: Joachim Thiemann, Nobutaka Ito and Emmanuel Vincent
+- Prospective selection: all 17 current official API objects matching
+  `_16k.zip`, totaling `1,767,129,401` compressed bytes
+- Identity authority: official per-object size and MD5 values frozen in
+  `configs/data/demand_noise_source_v1.toml`
+
+The official record is internally inconsistent about licensing: its prose
+states CC BY-SA 3.0 while its current API metadata field reports `cc-by-4.0`.
+Argus preserves both statements and follows CC BY-SA 3.0 as the conservative
+project compliance basis. This does not resolve the legal inconsistency or
+authorize redistribution.
+
+No DEMAND document or audio archive was acquired during Day 26. Actual audio
+properties, local SHA-256 values, channel policy and admitted file manifest
+remain unknown until a separate acquisition and audit gate.

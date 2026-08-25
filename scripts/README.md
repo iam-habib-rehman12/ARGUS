@@ -211,6 +211,19 @@ clipping prevention, and records exact identities. It does not select a real
 noise source or final H1 policy and cannot load dataset audio/cache, train a
 model, calculate MIMII metrics or access target/final roles.
 
+Day 26 official noise-source metadata gate:
+
+```powershell
+python scripts/verify_noise_source.py
+```
+
+The command queries only the official DEMAND Zenodo API, verifies record and
+creator identity, the complete current 16 kHz archive inventory, published
+sizes/MD5 values and retained official count/licence discrepancies, then writes
+a portable receipt. It does not download documentation or audio, extract or
+decode archives, select channels, augment data, train a model, calculate MIMII
+metrics or access target/final roles.
+
 Day 18 autoencoder software-gate command:
 
 ```powershell
