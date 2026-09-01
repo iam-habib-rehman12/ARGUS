@@ -22,8 +22,8 @@ The aggregate extracted-tree identity is
 - `tests/data/test_noise_acquisition.py`
 - `data/manifests/demand_noise_acquisition_v1.json`
 
-The final pre-commit receipt SHA-256 is
-`c4d8e1cf56b744674dc2ea723b7e4c7f7cb9b663e239cb01473b1b37b596a662`.
+The final accepted receipt SHA-256 is
+`3265757c0d1c88cadaf737d1ec9d529a4516103cd762b5b241ce12f0e5514d75`.
 
 ## Scope and next gate
 
@@ -34,6 +34,8 @@ remain unknown. No DEMAND audio is admitted to an experiment, and no pump
 audio, model, metric, threshold, target/final role or robustness claim entered
 this gate.
 
-Day 27 is complete before commit but must be replayed from committed builders
-before acceptance. Day 28 may begin only after that replay; it will audit
-actual audio properties and create a governed, non-leaking candidate manifest.
+Day 27 is accepted after an unchanged replay from committed builder
+`1d355d79733d9b740186ce25cedb4688a83137ad`. All five builders matched,
+no unexpected dirty path entered the run and the unrelated `LICENSE` change
+remained excluded. Day 28 may now audit actual audio properties and create a
+governed, non-leaking candidate manifest.

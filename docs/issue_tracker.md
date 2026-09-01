@@ -131,10 +131,9 @@ Every issue has exactly one scope label. Status is independent of scope.
   identities. Official count/licence discrepancies remain explicit; no audio
   was acquired, audited or admitted.
 - `ARGUS-033`: Day 27 DEMAND archive acquisition and safe extraction —
-  complete before commit. All 17 governed archives passed published MD5, local
-  SHA-256, ZIP path/CRC and extracted-tree path/CRC/SHA verification. The 272
-  extracted WAV files remain unaudited and unadmitted. Acceptance requires a
-  committed-builder replay.
+  accepted. The unchanged committed-builder replay reproduced all 17 archive
+  and 272 extracted-file identities. The extracted WAV files remain unaudited
+  and unadmitted.
 - `ARGUS-003`: the controlled noise-augmentation model comparison is now
   blocked by the DEMAND waveform audit and an admitted non-leaking noise-file
   manifest rather than acquisition. Days 25–27 do not complete that research

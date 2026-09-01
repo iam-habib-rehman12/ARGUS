@@ -806,7 +806,7 @@
       "id": "ARGUS-033",
       "title": "Acquire and safely extract all governed DEMAND archives",
       "scope": "essential",
-      "status": "in_progress_pending_committed_replay",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "Accepted Day 26 source configuration and receipt pass exact SHA-256 checks",

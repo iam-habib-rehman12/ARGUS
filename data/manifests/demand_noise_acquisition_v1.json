@@ -2435,7 +2435,7 @@
     }
   ],
   "builder": {
-    "accepted_committed_builder_rerun": false,
+    "accepted_committed_builder_rerun": true,
     "builder_paths": [
       "src/argus/data/noise_acquisition.py",
       "src/argus/data/acquisition.py",
@@ -2450,9 +2450,9 @@
       "src/argus/data/acquisition.py": "7ca8ce0b065ff06d6f9825b7094590faa8e76b637de3f3d284b47e0ee447cc1a",
       "src/argus/data/noise_acquisition.py": "fdf3c3b3793cf25c8a682f6349030f94f5a54141911fb6ca70f40a9ed158bd35"
     },
-    "day27_builders_match_git_commit": false,
-    "git_commit_at_run": "f71456a1af0df80de1f480a40c9d30d0c675f423",
-    "git_commit_contains_all_day27_builders": false,
+    "day27_builders_match_git_commit": true,
+    "git_commit_at_run": "1d355d79733d9b740186ce25cedb4688a83137ad",
+    "git_commit_contains_all_day27_builders": true,
     "preserved_unrelated_dirty_paths": [
       "LICENSE"
     ],
@@ -2487,7 +2487,7 @@
     "selection_rule": "all_current_official_api_file_keys_matching__16k_zip"
   },
   "question": "Can all governed DEMAND 16 kHz archives be acquired and safely published without admitting audio to an experiment?",
-  "run_status": "complete_precommit_archive_acquisition",
+  "run_status": "accepted_committed_builder_rerun",
   "schema_version": 1,
   "scope_guard": {
     "admitted_noise_manifest_created": false,
@@ -2512,8 +2512,8 @@
     "threshold_fitted": false
   },
   "storage": {
-    "free_bytes_after": 26425618432,
-    "free_bytes_before": 26428993536,
-    "free_bytes_before_extraction": 26427592704
+    "free_bytes_after": 26351091712,
+    "free_bytes_before": 26357526528,
+    "free_bytes_before_extraction": 26353856512
   }
 }

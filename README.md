@@ -25,7 +25,9 @@ compressed bytes and 2,611,246,784 extracted bytes. This is archive evidence
 only: no waveform was decoded, no channel was selected, and no file was
 admitted for augmentation, model training, metrics, target/final access or a
 robustness claim. Committed-builder replay is still needed before Day 27 is
-accepted.
+accepted. The unchanged replay from committed builder `1d355d7` reproduced
+the complete archive and extracted-tree identities, so Day 27 is now accepted
+and frozen.
 
 ## Current governance
 
@@ -114,8 +116,8 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 27 archive acquisition is complete before commit. The next gate after its
-committed replay is the DEMAND waveform audit: header/readability, actual
+Day 27 archive acquisition is accepted. The next gate is the DEMAND waveform
+audit: header/readability, actual
 sample properties, duration, amplitude, duplicates and a governed non-leaking
 file manifest. The final H1 augmentation policy remains unselected. Real
 dataset augmentation, B5 retraining, target/final access, edge and dashboard
