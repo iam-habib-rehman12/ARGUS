@@ -62,13 +62,15 @@
       "id": "ARGUS-003",
       "title": "Run controlled noise-augmentation comparison",
       "scope": "research",
-      "status": "blocked_by_noise_source_acquisition_and_audit",
+      "status": "blocked_by_noise_audio_audit_and_admission",
       "owner": "Habib",
       "evidence": [
         "docs/noise_source_registry.md",
         "docs/noise_augmentation_protocol.md",
         "configs/data/demand_noise_source_v1.toml",
-        "data/manifests/demand_noise_source_verification_v1.json"
+        "data/manifests/demand_noise_source_verification_v1.json",
+        "configs/data/demand_noise_acquisition_v1.toml",
+        "data/manifests/demand_noise_acquisition_v1.json"
       ]
     },
     {
@@ -798,6 +800,34 @@
         "tests/data/test_noise_source.py",
         "data/manifests/demand_noise_source_verification_v1.json",
         "docs/day26_review.md"
+      ]
+    },
+    {
+      "id": "ARGUS-033",
+      "title": "Acquire and safely extract all governed DEMAND archives",
+      "scope": "essential",
+      "status": "in_progress_pending_committed_replay",
+      "owner": "Habib",
+      "acceptance": [
+        "Accepted Day 26 source configuration and receipt pass exact SHA-256 checks",
+        "All and only 17 selected archives are acquired or safely reused",
+        "Every archive matches published size and MD5 and records local SHA-256",
+        "ZIP paths, case identity and CRC pass before extraction",
+        "Every extracted path, size and CRC reconciles with its ZIP member and records SHA-256",
+        "Compressed and extracted aggregate byte totals reconcile",
+        "No partial archive, lock, segments or extraction staging directory remains",
+        "No waveform decode, audio audit, channel selection, file admission, augmentation, model, metric or protected-role access occurs",
+        "An unchanged committed-builder replay reproduces the receipt"
+      ],
+      "evidence": [
+        "configs/data/demand_noise_acquisition_v1.toml",
+        "docs/noise_acquisition_protocol.md",
+        "docs/noise_source_registry.md",
+        "src/argus/data/noise_acquisition.py",
+        "scripts/acquire_noise_archives.py",
+        "tests/data/test_noise_acquisition.py",
+        "data/manifests/demand_noise_acquisition_v1.json",
+        "docs/day27_review.md"
       ]
     }
   ]

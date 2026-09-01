@@ -259,3 +259,17 @@ review arrangement.
 - no documentation/audio download, extraction, decoding, augmentation, model, metric or protected-role access occurs;
 - redistribution remains unauthorized;
 - an unchanged committed-builder rerun, full tests and repository policy pass.
+
+## Day 27 DEMAND archive acquisition is done when
+
+- the accepted Day 26 configuration and receipt pass their exact SHA-256 gates;
+- all and only the 17 selected official 16 kHz archives are acquired or safely reused;
+- every final archive matches its published byte size and MD5, and has a recorded local SHA-256;
+- every ZIP member path, case identity and CRC is verified before extraction;
+- all 17 archives extract into separate non-overwritten trees;
+- every extracted path, size and CRC reconciles with its ZIP member and has a recorded SHA-256;
+- compressed and extracted aggregate byte totals reconcile exactly;
+- no stale lock, partial archive, segment directory or extraction staging tree remains;
+- no waveform decoding, audio-property audit, channel selection, admitted manifest, augmentation, model, metric or protected-role access occurs;
+- redistribution remains unauthorized;
+- an unchanged committed-builder rerun, full tests and repository policy pass.

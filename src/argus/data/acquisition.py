@@ -403,6 +403,8 @@ def _download_archive_curl(spec: ArchiveSpec) -> DownloadEvidence:
         curl,
         "--fail",
         "--location",
+        "--silent",
+        "--show-error",
         "--retry",
         "5",
         "--retry-all-errors",

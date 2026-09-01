@@ -40,6 +40,12 @@ Argus preserves both statements and follows CC BY-SA 3.0 as the conservative
 project compliance basis. This does not resolve the legal inconsistency or
 authorize redistribution.
 
-No DEMAND document or audio archive was acquired during Day 26. Actual audio
-properties, local SHA-256 values, channel policy and admitted file manifest
-remain unknown until a separate acquisition and audit gate.
+Day 27 acquired all selected archives through their frozen official URLs. All
+17 published MD5 values, 17 local archive SHA-256 values, ZIP CRC/path
+inventories and 272 extracted-file CRC/SHA identities passed. The aggregate
+extracted-tree SHA-256 is
+`0d1413ecd7da94aeee8c70a7bc9c2689a66fe23317d20342814e5481dfa6af5b`.
+
+Actual audio properties, channel policy and admitted file manifest remain
+unknown until the separate waveform audit. The acquisition result does not
+authorize redistribution or use of DEMAND audio in augmentation.

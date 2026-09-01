@@ -1,0 +1,2519 @@
+{
+  "acceptance": {
+    "accepted_day26_inputs_exact": true,
+    "all_checks_passed": true,
+    "extracted_trees_exact": true,
+    "local_sha256_values_recorded": true,
+    "published_md5_values_exact": true,
+    "published_sizes_exact": true,
+    "selected_archive_count_exact": true,
+    "zip_paths_and_crc_verified": true
+  },
+  "acquisition": {
+    "archive_count": 17,
+    "downloaded_now_count": 0,
+    "expected_compressed_bytes": 1767129401,
+    "observed_compressed_bytes": 1767129401,
+    "post_operation_reserve_bytes": 5368709120,
+    "reused_archive_count": 17,
+    "transport": "curl"
+  },
+  "archives": [
+    {
+      "archive_relative_path": "data/raw/noise/demand/archives/DKITCHEN_16k.zip",
+      "archive_reused": true,
+      "download": {
+        "accept_ranges": null,
+        "content_length": null,
+        "content_range": null,
+        "content_type": null,
+        "downloaded_bytes": 110501049,
+        "etag": null,
+        "final_url": "https://zenodo.org/api/records/1227121/files/DKITCHEN_16k.zip/content",
+        "last_modified": null,
+        "response_status": null,
+        "resumed_from_bytes": 110501049,
+        "transport": "curl"
+      },
+      "expected_md5": "7ffbf52d7f4699f96927846103dc8788",
+      "expected_size_bytes": 110501049,
+      "extracted_tree": {
+        "file_count": 16,
+        "files": [
+          {
+            "crc32": "c42d1f5f",
+            "relative_path": "DKITCHEN/ch01.wav",
+            "sha256": "94eda18f9461348d1d070ca69d001e7fa9e51604731509026b4905d2e321561d",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "7f31866a",
+            "relative_path": "DKITCHEN/ch02.wav",
+            "sha256": "a44855b370f20782a6439f57e9349578d344e6a8636ccd5d50b7326ea3516b6d",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "39690de8",
+            "relative_path": "DKITCHEN/ch03.wav",
+            "sha256": "713088a31fee7ca5016a2a0baf899bc43a07e0def1f496d6fdacd313180fbd12",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "aa4fb6d9",
+            "relative_path": "DKITCHEN/ch04.wav",
+            "sha256": "1b3eac30dc6bd9c2417b7fc3b9169121c4eaebac9be9da0ebe5e6ada7c392453",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "b2beaf2a",
+            "relative_path": "DKITCHEN/ch05.wav",
+            "sha256": "745b3849e7b6d5eb30dc2572ee112adfbc05f7051370008cbe99846ca9ddac32",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "37667096",
+            "relative_path": "DKITCHEN/ch06.wav",
+            "sha256": "f877bc3ae0497af980067566a42f566da290d7ef3b7d74fb0b5b83554f779dd5",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "73d54d16",
+            "relative_path": "DKITCHEN/ch07.wav",
+            "sha256": "ba799ab68a6a3bd7b4fca9ad0fc598f9434c40d8654ac42e82277d4fc406a9be",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "9fbbca17",
+            "relative_path": "DKITCHEN/ch08.wav",
+            "sha256": "1e43a0385895abb592d21f90e6b24bf6620ba9f55864a69d79b3ab365e900090",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "4e0d42b8",
+            "relative_path": "DKITCHEN/ch09.wav",
+            "sha256": "1f3548dc544a2539ea9f5a00bbb1c8c025cab77ac805ead79c1f0b2f3f839880",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "249cd9c9",
+            "relative_path": "DKITCHEN/ch10.wav",
+            "sha256": "7cac9680fe135e83ef64ad969ed7b04c9c28a3fae3128dd6b89cbc4002aad9d6",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "11a3a784",
+            "relative_path": "DKITCHEN/ch11.wav",
+            "sha256": "94ff267e97532bf4a8cf13c18ba2198024b265fb91a9cd1551f1b73c39ba902b",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "f5d58246",
+            "relative_path": "DKITCHEN/ch12.wav",
+            "sha256": "de68aa5ba75a46e6e4ab8ac0d267c543bfee6accdba9e1977a27eb28989f49b7",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "b0aa56fa",
+            "relative_path": "DKITCHEN/ch13.wav",
+            "sha256": "1b7fa9c96835a9e4c756ec24eda9b79568b4542431df419cd17acb56003dba1e",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "1882b7cb",
+            "relative_path": "DKITCHEN/ch14.wav",
+            "sha256": "8b8d4c2e673553e18eed0ed12daef740cd453be22bbda71f387c7eaeddec4bfe",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "8cebacd5",
+            "relative_path": "DKITCHEN/ch15.wav",
+            "sha256": "71694d92cf48692615f470d4af0e3cf08f7e224e291f0a9ca9d6d8c883b3074a",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "5d681132",
+            "relative_path": "DKITCHEN/ch16.wav",
+            "sha256": "2434831f60b40fd618484eb44d36623c81b7e282b9e2af4f8aa72264a3d03549",
+            "size_bytes": 9600172
+          }
+        ],
+        "total_bytes": 153602752,
+        "tree_sha256": "83c32db6d01c24a521ff4fb0a74e05d8ea6e5b60f6ddd8af390483c54f7ba5d0"
+      },
+      "extraction_relative_path": "data/raw/noise/demand/extracted/DKITCHEN_16k",
+      "extraction_reused": true,
+      "inventory": {
+        "archive_directory_count": 1,
+        "archive_file_count": 16,
+        "archive_member_count": 17,
+        "extracted_file_count": 16,
+        "extracted_total_bytes": 153602752,
+        "suffix_counts": {
+          ".wav": 16
+        },
+        "top_level_entries": [
+          "DKITCHEN"
+        ],
+        "total_uncompressed_bytes": 153602752
+      },
+      "name": "DKITCHEN_16k.zip",
+      "observed_md5": "7ffbf52d7f4699f96927846103dc8788",
+      "observed_sha256": "9d68e46d2709847c59580770e2f8aa160607ebff7475788174aa1080332cc845",
+      "observed_size_bytes": 110501049
+    },
+    {
+      "archive_relative_path": "data/raw/noise/demand/archives/DLIVING_16k.zip",
+      "archive_reused": true,
+      "download": {
+        "accept_ranges": null,
+        "content_length": null,
+        "content_range": null,
+        "content_type": null,
+        "downloaded_bytes": 80170627,
+        "etag": null,
+        "final_url": "https://zenodo.org/api/records/1227121/files/DLIVING_16k.zip/content",
+        "last_modified": null,
+        "response_status": null,
+        "resumed_from_bytes": 80170627,
+        "transport": "curl"
+      },
+      "expected_md5": "46741384d9e434a0bd8b3ec1830b6052",
+      "expected_size_bytes": 80170627,
+      "extracted_tree": {
+        "file_count": 16,
+        "files": [
+          {
+            "crc32": "095a8988",
+            "relative_path": "DLIVING/ch01.wav",
+            "sha256": "9567ff039c040359534075d575b469b587b1e3858ef48a93acd3ecba95f57210",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "96d8541d",
+            "relative_path": "DLIVING/ch02.wav",
+            "sha256": "05d5077e06a931369ba86781be0261f7d294e5e25ff6341190cebf63be221ca9",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "b28a4b5e",
+            "relative_path": "DLIVING/ch03.wav",
+            "sha256": "dd64c763412661edbbcd5acd42bc606a2f93c31c69bb006027edf8c46d760abf",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "8cf82117",
+            "relative_path": "DLIVING/ch04.wav",
+            "sha256": "6b92546c9af8fd9d13b55e8bff5731100ae67b722f1ce56ad43c990534f55186",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "99792fa6",
+            "relative_path": "DLIVING/ch05.wav",
+            "sha256": "824038a038d1649921f17a6b46a6f5d4aee3a24f41485b1a4b243f785a71c4b9",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "de15f163",
+            "relative_path": "DLIVING/ch06.wav",
+            "sha256": "46285c57504d2f04ab9cc757dd20b6bdf80e24e1e5de7bde7633324842784aa3",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "90fedde7",
+            "relative_path": "DLIVING/ch07.wav",
+            "sha256": "f86e07d3f76ff7dc9afd4e3a5df656962f7ef44e0e14e549dec672a84c76e2ad",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "2c6a1d40",
+            "relative_path": "DLIVING/ch08.wav",
+            "sha256": "a5eb0d365e8fe380745fc63cc5616afdbc39f4ab928d279510978ca0b9de090c",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "c7edc3a1",
+            "relative_path": "DLIVING/ch09.wav",
+            "sha256": "feacf0ed3f10fe83efd6221d8c54197237991935946b6d99bc4f0f638e067506",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "d92b47db",
+            "relative_path": "DLIVING/ch10.wav",
+            "sha256": "73ba836b4418860bbb3f8c3a31adc9cba07e6272dee1dbdb0f92026bac69543c",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "a1dcfe29",
+            "relative_path": "DLIVING/ch11.wav",
+            "sha256": "18da4cb05328fc6920de89b365d9307b9af1b0b700c039f8f5c3239e0f6cb095",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "13412ec9",
+            "relative_path": "DLIVING/ch12.wav",
+            "sha256": "03202351e0f8abd27af0f0b692bbe27f144f9b877422ef739fe11e8b104e1717",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "53adf5c5",
+            "relative_path": "DLIVING/ch13.wav",
+            "sha256": "b3d3a7084733a0cb05b6fae684e90718aeeac72fba7d09590efec5fa72de58c0",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "3083c755",
+            "relative_path": "DLIVING/ch14.wav",
+            "sha256": "31659a40a7cad61fe3c906020a8c9ce0e81b9f36c429aad4c09dc08f3b5a2e8b",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "a00980b4",
+            "relative_path": "DLIVING/ch15.wav",
+            "sha256": "fff018a2e71d5ea8d2c4d9423fc86d9e7f7712410b88296f6d9af1f787e13925",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "bbe9a8f8",
+            "relative_path": "DLIVING/ch16.wav",
+            "sha256": "4e74c8394c36c0e0118141186dec612146efa2923f236f58d68d0c6e80d292da",
+            "size_bytes": 9600172
+          }
+        ],
+        "total_bytes": 153602752,
+        "tree_sha256": "accabf131474f3ee356a7b468daf5b4d1a27c5ae0363f8c24e7cf57a3cfe5971"
+      },
+      "extraction_relative_path": "data/raw/noise/demand/extracted/DLIVING_16k",
+      "extraction_reused": true,
+      "inventory": {
+        "archive_directory_count": 1,
+        "archive_file_count": 16,
+        "archive_member_count": 17,
+        "extracted_file_count": 16,
+        "extracted_total_bytes": 153602752,
+        "suffix_counts": {
+          ".wav": 16
+        },
+        "top_level_entries": [
+          "DLIVING"
+        ],
+        "total_uncompressed_bytes": 153602752
+      },
+      "name": "DLIVING_16k.zip",
+      "observed_md5": "46741384d9e434a0bd8b3ec1830b6052",
+      "observed_sha256": "2b1726fe06e41551ce2397f2aaf3e4fb692c912d81914b04708df0bbb5252338",
+      "observed_size_bytes": 80170627
+    },
+    {
+      "archive_relative_path": "data/raw/noise/demand/archives/DWASHING_16k.zip",
+      "archive_reused": true,
+      "download": {
+        "accept_ranges": null,
+        "content_length": null,
+        "content_range": null,
+        "content_type": null,
+        "downloaded_bytes": 102343250,
+        "etag": null,
+        "final_url": "https://zenodo.org/api/records/1227121/files/DWASHING_16k.zip/content",
+        "last_modified": null,
+        "response_status": null,
+        "resumed_from_bytes": 102343250,
+        "transport": "curl"
+      },
+      "expected_md5": "7e5ee9437ce9409c5f9a779b6212a240",
+      "expected_size_bytes": 102343250,
+      "extracted_tree": {
+        "file_count": 16,
+        "files": [
+          {
+            "crc32": "752f439e",
+            "relative_path": "DWASHING/ch01.wav",
+            "sha256": "da02faca8c6523d24ee86aae6c6889c950bb34d559f1379cc87e7e3b75690f4d",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "99aed482",
+            "relative_path": "DWASHING/ch02.wav",
+            "sha256": "95fde2110fc35097a73f9cf1c14e85a8be3eaad0d49c106e839b1d94eaf6e730",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "c222c85f",
+            "relative_path": "DWASHING/ch03.wav",
+            "sha256": "d584c08543ac74ce38b943596a4503dc4e22495d1410ae1929519e8cc1babed3",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "5018769f",
+            "relative_path": "DWASHING/ch04.wav",
+            "sha256": "152f96617f7d0f580ec492f19df4f383c0235af17e1dc807527b5e8fce4d941a",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "52424f50",
+            "relative_path": "DWASHING/ch05.wav",
+            "sha256": "30ced8f839e52f08caa37e721de9d2b30fc41ce6a032ea04291e5078dd71fa08",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "176367a3",
+            "relative_path": "DWASHING/ch06.wav",
+            "sha256": "eb1fc46cf428505dffecfe7d0dd6c70e9524283d08cb38c0a13a0d08e39861c6",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "48d90421",
+            "relative_path": "DWASHING/ch07.wav",
+            "sha256": "da6b63a612e39483ed0fbfe3a3eec3d37e6dcb1a6bdc519dd00cb9d2349adc9b",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "f60eb4f7",
+            "relative_path": "DWASHING/ch08.wav",
+            "sha256": "087bf3acf4939f49c7e9e5f106e99db4371ba93a541b04f1b6f17e676661c732",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "dbcbec52",
+            "relative_path": "DWASHING/ch09.wav",
+            "sha256": "2880beca3acbbc7ccfa506c395195bfa61d2166401239d743dbbc8aaa7abaf5b",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "a409e12d",
+            "relative_path": "DWASHING/ch10.wav",
+            "sha256": "70e0ef6463fb0b129dba3889f4911e525adb1944e409e4e3918593ad938d17f8",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "84605009",
+            "relative_path": "DWASHING/ch11.wav",
+            "sha256": "d8bdc0350dac6857c6a9536338ecb8845f0dcd8f8f88048ea57407703d72d4e3",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "1e699af1",
+            "relative_path": "DWASHING/ch12.wav",
+            "sha256": "edf6036f334e9ba55997bd29d0d3705d55cf2969b50e830f1c7d9c43e24c0b98",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "595a9367",
+            "relative_path": "DWASHING/ch13.wav",
+            "sha256": "210b5ca33c7672e7dfa5c342db7c698cd42b012399b97614ca5fbed5e4f74166",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "3ebd629f",
+            "relative_path": "DWASHING/ch14.wav",
+            "sha256": "f16d6e6c7488641c1902eb97237af46d5fdeb1aa11f2f4225a1006aa0d626f97",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "c45d3dc5",
+            "relative_path": "DWASHING/ch15.wav",
+            "sha256": "f7b4ef1346efb4ed13cbcd946a7200f8c7c1b99d2a904fa659e325814d76c7e4",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "8a2a6b86",
+            "relative_path": "DWASHING/ch16.wav",
+            "sha256": "e68c9c6440dc146789bbd6edf81a395702c4fd55d2102a1f8f5dfac7a6fb5d78",
+            "size_bytes": 9600172
+          }
+        ],
+        "total_bytes": 153602752,
+        "tree_sha256": "16d2c07cce9de776611db3a492ccad9356a794cc99c1357ccbde3d099426b09d"
+      },
+      "extraction_relative_path": "data/raw/noise/demand/extracted/DWASHING_16k",
+      "extraction_reused": true,
+      "inventory": {
+        "archive_directory_count": 1,
+        "archive_file_count": 16,
+        "archive_member_count": 17,
+        "extracted_file_count": 16,
+        "extracted_total_bytes": 153602752,
+        "suffix_counts": {
+          ".wav": 16
+        },
+        "top_level_entries": [
+          "DWASHING"
+        ],
+        "total_uncompressed_bytes": 153602752
+      },
+      "name": "DWASHING_16k.zip",
+      "observed_md5": "7e5ee9437ce9409c5f9a779b6212a240",
+      "observed_sha256": "f687c0806b0e9731b71a9c01c6134a21330efc5fa4aa7ee97cf4df276ad1dae1",
+      "observed_size_bytes": 102343250
+    },
+    {
+      "archive_relative_path": "data/raw/noise/demand/archives/NFIELD_16k.zip",
+      "archive_reused": true,
+      "download": {
+        "accept_ranges": null,
+        "content_length": null,
+        "content_range": null,
+        "content_type": null,
+        "downloaded_bytes": 86536782,
+        "etag": null,
+        "final_url": "https://zenodo.org/api/records/1227121/files/NFIELD_16k.zip/content",
+        "last_modified": null,
+        "response_status": null,
+        "resumed_from_bytes": 86536782,
+        "transport": "curl"
+      },
+      "expected_md5": "a740046c6f4e174e16f5d568aaec5024",
+      "expected_size_bytes": 86536782,
+      "extracted_tree": {
+        "file_count": 16,
+        "files": [
+          {
+            "crc32": "e1988b4d",
+            "relative_path": "NFIELD/ch01.wav",
+            "sha256": "41f810127d37749c1d5a7183890303519f2fca7c0d71760a4c34752d71daa561",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "b4403148",
+            "relative_path": "NFIELD/ch02.wav",
+            "sha256": "80066d847fa78c0014c96447fe18a1dd2b148d1cf2b130ddac15e6d5655abf40",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "07fd91e2",
+            "relative_path": "NFIELD/ch03.wav",
+            "sha256": "4ff84ad6d1c1c62e3356716c6aac86030ea853301932afe8f6f8a7487064d6e3",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "581602fa",
+            "relative_path": "NFIELD/ch04.wav",
+            "sha256": "7915dba0dd7a43afe2eb62f669015625335eba4df4183c931e2f7375838a61e3",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "be275b82",
+            "relative_path": "NFIELD/ch05.wav",
+            "sha256": "45c96999d28ce756970835211e0a078f9a976c29917cb2422fa738ab47ada658",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "177f20d4",
+            "relative_path": "NFIELD/ch06.wav",
+            "sha256": "9ad7674518f582814e627be09120524402cc189472e6122a607cd568bf75b5b1",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "d585afbd",
+            "relative_path": "NFIELD/ch07.wav",
+            "sha256": "57801fd53e65121ffd14713dbe128c6fa4ef41ac7421da3dddbb258dc9dd458a",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "adf150f5",
+            "relative_path": "NFIELD/ch08.wav",
+            "sha256": "9ddd44f4f5dfd15c7f21b748c296648a80f746fcd2b8b5250fbb05b62d69854a",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "5600dcb6",
+            "relative_path": "NFIELD/ch09.wav",
+            "sha256": "7fb85b78c18100f7f7107d3252edf49126dbd451ef1fba0b81322d95c66e0886",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "00651bf5",
+            "relative_path": "NFIELD/ch10.wav",
+            "sha256": "4153ddaed8802798ce6deea413be9fabd6fbe2cb97dc267e63ce0e9d5d7f1be4",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "a199efd7",
+            "relative_path": "NFIELD/ch11.wav",
+            "sha256": "b650b2476d102b3e8a51eb686dffc0cc383102fb8a40552bd91f36b6846be7d9",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "20d1e163",
+            "relative_path": "NFIELD/ch12.wav",
+            "sha256": "7e2020ddd0296553eb7ff038a99bb8f0d8e0c08039dcedf4e5a7bdbb9bc7b6fe",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "2884a995",
+            "relative_path": "NFIELD/ch13.wav",
+            "sha256": "0f73bb2f9ea3844076a4d33bc6a80316e12d594ec9819931d3ee89c4ac536da2",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "d5c78b8c",
+            "relative_path": "NFIELD/ch14.wav",
+            "sha256": "dfc4735c1f097ea053f685b1a774578a189ce6ef325164430496a067d4fc464b",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "30329afd",
+            "relative_path": "NFIELD/ch15.wav",
+            "sha256": "ff9a470394386020c88a1c837679ecf69d2b25fb2f1f9baa4bf35bc615a70a88",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "bbc0bf73",
+            "relative_path": "NFIELD/ch16.wav",
+            "sha256": "9f671e21c057a9ebffcbb93850d2ca8e8e33c4b772252856d6fd156090ea6248",
+            "size_bytes": 9600172
+          }
+        ],
+        "total_bytes": 153602752,
+        "tree_sha256": "c559d79829d00a6ad44f0756434d8f84a55fc90d07bc8482366cbc5ee64de402"
+      },
+      "extraction_relative_path": "data/raw/noise/demand/extracted/NFIELD_16k",
+      "extraction_reused": true,
+      "inventory": {
+        "archive_directory_count": 1,
+        "archive_file_count": 16,
+        "archive_member_count": 17,
+        "extracted_file_count": 16,
+        "extracted_total_bytes": 153602752,
+        "suffix_counts": {
+          ".wav": 16
+        },
+        "top_level_entries": [
+          "NFIELD"
+        ],
+        "total_uncompressed_bytes": 153602752
+      },
+      "name": "NFIELD_16k.zip",
+      "observed_md5": "a740046c6f4e174e16f5d568aaec5024",
+      "observed_sha256": "b7ef25d2af0d9ff0b8b1e359aba3f928f59b966b87009c2aed53df93e57856e3",
+      "observed_size_bytes": 86536782
+    },
+    {
+      "archive_relative_path": "data/raw/noise/demand/archives/NPARK_16k.zip",
+      "archive_reused": true,
+      "download": {
+        "accept_ranges": null,
+        "content_length": null,
+        "content_range": null,
+        "content_type": null,
+        "downloaded_bytes": 86029332,
+        "etag": null,
+        "final_url": "https://zenodo.org/api/records/1227121/files/NPARK_16k.zip/content",
+        "last_modified": null,
+        "response_status": null,
+        "resumed_from_bytes": 86029332,
+        "transport": "curl"
+      },
+      "expected_md5": "80f1385a34d7f1705758926b57f138ce",
+      "expected_size_bytes": 86029332,
+      "extracted_tree": {
+        "file_count": 16,
+        "files": [
+          {
+            "crc32": "9576bee6",
+            "relative_path": "NPARK/ch01.wav",
+            "sha256": "ca69cfa179502c0d16b233dde3735f49392c72e2838934aa179143d61a3e8034",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "eee42789",
+            "relative_path": "NPARK/ch02.wav",
+            "sha256": "a118ddce96fc336a0b0631fe8f4aeb66197d139b87304179087e8a14a540ec99",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "94237824",
+            "relative_path": "NPARK/ch03.wav",
+            "sha256": "3e73da3f718aa84a562e80300b71eafa3e34feb067e3f2dc38dabb31a10d25fe",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "35b9d63f",
+            "relative_path": "NPARK/ch04.wav",
+            "sha256": "98b172b787511a89d8dc2f8f235dbd7a6bdce1a8b8d0e75b6ccdd9a466daa8b0",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "9ff8f5e1",
+            "relative_path": "NPARK/ch05.wav",
+            "sha256": "383e9be4ebd8dd374e3c8e45ce3e3adcadcd1b78f9c7fb73de4af48f02aea56a",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "67bae4f7",
+            "relative_path": "NPARK/ch06.wav",
+            "sha256": "dd9a38584908d83197045b6fce40ea3f25d0cb75def300d46272125ff70d889c",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "c8d4330d",
+            "relative_path": "NPARK/ch07.wav",
+            "sha256": "aa238c4a63cca4ef9dc29e89fcd35226f0f00f442a59eb4dcddaaaf4937f1835",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "a766b926",
+            "relative_path": "NPARK/ch08.wav",
+            "sha256": "aa01f40f1ee09bb3e722e9b2b24f6be8633576b51ab9cf13f10921c96d7ae12f",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "71667bb8",
+            "relative_path": "NPARK/ch09.wav",
+            "sha256": "97f2e1c17618c0b2f05addfff29cc7d1b005d06af7d09b03875fa766a3cc1100",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "0d95baaa",
+            "relative_path": "NPARK/ch10.wav",
+            "sha256": "b9cc76671ce97220795ca0e26bfd8acbe77ad14936524587587d40779b911c2e",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "21b78be3",
+            "relative_path": "NPARK/ch11.wav",
+            "sha256": "211bda93e12817accc24661a8a0ab87a6e3d1b001b34c70b582cb78ae9f2a64f",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "337cc3b7",
+            "relative_path": "NPARK/ch12.wav",
+            "sha256": "f3c25a9b58a194c6e0a54718d1e31929b37d36bcf991862be694c5f153f421f5",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "b292c91e",
+            "relative_path": "NPARK/ch13.wav",
+            "sha256": "122c5b105ddfbadccf255ceb5689ac3257b91e3365cfb0c5c430c12cdb0a7e29",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "c25136df",
+            "relative_path": "NPARK/ch14.wav",
+            "sha256": "f127b7b239f587344207ad52c004b98cdc16f4f9045b4bc4ed8c94b213fb51b4",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "6297bd62",
+            "relative_path": "NPARK/ch15.wav",
+            "sha256": "ed2a8a794dd6c9de0a5c5a1f5647fc055871802718092897d6c2a5d668cf13a1",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "c8adb88d",
+            "relative_path": "NPARK/ch16.wav",
+            "sha256": "4eb9fe7a3e7490af4da3d2b481628ad57f45871805515b9c1b286b843537a92c",
+            "size_bytes": 9600172
+          }
+        ],
+        "total_bytes": 153602752,
+        "tree_sha256": "64e19d8bc26ef58c33b90456448db529855d92215e5442ddf24154256370fcd9"
+      },
+      "extraction_relative_path": "data/raw/noise/demand/extracted/NPARK_16k",
+      "extraction_reused": true,
+      "inventory": {
+        "archive_directory_count": 1,
+        "archive_file_count": 16,
+        "archive_member_count": 17,
+        "extracted_file_count": 16,
+        "extracted_total_bytes": 153602752,
+        "suffix_counts": {
+          ".wav": 16
+        },
+        "top_level_entries": [
+          "NPARK"
+        ],
+        "total_uncompressed_bytes": 153602752
+      },
+      "name": "NPARK_16k.zip",
+      "observed_md5": "80f1385a34d7f1705758926b57f138ce",
+      "observed_sha256": "80e12fa245eb7c035efc9add749620aa4efbf79ab4a8c0ead76d734cc7bc3f1b",
+      "observed_size_bytes": 86029332
+    },
+    {
+      "archive_relative_path": "data/raw/noise/demand/archives/NRIVER_16k.zip",
+      "archive_reused": true,
+      "download": {
+        "accept_ranges": null,
+        "content_length": null,
+        "content_range": null,
+        "content_type": null,
+        "downloaded_bytes": 98689565,
+        "etag": null,
+        "final_url": "https://zenodo.org/api/records/1227121/files/NRIVER_16k.zip/content",
+        "last_modified": null,
+        "response_status": null,
+        "resumed_from_bytes": 98689565,
+        "transport": "curl"
+      },
+      "expected_md5": "54264db61d3fe073fb81f2e40e0d19b5",
+      "expected_size_bytes": 98689565,
+      "extracted_tree": {
+        "file_count": 16,
+        "files": [
+          {
+            "crc32": "880840c5",
+            "relative_path": "NRIVER/ch01.wav",
+            "sha256": "5ebb169c264b60337b0d8366aee9ad93adab3689049f236108282a652f40bd6d",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "9bdba3c8",
+            "relative_path": "NRIVER/ch02.wav",
+            "sha256": "78ee50e16da499391e5a9411f9cbc91d3b8df522ab8ba6579e928d3cbb2a746b",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "320b4c2e",
+            "relative_path": "NRIVER/ch03.wav",
+            "sha256": "7b436cb98ccf0c322db1a8f86b61be4ee7b672953ae92007b5b6465b6b2dcfe1",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "6995cd0f",
+            "relative_path": "NRIVER/ch04.wav",
+            "sha256": "bf3a6fc32bbe6f27a4bdc933097c5fa6de72a6c41f0a223508cf5978b1c1c7d8",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "b64ab580",
+            "relative_path": "NRIVER/ch05.wav",
+            "sha256": "3adaef5a0723dc37daede4f8d197892cb910ed9e22c040d3e5fab581a7a69e9b",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "e3ab5c7d",
+            "relative_path": "NRIVER/ch06.wav",
+            "sha256": "aeec9cbb472755000907fb1476372ec20a89e6856f92bee6ea1015e82d67ef91",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "ef56fc29",
+            "relative_path": "NRIVER/ch07.wav",
+            "sha256": "24fcd80efd1cb422e132665ef5d33bd4379a029b8092e3d785793f19c4d8df66",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "6cf35a1b",
+            "relative_path": "NRIVER/ch08.wav",
+            "sha256": "ad51b6f53e51895a64f240e35ef5f475e346ff0c8b8f0c04d1e77e371a00be38",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "d3128ebc",
+            "relative_path": "NRIVER/ch09.wav",
+            "sha256": "3e8996b2b2882aefb2b51cacbcf05a402188199fce9602c3a0f481e6c7606803",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "dd3c6c83",
+            "relative_path": "NRIVER/ch10.wav",
+            "sha256": "cc84fc40524273e0cff72792a931713bc62e756d7cd35126f003480707287672",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "b378fbf4",
+            "relative_path": "NRIVER/ch11.wav",
+            "sha256": "da373d4a483874f0a167fdc944f461004db1b3299fc5f55763c567b419bfcd7c",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "1cd5dc67",
+            "relative_path": "NRIVER/ch12.wav",
+            "sha256": "0f480ea7a266c698c741b5b8215bac5dbf9714c724dc49a4279cfb79747235c8",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "4b7a00a3",
+            "relative_path": "NRIVER/ch13.wav",
+            "sha256": "b527d1b75cd240bd6ea781008b9cc97f534525e40a1470f59476b30e64d358fb",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "a8426932",
+            "relative_path": "NRIVER/ch14.wav",
+            "sha256": "b51f13b698a63287f1464c9685f865da0d27471ef9816c8a9587edd7c43e4eb3",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "27c113be",
+            "relative_path": "NRIVER/ch15.wav",
+            "sha256": "51b84648d62452058597b7f12d0eec252c173b990ac8439b2bdf08eb01306b56",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "6cd7097c",
+            "relative_path": "NRIVER/ch16.wav",
+            "sha256": "9c06d676a47681fb593285c68b220ecb2ffaf52beaa631e18f8d34f975e2eec4",
+            "size_bytes": 9600172
+          }
+        ],
+        "total_bytes": 153602752,
+        "tree_sha256": "26df954972b33dda7325789f2bf68dfab5c41beda00cc99fcc9da93be16fff2a"
+      },
+      "extraction_relative_path": "data/raw/noise/demand/extracted/NRIVER_16k",
+      "extraction_reused": true,
+      "inventory": {
+        "archive_directory_count": 1,
+        "archive_file_count": 16,
+        "archive_member_count": 17,
+        "extracted_file_count": 16,
+        "extracted_total_bytes": 153602752,
+        "suffix_counts": {
+          ".wav": 16
+        },
+        "top_level_entries": [
+          "NRIVER"
+        ],
+        "total_uncompressed_bytes": 153602752
+      },
+      "name": "NRIVER_16k.zip",
+      "observed_md5": "54264db61d3fe073fb81f2e40e0d19b5",
+      "observed_sha256": "98e3a3f05a7234ea07619d965bafeea68a100bbce5c9269b7487393e3b559660",
+      "observed_size_bytes": 98689565
+    },
+    {
+      "archive_relative_path": "data/raw/noise/demand/archives/OHALLWAY_16k.zip",
+      "archive_reused": true,
+      "download": {
+        "accept_ranges": null,
+        "content_length": null,
+        "content_range": null,
+        "content_type": null,
+        "downloaded_bytes": 77941854,
+        "etag": null,
+        "final_url": "https://zenodo.org/api/records/1227121/files/OHALLWAY_16k.zip/content",
+        "last_modified": null,
+        "response_status": null,
+        "resumed_from_bytes": 77941854,
+        "transport": "curl"
+      },
+      "expected_md5": "fe918bbb0e63e73d09ba7f4843ef33f1",
+      "expected_size_bytes": 77941854,
+      "extracted_tree": {
+        "file_count": 16,
+        "files": [
+          {
+            "crc32": "fecbd0a2",
+            "relative_path": "OHALLWAY/ch01.wav",
+            "sha256": "bf0252101b88e3e9d1d16a93d8d266d053f202be6f25eb46c5949687ee855822",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "725140d5",
+            "relative_path": "OHALLWAY/ch02.wav",
+            "sha256": "344a68df3c90ce2bb1928b5b0dab579364193c2cc108f1bdcfff48e55d10bc85",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "bca84e2b",
+            "relative_path": "OHALLWAY/ch03.wav",
+            "sha256": "268f70db8797ea81d66311c2e433f2309cfb5737aa9b7b08fc346ec2a67309c0",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "1bf37b61",
+            "relative_path": "OHALLWAY/ch04.wav",
+            "sha256": "996e8c63fe854512b55c57d713e61efec21692109232f95ad476587b2133c121",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "b219d120",
+            "relative_path": "OHALLWAY/ch05.wav",
+            "sha256": "7bcf0c82c1c1322c45653948ff1569f77f6bbb4db29b18d64a1bc4349091b834",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "099d10fe",
+            "relative_path": "OHALLWAY/ch06.wav",
+            "sha256": "de8625fb3556bf3064032b3e020eff96ff5f3faa34b93bd4ddc995ed677040f4",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "62650344",
+            "relative_path": "OHALLWAY/ch07.wav",
+            "sha256": "dbf778d2444de038ea06fc2ce885d54d6d20c0cc8b122e8472b789fe8017e90f",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "3aba5895",
+            "relative_path": "OHALLWAY/ch08.wav",
+            "sha256": "24b61e43ca95c23f4db449276a8c25c98cf6754e571c595d22e9050e0b4e0896",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "8fc8c362",
+            "relative_path": "OHALLWAY/ch09.wav",
+            "sha256": "795a53e1b8c9a91bae7c94f80f8e6afb22d2e588d9c85a7b76fba40e747c6466",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "28f818e3",
+            "relative_path": "OHALLWAY/ch10.wav",
+            "sha256": "7c7e9aaece68792a3baf5bc4d950bb5d995ae1aa325cc38654113bae4af7b58d",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "02568c87",
+            "relative_path": "OHALLWAY/ch11.wav",
+            "sha256": "d156359a2ad33620b9b76c15a67491f977f360a395a1428aa130338ab42a8227",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "68d4a2cb",
+            "relative_path": "OHALLWAY/ch12.wav",
+            "sha256": "158430b9840bea6ce6c261d8e9664e76d15f55a35da29da2b8b5447c55fe479f",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "9b565edd",
+            "relative_path": "OHALLWAY/ch13.wav",
+            "sha256": "b782a88f6db2972f5639cc915fdfede1c8e00a36090ba9fb620e3d7ae4971ffd",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "cff0cde4",
+            "relative_path": "OHALLWAY/ch14.wav",
+            "sha256": "41bc4cfb9d94106128b64b084b207aeadcb93c0d3453094bf07a33736c4667d4",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "f7596f3d",
+            "relative_path": "OHALLWAY/ch15.wav",
+            "sha256": "355157ffe4cee65d2d7926f56510fa1d4b801f024fefd5585b71eb1162ad435f",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "06c3f17f",
+            "relative_path": "OHALLWAY/ch16.wav",
+            "sha256": "a62509b2741bb4e9c37b8642449a5cf12fb580f7165911ad32cc95fffb695810",
+            "size_bytes": 9600172
+          }
+        ],
+        "total_bytes": 153602752,
+        "tree_sha256": "633bb457e29f898fbab8d39a22bc681c14610073fcd7c7d0a4dc2749138c9dcc"
+      },
+      "extraction_relative_path": "data/raw/noise/demand/extracted/OHALLWAY_16k",
+      "extraction_reused": true,
+      "inventory": {
+        "archive_directory_count": 1,
+        "archive_file_count": 16,
+        "archive_member_count": 17,
+        "extracted_file_count": 16,
+        "extracted_total_bytes": 153602752,
+        "suffix_counts": {
+          ".wav": 16
+        },
+        "top_level_entries": [
+          "OHALLWAY"
+        ],
+        "total_uncompressed_bytes": 153602752
+      },
+      "name": "OHALLWAY_16k.zip",
+      "observed_md5": "fe918bbb0e63e73d09ba7f4843ef33f1",
+      "observed_sha256": "4d5ef858a05954f03340048131f60a2004b7b28afc65f7bd2301636a7002d6cb",
+      "observed_size_bytes": 77941854
+    },
+    {
+      "archive_relative_path": "data/raw/noise/demand/archives/OMEETING_16k.zip",
+      "archive_reused": true,
+      "download": {
+        "accept_ranges": null,
+        "content_length": null,
+        "content_range": null,
+        "content_type": null,
+        "downloaded_bytes": 82703355,
+        "etag": null,
+        "final_url": "https://zenodo.org/api/records/1227121/files/OMEETING_16k.zip/content",
+        "last_modified": null,
+        "response_status": null,
+        "resumed_from_bytes": 82703355,
+        "transport": "curl"
+      },
+      "expected_md5": "62f7cfe7fe6d30b7d8a215fe37c2dfd2",
+      "expected_size_bytes": 82703355,
+      "extracted_tree": {
+        "file_count": 16,
+        "files": [
+          {
+            "crc32": "cf4f9de6",
+            "relative_path": "OMEETING/ch01.wav",
+            "sha256": "f10223b276fdb1efe9fe9e1795a1fe15cde54d74ddbd9b69563fa3e322dfe630",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "b595f492",
+            "relative_path": "OMEETING/ch02.wav",
+            "sha256": "2f3eebbd3cc8f2e3dc3c7615029d339eebf45fb6fe1bc8c78ee0b9facbdc9a80",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "b893a4f1",
+            "relative_path": "OMEETING/ch03.wav",
+            "sha256": "4207e56e710127b1d03b02f3fc1d27f6f90946729cd965cd41b0bd356f753d9c",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "beb36b31",
+            "relative_path": "OMEETING/ch04.wav",
+            "sha256": "bab6b4087b2126ada4a81c34381668d0290a783cbab64c94ad9c2822129a47ad",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "8807137c",
+            "relative_path": "OMEETING/ch05.wav",
+            "sha256": "35e07c9353ddf0c3dd09b3df73c7416ada5d63fc9deb026490d933576253cbcd",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "25a4f1bd",
+            "relative_path": "OMEETING/ch06.wav",
+            "sha256": "5f952841fb504d5b9edae7f16926a5ae76cc6d63bccd93e6f9a2d610b5f15d35",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "9bda5dcb",
+            "relative_path": "OMEETING/ch07.wav",
+            "sha256": "24f106ac1fb1ac3299f56f26853c1e4ecc2276d2909680523cadf1f11abcce8e",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "df3286c2",
+            "relative_path": "OMEETING/ch08.wav",
+            "sha256": "e4166aae182d1694bd521b784bc01b8ad3c91ffe5be50578b23e125e900ab9ab",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "10ef0188",
+            "relative_path": "OMEETING/ch09.wav",
+            "sha256": "72dd9d24c533139819f301bcc9fcebad746852d0eccef468a00408c3d1c83263",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "6d37dfe1",
+            "relative_path": "OMEETING/ch10.wav",
+            "sha256": "414f9c544eda91a10770b0468d507ef4c12fcd863cd9e991a3032b9025e4eb05",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "f1149f6c",
+            "relative_path": "OMEETING/ch11.wav",
+            "sha256": "c2e8fc6000e6e11b115f831a0afa540f025d4e9f9865f15bbdf164bbbc19281e",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "fa01d813",
+            "relative_path": "OMEETING/ch12.wav",
+            "sha256": "7f72bcf049ed5dac901c2b11b17bcf1820cb9523cbd142fb254d3303b7ec0cd7",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "4983a9a2",
+            "relative_path": "OMEETING/ch13.wav",
+            "sha256": "4bb27564cfbe69fb4983eb6bb4b9ea9704950f590f4630c1c98540dbeb3c99ea",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "538571a2",
+            "relative_path": "OMEETING/ch14.wav",
+            "sha256": "3be4efbb6f4b3072081af1bf712bae12bf3a923058d7d6fd9d9556a29332f224",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "b53c3caa",
+            "relative_path": "OMEETING/ch15.wav",
+            "sha256": "f6e25e036b3a0360d72aab11af5a305f7b8a627eb692d43d235cf9332c9ff109",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "5e739cf1",
+            "relative_path": "OMEETING/ch16.wav",
+            "sha256": "771e7015e3a1283055b27ac405cd2af66e7f1f4e3c42aca2841ade63cc4fed41",
+            "size_bytes": 9600172
+          }
+        ],
+        "total_bytes": 153602752,
+        "tree_sha256": "abd1fac4a78c129276ad7234d9435a8d174158e011829972a485742e47bf4d59"
+      },
+      "extraction_relative_path": "data/raw/noise/demand/extracted/OMEETING_16k",
+      "extraction_reused": true,
+      "inventory": {
+        "archive_directory_count": 1,
+        "archive_file_count": 16,
+        "archive_member_count": 17,
+        "extracted_file_count": 16,
+        "extracted_total_bytes": 153602752,
+        "suffix_counts": {
+          ".wav": 16
+        },
+        "top_level_entries": [
+          "OMEETING"
+        ],
+        "total_uncompressed_bytes": 153602752
+      },
+      "name": "OMEETING_16k.zip",
+      "observed_md5": "62f7cfe7fe6d30b7d8a215fe37c2dfd2",
+      "observed_sha256": "512016cad3a42511a0fb7e3c74d6924e6efde4921a6101361f1306bf90bf2e5a",
+      "observed_size_bytes": 82703355
+    },
+    {
+      "archive_relative_path": "data/raw/noise/demand/archives/OOFFICE_16k.zip",
+      "archive_reused": true,
+      "download": {
+        "accept_ranges": null,
+        "content_length": null,
+        "content_range": null,
+        "content_type": null,
+        "downloaded_bytes": 88995191,
+        "etag": null,
+        "final_url": "https://zenodo.org/api/records/1227121/files/OOFFICE_16k.zip/content",
+        "last_modified": null,
+        "response_status": null,
+        "resumed_from_bytes": 88995191,
+        "transport": "curl"
+      },
+      "expected_md5": "7b61cc2d182d5a654cb9c3101ddd4041",
+      "expected_size_bytes": 88995191,
+      "extracted_tree": {
+        "file_count": 16,
+        "files": [
+          {
+            "crc32": "b9dbc8ba",
+            "relative_path": "OOFFICE/ch01.wav",
+            "sha256": "a831879b26e15732ed511a8d3bf72e23aa1689383aac6c5ba76bcaaa528bc2f2",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "3298fcd2",
+            "relative_path": "OOFFICE/ch02.wav",
+            "sha256": "4d328d8d2a755f84fd3bfbdb290c4c69999526dbf13e287a42cb445f7f223417",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "f21e5061",
+            "relative_path": "OOFFICE/ch03.wav",
+            "sha256": "9e75ad650663a95dd36a619cce5567d63065d521f9a03c5fe907c6d7ca9441e9",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "b89337ec",
+            "relative_path": "OOFFICE/ch04.wav",
+            "sha256": "d294ad8240d3785b2e87dc0d736e7c1c2eaa14cd4c5237ef3e70adffc958a88e",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "09707d20",
+            "relative_path": "OOFFICE/ch05.wav",
+            "sha256": "7fa856b4d7396fe097f944ff2df0d047a7f3ef68bc8115592edfd157db81a8fa",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "a3bbc84f",
+            "relative_path": "OOFFICE/ch06.wav",
+            "sha256": "d01383f93f0ec450e770552e35a25e394271653d5d8e266eedc14b77972151be",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "3b90db18",
+            "relative_path": "OOFFICE/ch07.wav",
+            "sha256": "6fc490fe1fdc0197c4a8b21bf4418c3331a3b0b0f44f074f188ac11a98bd8204",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "4a4dba61",
+            "relative_path": "OOFFICE/ch08.wav",
+            "sha256": "d0f94dae48c0356cc8baa7b22fcc2ce218ff98e6624d33f1acd63c9dfa89d0f1",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "9696ec68",
+            "relative_path": "OOFFICE/ch09.wav",
+            "sha256": "504794faccf855c1dc0cbd6bc4ab168b6669f1e138853e01ac76f38974f1d8a9",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "d0255c8b",
+            "relative_path": "OOFFICE/ch10.wav",
+            "sha256": "d0c6a819fa9b66f7002238072eb63f31fc49b21f003aee7f2d4125efa4ce2e18",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "83eb1725",
+            "relative_path": "OOFFICE/ch11.wav",
+            "sha256": "ee4e07b0754f470aeac3f8ef7e76325af1968c512a6060c6da6e683d5d64255c",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "6b0e73d3",
+            "relative_path": "OOFFICE/ch12.wav",
+            "sha256": "f65af66f113b5d1abf30eaf14726b0b7460da94a105dd17532392f3471e6afbf",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "eea4bae7",
+            "relative_path": "OOFFICE/ch13.wav",
+            "sha256": "a28437b82cb3c4e81c49d3e9ad35cfee5b9fb22d95dde6b557f29cd3f852db44",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "b41a7156",
+            "relative_path": "OOFFICE/ch14.wav",
+            "sha256": "41235cc06f502b83d94cfbded635e0e40c330c6248851929ecf78772d8707b98",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "6700b385",
+            "relative_path": "OOFFICE/ch15.wav",
+            "sha256": "3ce137fca74e22aa88a1b8983a807649478f625936b4d50f7a3fd70c124dab7b",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "97913ddf",
+            "relative_path": "OOFFICE/ch16.wav",
+            "sha256": "ee2a42b4fc197372f963b02f6a4bbf4d621e44bdb9829b002588dca7aad07f08",
+            "size_bytes": 9600172
+          }
+        ],
+        "total_bytes": 153602752,
+        "tree_sha256": "77941981e34e983f4eae7eb7899a3c97a894b707d8f5b7b8ffd6ee91961f3b2f"
+      },
+      "extraction_relative_path": "data/raw/noise/demand/extracted/OOFFICE_16k",
+      "extraction_reused": true,
+      "inventory": {
+        "archive_directory_count": 1,
+        "archive_file_count": 16,
+        "archive_member_count": 17,
+        "extracted_file_count": 16,
+        "extracted_total_bytes": 153602752,
+        "suffix_counts": {
+          ".wav": 16
+        },
+        "top_level_entries": [
+          "OOFFICE"
+        ],
+        "total_uncompressed_bytes": 153602752
+      },
+      "name": "OOFFICE_16k.zip",
+      "observed_md5": "7b61cc2d182d5a654cb9c3101ddd4041",
+      "observed_sha256": "7570c952f621990d0d71b8398107d9a78066254f883a5569abec9c233ffda358",
+      "observed_size_bytes": 88995191
+    },
+    {
+      "archive_relative_path": "data/raw/noise/demand/archives/PCAFETER_16k.zip",
+      "archive_reused": true,
+      "download": {
+        "accept_ranges": null,
+        "content_length": null,
+        "content_range": null,
+        "content_type": null,
+        "downloaded_bytes": 107431494,
+        "etag": null,
+        "final_url": "https://zenodo.org/api/records/1227121/files/PCAFETER_16k.zip/content",
+        "last_modified": null,
+        "response_status": null,
+        "resumed_from_bytes": 107431494,
+        "transport": "curl"
+      },
+      "expected_md5": "99927d148128254141a9417d051510bb",
+      "expected_size_bytes": 107431494,
+      "extracted_tree": {
+        "file_count": 16,
+        "files": [
+          {
+            "crc32": "5942571b",
+            "relative_path": "PCAFETER/ch01.wav",
+            "sha256": "854dd0e5ef334a66abdd02d6d2b3e9d01b685df033d0acd1cd06e471c062550b",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "7137bda5",
+            "relative_path": "PCAFETER/ch02.wav",
+            "sha256": "482e304874e94081a635aa76ef24fccbe164d43da745a027229b3ca600de3d90",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "db4b8083",
+            "relative_path": "PCAFETER/ch03.wav",
+            "sha256": "671910e3b9524dce6dc19caef02b4e1a048dbeea48efc2b5100622ee4cd99ebe",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "d7411d32",
+            "relative_path": "PCAFETER/ch04.wav",
+            "sha256": "95567bfdcc37e41c1309f207ddaa2082d592e480a8465dafc3cde41ce8e6ec92",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "d2305d63",
+            "relative_path": "PCAFETER/ch05.wav",
+            "sha256": "7fea76a6d54bfadbffcdc96f180889c50c2e02f6d901cdaf8ff53f60a40974f3",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "52121b0b",
+            "relative_path": "PCAFETER/ch06.wav",
+            "sha256": "47946b99492128ba9fb77edf0b0fd3d8f7824e6cd7cad2479f0947113d2e85e4",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "c59802ef",
+            "relative_path": "PCAFETER/ch07.wav",
+            "sha256": "14a175c39c9f433b53e02bb106638bc3c26004834800432dfa9f1a608444ee31",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "cb1aa873",
+            "relative_path": "PCAFETER/ch08.wav",
+            "sha256": "074df3168451c0ca58d467055989045f9a850d6ac82afc0a0828a8c54fb09d16",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "eb404d3f",
+            "relative_path": "PCAFETER/ch09.wav",
+            "sha256": "bd937aec4ebd27724c0fbfe67edee2d6479fec4dfb3fd48d3b419d16a227ee19",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "92b8b7d3",
+            "relative_path": "PCAFETER/ch10.wav",
+            "sha256": "c274b3a44f16166e0a67f7e300b4471df31d3ed745d58e1231b36361bcddf762",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "cb2ac2cf",
+            "relative_path": "PCAFETER/ch11.wav",
+            "sha256": "ec0843f003818e69e2d3e50730f27d1d9f94811115559124def66afa86d4bbdf",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "5870c8e0",
+            "relative_path": "PCAFETER/ch12.wav",
+            "sha256": "1b78b18d49ae69dfeff372185f77b5d8bd5069afb8860ee40082ff82500a514d",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "7f404449",
+            "relative_path": "PCAFETER/ch13.wav",
+            "sha256": "b38c4dff583882e2ea1d9d85a465fe8ccd3d6bef8f608b8b430e09e9946f935e",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "cea0e5e4",
+            "relative_path": "PCAFETER/ch14.wav",
+            "sha256": "de434309efd5f7cd9919b392c6538267afe6ec188e238dbcfe3c06e5885e8ab0",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "f89bf6d6",
+            "relative_path": "PCAFETER/ch15.wav",
+            "sha256": "88799780f0d2ea087be8469ae5e8087524b3a50e1bef700a0c86c26b916f4374",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "2aed5b59",
+            "relative_path": "PCAFETER/ch16.wav",
+            "sha256": "1dd40b489bdf4aa906bfabdf102a8d72b9c0944d65e29190281e4e9d6dd8d9af",
+            "size_bytes": 9600172
+          }
+        ],
+        "total_bytes": 153602752,
+        "tree_sha256": "5bcc059498e675ca32b9439de8e3df33e20beb6041cbc485698e57a6449040f4"
+      },
+      "extraction_relative_path": "data/raw/noise/demand/extracted/PCAFETER_16k",
+      "extraction_reused": true,
+      "inventory": {
+        "archive_directory_count": 1,
+        "archive_file_count": 16,
+        "archive_member_count": 17,
+        "extracted_file_count": 16,
+        "extracted_total_bytes": 153602752,
+        "suffix_counts": {
+          ".wav": 16
+        },
+        "top_level_entries": [
+          "PCAFETER"
+        ],
+        "total_uncompressed_bytes": 153602752
+      },
+      "name": "PCAFETER_16k.zip",
+      "observed_md5": "99927d148128254141a9417d051510bb",
+      "observed_sha256": "89be7194b83cd583c4b12f4bf7c19e9cf0e612b95312e9f4aedc968cd811bcd5",
+      "observed_size_bytes": 107431494
+    },
+    {
+      "archive_relative_path": "data/raw/noise/demand/archives/PRESTO_16k.zip",
+      "archive_reused": true,
+      "download": {
+        "accept_ranges": null,
+        "content_length": null,
+        "content_range": null,
+        "content_type": null,
+        "downloaded_bytes": 111292815,
+        "etag": null,
+        "final_url": "https://zenodo.org/api/records/1227121/files/PRESTO_16k.zip/content",
+        "last_modified": null,
+        "response_status": null,
+        "resumed_from_bytes": 111292815,
+        "transport": "curl"
+      },
+      "expected_md5": "b98d2e6854eeebb397f29a8ad7457092",
+      "expected_size_bytes": 111292815,
+      "extracted_tree": {
+        "file_count": 16,
+        "files": [
+          {
+            "crc32": "74d10aa0",
+            "relative_path": "PRESTO/ch01.wav",
+            "sha256": "8a5aee26d9b73656ca4814fe83ee2982b4b327c0c92ebc647076005d60e02ab5",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "dc3b3318",
+            "relative_path": "PRESTO/ch02.wav",
+            "sha256": "855893991e8cd7bedebbe33184ef6c4c26e6ade3de8f7ef813f91323b4d4f699",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "51208434",
+            "relative_path": "PRESTO/ch03.wav",
+            "sha256": "e79a29cb8e00a67f69e8f20e194ecf9510d150d1b3eac9b18a513c804ca01455",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "7536fdd7",
+            "relative_path": "PRESTO/ch04.wav",
+            "sha256": "36086317c35cd6beaa70e0c37d8bdc3eafcde62cf4a4e9a31c79fe5a759853c7",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "3fbb55af",
+            "relative_path": "PRESTO/ch05.wav",
+            "sha256": "959ead595018ecac9dc3b75df98e64ba829a5fae0f19a7bf6a8a70fc8c4b13f3",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "782cac56",
+            "relative_path": "PRESTO/ch06.wav",
+            "sha256": "dcfc362ba49cca9edeffb20190277f0ae8d1ec60e114651db5db591283bab3ae",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "4ba88af5",
+            "relative_path": "PRESTO/ch07.wav",
+            "sha256": "4010f8e107636dffd5ffbe16ef5187571b821f1ed1bf61bbbaaae8aa0ecfa86c",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "e4977bb4",
+            "relative_path": "PRESTO/ch08.wav",
+            "sha256": "e71324756b5e71ddf53b0d5da436a7c44cbc1e29121cfe65c18d518ea3c298cd",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "e9cb2503",
+            "relative_path": "PRESTO/ch09.wav",
+            "sha256": "6985f6125b56e4c6e653aee79c81531604d6d9f774e1559dbc6695ce2618941e",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "9403bb45",
+            "relative_path": "PRESTO/ch10.wav",
+            "sha256": "39663c98ad9a2567a6648377a6e50cd6d00f26717865145f893e5d4b8bd3235f",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "149ef9a2",
+            "relative_path": "PRESTO/ch11.wav",
+            "sha256": "2c0cb0f09314a9e6f2051361ba6522634a23ffc000fb68d328e7bb2bbe5c4e0c",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "8a5b9e1b",
+            "relative_path": "PRESTO/ch12.wav",
+            "sha256": "fee2091827aa58b479f73fb2d7bfc977d336ea513d45b59409bb41bc669b393d",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "89873b07",
+            "relative_path": "PRESTO/ch13.wav",
+            "sha256": "33627414cf022f7aa4bbe1e2154296fd33a582f1365b583ed1b68114c83e5645",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "32e88478",
+            "relative_path": "PRESTO/ch14.wav",
+            "sha256": "b58d45b050e26511e6749f0f626678e6b517214f0e0bbe7b0a1ab0e782a6e5c6",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "76d92a99",
+            "relative_path": "PRESTO/ch15.wav",
+            "sha256": "8220894f67d1509e32005f189f07eb41acb51e7e232e9520ddc5068258c171b2",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "99b0a733",
+            "relative_path": "PRESTO/ch16.wav",
+            "sha256": "21ce2ec71caa6df261e6fb83e3f47ada875a4a0c0bbe8c3e65717718aa7b6341",
+            "size_bytes": 9600172
+          }
+        ],
+        "total_bytes": 153602752,
+        "tree_sha256": "fba6a861e788bc17e67d65226bbf39c938ad217d417131733319b2dae782ac1a"
+      },
+      "extraction_relative_path": "data/raw/noise/demand/extracted/PRESTO_16k",
+      "extraction_reused": true,
+      "inventory": {
+        "archive_directory_count": 1,
+        "archive_file_count": 16,
+        "archive_member_count": 17,
+        "extracted_file_count": 16,
+        "extracted_total_bytes": 153602752,
+        "suffix_counts": {
+          ".wav": 16
+        },
+        "top_level_entries": [
+          "PRESTO"
+        ],
+        "total_uncompressed_bytes": 153602752
+      },
+      "name": "PRESTO_16k.zip",
+      "observed_md5": "b98d2e6854eeebb397f29a8ad7457092",
+      "observed_sha256": "cfd2e13998fac36aa5628070e08261deb7993dada302dc00a76aaf4e02ee4166",
+      "observed_size_bytes": 111292815
+    },
+    {
+      "archive_relative_path": "data/raw/noise/demand/archives/PSTATION_16k.zip",
+      "archive_reused": true,
+      "download": {
+        "accept_ranges": null,
+        "content_length": null,
+        "content_range": null,
+        "content_type": null,
+        "downloaded_bytes": 119441094,
+        "etag": null,
+        "final_url": "https://zenodo.org/api/records/1227121/files/PSTATION_16k.zip/content",
+        "last_modified": null,
+        "response_status": null,
+        "resumed_from_bytes": 119441094,
+        "transport": "curl"
+      },
+      "expected_md5": "d7448009f6c2aeb6ba570375df1750a3",
+      "expected_size_bytes": 119441094,
+      "extracted_tree": {
+        "file_count": 16,
+        "files": [
+          {
+            "crc32": "ae386823",
+            "relative_path": "PSTATION/ch01.wav",
+            "sha256": "965f1a6b6ff7956d5d5bd687f493c7783bd2b452a38cc019817ca475eb609ac2",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "b8460ce7",
+            "relative_path": "PSTATION/ch02.wav",
+            "sha256": "5cebc47ece4a3fa2426e09e9c645b9b71917bc35f15aeefa7cac8d9c1ca3a8b9",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "9426b1d4",
+            "relative_path": "PSTATION/ch03.wav",
+            "sha256": "daa75a3147cfe5981ac65323f5cdcbd273d8d9902340666f0c9a6ca02ef5c937",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "8389eb68",
+            "relative_path": "PSTATION/ch04.wav",
+            "sha256": "2d805143672d48e16d660af875bed498986612a1a94028d103136d7bd2151365",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "2c5d782f",
+            "relative_path": "PSTATION/ch05.wav",
+            "sha256": "57a3c2e25b2b912f0fbe994ff38622b2e3e2fabdf906daf3fea43f5567d5ca52",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "b256d360",
+            "relative_path": "PSTATION/ch06.wav",
+            "sha256": "a6a46b0186e6374da865c7576567878efd714ff095c3a21d18556702ce3ae6fa",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "e3b82f76",
+            "relative_path": "PSTATION/ch07.wav",
+            "sha256": "2cae5ec73d10314d4a66a061b6fb2a6b28436def98e466bdc413bb1f7b121570",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "c3198f93",
+            "relative_path": "PSTATION/ch08.wav",
+            "sha256": "7691a1b343c17246b06ed7027c70ff643dd3dd38b8c0d1a65fbc1105ebf437e9",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "17a146c7",
+            "relative_path": "PSTATION/ch09.wav",
+            "sha256": "cabb932f22e6cef7c2ed94a066f85011ee5019afee5ff14d2354b111750e3fc8",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "391a8dd7",
+            "relative_path": "PSTATION/ch10.wav",
+            "sha256": "a42b58dc253476692abe285efc69bb02a8b219fc5a21aa46d0b8d4c196d18834",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "3a0ae551",
+            "relative_path": "PSTATION/ch11.wav",
+            "sha256": "96a480aa652687ab9212c7855d30c8d5ac12d6ed75f0e8f70182bb42948eee06",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "ad4adec4",
+            "relative_path": "PSTATION/ch12.wav",
+            "sha256": "f0ca52e09b21e8400f413dcfb2f66a158f3a23f560a3875f7aa77f88218fabe0",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "a875e951",
+            "relative_path": "PSTATION/ch13.wav",
+            "sha256": "4c8cdf19414d06dbb231c443b6c54c6a1990735b6025f572ce9ccc5173b622bc",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "3c2f4647",
+            "relative_path": "PSTATION/ch14.wav",
+            "sha256": "633dfaf3227b51b5bc94d2749ece782485b1e036a220fd5e7a6f922a22d39f00",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "c930fe89",
+            "relative_path": "PSTATION/ch15.wav",
+            "sha256": "362e39727a817a59ca351a3bfe2263bf6a21f4a8ae48ea78d3ebf4a6ceb0cf4d",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "ac3c4acb",
+            "relative_path": "PSTATION/ch16.wav",
+            "sha256": "72cbf9c63db49fa4e6cf77cd14dfec4c8e3520a12759443bcec03bb15619c4bf",
+            "size_bytes": 9600172
+          }
+        ],
+        "total_bytes": 153602752,
+        "tree_sha256": "c1a8ede3946f688c7266cdd149202a9fea9118d373511c73c979e14b457a5ff6"
+      },
+      "extraction_relative_path": "data/raw/noise/demand/extracted/PSTATION_16k",
+      "extraction_reused": true,
+      "inventory": {
+        "archive_directory_count": 1,
+        "archive_file_count": 16,
+        "archive_member_count": 17,
+        "extracted_file_count": 16,
+        "extracted_total_bytes": 153602752,
+        "suffix_counts": {
+          ".wav": 16
+        },
+        "top_level_entries": [
+          "PSTATION"
+        ],
+        "total_uncompressed_bytes": 153602752
+      },
+      "name": "PSTATION_16k.zip",
+      "observed_md5": "d7448009f6c2aeb6ba570375df1750a3",
+      "observed_sha256": "f19565b7b1d089bd89cb0d7178af77b052b59a15502229424fe36ddc9d379f1b",
+      "observed_size_bytes": 119441094
+    },
+    {
+      "archive_relative_path": "data/raw/noise/demand/archives/SPSQUARE_16k.zip",
+      "archive_reused": true,
+      "download": {
+        "accept_ranges": null,
+        "content_length": null,
+        "content_range": null,
+        "content_type": null,
+        "downloaded_bytes": 110928528,
+        "etag": null,
+        "final_url": "https://zenodo.org/api/records/1227121/files/SPSQUARE_16k.zip/content",
+        "last_modified": null,
+        "response_status": null,
+        "resumed_from_bytes": 110928528,
+        "transport": "curl"
+      },
+      "expected_md5": "205d0e7b8fe74504a2f8d252fc414b9e",
+      "expected_size_bytes": 110928528,
+      "extracted_tree": {
+        "file_count": 16,
+        "files": [
+          {
+            "crc32": "7f907334",
+            "relative_path": "SPSQUARE/ch01.wav",
+            "sha256": "f2ff54e482c642d3964a42139e9bbe73d7f5b20751d4974c4bcb024b8d0d25b6",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "73892d3d",
+            "relative_path": "SPSQUARE/ch02.wav",
+            "sha256": "74e676eeed82d66c333cfe9e70123b596226b32b12d86f36aa6fc4c3e3a4d197",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "63e58219",
+            "relative_path": "SPSQUARE/ch03.wav",
+            "sha256": "9cdd9366c09e3c498cd5e0577f75aa814cf785e5f9fd3a0f66e8e4b992571276",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "5aaa8c67",
+            "relative_path": "SPSQUARE/ch04.wav",
+            "sha256": "a31930a0c6136788d2416449e2f8775c58036a14f1b7ebf35792f03900849716",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "b85e3cbe",
+            "relative_path": "SPSQUARE/ch05.wav",
+            "sha256": "adb944f60410b54d3fc943a084688d9e425155363b24a5f9eb27373df1bed60c",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "33a32874",
+            "relative_path": "SPSQUARE/ch06.wav",
+            "sha256": "f41a67e9a2dbe184934633b61d0aa21272cd9584be2478d197e06fb6b97ddc29",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "6eaf38ea",
+            "relative_path": "SPSQUARE/ch07.wav",
+            "sha256": "bea825979b0054795ea970b035bbcda95348d4d4a9502c9041d5f68db5268cd3",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "42174b89",
+            "relative_path": "SPSQUARE/ch08.wav",
+            "sha256": "8731e473bb1643aadde51e492c91e53657d7830d9bb6e5354cc06397d53d8106",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "74abdac0",
+            "relative_path": "SPSQUARE/ch09.wav",
+            "sha256": "cc42231b4b75a6fbcc8890ef8031d797a8ff24029eb5cbb2f710b9619affd30a",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "3609022e",
+            "relative_path": "SPSQUARE/ch10.wav",
+            "sha256": "76bf2316e53feaf2b567115cdf09c579aca85199caa8d9fbdd848dbc544993e1",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "8463e3e4",
+            "relative_path": "SPSQUARE/ch11.wav",
+            "sha256": "c3d54de748c0e0995fc90712a2ebd287e4c049771917f104b04e70333ada0ec4",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "efcd57a8",
+            "relative_path": "SPSQUARE/ch12.wav",
+            "sha256": "adc76615314c46f5d0d9b165f6cbe47cd722a40451ac94afceca30d2a25615d5",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "8717c1dd",
+            "relative_path": "SPSQUARE/ch13.wav",
+            "sha256": "d99b240064f3f0f912dec1aa006eeed1fe26c4ff31affe0c8e65ac0b6543a221",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "b3c5f733",
+            "relative_path": "SPSQUARE/ch14.wav",
+            "sha256": "6615bb3ac5043732e78460c0e5cd18979bb52f44ae19b5f7243c6d73bca90a91",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "0e762b5e",
+            "relative_path": "SPSQUARE/ch15.wav",
+            "sha256": "95c36c5772d257a439a905bc7e4a1764ffcca00c6cf49d1386ed71669486d1de",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "b586b9cb",
+            "relative_path": "SPSQUARE/ch16.wav",
+            "sha256": "a60a33fd49f9e64a6c5b065f685089d928bc414ad20c6cff11621114a4db83b4",
+            "size_bytes": 9600172
+          }
+        ],
+        "total_bytes": 153602752,
+        "tree_sha256": "6c206f52a5d498c991d7aea71471f5c54277361640c5a2fa5d55cb64b762713b"
+      },
+      "extraction_relative_path": "data/raw/noise/demand/extracted/SPSQUARE_16k",
+      "extraction_reused": true,
+      "inventory": {
+        "archive_directory_count": 1,
+        "archive_file_count": 16,
+        "archive_member_count": 17,
+        "extracted_file_count": 16,
+        "extracted_total_bytes": 153602752,
+        "suffix_counts": {
+          ".wav": 16
+        },
+        "top_level_entries": [
+          "SPSQUARE"
+        ],
+        "total_uncompressed_bytes": 153602752
+      },
+      "name": "SPSQUARE_16k.zip",
+      "observed_md5": "205d0e7b8fe74504a2f8d252fc414b9e",
+      "observed_sha256": "82e90754aff6720d3d0dfb5ad076b972750b5e79c797f945e242aaa1de259eec",
+      "observed_size_bytes": 110928528
+    },
+    {
+      "archive_relative_path": "data/raw/noise/demand/archives/STRAFFIC_16k.zip",
+      "archive_reused": true,
+      "download": {
+        "accept_ranges": null,
+        "content_length": null,
+        "content_range": null,
+        "content_type": null,
+        "downloaded_bytes": 118572691,
+        "etag": null,
+        "final_url": "https://zenodo.org/api/records/1227121/files/STRAFFIC_16k.zip/content",
+        "last_modified": null,
+        "response_status": null,
+        "resumed_from_bytes": 118572691,
+        "transport": "curl"
+      },
+      "expected_md5": "2efa87262f272bbf9ba578088e81939c",
+      "expected_size_bytes": 118572691,
+      "extracted_tree": {
+        "file_count": 16,
+        "files": [
+          {
+            "crc32": "1eb70134",
+            "relative_path": "STRAFFIC/ch01.wav",
+            "sha256": "8fa49dcf3996af655a3ecef8d06f0d9ef217c35410e3adce3d461da797987dbb",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "25045db2",
+            "relative_path": "STRAFFIC/ch02.wav",
+            "sha256": "d332801ff96926a029322d8a01013f374829402011d4366c25fc900357e58a8a",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "3b0f9ae2",
+            "relative_path": "STRAFFIC/ch03.wav",
+            "sha256": "e23bb2bbf92451be719584ebfae1ef5ee13704cab4f3b0b7b056355507869527",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "5a7e7642",
+            "relative_path": "STRAFFIC/ch04.wav",
+            "sha256": "819408e25698ad9a4813c5c1245d34e09c2bd0db0b329693e23954900aa7b00e",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "977e3c1c",
+            "relative_path": "STRAFFIC/ch05.wav",
+            "sha256": "1aab6da3cf11801f9020dac8e7dfb0fa0bd9fd1bd853088214fe6067c5e77c95",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "ebdc6fca",
+            "relative_path": "STRAFFIC/ch06.wav",
+            "sha256": "781803f5cd1c209f5339f6c6cc8e97d54f9f3931c73e65576d1e51c9e314f950",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "2766f357",
+            "relative_path": "STRAFFIC/ch07.wav",
+            "sha256": "71b1ef9a2087b3723f4e435777d55fa1bacd529980a40986c896b13011bc8fdf",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "63545157",
+            "relative_path": "STRAFFIC/ch08.wav",
+            "sha256": "0195251c671e968c2c388ba6af6a50b5cbeb8f71f31a1b4e01a6817e61a13826",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "86bffc55",
+            "relative_path": "STRAFFIC/ch09.wav",
+            "sha256": "ddc18c0fa77f92ff70661c0c03fbf50daa1c72ad458a114a8d6154f379d6a9de",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "f06e511f",
+            "relative_path": "STRAFFIC/ch10.wav",
+            "sha256": "48991e368e5665104d3374bb1ebd271069a7131e960ea5c6b16c1f71bfbc977e",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "9691fe19",
+            "relative_path": "STRAFFIC/ch11.wav",
+            "sha256": "5a3808cd101a1e41c75921e7b72a089eedbbe5d963a9cbdb333826a7a099f03f",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "ba8bd819",
+            "relative_path": "STRAFFIC/ch12.wav",
+            "sha256": "e012e6a820a53ad816f905b353368e5bfc9c5226fa97df831bed26634191e2bd",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "a650e21a",
+            "relative_path": "STRAFFIC/ch13.wav",
+            "sha256": "331263f1d23708705ccb9d2a4ad3e7dfd4ad9d7f6e0de86fff2df06bff99df4b",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "37e972a7",
+            "relative_path": "STRAFFIC/ch14.wav",
+            "sha256": "687e4aadd0357bcc68691d1596e756a2ef93f68b8101ee86a8892ab8ab3364ad",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "72951c67",
+            "relative_path": "STRAFFIC/ch15.wav",
+            "sha256": "f9f81b67dfce4a9439be290afb01a6a5b6d701ed49d7127c56eb34b9636960be",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "732000d0",
+            "relative_path": "STRAFFIC/ch16.wav",
+            "sha256": "625315999bcf5dbd034aa2d0e3679363e9ff150b514c89f86e50cbf9a7fff17c",
+            "size_bytes": 9600172
+          }
+        ],
+        "total_bytes": 153602752,
+        "tree_sha256": "e5a66905f658bb28132c3f51bbac5f7b313809c5616d93f89fd17bf8e4a728ec"
+      },
+      "extraction_relative_path": "data/raw/noise/demand/extracted/STRAFFIC_16k",
+      "extraction_reused": true,
+      "inventory": {
+        "archive_directory_count": 1,
+        "archive_file_count": 16,
+        "archive_member_count": 17,
+        "extracted_file_count": 16,
+        "extracted_total_bytes": 153602752,
+        "suffix_counts": {
+          ".wav": 16
+        },
+        "top_level_entries": [
+          "STRAFFIC"
+        ],
+        "total_uncompressed_bytes": 153602752
+      },
+      "name": "STRAFFIC_16k.zip",
+      "observed_md5": "2efa87262f272bbf9ba578088e81939c",
+      "observed_sha256": "2df9b444afb3b789df92d96cb6f58a50653cdbbbe7e7e74fcd9de2af6385fbea",
+      "observed_size_bytes": 118572691
+    },
+    {
+      "archive_relative_path": "data/raw/noise/demand/archives/TBUS_16k.zip",
+      "archive_reused": true,
+      "download": {
+        "accept_ranges": null,
+        "content_length": null,
+        "content_range": null,
+        "content_type": null,
+        "downloaded_bytes": 128916709,
+        "etag": null,
+        "final_url": "https://zenodo.org/api/records/1227121/files/TBUS_16k.zip/content",
+        "last_modified": null,
+        "response_status": null,
+        "resumed_from_bytes": 128916709,
+        "transport": "curl"
+      },
+      "expected_md5": "706b11b0d8504f9f3b3f3211e91b3863",
+      "expected_size_bytes": 128916709,
+      "extracted_tree": {
+        "file_count": 16,
+        "files": [
+          {
+            "crc32": "ace0c04f",
+            "relative_path": "TBUS/ch01.wav",
+            "sha256": "d3a0412801945488cab88dc23125b1cccaf31f0579ce9037aad5cdcc667810b6",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "8535a4b5",
+            "relative_path": "TBUS/ch02.wav",
+            "sha256": "aa725e2dd8df0554cef0064b733422f270aa7b05bc6433037f3bdfc6ab82bb4e",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "373bafe0",
+            "relative_path": "TBUS/ch03.wav",
+            "sha256": "782b4ab5c4588e495547b53f373c28dea4c6dd9be3b3a642d8efbd80eec79ca6",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "24ba04eb",
+            "relative_path": "TBUS/ch04.wav",
+            "sha256": "abecadcedddedd7e96432316c83b6e39b1ce53ee7612e451de64b1986857dea3",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "788920e0",
+            "relative_path": "TBUS/ch05.wav",
+            "sha256": "2677a94f8440e4b863c0255f42f1820b80b489c3ef88ad216cfa928b466de169",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "77c25f4b",
+            "relative_path": "TBUS/ch06.wav",
+            "sha256": "8f9a421a76c93cedf50632dcaf84e755a3e589d5667b5ec79c7c2e0eb0e7768a",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "ba8a5f36",
+            "relative_path": "TBUS/ch07.wav",
+            "sha256": "fe62a0eb64da0a50aeb99ce28616ca784ce731fb36253c511e5f49f9269f043e",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "2177b800",
+            "relative_path": "TBUS/ch08.wav",
+            "sha256": "dfddd122dc52ee05d5fb22fb5407423f5dee6d0f072af6d8c934a9cbd7e1ea3a",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "16a5e9dc",
+            "relative_path": "TBUS/ch09.wav",
+            "sha256": "9c3d542e3bd90ba3d4e21ff3e7dba8d77194e237c174c6669c00a14f236aba8c",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "95bd2795",
+            "relative_path": "TBUS/ch10.wav",
+            "sha256": "86f64d42c65ea255cf27421182f47b155ef80792ead23a766b3149203880332f",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "6b3e6635",
+            "relative_path": "TBUS/ch11.wav",
+            "sha256": "5bf5c63ae7ee83f5bf4d71315559f0e642562e2a7ff8705f5f7ea945246f1a5d",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "9017cd7c",
+            "relative_path": "TBUS/ch12.wav",
+            "sha256": "2e41bd4230346d4ae402ed57da1cb9d584c74d7e4acd4cd96d1a474749fb6f2f",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "184d32cf",
+            "relative_path": "TBUS/ch13.wav",
+            "sha256": "cd80b93a752203ecb4badb2ab67d445147df8ed525ff43628819aa05d95c989e",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "6fcdd154",
+            "relative_path": "TBUS/ch14.wav",
+            "sha256": "71af048394ae51c2f01876c054edacc4f4c95e875fb0826de93de82f78e09908",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "604b47ca",
+            "relative_path": "TBUS/ch15.wav",
+            "sha256": "912519cf81cbb86faa645be5f48f31744fee232a3f90db60d1990745cf4020b9",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "aec6d354",
+            "relative_path": "TBUS/ch16.wav",
+            "sha256": "b7d5d7b91d1821c990f031b1b0f7a4a0f16c78f7107ea0ba1d54f676acbbf70e",
+            "size_bytes": 9600172
+          }
+        ],
+        "total_bytes": 153602752,
+        "tree_sha256": "35f79d09ed8de5315924ed1b04344171082ba5cc67d7877831ab83ade7cf21ab"
+      },
+      "extraction_relative_path": "data/raw/noise/demand/extracted/TBUS_16k",
+      "extraction_reused": true,
+      "inventory": {
+        "archive_directory_count": 1,
+        "archive_file_count": 16,
+        "archive_member_count": 17,
+        "extracted_file_count": 16,
+        "extracted_total_bytes": 153602752,
+        "suffix_counts": {
+          ".wav": 16
+        },
+        "top_level_entries": [
+          "TBUS"
+        ],
+        "total_uncompressed_bytes": 153602752
+      },
+      "name": "TBUS_16k.zip",
+      "observed_md5": "706b11b0d8504f9f3b3f3211e91b3863",
+      "observed_sha256": "82e79983c91c69acbabf76d56b3fc75ab06e0f1c539eadaaf21d297987a97a5a",
+      "observed_size_bytes": 128916709
+    },
+    {
+      "archive_relative_path": "data/raw/noise/demand/archives/TCAR_16k.zip",
+      "archive_reused": true,
+      "download": {
+        "accept_ranges": null,
+        "content_length": null,
+        "content_range": null,
+        "content_type": null,
+        "downloaded_bytes": 130045975,
+        "etag": null,
+        "final_url": "https://zenodo.org/api/records/1227121/files/TCAR_16k.zip/content",
+        "last_modified": null,
+        "response_status": null,
+        "resumed_from_bytes": 130045975,
+        "transport": "curl"
+      },
+      "expected_md5": "4d930012796bd298932245a26189f973",
+      "expected_size_bytes": 130045975,
+      "extracted_tree": {
+        "file_count": 16,
+        "files": [
+          {
+            "crc32": "5bbf58de",
+            "relative_path": "TCAR/ch01.wav",
+            "sha256": "ffe4cac12ed78705a52fce5d14f17a4ee838c6f5922446fc66258841323d4a59",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "b391ba89",
+            "relative_path": "TCAR/ch02.wav",
+            "sha256": "ec6cc44a94dbb2a4f550c95b10226c93d116bdca036017c622761dda49133cd2",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "3976c1ca",
+            "relative_path": "TCAR/ch03.wav",
+            "sha256": "bbf62b411cbb46f48779e7aceef36eaf0e395c8b727c3fece059a4c708e70fba",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "ec73e40f",
+            "relative_path": "TCAR/ch04.wav",
+            "sha256": "c8f00ef94cba73f51c8b436c279d479896bd6b06b0649cda09651062394e9280",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "247e96dc",
+            "relative_path": "TCAR/ch05.wav",
+            "sha256": "3bda40961469634e7df0e05c0e91945f2ac6023028b204a1f82cd440171f3102",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "a001f26c",
+            "relative_path": "TCAR/ch06.wav",
+            "sha256": "c4cb3527cb13a264615448fb4abcfb4843de0100d8d194b00ee347f64ee3b2fb",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "a5a4287e",
+            "relative_path": "TCAR/ch07.wav",
+            "sha256": "ad3a76f0415e0480a49767141d98392ff4d3638fe7ecb8021f72a736ce41190b",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "9ced3e06",
+            "relative_path": "TCAR/ch08.wav",
+            "sha256": "14dfe2197060f0b8c7379c07bce7c71f69464618b47bb467fe8e90ae1fcf2bfe",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "134a53ea",
+            "relative_path": "TCAR/ch09.wav",
+            "sha256": "2a6d39a7c4ba96ad31166bdfa5a08e57b71655291bae45aa8083950414f7cb11",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "0f372035",
+            "relative_path": "TCAR/ch10.wav",
+            "sha256": "2b8fcfb8bf26dc3a3470c8a0fbfe552601b499139cea6ea12b724a88b7b66d9a",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "6a3b7ffb",
+            "relative_path": "TCAR/ch11.wav",
+            "sha256": "fc85c96cc87813c8c88f4fd8f9531f1f26113977ef98cfb02e0aad2085b98520",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "2aea9fc2",
+            "relative_path": "TCAR/ch12.wav",
+            "sha256": "8cdab4a611178aa901dd2fc37febba1607252d3204fd6c89608688e535b450fd",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "0a44476c",
+            "relative_path": "TCAR/ch13.wav",
+            "sha256": "c7de95b88dcf8f156ac8ec181fcf3e51dd194efd3f33254374ce2d6f30caaff8",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "65c176ec",
+            "relative_path": "TCAR/ch14.wav",
+            "sha256": "a06416525d071e05756c9694e81dd65fc86a09ff37b9246098112c480dd309b1",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "e14c3b5c",
+            "relative_path": "TCAR/ch15.wav",
+            "sha256": "b9da61f7a3fc4b1f45e38ddd8de79edaa1578366e679c82e5bd497c0cf752d1a",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "b6c15793",
+            "relative_path": "TCAR/ch16.wav",
+            "sha256": "8c28df0a1135c3700a15564010b9593625df09416cb14944e1e929dce3e4a909",
+            "size_bytes": 9600172
+          }
+        ],
+        "total_bytes": 153602752,
+        "tree_sha256": "c3b7975c26c877eba9f5cca6558891138aa7f486cfe90eba43a864fdfb76c6e4"
+      },
+      "extraction_relative_path": "data/raw/noise/demand/extracted/TCAR_16k",
+      "extraction_reused": true,
+      "inventory": {
+        "archive_directory_count": 1,
+        "archive_file_count": 16,
+        "archive_member_count": 17,
+        "extracted_file_count": 16,
+        "extracted_total_bytes": 153602752,
+        "suffix_counts": {
+          ".wav": 16
+        },
+        "top_level_entries": [
+          "TCAR"
+        ],
+        "total_uncompressed_bytes": 153602752
+      },
+      "name": "TCAR_16k.zip",
+      "observed_md5": "4d930012796bd298932245a26189f973",
+      "observed_sha256": "6b48e45f273ea8d401b5ec97d22c864169684b0ad231bef4a1758922aa5daedc",
+      "observed_size_bytes": 130045975
+    },
+    {
+      "archive_relative_path": "data/raw/noise/demand/archives/TMETRO_16k.zip",
+      "archive_reused": true,
+      "download": {
+        "accept_ranges": null,
+        "content_length": null,
+        "content_range": null,
+        "content_type": null,
+        "downloaded_bytes": 126589090,
+        "etag": null,
+        "final_url": "https://zenodo.org/api/records/1227121/files/TMETRO_16k.zip/content",
+        "last_modified": null,
+        "response_status": null,
+        "resumed_from_bytes": 126589090,
+        "transport": "curl"
+      },
+      "expected_md5": "95daf4df678e13b120e14211e6d89571",
+      "expected_size_bytes": 126589090,
+      "extracted_tree": {
+        "file_count": 16,
+        "files": [
+          {
+            "crc32": "f6ffae3b",
+            "relative_path": "TMETRO/ch01.wav",
+            "sha256": "63af2dc9ca2d83a83d2fb4e89db41948cb58b91fdafeda7137a651643df78fc4",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "0028b575",
+            "relative_path": "TMETRO/ch02.wav",
+            "sha256": "6ff2807f21135d1214ded2a8d4bcdcda9c73bd8b80909a70933e7121290eb387",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "6db8f9c5",
+            "relative_path": "TMETRO/ch03.wav",
+            "sha256": "5e4876931eade36e368c0764a1ce294f12771b39044578faebd196a129893155",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "06f067ca",
+            "relative_path": "TMETRO/ch04.wav",
+            "sha256": "7dc134afe3b6b1c4afd305e4bf18879a54d53fe5c9c96873dd08b94e1997b562",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "50013209",
+            "relative_path": "TMETRO/ch05.wav",
+            "sha256": "d431c3e323c21e6e7b7ca0f9dfd08f8fc5e8b4c30712797389461d8395dc2062",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "2c745bf0",
+            "relative_path": "TMETRO/ch06.wav",
+            "sha256": "73e8295cf826b16fd76c73934563e8c200038136e3b9c1b31e0f227e4d7c430d",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "56b3fef7",
+            "relative_path": "TMETRO/ch07.wav",
+            "sha256": "f8d15ce4843ce91f3d3d492d79fbb2a1ad00c21ae39c788a3c7ef3c31fb52ebe",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "04acc1ca",
+            "relative_path": "TMETRO/ch08.wav",
+            "sha256": "ce7eae1be8cebac05bf0d3fef3d6def10985a49bed2721b38a88e430b6f32209",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "1cca7279",
+            "relative_path": "TMETRO/ch09.wav",
+            "sha256": "1f2c1136c73dac029d81833bcb9b1764d3b01a8eeb8c588dd581c35ba4c4cbbc",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "35180391",
+            "relative_path": "TMETRO/ch10.wav",
+            "sha256": "83486e1728a307ebc8ce19d87f5dcd45aeb78de67be809b5de6d089960aa8735",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "e6b2d91d",
+            "relative_path": "TMETRO/ch11.wav",
+            "sha256": "b2b8d878decb265be86d060b97877d46ecf487b4d02ecbd2a27b7870ca5ca1c1",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "9dd711e5",
+            "relative_path": "TMETRO/ch12.wav",
+            "sha256": "202a51e5c63884c1d992d2b10f331037688811bb45e4ad50a3c9a994fc874bd2",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "e9547c32",
+            "relative_path": "TMETRO/ch13.wav",
+            "sha256": "90ae67671d10246ca4fc20e65bcbf89ff93f79c7c32ecc46817110e5fb8df5e7",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "9d6724b4",
+            "relative_path": "TMETRO/ch14.wav",
+            "sha256": "d773a1a7d4e12aba4425271169e48ca8dc427a106eeae19232dc1881c633246d",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "35dcd334",
+            "relative_path": "TMETRO/ch15.wav",
+            "sha256": "b703058e2ea01beaa2dd61e43f97743bbf0766843bdfa4fce486a67f4bff0303",
+            "size_bytes": 9600172
+          },
+          {
+            "crc32": "ee47bba1",
+            "relative_path": "TMETRO/ch16.wav",
+            "sha256": "49a221d939d9fc1e14b0da73c1783458d2c43cd9ab72040b5348e5b708157ffb",
+            "size_bytes": 9600172
+          }
+        ],
+        "total_bytes": 153602752,
+        "tree_sha256": "da910c23c02fc269d9439cdf2359ef71871cc8bb808387962614ae3db8ec544e"
+      },
+      "extraction_relative_path": "data/raw/noise/demand/extracted/TMETRO_16k",
+      "extraction_reused": true,
+      "inventory": {
+        "archive_directory_count": 1,
+        "archive_file_count": 16,
+        "archive_member_count": 17,
+        "extracted_file_count": 16,
+        "extracted_total_bytes": 153602752,
+        "suffix_counts": {
+          ".wav": 16
+        },
+        "top_level_entries": [
+          "TMETRO"
+        ],
+        "total_uncompressed_bytes": 153602752
+      },
+      "name": "TMETRO_16k.zip",
+      "observed_md5": "95daf4df678e13b120e14211e6d89571",
+      "observed_sha256": "62deb6b1fbc412139c6b1f021869988aa9fae81b2861c4b2a4f87baa5addb49a",
+      "observed_size_bytes": 126589090
+    }
+  ],
+  "builder": {
+    "accepted_committed_builder_rerun": false,
+    "builder_paths": [
+      "src/argus/data/noise_acquisition.py",
+      "src/argus/data/acquisition.py",
+      "scripts/acquire_noise_archives.py",
+      "configs/data/demand_noise_acquisition_v1.toml",
+      "docs/noise_acquisition_protocol.md"
+    ],
+    "builder_sha256": {
+      "configs/data/demand_noise_acquisition_v1.toml": "11fe0d8997a9c6374be9fd1f09049a7187b2a7ae9e1648217d77e753e35288d2",
+      "docs/noise_acquisition_protocol.md": "28a4d2f64e513aba560a73af1b07abb50f87e0fe752af6986baaa07bc1a84c88",
+      "scripts/acquire_noise_archives.py": "f7ed6c5218377d18e08155b3639b205e3743b5df79943c24215eb517a718bef4",
+      "src/argus/data/acquisition.py": "7ca8ce0b065ff06d6f9825b7094590faa8e76b637de3f3d284b47e0ee447cc1a",
+      "src/argus/data/noise_acquisition.py": "fdf3c3b3793cf25c8a682f6349030f94f5a54141911fb6ca70f40a9ed158bd35"
+    },
+    "day27_builders_match_git_commit": false,
+    "git_commit_at_run": "f71456a1af0df80de1f480a40c9d30d0c675f423",
+    "git_commit_contains_all_day27_builders": false,
+    "preserved_unrelated_dirty_paths": [
+      "LICENSE"
+    ],
+    "unexpected_dirty_paths_at_run": []
+  },
+  "conclusion": "All 17 governed DEMAND archives passed published identity, safe ZIP and extracted-tree verification. The audio remains unaudited and is not admitted to augmentation or any experiment.",
+  "config_id": "demand-noise-acquisition-v1",
+  "configuration": {
+    "path": "configs/data/demand_noise_acquisition_v1.toml",
+    "sha256": "11fe0d8997a9c6374be9fd1f09049a7187b2a7ae9e1648217d77e753e35288d2"
+  },
+  "date": "2026-09-01",
+  "evidence_type": "environmental_noise_archive_acquisition",
+  "extraction": {
+    "aggregate_tree_sha256": "0d1413ecd7da94aeee8c70a7bc9c2689a66fe23317d20342814e5481dfa6af5b",
+    "archive_count": 17,
+    "archive_member_count": 289,
+    "extracted_now_count": 0,
+    "file_count": 272,
+    "reused_extraction_count": 17,
+    "suffix_counts": {
+      ".wav": 272
+    },
+    "total_uncompressed_bytes": 2611246784
+  },
+  "frozen_source": {
+    "canonical_verified_metadata_sha256": "0cb4bccfeeea9596dd22f66a87e2a170670e7e2468fa36878b5bd20c073d4b43",
+    "governance_config_path": "configs/data/demand_noise_source_v1.toml",
+    "governance_config_sha256": "07969e7a7b00ee638c96d4d68a72c843388d33fcdd42c1cbfba66b16fc6c01a8",
+    "governance_receipt_path": "data/manifests/demand_noise_source_verification_v1.json",
+    "governance_receipt_sha256": "42b99cc1529cbcf5b3b96b13a1cd4039b76dbb8379168ffd3592261ed3f3f3e8",
+    "selection_rule": "all_current_official_api_file_keys_matching__16k_zip"
+  },
+  "question": "Can all governed DEMAND 16 kHz archives be acquired and safely published without admitting audio to an experiment?",
+  "run_status": "complete_precommit_archive_acquisition",
+  "schema_version": 1,
+  "scope_guard": {
+    "admitted_noise_manifest_created": false,
+    "archive_checksums_verified": true,
+    "archives_extracted": true,
+    "audio_channel_selected": false,
+    "audio_decoded": false,
+    "audio_properties_audited": false,
+    "augmentation_role_assigned": false,
+    "documentation_downloaded": false,
+    "domain_generalisation_claimed": false,
+    "extracted_tree_bytes_verified": true,
+    "final_source_test_accessed": false,
+    "final_target_test_accessed": false,
+    "mimii_metrics_calculated": false,
+    "model_trained": false,
+    "noise_archives_acquired": true,
+    "noise_robustness_claimed": false,
+    "real_audio_augmented": false,
+    "redistribution_authorized": false,
+    "target_adaptation_accessed": false,
+    "threshold_fitted": false
+  },
+  "storage": {
+    "free_bytes_after": 26425618432,
+    "free_bytes_before": 26428993536,
+    "free_bytes_before_extraction": 26427592704
+  }
+}

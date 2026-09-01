@@ -1,0 +1,56 @@
+schema_version = 1
+config_id = "demand-noise-acquisition-v1"
+evidence_type = "environmental_noise_archive_acquisition"
+
+[source]
+governance_config_path = "configs/data/demand_noise_source_v1.toml"
+governance_config_sha256 = "07969e7a7b00ee638c96d4d68a72c843388d33fcdd42c1cbfba66b16fc6c01a8"
+governance_receipt_path = "data/manifests/demand_noise_source_verification_v1.json"
+governance_receipt_sha256 = "42b99cc1529cbcf5b3b96b13a1cd4039b76dbb8379168ffd3592261ed3f3f3e8"
+required_governance_run_status = "accepted_committed_builder_rerun"
+canonical_verified_metadata_sha256 = "0cb4bccfeeea9596dd22f66a87e2a170670e7e2468fa36878b5bd20c073d4b43"
+
+[acquisition]
+transport = "curl"
+selected_archive_count = 17
+selected_archive_total_bytes = 1767129401
+chunk_bytes = 8388608
+progress_bytes = 67108864
+segment_bytes = 8388608
+parallel_archive_workers = 4
+segment_workers = 1
+timeout_seconds = 120
+low_speed_seconds = 60
+low_speed_bytes_per_second = 1024
+post_operation_reserve_bytes = 5368709120
+user_agent = "Argus-FYP/0.1 DEMAND-acquisition"
+
+[extraction]
+root = "data/raw/noise/demand/extracted"
+verify_zip_paths = true
+verify_zip_crc = true
+verify_extracted_tree_crc = true
+verify_extracted_tree_sha256 = true
+overwrite_existing = false
+
+[output]
+receipt_path = "data/manifests/demand_noise_acquisition_v1.json"
+
+[scope]
+download_archives = true
+verify_published_md5 = true
+calculate_local_sha256 = true
+extract_archives = true
+decode_audio = false
+select_audio_channel = false
+create_admitted_noise_manifest = false
+augment_real_audio = false
+train_model = false
+fit_threshold = false
+calculate_mimii_metrics = false
+access_target_adaptation = false
+access_final_source_test = false
+access_final_target_test = false
+claim_noise_robustness = false
+claim_domain_generalisation = false
+authorize_redistribution = false

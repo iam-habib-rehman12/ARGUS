@@ -62,6 +62,7 @@ DAY24_REPORT_SHA256 = "9f6a1ca2dc3047b44cf645bcd9cc11f4cbdef10c36d12cb5a38a9710f
 DAY25_MEASUREMENT_SHA256 = "d883fa9793be71b729d0300ad39347a4da13724f6f83059afedf8ed9317320f6"
 DAY25_REPORT_SHA256 = "c9aff8c6e0904ef088cd0226b412542e57db5bfdda2a9c1c3f26bab2e7466564"
 DAY26_REPORT_SHA256 = "42b99cc1529cbcf5b3b96b13a1cd4039b76dbb8379168ffd3592261ed3f3f3e8"
+DAY27_REPORT_SHA256 = "c4d8e1cf56b744674dc2ea723b7e4c7f7cb9b663e239cb01473b1b37b596a662"
 
 
 class RepositorySmokeTest(unittest.TestCase):
@@ -120,6 +121,8 @@ class RepositorySmokeTest(unittest.TestCase):
             "docs/day25_review.md",
             "docs/noise_source_governance_protocol.md",
             "docs/day26_review.md",
+            "docs/noise_acquisition_protocol.md",
+            "docs/day27_review.md",
             "docs/autoencoder_protocol.md",
             "docs/day18_review.md",
             "docs/reproducibility_protocol.md",
@@ -160,6 +163,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "configs/experiments/day22_compact_cnn_smoke_v1.toml",
             "configs/augmentation/day25_additive_noise_smoke_v1.toml",
             "configs/data/demand_noise_source_v1.toml",
+            "configs/data/demand_noise_acquisition_v1.toml",
             "results/baselines/day12_ocsvm_development_v1/development_scores.csv",
             "results/baselines/day12_ocsvm_development_v1/report.json",
             "results/baselines/day13_ocsvm_evaluation_v1/report.json",
@@ -196,6 +200,7 @@ class RepositorySmokeTest(unittest.TestCase):
             "results/checkpoints/day25_noise_augmentation_smoke_v1/mix_measurements.csv",
             "results/checkpoints/day25_noise_augmentation_smoke_v1/report.json",
             "data/manifests/demand_noise_source_verification_v1.json",
+            "data/manifests/demand_noise_acquisition_v1.json",
             "scripts/extract_features.py",
             "scripts/generate_visual_sanity.py",
             "scripts/evaluate_synthetic.py",
@@ -210,8 +215,11 @@ class RepositorySmokeTest(unittest.TestCase):
             "scripts/build_logmel_cache.py",
             "scripts/validate_noise_augmentation.py",
             "scripts/verify_noise_source.py",
+            "scripts/acquire_noise_archives.py",
             "src/argus/data/noise_source.py",
+            "src/argus/data/noise_acquisition.py",
             "tests/data/test_noise_source.py",
+            "tests/data/test_noise_acquisition.py",
             "src/argus/features/logmel.py",
             "src/argus/audio/visualization.py",
             "src/argus/evaluation/metrics.py",
@@ -647,6 +655,99 @@ class RepositorySmokeTest(unittest.TestCase):
             "audio_decoded",
             "audio_channel_selected",
             "noise_manifest_created",
+            "real_audio_augmented",
+            "model_trained",
+            "threshold_fitted",
+            "mimii_metrics_calculated",
+            "target_adaptation_accessed",
+            "final_source_test_accessed",
+            "final_target_test_accessed",
+            "noise_robustness_claimed",
+            "domain_generalisation_claimed",
+            "redistribution_authorized",
+        ):
+            self.assertFalse(scope[prohibited], prohibited)
+        serialized = report_path.read_text(encoding="utf-8")
+        self.assertNotIn("C:\\Users\\", serialized)
+        self.assertNotIn("C:/Users/", serialized)
+
+    def test_day_twenty_seven_demand_acquisition_is_complete_and_scope_limited(self) -> None:
+        report_path = (
+            PROJECT_ROOT / "data/manifests/demand_noise_acquisition_v1.json"
+        )
+        self.assertEqual(
+            hashlib.sha256(report_path.read_bytes()).hexdigest(),
+            DAY27_REPORT_SHA256,
+        )
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        self.assertEqual(
+            report["evidence_type"], "environmental_noise_archive_acquisition"
+        )
+        self.assertEqual(
+            report["run_status"], "complete_precommit_archive_acquisition"
+        )
+        self.assertTrue(report["acceptance"]["all_checks_passed"])
+        self.assertTrue(all(report["acceptance"].values()))
+        builder = report["builder"]
+        self.assertFalse(builder["accepted_committed_builder_rerun"])
+        self.assertFalse(builder["git_commit_contains_all_day27_builders"])
+        self.assertFalse(builder["day27_builders_match_git_commit"])
+        self.assertEqual(builder["unexpected_dirty_paths_at_run"], [])
+        self.assertEqual(builder["preserved_unrelated_dirty_paths"], ["LICENSE"])
+        frozen = report["frozen_source"]
+        self.assertEqual(
+            frozen["governance_receipt_sha256"],
+            DAY26_REPORT_SHA256,
+        )
+        self.assertEqual(
+            frozen["canonical_verified_metadata_sha256"],
+            "0cb4bccfeeea9596dd22f66a87e2a170670e7e2468fa36878b5bd20c073d4b43",
+        )
+        acquisition = report["acquisition"]
+        self.assertEqual(acquisition["archive_count"], 17)
+        self.assertEqual(acquisition["expected_compressed_bytes"], 1_767_129_401)
+        self.assertEqual(acquisition["observed_compressed_bytes"], 1_767_129_401)
+        self.assertEqual(acquisition["reused_archive_count"], 17)
+        extraction = report["extraction"]
+        self.assertEqual(extraction["archive_count"], 17)
+        self.assertEqual(extraction["archive_member_count"], 289)
+        self.assertEqual(extraction["file_count"], 272)
+        self.assertEqual(extraction["total_uncompressed_bytes"], 2_611_246_784)
+        self.assertEqual(extraction["reused_extraction_count"], 17)
+        self.assertEqual(extraction["suffix_counts"], {".wav": 272})
+        self.assertEqual(
+            extraction["aggregate_tree_sha256"],
+            "0d1413ecd7da94aeee8c70a7bc9c2689a66fe23317d20342814e5481dfa6af5b",
+        )
+        archives = report["archives"]
+        self.assertEqual(len(archives), 17)
+        self.assertTrue(
+            all(row["expected_md5"] == row["observed_md5"] for row in archives)
+        )
+        self.assertTrue(
+            all(len(row["observed_sha256"]) == 64 for row in archives)
+        )
+        self.assertTrue(
+            all(row["inventory"]["archive_file_count"] == 16 for row in archives)
+        )
+        self.assertTrue(
+            all(row["extracted_tree"]["file_count"] == 16 for row in archives)
+        )
+        scope = report["scope_guard"]
+        for verified in (
+            "noise_archives_acquired",
+            "archives_extracted",
+            "archive_checksums_verified",
+            "extracted_tree_bytes_verified",
+        ):
+            self.assertTrue(scope[verified], verified)
+        for prohibited in (
+            "documentation_downloaded",
+            "audio_decoded",
+            "audio_properties_audited",
+            "audio_channel_selected",
+            "admitted_noise_manifest_created",
+            "augmentation_role_assigned",
             "real_audio_augmented",
             "model_trained",
             "threshold_fitted",

@@ -120,3 +120,11 @@ identity, the all-current-16-kHz-object selection rule, all 17 published object
 sizes/MD5 values and unresolved official count/licence discrepancies. It
 authorizes metadata verification only, not download, extraction, decoding,
 channel choice, real augmentation, model work or protected-role access.
+
+`data/demand_noise_acquisition_v1.toml` composes the accepted Day 26 source
+configuration and receipt by exact SHA-256. It freezes four concurrent
+archive transfers, the 5 GiB storage reserve, safe ZIP path/CRC validation and
+extracted-tree CRC/SHA verification for all 17 selected archives. It permits
+archive acquisition and extraction only; waveform decoding, channel selection,
+file admission, real augmentation, model work and protected-role access remain
+disabled.

@@ -224,6 +224,20 @@ a portable receipt. It does not download documentation or audio, extract or
 decode archives, select channels, augment data, train a model, calculate MIMII
 metrics or access target/final roles.
 
+Day 27 DEMAND archive-acquisition gate:
+
+```powershell
+python scripts/acquire_noise_archives.py
+```
+
+The command hash-checks the accepted Day 26 governance receipt, downloads or
+re-verifies all 17 frozen official archives, verifies published MD5 plus local
+SHA-256 values, rejects unsafe ZIP paths/CRC failures, safely extracts each
+archive and fingerprints every extracted file by path, CRC and SHA-256. It
+does not decode waveforms, select a channel, create an admitted noise manifest,
+augment pump audio, train a model, calculate MIMII metrics or access
+target/final roles.
+
 Day 18 autoencoder software-gate command:
 
 ```powershell

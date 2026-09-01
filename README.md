@@ -18,15 +18,14 @@ failure prevention, or safety certification.
 
 ## Current status
 
-Day 26 selected DEMAND version 1.0 for future governed environmental-noise
-acquisition by verifying the official Zenodo metadata and freezing all 17
-current 16 kHz archive identities. The official prose/API recording-count and
-licence-field discrepancies remain explicit. No DEMAND audio was downloaded,
-decoded, audited or admitted; no augmentation, model, metric, target/final
-access or robustness claim occurred. Committed-builder replay is still needed
-before Day 26 is accepted. The unchanged replay from committed builder
-`2421594` reproduced the selection and metadata identity, so Day 26 is now
-accepted and frozen.
+Day 27 acquired all 17 Day 26-governed DEMAND 16 kHz archives and verified
+their published MD5 values, local SHA-256 values, ZIP CRC/path inventories and
+272 extracted-file CRC/SHA identities. The receipt records 1,767,129,401
+compressed bytes and 2,611,246,784 extracted bytes. This is archive evidence
+only: no waveform was decoded, no channel was selected, and no file was
+admitted for augmentation, model training, metrics, target/final access or a
+robustness claim. Committed-builder replay is still needed before Day 27 is
+accepted.
 
 ## Current governance
 
@@ -115,7 +114,9 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 26 source governance is accepted. The next gate is reproducible DEMAND
-acquisition and audio audit; the final H1 augmentation policy remains
-unselected. Real dataset augmentation, B5 retraining, target/final access,
-edge and dashboard work remain prohibited.
+Day 27 archive acquisition is complete before commit. The next gate after its
+committed replay is the DEMAND waveform audit: header/readability, actual
+sample properties, duration, amplitude, duplicates and a governed non-leaking
+file manifest. The final H1 augmentation policy remains unselected. Real
+dataset augmentation, B5 retraining, target/final access, edge and dashboard
+work remain prohibited.

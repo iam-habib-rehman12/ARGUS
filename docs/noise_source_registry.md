@@ -2,9 +2,10 @@
 
 ## Current source status
 
-DEMAND version 1.0 is selected for a future governed acquisition. Selection
-does not admit any audio to an experiment: no archive has been downloaded,
-decoded or audited, and no noise file currently has an experimental role.
+DEMAND version 1.0 has passed archive-level acquisition and safe-extraction
+verification. This still does not admit any audio to an experiment: no
+waveform has been decoded or audited, and no noise file currently has an
+experimental role.
 
 | Field | Current value |
 |---|---|
@@ -15,7 +16,8 @@ decoded or audited, and no noise file currently has an experimental role.
 | Selection rule | all current official API keys matching `_16k.zip` |
 | Reviewed inventory | 17 archives; 1,767,129,401 compressed bytes |
 | Published checksums | exact per-archive MD5 values in `configs/data/demand_noise_source_v1.toml` |
-| Local checksums/audio properties | `unknown — not acquired or audited` |
+| Local archive/extraction identity | 17 published MD5 values and 17 local archive SHA-256 values verified; aggregate extracted-tree SHA-256 `0d1413ecd7da94aeee8c70a7bc9c2689a66fe23317d20342814e5481dfa6af5b` |
+| Actual audio properties | `unknown — extracted but not decoded or audited` |
 | Future role after audit | `augmentation_noise_train_only` |
 | Real training augmentation authorized | `no` |
 | Repository redistribution authorized | `no` |
