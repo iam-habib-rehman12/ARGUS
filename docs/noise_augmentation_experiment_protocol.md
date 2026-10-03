@@ -15,6 +15,14 @@ licence/source-use clearance; it is not a dependency of the synthetic
 pipeline. No dataset training, model score, threshold or performance result
 is produced by Day 30.
 
+Day 31 adds a composition-only check: generated waveforms pass through the
+frozen SNR transform, frozen Day 9 log-mel extraction, and the unchanged B5
+trainer/scorer in paired clean-versus-augmented synthetic runs. It confirms
+software wiring and finite outputs only. It is not a dataset comparison,
+does not calculate ROC-AUC/pAUC, and cannot establish that augmentation helps.
+The original split membership is not loaded or modified; its pinned identity is
+checked by the Day 30 configuration contract.
+
 ## Frozen experiment comparison
 
 | Item | Clean-training condition | Augmented-training condition |
@@ -78,5 +86,5 @@ Generated white noise verifies data-flow, determinism, SNR arithmetic,
 provenance and role protections only. Independent Gaussian draws are not
 unseen acoustic domains. Only licensed, identity-checked, prospectively split
 real noise sources can support experiments against a natural-noise condition.
-The Day 30 pipeline report makes no improvement, robustness, domain
-generalisation, fault-diagnosis or edge-performance claim.
+Neither the Day 30 nor Day 31 synthetic pipeline report makes an improvement,
+robustness, domain-generalisation, fault-diagnosis or edge-performance claim.

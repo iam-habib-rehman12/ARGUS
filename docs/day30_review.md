@@ -44,6 +44,11 @@ pipeline work.
 
 Report SHA-256: `adb840a2e4823d772f1399509588d79cf526e41d0a072d3a00e94bdbc10b2e24`.
 Provenance CSV SHA-256: `112e7fe608951857d770c2bbb0b98fc3dd0ca8e50e872e8116665f61a36675e4`.
+The unchanged builder replayed from commit
+`f93205922d94fc0f9e0c812dd67c008d601d962e` reproduced both hashes exactly.
+At replay time, the only worktree change was the unrelated pre-existing
+`LICENSE` edit; no builder path was dirty. This acceptance record was updated
+after the replay and remains uncommitted.
 
-Acceptance also requires an unchanged replay from the committed builder. No
+Day 30 is accepted as synthetic software-pipeline validation only. No
 dataset/model result is claimed.

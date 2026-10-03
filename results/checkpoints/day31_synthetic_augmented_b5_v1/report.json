@@ -1,0 +1,219 @@
+{
+  "augmentation_provenance": {
+    "maximum_observed_snr_error_db": 5.39974287505629e-09,
+    "noise_segment_policy": "seeded uniform contiguous crop without wrap",
+    "row_count": 180,
+    "validation": {
+      "artifact_count": 180,
+      "artifact_kind_counts": {
+        "clean_training_view": 72,
+        "derived_noisy_test_condition": 36,
+        "training_augmented_view": 28,
+        "training_view_not_augmented_by_probability": 44
+      },
+      "parent_recording_count": 81,
+      "parent_role_crossings": 0
+    }
+  },
+  "conclusion": "The paired clean/augmented synthetic workflow passes composition-level checks through the frozen B5 encoder and score path. Synthetic diagnostic scores are software plumbing evidence only; no MIMII experiment, AUC/pAUC, false-alarm result, or augmentation-effect conclusion is produced.",
+  "configuration": {
+    "augmentation_probability": 0.5,
+    "augmentation_seed": 30082026,
+    "development_snr_conditions_db": [
+      -6.0,
+      0.0,
+      6.0,
+      12.0
+    ],
+    "evaluation_noise_seed": 30082028,
+    "experiment_config_sha256": "4a7f0a76ba1d11c028998490c21339205645d9e85e20e37e3b4384eafd4b921c",
+    "feature_config_sha256": "2b764ffad795e7bb6447126243ed349613bf92435f33aa2cc8661e663832cc11",
+    "immutable_input_hashes": {
+      "leakage_receipt": "a96547812ccf4d35dbabed3a05643bc6352234f32c54d8f78c7db48a6677d0e5",
+      "split_csv": "80325ac404ba4989bb526a8e48ccd172e175f2a867cbca44566a95aa2db2bb8e",
+      "split_metadata": "e26c0a273c20b1e8d9369a68d08ab58a2ab1eda46d9cb65ba77e6627ae20369d"
+    },
+    "model_config_sha256": "db73d84fbc43590aa2748f4c33fbf5c8c3fc0210837cf2ee025ba6adbfb0b2ca",
+    "noise_pipeline_config_sha256": "59c26392892a51319755a15aae1dc0d6885a307d08130bcce6d27ea7baac61ee",
+    "synthetic_training_batch_size": 12,
+    "synthetic_training_epochs": 12,
+    "training_noise_seed": 30082027,
+    "training_seed": 22082026,
+    "training_snr_choices_db": [
+      -6.0,
+      0.0,
+      6.0,
+      12.0
+    ]
+  },
+  "environment": {
+    "deterministic_algorithms": true,
+    "device": "cpu",
+    "numpy": "2.3.5",
+    "python": "3.12.14",
+    "scikit_learn": "1.9.0",
+    "torch": "2.7.1+cpu"
+  },
+  "evidence_type": "synthetic_pipeline_integration_only",
+  "experiment_id": "day31-synthetic-augmented-b5-integration-smoke-v1",
+  "paired_training": {
+    "augmented_logmel_sha256": "f246b85d442724ac34d6cc01dded5df5ef1eb73ef01c2c7c4e85cd74b90ef25d",
+    "augmented_waveforms_sha256": "14f2d03b89ebc96fa3bc27ee14de0ff5324bc3489e6ef44cdd15b5c09e2746c3",
+    "clean_logmel_sha256": "479facc7bd7c2d2033d8914a6a43318d814bfa28b469a83610dde1790818fc68",
+    "clean_waveforms_sha256": "8a025cb59d2eaf61ca5ef7cd637bf77e88a4146d7fc14219b3dc13d865a193b5",
+    "conditions": [
+      {
+        "all_gradients_finite": true,
+        "clean_validation": {
+          "all_scores_finite": true,
+          "condition_id": "clean_validation",
+          "example_count": 6,
+          "score_vector_sha256": "37d3950071b7329abbdc2903b7ecd63b6a63d893b5ba7f2138e88d0fa0e0a53a"
+        },
+        "derived_noisy_development": [
+          {
+            "all_scores_finite": true,
+            "condition_id": "derived_synthetic_development_-6db",
+            "example_count": 9,
+            "score_vector_sha256": "d1e5aa4ebcabc2b8ef30f8756d8f506f82d9c961d6f701f2192fe137074b1cd7"
+          },
+          {
+            "all_scores_finite": true,
+            "condition_id": "derived_synthetic_development_0db",
+            "example_count": 9,
+            "score_vector_sha256": "b087b1209907c1d1ef88a6b046e9a04a1d21085e5f33243864d7a3daa8a0fbcf"
+          },
+          {
+            "all_scores_finite": true,
+            "condition_id": "derived_synthetic_development_6db",
+            "example_count": 9,
+            "score_vector_sha256": "d4d4ed63065c87b94e481b5f1c04274e5dd2d380830f2801065c407518e14630"
+          },
+          {
+            "all_scores_finite": true,
+            "condition_id": "derived_synthetic_development_12db",
+            "example_count": 9,
+            "score_vector_sha256": "9dcfd8cb189c9970e44705693505bfa387e0be9d76d8d188a79ab2cbb786fcca"
+          }
+        ],
+        "epochs_completed": 12,
+        "finite_training_loss": true,
+        "loss_curve_sha256": "4e41d1b2acee1f32a5fe931817756b433c57da00475d1e27731681c4a0951461",
+        "model_fingerprint_sha256": "b0e604075588a691575db68a247fcb95b4b97b29640ebfc7690418d734869f0b",
+        "paired_clean_development": {
+          "all_scores_finite": true,
+          "condition_id": "clean_development",
+          "example_count": 9,
+          "score_vector_sha256": "b1377563776fa3439c6d4a169b9deb89be880aecc0440197cdc2ff2c5fe47a7a"
+        },
+        "parameter_count": 45131,
+        "section_classification_accuracy_software_diagnostic_only": 1.0,
+        "training_condition": "clean_training"
+      },
+      {
+        "all_gradients_finite": true,
+        "clean_validation": {
+          "all_scores_finite": true,
+          "condition_id": "clean_validation",
+          "example_count": 6,
+          "score_vector_sha256": "a0604e96900148a1851fd4ac75dc86eb589be98f7700808508a6ede92d1101b7"
+        },
+        "derived_noisy_development": [
+          {
+            "all_scores_finite": true,
+            "condition_id": "derived_synthetic_development_-6db",
+            "example_count": 9,
+            "score_vector_sha256": "b653638af6af31e0418a1fb442755d3e01956b4a964ba728855882658fc757d0"
+          },
+          {
+            "all_scores_finite": true,
+            "condition_id": "derived_synthetic_development_0db",
+            "example_count": 9,
+            "score_vector_sha256": "34887619882a72c78a78d9b34ada3ce15b6c6b334213cb92700edd39b6f2175b"
+          },
+          {
+            "all_scores_finite": true,
+            "condition_id": "derived_synthetic_development_6db",
+            "example_count": 9,
+            "score_vector_sha256": "c6a6c774e0e901ab21d7d5165ee796d1e33f16b9b2db0b714577d93e102b30a1"
+          },
+          {
+            "all_scores_finite": true,
+            "condition_id": "derived_synthetic_development_12db",
+            "example_count": 9,
+            "score_vector_sha256": "02519f96e4d9052cbb36b70c9d433ded63dcbbb3e58e5028980ad939e0934821"
+          }
+        ],
+        "epochs_completed": 12,
+        "finite_training_loss": true,
+        "loss_curve_sha256": "7389094161dd2487249be1977613f965abbb8104a881df208d3499dbf5f79e36",
+        "model_fingerprint_sha256": "0b13620c6f14ea27b7efdf38971c7678e99501eeedf29c69c9aedcbc284fab9a",
+        "paired_clean_development": {
+          "all_scores_finite": true,
+          "condition_id": "clean_development",
+          "example_count": 9,
+          "score_vector_sha256": "daaa592f37b1f2f61664cba2f17bc6331e3dc5d08a937c477d6b751a90ef77d0"
+        },
+        "parameter_count": 45131,
+        "section_classification_accuracy_software_diagnostic_only": 1.0,
+        "training_condition": "snr_augmented_training"
+      }
+    ],
+    "feature_configuration_changed": false,
+    "model_architecture_changed": false,
+    "only_declared_training_variable": "synthetic train-only SNR-controlled noise augmentation",
+    "parent_count": 72,
+    "same_parent_sequence": true,
+    "section_labels_sha256": "75f67dab0abed456f640823edb32b1819c33d8dca91c48e6ef8e30f52ea79b74",
+    "synthetic_role_assignment_changed": false,
+    "training_seed_changed": false
+  },
+  "preprocessing": {
+    "clean_validation_example_count": 6,
+    "clean_validation_feature_sha256": "2560eb2f663fe06f0cdf0b824280cb0bec25b338f5c4201bb0ca3d17a527d095",
+    "clean_validation_regeneration_exact": true,
+    "clean_validation_waveform_hashes": [
+      "c513e55ab774d21e8487e9d136673a40b02ab053946037be6c9034b4a46a4b59",
+      "1902c897607102fd657f9e83e1645603902787552af965191c3fbf865e0b4c1c",
+      "041904746744fd46f96677fbfebec9e3c5334453df2dfdd69abdc5b51832b36d",
+      "6f8a4dfa194d010ee7ae5573f5494320be4a3f96053e164436608935000e7425",
+      "67c08a7a9fbc4d2b02bfc8cc80e7a345ef5c1e8925848169e7a03eb07c7d4047",
+      "16ca843d1fbc17963177a7dda8387a30bccac516a26317f78e19729a35955854"
+    ],
+    "development_clean_example_count": 9,
+    "evaluation_noise_source_sha256": "251c7ee491a048dbe7a329cd0f165e577668ab318f60bb4018a7cc6ff855b740",
+    "logmel_shape_per_window": [
+      198,
+      64
+    ],
+    "sample_rate_hz": 16000,
+    "train_eval_noise_banks_distinct": true,
+    "training_example_count": 72,
+    "training_noise_source_sha256": "aaef963ba0c4d45e951e97960bb6477b61915abb6785b316271d52e4cd1deb75",
+    "window_sample_count": 32000
+  },
+  "question": "Does the frozen SNR augmentation pipeline compose with the frozen B5 training, embedding, and scoring code without role, feature, seed, or architecture drift?",
+  "schema_version": 1,
+  "scope_guard": {
+    "augmentation_superiority_claim_made": false,
+    "b5_trained_on_synthetic_data_only": true,
+    "benchmark_claim_made": false,
+    "dataset_audio_loaded": false,
+    "dataset_manifest_loaded": false,
+    "dataset_roc_auc_or_pauc_calculated": false,
+    "demand_read": false,
+    "domain_generalisation_claim_made": false,
+    "external_noise_read": false,
+    "false_alarms_per_hour_calculated": false,
+    "noise_robustness_claim_made": false,
+    "original_split_membership_changed": false,
+    "original_split_rows_loaded": false,
+    "primary_final_test_accessed": false,
+    "real_data_experiment_authorized": false,
+    "source_recording_session_lineage_resolved": false,
+    "synthetic_waveforms_only": true,
+    "target_adaptation_accessed": false,
+    "threshold_fitted": false,
+    "validation_clean_and_deterministic": true
+  }
+}

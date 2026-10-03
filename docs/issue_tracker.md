@@ -151,9 +151,15 @@ Every issue has exactly one scope label. Status is independent of scope.
   from `ad332ba63c4f1c6bd92ef94dde9286945d09d0e6`. The technical report keeps
   all 272 files unassigned and groups their channels by archive; five
   human/legal prerequisites remain open.
-- `ARGUS-036`: Day 30 synthetic SNR pipeline — implemented, deterministic
-  smoke report and provenance manifest generated; committed-builder replay is
-  pending. No MIMII audio/model or performance metric was used.
+- `ARGUS-036`: Day 30 synthetic SNR pipeline — accepted after unchanged
+  committed-builder replay from `f93205922d94fc0f9e0c812dd67c008d601d962e`.
+  Exact report/provenance hashes are in `docs/day30_review.md`. No MIMII
+  audio/model or performance metric was used.
+- `ARGUS-037`: Day 31 SNR-to-B5 integration — pre-commit synthetic-only run
+  and focused tests pass. The same 72 generated normal parents (24 per
+  synthetic section) feed the clean and augmented B5 runs, with the frozen
+  Day 9 features, B5 architecture, optimizer schedule and seed. No dataset
+  data or benchmark metric is used; committed-builder replay is still pending.
 
 ## Team ownership and execution contingency
 

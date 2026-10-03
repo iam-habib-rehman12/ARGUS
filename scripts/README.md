@@ -225,6 +225,22 @@ MIMII/DEMAND/external audio, train B5, fit a threshold, calculate benchmark
 metrics or access the primary test set. Its Gaussian draws are not unseen
 acoustic domains or robustness evidence.
 
+Day 31 SNR-to-B5 synthetic integration check:
+
+```powershell
+python scripts/validate_augmented_b5_smoke.py
+```
+
+This composes Day 30's deterministic augmentation with the frozen Day 9
+log-mel transform and unchanged B5 training/scoring code using only generated
+three-section waveforms. It compares paired clean and augmented training
+fixtures with the same synthetic parents, training seed, architecture,
+features and schedule. Clean synthetic validation stays untouched, and noisy
+development conditions are separately derived. It writes synthetic provenance
+and a software-integration report only; no MIMII/DEMAND audio, dataset AUC,
+pAUC, threshold or false-alarm result is produced. Synthetic scores are not
+evidence of augmentation benefit or real-world noise robustness.
+
 Day 26 official noise-source metadata gate:
 
 ```powershell

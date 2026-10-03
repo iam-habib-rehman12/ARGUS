@@ -122,9 +122,12 @@ python -m unittest discover -s tests -v
 
 Day 27 acquisition, Day 28 waveform audit and Day 29 admission-prerequisite
 review are accepted. DEMAND remains frozen as an optional pending source, not
-a project dependency. Day 30 validates deterministic SNR augmentation using
-synthetic white noise only; it does not train a model or support a robustness
-claim. Before a major real-data experiment, resolve the frozen split's unknown
-recording/session lineage or adopt a documented conservative isolation rule.
+a project dependency. Day 30's synthetic-only SNR pipeline passed committed
+replay. Day 31 now composes it with the unchanged log-mel and B5 software on
+generated fixtures only; it is not a dataset result and makes no augmentation
+benefit claim. The Day 31 worktree gate is still pending committed-builder
+acceptance. Before any major real-data experiment, resolve the frozen split's
+unknown recording/session lineage or adopt a documented conservative
+isolation rule.
 Validation stays clean, and primary test data remains untouched. The final H1
 augmentation policy is unselected; edge and dashboard work remain deferred.

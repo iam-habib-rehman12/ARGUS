@@ -122,6 +122,13 @@ identities, clean validation, separate derived evaluation conditions and
 non-access to dataset audio or primary test data. Its settings validate
 software behavior only; they are not selected H1 hyperparameters.
 
+`experiments/day31_synthetic_augmented_b5_smoke_v1.toml` freezes a synthetic
+integration check that connects the Day 30 SNR transform to the unchanged
+Day 9 log-mel and B5 training/scoring implementations. It pins all three
+configs, uses paired generated normal waveforms, clean validation and distinct
+derived synthetic development-noise conditions. It prohibits dataset rows or
+audio, DEMAND, target/final access, benchmark metrics and performance claims.
+
 `data/demand_noise_source_v1.toml` freezes DEMAND version 1.0 official record
 identity, the all-current-16-kHz-object selection rule, all 17 published object
 sizes/MD5 values and unresolved official count/licence discrepancies. It

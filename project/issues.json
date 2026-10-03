@@ -902,7 +902,7 @@
       "id": "ARGUS-036",
       "title": "Build split-safe reproducible SNR augmentation pipeline",
       "scope": "research",
-      "status": "complete_pending_committed_builder_rerun",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "Frozen split, model, feature and leakage receipt identities are hash-pinned and unchanged",
@@ -912,7 +912,7 @@
         "Every synthetic derivative records parent, noise source, SNR, seed, segment and waveform hashes",
         "Machine/session lineage limitation remains explicit and blocks major real-data experiment claims",
         "No DEMAND, external noise, dataset audio, model, threshold, metric or primary-test role is used",
-        "An unchanged committed-builder replay reproduces the provenance and report identities"
+        "An unchanged committed-builder replay from commit f93205922d94fc0f9e0c812dd67c008d601d962e reproduces report SHA-256 adb840a2e4823d772f1399509588d79cf526e41d0a072d3a00e94bdbc10b2e24 and provenance SHA-256 112e7fe608951857d770c2bbb0b98fc3dd0ca8e50e872e8116665f61a36675e4"
       ],
       "evidence": [
         "configs/augmentation/day30_noise_pipeline_smoke_v1.toml",
@@ -923,6 +923,34 @@
         "results/checkpoints/day30_noise_pipeline_smoke_v1/provenance.csv",
         "results/checkpoints/day30_noise_pipeline_smoke_v1/report.json",
         "docs/day30_review.md"
+      ]
+    },
+    {
+      "id": "ARGUS-037",
+      "title": "Compose synthetic SNR augmentation with frozen B5 training and scoring",
+      "scope": "research",
+      "status": "in_progress_precommit_integration_replay_pending",
+      "owner": "Habib",
+      "acceptance": [
+        "Day 30 SNR, Day 9 feature and B5 model configurations remain hash-pinned and unchanged",
+        "Clean and augmented conditions use the same synthetic parent order, section labels, B5 architecture, feature pipeline, seed and training schedule",
+        "Only the augmented condition applies configuration-driven SNR mixing to synthetic training waveforms",
+        "Validation remains clean and deterministic; separately derived synthetic development-noise conditions do not mutate clean parents",
+        "Per-sample augmentation provenance validates and achieved SNR remains within the frozen tolerance",
+        "B5 training, embedding and scoring execute with finite outputs in both paired conditions",
+        "No MIMII/DEMAND audio, dataset metrics, threshold, target or primary final test is used",
+        "No augmentation superiority, domain-generalisation or real-world robustness claim is made",
+        "An unchanged replay from the committed builder reproduces report and provenance identities"
+      ],
+      "evidence": [
+        "configs/experiments/day31_synthetic_augmented_b5_smoke_v1.toml",
+        "src/argus/audio/augmented_b5_smoke.py",
+        "scripts/validate_augmented_b5_smoke.py",
+        "tests/audio/test_augmented_b5_smoke.py",
+        "docs/noise_augmentation_experiment_protocol.md",
+        "results/checkpoints/day31_synthetic_augmented_b5_v1/provenance.csv",
+        "results/checkpoints/day31_synthetic_augmented_b5_v1/report.json",
+        "docs/day31_review.md"
       ]
     }
   ]

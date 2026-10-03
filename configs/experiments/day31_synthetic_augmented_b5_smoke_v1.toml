@@ -1,0 +1,65 @@
+schema_version = 1
+experiment_id = "day31-synthetic-augmented-b5-integration-smoke-v1"
+evidence_type = "synthetic_pipeline_integration_only"
+
+[source]
+noise_pipeline_config_path = "configs/augmentation/day30_noise_pipeline_smoke_v1.toml"
+noise_pipeline_config_sha256 = "59c26392892a51319755a15aae1dc0d6885a307d08130bcce6d27ea7baac61ee"
+model_config_path = "configs/models/compact_cnn_v1.toml"
+model_config_sha256 = "db73d84fbc43590aa2748f4c33fbf5c8c3fc0210837cf2ee025ba6adbfb0b2ca"
+feature_config_path = "configs/preprocessing/mimii_due_pump_features_v1.toml"
+feature_config_sha256 = "2b764ffad795e7bb6447126243ed349613bf92435f33aa2cc8661e663832cc11"
+
+[pair]
+conditions = ["clean_training", "snr_augmented_training"]
+independent_variable = "train-only SNR-controlled additive synthetic noise"
+same_parent_recordings = true
+same_model_architecture = true
+same_features = true
+same_training_seed = true
+same_training_schedule = true
+validation = "clean_deterministic_only"
+evaluation = "same_clean_and_separately_derived_synthetic_development_conditions"
+primary_test_access = false
+
+[fixture]
+sample_rate_hz = 16000
+window_sample_count = 32000
+training_examples_per_section = 24
+validation_examples_per_section = 2
+development_examples_per_section = 3
+sections = ["00", "01", "02"]
+section_fundamental_hz = [411.0, 1710.0, 4560.0]
+data_seed = 3102026
+evaluation_snr_db = [-6.0, 0.0, 6.0, 12.0]
+
+[synthetic_training_override]
+batch_size = 12
+fixed_epochs = 12
+purpose = "same smaller-batch execution mode as the accepted synthetic B5 software gate; not a dataset-training schedule change"
+
+[output]
+provenance_csv_path = "results/checkpoints/day31_synthetic_augmented_b5_v1/provenance.csv"
+report_json_path = "results/checkpoints/day31_synthetic_augmented_b5_v1/report.json"
+
+[scope]
+load_dataset_manifest = false
+load_dataset_audio = false
+read_demand = false
+read_external_noise = false
+generate_synthetic_waveforms_only = true
+apply_training_augmentation = true
+train_b5_on_synthetic_data_only = true
+access_clean_normal_validation_only = true
+derive_noisy_synthetic_development_conditions = true
+access_target_adaptation = false
+access_final_source_test = false
+access_final_target_test = false
+calculate_dataset_metrics = false
+calculate_roc_auc = false
+calculate_pauc = false
+calculate_false_alarms_per_hour = false
+fit_threshold = false
+claim_noise_robustness = false
+claim_domain_generalisation = false
+claim_model_improvement = false
