@@ -44,14 +44,19 @@ Metadata receipt SHA-256:
 `3b2a5fa08c7a54592ce5deda886da59078609141432a7ddeeab9e0bd6d8d8aab`.
 
 The audit was run twice before commit and reproduced identical candidate CSV
-and metadata receipt bytes. The current receipt status is
-`complete_pending_committed_builder_rerun`; Day 28 is not accepted until the
-unchanged committed-builder replay passes.
+and metadata receipt bytes. The unchanged builder was then replayed from
+commit `1ec22ec34d4adc2e3e2d9330127cf583ae627ea8`; the receipt records
+`accepted_committed_builder_rerun`, with no unexpected dirty paths. The only
+preserved dirty path was the unrelated, pre-existing `LICENSE` edit. Final
+metadata receipt SHA-256:
+`dc1741e00a8b95be36b840a7dcde69d603f7b1902d18dd3ba3cd1d88efbe3008`.
+
+Day 28 is accepted as an identity/readability audit only. It does not admit
+noise or authorize augmentation.
 
 ## Next gate
 
-First commit and replay the Day 28 builder unchanged. Then decide—under a
-separate protocol—whether and how any candidate files may be admitted for
+Under a separate protocol, decide whether and how any candidate files may be admitted for
 training-only noise augmentation. Do not choose channels or SNRs from model
 results, and do not start a robustness experiment until source-use, file-role
 and isolation rules are explicit.

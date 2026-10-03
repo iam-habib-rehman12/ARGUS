@@ -838,7 +838,7 @@
       "id": "ARGUS-034",
       "title": "Audit receipt-listed DEMAND waveforms without admitting them",
       "scope": "research",
-      "status": "complete_pending_committed_builder_rerun",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "Only the accepted Day 27 receipt defines candidate files and expected identities",
@@ -849,7 +849,7 @@
         "No channel is selected, mixed, resampled, normalized, or assigned an augmentation role",
         "No real audio augmentation, model, threshold, MIMII metric, protected role, or robustness claim occurs",
         "Two unchanged pre-commit builds reproduce the candidate CSV and metadata receipt",
-        "An unchanged committed-builder replay is still required before acceptance"
+        "An unchanged committed-builder replay from commit 1ec22ec34d4adc2e3e2d9330127cf583ae627ea8 reproduces the audit and is accepted"
       ],
       "evidence": [
         "configs/data/demand_noise_audio_audit_v1.toml",

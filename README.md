@@ -25,9 +25,9 @@ against its receipt-listed size, CRC32 and SHA-256 and decoded all 272 as
 16-bit PCM WAV: measured 16,000 Hz, one channel per file and 300.004 seconds
 per file. No exact full-file duplicates were observed. Four files hit a digital
 endpoint and nine are near-full-scale review candidates; these flags do not
-prove physical clipping. Day 28 evidence is complete pending its committed-
-builder replay. Its candidate manifest does not assign an augmentation role or
-admit audio. No channel was selected, no real noise was mixed, no model or
+prove physical clipping. Day 28's unchanged committed-builder replay passed;
+the identity/readability audit is accepted, but its candidate manifest does
+not assign an augmentation role or admit audio. No channel was selected, no real noise was mixed, no model or
 metric was run, no protected pump role was accessed, and no robustness claim
 was made.
 
@@ -118,9 +118,9 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 27 archive acquisition is accepted. Day 28's full waveform audit is
-complete but still needs an unchanged committed-builder replay. The next gate
-is that replay, followed by a separately governed candidate-admission and
-isolation decision; the final H1 augmentation policy remains unselected. Real
+Day 27 archive acquisition is accepted. Day 28's full waveform identity/
+readability audit is accepted after unchanged committed-builder replay. The
+next gate is a separately governed candidate-admission and isolation decision;
+the final H1 augmentation policy remains unselected. Real
 noise augmentation, target/final access, edge and dashboard work remain
 prohibited until their respective evidence gates pass.

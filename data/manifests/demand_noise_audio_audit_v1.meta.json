@@ -1,7 +1,7 @@
 {
   "audit_id": "demand-noise-audio-audit-v1",
   "builder": {
-    "accepted_committed_builder_rerun": false,
+    "accepted_committed_builder_rerun": true,
     "builder_id": "argus-demand-noise-audio-auditor-v1",
     "builder_paths": [
       "configs/data/demand_noise_audio_audit_v1.toml",
@@ -14,7 +14,7 @@
       "scripts/audit_demand_noise_audio.py",
       "tests/data/test_demand_noise_audio_audit.py"
     ],
-    "builder_paths_match_git_commit": false,
+    "builder_paths_match_git_commit": true,
     "builder_sha256": {
       "configs/data/demand_noise_audio_audit_v1.toml": "0235e48168c816f8491c483d9196d6f00eee2e4afe0f9ac5dcfb184810332727",
       "docs/noise_audio_audit_protocol.md": "2a7224422f7d06acb820f721d9f579863a11ff05531fe31c189b36b68b60b851",
@@ -30,18 +30,11 @@
     "config_path": "configs/data/demand_noise_audio_audit_v1.toml",
     "config_sha256": "0235e48168c816f8491c483d9196d6f00eee2e4afe0f9ac5dcfb184810332727",
     "decoder": "python-wave-pcm",
-    "git_commit_at_run": "790e87360ea46cabe2647ac972bfd50c1395f3f9",
+    "git_commit_at_run": "1ec22ec34d4adc2e3e2d9330127cf583ae627ea8",
     "module_path": "src/argus/data/demand_noise_audio_audit.py",
     "module_sha256": "07e23158a428dcc89033f7ae26c4a9b0c1a01b5313036e7d7b2eb8a2a9679bdf",
     "preserved_non_builder_dirty_paths": [
-      "LICENSE",
-      "README.md",
-      "docs/data_card.md",
-      "docs/day28_review.md",
-      "docs/decision_log.md",
-      "docs/issue_tracker.md",
-      "docs/noise_source_registry.md",
-      "project/issues.json"
+      "LICENSE"
     ],
     "python_constraint": ">=3.12,<3.13",
     "text_hash_normalization": "UTF-8 text with CRLF and CR normalized to LF",
@@ -384,7 +377,7 @@
   },
   "overall_status": "pass",
   "question": "Do all accepted Day 27 DEMAND extracted files match their frozen member identities and decode as supported PCM WAV audio?",
-  "run_status": "complete_pending_committed_builder_rerun",
+  "run_status": "accepted_committed_builder_rerun",
   "schema_version": 1,
   "scope_guard": {
     "audio_admitted_for_augmentation": false,

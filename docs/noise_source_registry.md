@@ -20,7 +20,7 @@ an experiment.
 | Actual audio properties | Day 28 measured all 272 files as PCM S16LE, 16,000 Hz, one channel per WAV, 4,800,064 frames and 300.004 seconds per file; exact full-file duplicate groups: 0 |
 | Day 28 audit | 272/272 size, CRC32 and SHA-256 identities matched the accepted Day 27 receipt; 272/272 decoded; no missing, unlisted, symlinked or special files |
 | Level review flags | 4 files hit a digital endpoint; 9 are near-full-scale candidates; neither flag establishes physical clipping; 0 files were silent |
-| Candidate manifest | `data/manifests/demand_noise_audio_audit_v1.csv` and its metadata receipt; pending committed-builder replay |
+| Candidate manifest | `data/manifests/demand_noise_audio_audit_v1.csv` and its metadata receipt; accepted identity/readability audit after committed-builder replay; no audio admitted |
 | Experimental role | `unassigned — no file is admitted for augmentation` |
 | Possible future role | `augmentation_noise_train_only`, only after a separate admission and experiment gate |
 | Real training augmentation authorized | `no` |
