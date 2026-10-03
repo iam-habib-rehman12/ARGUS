@@ -85,6 +85,7 @@ See `docs/source_registry.md` and `THIRD_PARTY_DATA.md`.
 | Day 25 additive-noise software gate | 4 candidate SNR mixes over deterministic 32,000-sample synthetic fixtures | Software/SNR/clipping evidence only; no environmental source, dataset augmentation, model or benchmark result |
 | Day 26 DEMAND metadata gate | 17 current official 16 kHz archive objects; 1,767,129,401 compressed bytes | Official-metadata identity only; no DEMAND audio acquired, decoded, audited or admitted |
 | Day 27 DEMAND archive gate | 17 verified archives; 272 safely extracted WAV files; 2,611,246,784 extracted bytes | Archive and file-byte identity only; no waveform header, channel, duration, amplitude or admissibility claim |
+| Day 28 DEMAND waveform audit | 272 receipt-listed candidates; all matched size/CRC32/SHA-256 and decoded as PCM S16LE at 16,000 Hz, one channel, 4,800,064 frames, 300.004 s | Candidate-only metadata audit; 0 exact full-file duplicates; 4 endpoint hits and 9 near-full-scale review flags are not physical-clipping findings; no file admitted |
 
 ## Manifest requirements
 

@@ -132,12 +132,19 @@ Every issue has exactly one scope label. Status is independent of scope.
   was acquired, audited or admitted.
 - `ARGUS-033`: Day 27 DEMAND archive acquisition and safe extraction —
   accepted. The unchanged committed-builder replay reproduced all 17 archive
-  and 272 extracted-file identities. The extracted WAV files remain unaudited
-  and unadmitted.
+  and 272 extracted-file identities. At the end of that gate the WAV files
+  were unaudited and unadmitted; Day 28 subsequently audited them but did not
+  admit them.
+- `ARGUS-034`: Day 28 DEMAND WAV identity and property audit — pre-commit
+  evidence complete; committed-builder replay pending. The candidate CSV
+  contains all 272 receipt-listed files; each matched size/CRC32/SHA-256 and
+  decoded as 16 kHz mono PCM S16LE with a measured duration of 300.004 seconds.
+  No exact file duplicates or extraction-tree extras were observed. The rows
+  remain unassigned and unadmitted; endpoint flags do not prove clipping.
 - `ARGUS-003`: the controlled noise-augmentation model comparison is now
-  blocked by the DEMAND waveform audit and an admitted non-leaking noise-file
-  manifest rather than acquisition. Days 25–27 do not complete that research
-  issue or authorize real training augmentation.
+  blocked by the pending committed Day 28 replay and the still-unmade candidate
+  admission/isolation decision, rather than archive acquisition. Days 25–28
+  do not complete that research issue or authorize real training augmentation.
 
 ## Team ownership and execution contingency
 

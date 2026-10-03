@@ -70,7 +70,11 @@
         "configs/data/demand_noise_source_v1.toml",
         "data/manifests/demand_noise_source_verification_v1.json",
         "configs/data/demand_noise_acquisition_v1.toml",
-        "data/manifests/demand_noise_acquisition_v1.json"
+        "data/manifests/demand_noise_acquisition_v1.json",
+        "configs/data/demand_noise_audio_audit_v1.toml",
+        "data/manifests/demand_noise_audio_audit_v1.csv",
+        "data/manifests/demand_noise_audio_audit_v1.meta.json",
+        "docs/day28_review.md"
       ]
     },
     {
@@ -828,6 +832,36 @@
         "tests/data/test_noise_acquisition.py",
         "data/manifests/demand_noise_acquisition_v1.json",
         "docs/day27_review.md"
+      ]
+    },
+    {
+      "id": "ARGUS-034",
+      "title": "Audit receipt-listed DEMAND waveforms without admitting them",
+      "scope": "research",
+      "status": "complete_pending_committed_builder_rerun",
+      "owner": "Habib",
+      "acceptance": [
+        "Only the accepted Day 27 receipt defines candidate files and expected identities",
+        "All expected file size, CRC32, and SHA-256 values are rechecked before decoding",
+        "The extraction tree is checked for missing, extra, symlinked, and special files",
+        "One deterministic CSV row is retained for every receipt-listed candidate, including unreadable or changed files",
+        "Observed WAV/PCM subtype, sample rate, channels, frames, duration, amplitude flags, and exact-byte duplicates are reported",
+        "No channel is selected, mixed, resampled, normalized, or assigned an augmentation role",
+        "No real audio augmentation, model, threshold, MIMII metric, protected role, or robustness claim occurs",
+        "Two unchanged pre-commit builds reproduce the candidate CSV and metadata receipt",
+        "An unchanged committed-builder replay is still required before acceptance"
+      ],
+      "evidence": [
+        "configs/data/demand_noise_audio_audit_v1.toml",
+        "docs/noise_audio_audit_protocol.md",
+        "src/argus/data/demand_noise_audio_audit.py",
+        "src/argus/data/audio_audit.py",
+        "scripts/audit_demand_noise_audio.py",
+        "tests/data/test_demand_noise_audio_audit.py",
+        "data/manifests/demand_noise_audio_audit_v1.csv",
+        "data/manifests/demand_noise_audio_audit_v1.meta.json",
+        "docs/noise_source_registry.md",
+        "docs/day28_review.md"
       ]
     }
   ]

@@ -1,0 +1,433 @@
+{
+  "audit_id": "demand-noise-audio-audit-v1",
+  "builder": {
+    "accepted_committed_builder_rerun": false,
+    "builder_id": "argus-demand-noise-audio-auditor-v1",
+    "builder_paths": [
+      "configs/data/demand_noise_audio_audit_v1.toml",
+      "docs/noise_audio_audit_protocol.md",
+      "src/argus/data/demand_noise_audio_audit.py",
+      "src/argus/data/audio_audit.py",
+      "src/argus/data/noise_acquisition.py",
+      "src/argus/data/noise_source.py",
+      "src/argus/data/manifest.py",
+      "scripts/audit_demand_noise_audio.py",
+      "tests/data/test_demand_noise_audio_audit.py"
+    ],
+    "builder_paths_match_git_commit": false,
+    "builder_sha256": {
+      "configs/data/demand_noise_audio_audit_v1.toml": "0235e48168c816f8491c483d9196d6f00eee2e4afe0f9ac5dcfb184810332727",
+      "docs/noise_audio_audit_protocol.md": "2a7224422f7d06acb820f721d9f579863a11ff05531fe31c189b36b68b60b851",
+      "scripts/audit_demand_noise_audio.py": "5592ab552ad8058878a7fb07477ac979768a6009231b9541fdc4c8a40f47b43c",
+      "src/argus/data/audio_audit.py": "4472f63ca8ae5d2a2fd85c6b501ed37fc68d5af7578dcedf4b0f4c3be423e96a",
+      "src/argus/data/demand_noise_audio_audit.py": "07e23158a428dcc89033f7ae26c4a9b0c1a01b5313036e7d7b2eb8a2a9679bdf",
+      "src/argus/data/manifest.py": "77c226942cfb2376f63d644f66d77f2f525f28f7cfa2d79c376d62c96a267560",
+      "src/argus/data/noise_acquisition.py": "fdf3c3b3793cf25c8a682f6349030f94f5a54141911fb6ca70f40a9ed158bd35",
+      "src/argus/data/noise_source.py": "ccb7787a92c23b04e80d025fc25cb44c15f59bb11bbb80dbb71ff761bc2d5b9f",
+      "tests/data/test_demand_noise_audio_audit.py": "df0f4680a3b4ac5b26dcd68dd57dba1f490c422f3a59a4412b1179887457c95b"
+    },
+    "command": "python scripts/audit_demand_noise_audio.py",
+    "config_path": "configs/data/demand_noise_audio_audit_v1.toml",
+    "config_sha256": "0235e48168c816f8491c483d9196d6f00eee2e4afe0f9ac5dcfb184810332727",
+    "decoder": "python-wave-pcm",
+    "git_commit_at_run": "790e87360ea46cabe2647ac972bfd50c1395f3f9",
+    "module_path": "src/argus/data/demand_noise_audio_audit.py",
+    "module_sha256": "07e23158a428dcc89033f7ae26c4a9b0c1a01b5313036e7d7b2eb8a2a9679bdf",
+    "preserved_non_builder_dirty_paths": [
+      "LICENSE",
+      "README.md",
+      "docs/data_card.md",
+      "docs/day28_review.md",
+      "docs/decision_log.md",
+      "docs/issue_tracker.md",
+      "docs/noise_source_registry.md",
+      "project/issues.json"
+    ],
+    "python_constraint": ">=3.12,<3.13",
+    "text_hash_normalization": "UTF-8 text with CRLF and CR normalized to LF",
+    "unexpected_dirty_paths": []
+  },
+  "candidate_manifest": {
+    "columns": [
+      "file_id",
+      "source_version",
+      "archive_name",
+      "archive_relative_path",
+      "archive_sha256",
+      "archive_member_path",
+      "relative_path",
+      "expected_size_bytes",
+      "observed_size_bytes",
+      "expected_crc32",
+      "observed_crc32",
+      "expected_file_sha256",
+      "observed_file_sha256",
+      "integrity_status",
+      "decode_status",
+      "error_code",
+      "error_detail",
+      "container",
+      "compression_type",
+      "compression_name",
+      "sample_width_bytes",
+      "bit_depth",
+      "pcm_subtype",
+      "sample_rate_hz",
+      "channel_count",
+      "frame_count",
+      "sample_count",
+      "duration_seconds",
+      "decoded_audio_bytes",
+      "peak_absolute",
+      "peak_fraction_full_scale",
+      "rms",
+      "rms_fraction_full_scale",
+      "digital_endpoint_hit",
+      "near_full_scale_candidate",
+      "silent_candidate",
+      "is_exact_duplicate",
+      "exact_duplicate_group_id",
+      "exact_duplicate_group_size",
+      "duplicate_across_archives",
+      "candidate_status",
+      "admitted_for_augmentation"
+    ],
+    "csv_path": "data/manifests/demand_noise_audio_audit_v1.csv",
+    "csv_sha256": "38254cec2d41e104ce2852b20630cc5b4514a44093576bae6b02f000dd349034",
+    "encoding": "utf-8",
+    "line_ending": "LF",
+    "ordering": "ascending repository-relative extracted-file path",
+    "row_count": 272,
+    "status": "technical_candidate_inventory_not_admitted"
+  },
+  "created_at_utc": "2026-10-01T00:00:00+00:00",
+  "date": "2026-10-01",
+  "evidence_type": "demand_noise_candidate_audio_audit",
+  "extraction_tree_observation": {
+    "exact_file_inventory_match": true,
+    "expected_file_count": 272,
+    "missing_expected_paths": [],
+    "observed_regular_file_count": 272,
+    "special_file_paths": [],
+    "symlink_paths": [],
+    "unlisted_regular_file_paths": []
+  },
+  "measurement_definitions": {
+    "all_channel_measurements": "interleaved integer samples measured together",
+    "clipping_caution": "endpoint/near-full-scale flags are candidates, not proof of physical clipping",
+    "duplicates": "complete-file SHA-256 equality only; no parent-session inference",
+    "duration_seconds": "frame_count / sample_rate_hz",
+    "near_full_scale_fraction": 0.999,
+    "normalized_level_denominator": "2^(bit_depth-1)",
+    "peak_absolute": "maximum absolute integer PCM sample across all channels",
+    "rms": "integer root-mean-square across all PCM samples and channels"
+  },
+  "observed_summary": {
+    "bit_depth_counts": {
+      "16": 272
+    },
+    "candidate_file_count": 272,
+    "channel_count_counts": {
+      "1": 272
+    },
+    "decode_status_counts": {
+      "ok": 272
+    },
+    "digital_endpoint_hit_count": 4,
+    "duplicate_groups_across_archives": 0,
+    "duplicate_interpretation": "Equal SHA-256 proves equal complete-file bytes only; it does not prove shared or independent recording lineage.",
+    "duration_seconds": {
+      "maximum": 300.004,
+      "mean": 300.004,
+      "minimum": 300.004
+    },
+    "duration_seconds_counts": {
+      "300.004000000": 272
+    },
+    "error_code_counts": {
+      "none": 272
+    },
+    "exact_duplicate_group_count": 0,
+    "files_in_exact_duplicate_groups": 0,
+    "integrity_status_counts": {
+      "verified": 272
+    },
+    "near_full_scale_candidate_count": 9,
+    "pcm_subtype_counts": {
+      "PCM_S16LE": 272
+    },
+    "peak_fraction_full_scale": {
+      "maximum": 1.0,
+      "mean": 0.24164199827205882,
+      "minimum": 0.012512207
+    },
+    "per_archive": {
+      "DKITCHEN_16k.zip": {
+        "channel_count_counts": {
+          "1": 16
+        },
+        "duration_seconds_counts": {
+          "300.004000000": 16
+        },
+        "readable_file_count": 16,
+        "sample_rate_hz_counts": {
+          "16000": 16
+        }
+      },
+      "DLIVING_16k.zip": {
+        "channel_count_counts": {
+          "1": 16
+        },
+        "duration_seconds_counts": {
+          "300.004000000": 16
+        },
+        "readable_file_count": 16,
+        "sample_rate_hz_counts": {
+          "16000": 16
+        }
+      },
+      "DWASHING_16k.zip": {
+        "channel_count_counts": {
+          "1": 16
+        },
+        "duration_seconds_counts": {
+          "300.004000000": 16
+        },
+        "readable_file_count": 16,
+        "sample_rate_hz_counts": {
+          "16000": 16
+        }
+      },
+      "NFIELD_16k.zip": {
+        "channel_count_counts": {
+          "1": 16
+        },
+        "duration_seconds_counts": {
+          "300.004000000": 16
+        },
+        "readable_file_count": 16,
+        "sample_rate_hz_counts": {
+          "16000": 16
+        }
+      },
+      "NPARK_16k.zip": {
+        "channel_count_counts": {
+          "1": 16
+        },
+        "duration_seconds_counts": {
+          "300.004000000": 16
+        },
+        "readable_file_count": 16,
+        "sample_rate_hz_counts": {
+          "16000": 16
+        }
+      },
+      "NRIVER_16k.zip": {
+        "channel_count_counts": {
+          "1": 16
+        },
+        "duration_seconds_counts": {
+          "300.004000000": 16
+        },
+        "readable_file_count": 16,
+        "sample_rate_hz_counts": {
+          "16000": 16
+        }
+      },
+      "OHALLWAY_16k.zip": {
+        "channel_count_counts": {
+          "1": 16
+        },
+        "duration_seconds_counts": {
+          "300.004000000": 16
+        },
+        "readable_file_count": 16,
+        "sample_rate_hz_counts": {
+          "16000": 16
+        }
+      },
+      "OMEETING_16k.zip": {
+        "channel_count_counts": {
+          "1": 16
+        },
+        "duration_seconds_counts": {
+          "300.004000000": 16
+        },
+        "readable_file_count": 16,
+        "sample_rate_hz_counts": {
+          "16000": 16
+        }
+      },
+      "OOFFICE_16k.zip": {
+        "channel_count_counts": {
+          "1": 16
+        },
+        "duration_seconds_counts": {
+          "300.004000000": 16
+        },
+        "readable_file_count": 16,
+        "sample_rate_hz_counts": {
+          "16000": 16
+        }
+      },
+      "PCAFETER_16k.zip": {
+        "channel_count_counts": {
+          "1": 16
+        },
+        "duration_seconds_counts": {
+          "300.004000000": 16
+        },
+        "readable_file_count": 16,
+        "sample_rate_hz_counts": {
+          "16000": 16
+        }
+      },
+      "PRESTO_16k.zip": {
+        "channel_count_counts": {
+          "1": 16
+        },
+        "duration_seconds_counts": {
+          "300.004000000": 16
+        },
+        "readable_file_count": 16,
+        "sample_rate_hz_counts": {
+          "16000": 16
+        }
+      },
+      "PSTATION_16k.zip": {
+        "channel_count_counts": {
+          "1": 16
+        },
+        "duration_seconds_counts": {
+          "300.004000000": 16
+        },
+        "readable_file_count": 16,
+        "sample_rate_hz_counts": {
+          "16000": 16
+        }
+      },
+      "SPSQUARE_16k.zip": {
+        "channel_count_counts": {
+          "1": 16
+        },
+        "duration_seconds_counts": {
+          "300.004000000": 16
+        },
+        "readable_file_count": 16,
+        "sample_rate_hz_counts": {
+          "16000": 16
+        }
+      },
+      "STRAFFIC_16k.zip": {
+        "channel_count_counts": {
+          "1": 16
+        },
+        "duration_seconds_counts": {
+          "300.004000000": 16
+        },
+        "readable_file_count": 16,
+        "sample_rate_hz_counts": {
+          "16000": 16
+        }
+      },
+      "TBUS_16k.zip": {
+        "channel_count_counts": {
+          "1": 16
+        },
+        "duration_seconds_counts": {
+          "300.004000000": 16
+        },
+        "readable_file_count": 16,
+        "sample_rate_hz_counts": {
+          "16000": 16
+        }
+      },
+      "TCAR_16k.zip": {
+        "channel_count_counts": {
+          "1": 16
+        },
+        "duration_seconds_counts": {
+          "300.004000000": 16
+        },
+        "readable_file_count": 16,
+        "sample_rate_hz_counts": {
+          "16000": 16
+        }
+      },
+      "TMETRO_16k.zip": {
+        "channel_count_counts": {
+          "1": 16
+        },
+        "duration_seconds_counts": {
+          "300.004000000": 16
+        },
+        "readable_file_count": 16,
+        "sample_rate_hz_counts": {
+          "16000": 16
+        }
+      }
+    },
+    "rms_fraction_full_scale": {
+      "maximum": 0.106781006,
+      "mean": 0.018693923948529412,
+      "minimum": 0.001342773
+    },
+    "sample_rate_hz_counts": {
+      "16000": 272
+    },
+    "sample_width_bytes_counts": {
+      "2": 272
+    },
+    "silent_candidate_count": 0,
+    "total_decoded_audio_bytes": 2611234816,
+    "total_frames": 1305617408
+  },
+  "overall_status": "pass",
+  "question": "Do all accepted Day 27 DEMAND extracted files match their frozen member identities and decode as supported PCM WAV audio?",
+  "run_status": "complete_pending_committed_builder_rerun",
+  "schema_version": 1,
+  "scope_guard": {
+    "audio_admitted_for_augmentation": false,
+    "audio_decoded": true,
+    "audio_metadata_audited": true,
+    "augmentation_role_assigned": false,
+    "channel_selected": false,
+    "channels_mixed": false,
+    "domain_generalisation_claimed": false,
+    "exact_duplicate_groups_assigned": true,
+    "final_source_test_accessed": false,
+    "final_target_test_accessed": false,
+    "mimii_metrics_calculated": false,
+    "model_trained": false,
+    "noise_robustness_claimed": false,
+    "normalization_performed": false,
+    "preprocessing_performed": false,
+    "real_audio_augmented": false,
+    "redistribution_authorized": false,
+    "resampling_performed": false,
+    "target_adaptation_accessed": false,
+    "threshold_fitted": false
+  },
+  "source": {
+    "acquisition_config_path": "configs/data/demand_noise_acquisition_v1.toml",
+    "acquisition_config_sha256": "11fe0d8997a9c6374be9fd1f09049a7187b2a7ae9e1648217d77e753e35288d2",
+    "acquisition_receipt_path": "data/manifests/demand_noise_acquisition_v1.json",
+    "acquisition_receipt_sha256": "3265757c0d1c88cadaf737d1ec9d529a4516103cd762b5b241ce12f0e5514d75",
+    "acquisition_run_status": "accepted_committed_builder_rerun",
+    "archive_count": 17,
+    "candidate_file_bytes": 2611246784,
+    "candidate_file_count": 272,
+    "dataset": "DEMAND",
+    "raw_root_path": "data/raw/noise/demand/extracted",
+    "version": "1.0"
+  },
+  "unknown_or_deferred": [
+    "semantic environment and actual recording context for each file",
+    "microphone identity and recording-session lineage",
+    "channel-selection and channel-combination policy",
+    "physical clipping confirmation",
+    "cross-dataset session overlap with pump evaluation recordings",
+    "licence discrepancy resolution and legal interpretation",
+    "admission for noise-augmentation training"
+  ]
+}

@@ -1,0 +1,53 @@
+schema_version = 1
+audit_id = "demand-noise-audio-audit-v1"
+builder_id = "argus-demand-noise-audio-auditor-v1"
+evidence_date = "2026-10-01"
+
+[source]
+acquisition_config_path = "configs/data/demand_noise_acquisition_v1.toml"
+acquisition_config_sha256 = "11fe0d8997a9c6374be9fd1f09049a7187b2a7ae9e1648217d77e753e35288d2"
+acquisition_receipt_path = "data/manifests/demand_noise_acquisition_v1.json"
+acquisition_receipt_sha256 = "3265757c0d1c88cadaf737d1ec9d529a4516103cd762b5b241ce12f0e5514d75"
+required_acquisition_run_status = "accepted_committed_builder_rerun"
+raw_root_path = "data/raw/noise/demand/extracted"
+expected_archive_count = 17
+expected_file_count = 272
+expected_total_file_bytes = 2611246784
+
+[output]
+csv_path = "data/manifests/demand_noise_audio_audit_v1.csv"
+metadata_path = "data/manifests/demand_noise_audio_audit_v1.meta.json"
+
+[integrity]
+hash_algorithm = "sha256"
+hash_chunk_bytes = 8388608
+verify_expected_size = true
+verify_expected_crc32 = true
+verify_expected_sha256 = true
+record_unlisted_files = true
+
+[measurement]
+decoder = "python-wave-pcm"
+near_full_scale_fraction = 0.999
+duration_decimal_places = 9
+level_decimal_places = 9
+
+[scope]
+decode_audio = true
+measure_all_channels_together = true
+select_audio_channel = false
+mix_channels = false
+resample_audio = false
+normalize_audio = false
+assign_augmentation_role = false
+admit_audio_for_augmentation = false
+augment_real_audio = false
+train_model = false
+fit_threshold = false
+calculate_mimii_metrics = false
+access_target_adaptation = false
+access_final_source_test = false
+access_final_target_test = false
+claim_noise_robustness = false
+claim_domain_generalisation = false
+authorize_redistribution = false

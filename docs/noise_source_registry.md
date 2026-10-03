@@ -2,10 +2,10 @@
 
 ## Current source status
 
-DEMAND version 1.0 has passed archive-level acquisition and safe-extraction
-verification. This still does not admit any audio to an experiment: no
-waveform has been decoded or audited, and no noise file currently has an
-experimental role.
+DEMAND version 1.0 has passed archive-level acquisition, safe extraction and
+the Day 28 byte-identity/waveform audit. The resulting manifest is a technical
+candidate inventory only: no file has an experimental role or is admitted to
+an experiment.
 
 | Field | Current value |
 |---|---|
@@ -17,8 +17,12 @@ experimental role.
 | Reviewed inventory | 17 archives; 1,767,129,401 compressed bytes |
 | Published checksums | exact per-archive MD5 values in `configs/data/demand_noise_source_v1.toml` |
 | Local archive/extraction identity | 17 published MD5 values and 17 local archive SHA-256 values verified; aggregate extracted-tree SHA-256 `0d1413ecd7da94aeee8c70a7bc9c2689a66fe23317d20342814e5481dfa6af5b` |
-| Actual audio properties | `unknown — extracted but not decoded or audited` |
-| Future role after audit | `augmentation_noise_train_only` |
+| Actual audio properties | Day 28 measured all 272 files as PCM S16LE, 16,000 Hz, one channel per WAV, 4,800,064 frames and 300.004 seconds per file; exact full-file duplicate groups: 0 |
+| Day 28 audit | 272/272 size, CRC32 and SHA-256 identities matched the accepted Day 27 receipt; 272/272 decoded; no missing, unlisted, symlinked or special files |
+| Level review flags | 4 files hit a digital endpoint; 9 are near-full-scale candidates; neither flag establishes physical clipping; 0 files were silent |
+| Candidate manifest | `data/manifests/demand_noise_audio_audit_v1.csv` and its metadata receipt; pending committed-builder replay |
+| Experimental role | `unassigned — no file is admitted for augmentation` |
+| Possible future role | `augmentation_noise_train_only`, only after a separate admission and experiment gate |
 | Real training augmentation authorized | `no` |
 | Repository redistribution authorized | `no` |
 
@@ -31,6 +35,12 @@ compliance basis, and makes no legal-resolution claim.
 The Day 25 standard-normal fixture is generated inside the software gate. It
 is a deterministic test signal, not a governed environmental-noise corpus and
 must not be described as realistic factory noise.
+
+Day 28 measured the audio container and signal properties without interpreting
+archive/member labels as actual recording environments or selecting among the
+`chNN`-named files. Per-file session lineage, microphone identity, semantic
+suitability, evaluation-session overlap and physical clipping remain unknown.
+The recorded licence discrepancy and no-redistribution rule are unchanged.
 
 ## Admission requirements for a future source
 

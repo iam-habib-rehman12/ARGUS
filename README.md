@@ -20,14 +20,16 @@ failure prevention, or safety certification.
 
 Day 27 acquired all 17 Day 26-governed DEMAND 16 kHz archives and verified
 their published MD5 values, local SHA-256 values, ZIP CRC/path inventories and
-272 extracted-file CRC/SHA identities. The receipt records 1,767,129,401
-compressed bytes and 2,611,246,784 extracted bytes. This is archive evidence
-only: no waveform was decoded, no channel was selected, and no file was
-admitted for augmentation, model training, metrics, target/final access or a
-robustness claim. Committed-builder replay is still needed before Day 27 is
-accepted. The unchanged replay from committed builder `1d355d7` reproduced
-the complete archive and extracted-tree identities, so Day 27 is now accepted
-and frozen.
+272 extracted-file CRC/SHA identities. Day 28 then reverified every candidate
+against its receipt-listed size, CRC32 and SHA-256 and decoded all 272 as
+16-bit PCM WAV: measured 16,000 Hz, one channel per file and 300.004 seconds
+per file. No exact full-file duplicates were observed. Four files hit a digital
+endpoint and nine are near-full-scale review candidates; these flags do not
+prove physical clipping. Day 28 evidence is complete pending its committed-
+builder replay. Its candidate manifest does not assign an augmentation role or
+admit audio. No channel was selected, no real noise was mixed, no model or
+metric was run, no protected pump role was accessed, and no robustness claim
+was made.
 
 ## Current governance
 
@@ -116,9 +118,9 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 27 archive acquisition is accepted. The next gate is the DEMAND waveform
-audit: header/readability, actual
-sample properties, duration, amplitude, duplicates and a governed non-leaking
-file manifest. The final H1 augmentation policy remains unselected. Real
-dataset augmentation, B5 retraining, target/final access, edge and dashboard
-work remain prohibited.
+Day 27 archive acquisition is accepted. Day 28's full waveform audit is
+complete but still needs an unchanged committed-builder replay. The next gate
+is that replay, followed by a separately governed candidate-admission and
+isolation decision; the final H1 augmentation policy remains unselected. Real
+noise augmentation, target/final access, edge and dashboard work remain
+prohibited until their respective evidence gates pass.
