@@ -115,6 +115,13 @@ values rather than the selected H1 policy. It cannot load dataset audio,
 select an environmental source, train B5, calculate benchmark metrics or open
 target/final roles.
 
+`augmentation/day30_noise_pipeline_smoke_v1.toml` freezes a split-hash-pinned
+synthetic-only pipeline check. It records SNR choices, augmentation
+probability, source IDs/seeds, segment selection, immutable B5/features/split
+identities, clean validation, separate derived evaluation conditions and
+non-access to dataset audio or primary test data. Its settings validate
+software behavior only; they are not selected H1 hyperparameters.
+
 `data/demand_noise_source_v1.toml` freezes DEMAND version 1.0 official record
 identity, the all-current-16-kHz-object selection rule, all 17 published object
 sizes/MD5 values and unresolved official count/licence discrepancies. It

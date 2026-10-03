@@ -143,14 +143,17 @@ Every issue has exactly one scope label. Status is independent of scope.
   No exact file duplicates or extraction-tree extras were observed. The rows
   remain unassigned and unadmitted; endpoint flags do not prove clipping.
 - `ARGUS-003`: the controlled noise-augmentation model comparison remains
-  blocked by the still-unmade candidate admission/isolation decision, rather
-  than archive acquisition or audit replay. Day 29 made the blockers explicit;
-  see `docs/day29_review.md`. Days 25–29
-  do not complete that research issue or authorize real training augmentation.
-- `ARGUS-035`: Day 29 prerequisite review — pre-commit checks pass and
-  committed-builder replay is pending. The technical report keeps all 272
-  files unassigned and groups their channels by archive; five human/legal
-  prerequisites remain open.
+  active through the synthetic SNR pipeline; DEMAND licensing/source-use is a
+  pending source option, not a project dependency. Day 30 validates software
+  only. A reported real-noise comparison still needs a legally cleared source
+  plus split/session-lineage gates.
+- `ARGUS-035`: Day 29 prerequisite review — accepted after unchanged replay
+  from `ad332ba63c4f1c6bd92ef94dde9286945d09d0e6`. The technical report keeps
+  all 272 files unassigned and groups their channels by archive; five
+  human/legal prerequisites remain open.
+- `ARGUS-036`: Day 30 synthetic SNR pipeline — implemented, deterministic
+  smoke report and provenance manifest generated; committed-builder replay is
+  pending. No MIMII audio/model or performance metric was used.
 
 ## Team ownership and execution contingency
 

@@ -211,6 +211,20 @@ clipping prevention, and records exact identities. It does not select a real
 noise source or final H1 policy and cannot load dataset audio/cache, train a
 model, calculate MIMII metrics or access target/final roles.
 
+Day 30 split-safe SNR pipeline software gate:
+
+```powershell
+python scripts/validate_noise_pipeline.py
+```
+
+This command hashes the frozen split/model/features and leakage receipt, then
+uses only generated clean fixtures and independent synthetic noise banks to
+exercise seeded training-only SNR mixing, clean validation, separate derived
+development-evaluation conditions and per-sample provenance. It does not load
+MIMII/DEMAND/external audio, train B5, fit a threshold, calculate benchmark
+metrics or access the primary test set. Its Gaussian draws are not unseen
+acoustic domains or robustness evidence.
+
 Day 26 official noise-source metadata gate:
 
 ```powershell

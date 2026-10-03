@@ -5,7 +5,13 @@
 DEMAND version 1.0 has passed archive-level acquisition, safe extraction and
 the Day 28 byte-identity/waveform audit. The resulting manifest is a technical
 candidate inventory only: no file has an experimental role or is admitted to
-an experiment.
+an experiment. DEMAND is frozen as a pending option while its licensing and
+source-use questions are unresolved; it is not a dependency of the synthetic
+augmentation pipeline or other project work.
+
+The only noise used in Day 30 is generated standard-normal white noise for
+software-pipeline validation. It is not environmental audio, is not admitted
+to a reported experiment, and is not evidence of real-world robustness.
 
 | Field | Current value |
 |---|---|

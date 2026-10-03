@@ -1,0 +1,96 @@
+schema_version = 1
+experiment_id = "day30-snr-augmentation-pipeline-smoke-v1"
+evidence_type = "synthetic_noise_pipeline_validation_only"
+
+[immutable_inputs]
+split_csv_path = "data/splits/mimii_due_pump_primary_v1.csv"
+split_csv_sha256 = "80325ac404ba4989bb526a8e48ccd172e175f2a867cbca44566a95aa2db2bb8e"
+split_metadata_path = "data/splits/mimii_due_pump_primary_v1.meta.json"
+split_metadata_sha256 = "e26c0a273c20b1e8d9369a68d08ab58a2ab1eda46d9cb65ba77e6627ae20369d"
+leakage_report_path = "data/splits/mimii_due_pump_primary_v1.leakage.json"
+leakage_report_sha256 = "a96547812ccf4d35dbabed3a05643bc6352234f32c54d8f78c7db48a6677d0e5"
+model_config_path = "configs/models/compact_cnn_v1.toml"
+model_config_sha256 = "db73d84fbc43590aa2748f4c33fbf5c8c3fc0210837cf2ee025ba6adbfb0b2ca"
+feature_config_path = "configs/preprocessing/mimii_due_pump_features_v1.toml"
+feature_config_sha256 = "2b764ffad795e7bb6447126243ed349613bf92435f33aa2cc8661e663832cc11"
+
+[experiment_pair]
+baseline_condition = "clean_training"
+augmentation_condition = "snr_augmented_training"
+model_id = "B5"
+model_architecture_change = false
+feature_change = false
+split_change = false
+training_seed = 22082026
+same_parent_examples = true
+same_optimizer_schedule_epochs = true
+validation_policy = "clean_deterministic_no_augmentation"
+primary_test_policy = "untouched_separate_derived_conditions_only"
+
+[train_augmentation]
+enabled_for_smoke_fixture = true
+probability = 0.5
+snr_db_choices = [-6.0, 0.0, 6.0, 12.0]
+segment_selection = "seeded_uniform_contiguous_crop_without_wrap"
+global_seed = 30082026
+epoch_keyed = true
+view_keyed = true
+peak_limit = 0.99
+remove_noise_mean = true
+maximum_absolute_snr_error_db = 0.00001
+
+[train_noise_source]
+source_id = "synthetic-gaussian-white-train-v1"
+source_kind = "synthetic_standard_normal_white_noise"
+source_role = "augmentation_noise_train_only"
+seed = 30082027
+sample_rate_hz = 16000
+sample_count = 65536
+peak_fraction = 0.95
+
+[derived_test_conditions]
+enabled_for_synthetic_fixture = true
+snr_db_values = [-6.0, 0.0, 6.0, 12.0]
+source_id = "synthetic-gaussian-white-eval-v1"
+source_kind = "synthetic_standard_normal_white_noise"
+source_role = "augmentation_noise_test_only"
+seed = 30082028
+sample_rate_hz = 16000
+sample_count = 65536
+peak_fraction = 0.95
+must_use_noise_seed_distinct_from_training = true
+segment_selection = "seeded_uniform_contiguous_crop_without_wrap"
+primary_final_test_access_authorized = false
+
+[smoke_fixture]
+sample_rate_hz = 16000
+window_sample_count = 2048
+training_example_count = 8
+validation_example_count = 2
+development_test_example_count = 2
+
+[output]
+provenance_csv_path = "results/checkpoints/day30_noise_pipeline_smoke_v1/provenance.csv"
+report_json_path = "results/checkpoints/day30_noise_pipeline_smoke_v1/report.json"
+
+[scope]
+hash_split_inputs_only = true
+load_dataset_audio = false
+load_dataset_manifest_rows = false
+read_demand = false
+read_other_external_noise = false
+generate_synthetic_noise_only = true
+apply_augmentation_to_dataset = false
+fit_features_or_normalization = false
+train_model = false
+fit_threshold = false
+calculate_dataset_metrics = false
+access_normal_validation_audio = false
+access_target_audio = false
+access_primary_test_audio = false
+access_final_source_test = false
+access_final_target_test = false
+claim_noise_robustness = false
+claim_domain_generalisation = false
+claim_model_improvement = false
+claim_false_alarms_per_hour = false

@@ -30,11 +30,13 @@ preserved rather than reconciled by inference. See the [official record](https:/
 - `tests/data/test_noise_admission.py`
 - `data/manifests/demand_noise_admission_review_v1.json`
 
-The admission-review output is deterministic for the pinned inputs. It does
-not open waveform samples or touch pump data, models, thresholds, metrics,
-target/final roles or augmentation. Acceptance still requires committed
-builder replay. Pre-commit report SHA-256:
+The admission-review output is deterministic for the pinned inputs. The
+unchanged builder was replayed from committed source
+`ad332ba63c4f1c6bd92ef94dde9286945d09d0e6`; the report SHA-256 matched the
+pre-commit value exactly:
 `88233f0806a7fe90eb52fb80d16ff2a183c1aeed132ded1a72153d06866ab6cc`.
+No candidate changed status during replay. The review is accepted as a
+prerequisite/withholding decision, not as audio admission.
 
 ## Manual actions required before a new admission decision
 

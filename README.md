@@ -42,6 +42,7 @@ was made.
 - [`docs/decision_log.md`](docs/decision_log.md)
 - [`docs/definition_of_done.md`](docs/definition_of_done.md)
 - [`docs/issue_tracker.md`](docs/issue_tracker.md)
+- [`docs/noise_augmentation_experiment_protocol.md`](docs/noise_augmentation_experiment_protocol.md)
 - [`project/issues.json`](project/issues.json)
 
 ## Execution model
@@ -119,10 +120,11 @@ python -m unittest discover -s tests -v
 
 ## Active gate
 
-Day 27 archive acquisition is accepted. Day 28's full waveform identity/
-readability audit is accepted after unchanged committed-builder replay. Day
-29's admission prerequisite review is complete, but source-use, semantic,
-session-lineage and overlap checks remain open. The final H1 augmentation
-policy remains unselected. Real
-noise augmentation, target/final access, edge and dashboard work remain
-prohibited until their respective evidence gates pass.
+Day 27 acquisition, Day 28 waveform audit and Day 29 admission-prerequisite
+review are accepted. DEMAND remains frozen as an optional pending source, not
+a project dependency. Day 30 validates deterministic SNR augmentation using
+synthetic white noise only; it does not train a model or support a robustness
+claim. Before a major real-data experiment, resolve the frozen split's unknown
+recording/session lineage or adopt a documented conservative isolation rule.
+Validation stays clean, and primary test data remains untouched. The final H1
+augmentation policy is unselected; edge and dashboard work remain deferred.

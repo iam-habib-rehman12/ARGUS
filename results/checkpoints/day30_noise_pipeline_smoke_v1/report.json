@@ -1,0 +1,111 @@
+{
+  "augmentation_contract": {
+    "achieved_snr_error_max_db": 1.66350027086537e-08,
+    "global_seed": 30082026,
+    "noise_bank_seed": 30082027,
+    "noise_source_id": "synthetic-gaussian-white-train-v1",
+    "noise_source_kind": "generated_standard_normal_white_noise",
+    "noise_source_sha256": "aaef963ba0c4d45e951e97960bb6477b61915abb6785b316271d52e4cd1deb75",
+    "probability": 0.5,
+    "segment_selection": "seeded uniform contiguous crop without wrap",
+    "snr_db_choices": [
+      -6.0,
+      0.0,
+      6.0,
+      12.0
+    ]
+  },
+  "clean_validation_waveform_sha256": [
+    "a221aff77ff5087c2d1f45028b0e82a10cdfc3e10b45f6c7908cf50aa8cccb5b",
+    "c3fd39d009501d565623d75052ef9136882597e6f86a4cd86e45d075d1c68c07"
+  ],
+  "conclusion": "SNR mixing, seeded probability/segment selection, provenance, clean validation, and separate derived synthetic development-evaluation conditions are exercised. No MIMII experiment or model result was produced.",
+  "condition_row_counts": {
+    "clean_deterministic_validation": 2,
+    "clean_training": 8,
+    "derived-synthetic-noise--6db": 2,
+    "derived-synthetic-noise-0db": 2,
+    "derived-synthetic-noise-12db": 2,
+    "derived-synthetic-noise-6db": 2,
+    "snr_augmented_training": 8
+  },
+  "derived_test_condition_rows": 8,
+  "evaluation_conditions": {
+    "noise_bank_seed": 30082028,
+    "noise_source_id": "synthetic-gaussian-white-eval-v1",
+    "noise_source_sha256": "251c7ee491a048dbe7a329cd0f165e577668ab318f60bb4018a7cc6ff855b740",
+    "primary_clean_evaluation_immutable": true,
+    "primary_final_test_accessed": false,
+    "separate_derived_conditions": [
+      -6.0,
+      0.0,
+      6.0,
+      12.0
+    ],
+    "synthetic_draws_are_not_unseen_noise_domains": true,
+    "train_test_noise_seeds_distinct": true,
+    "validation": "clean deterministic; no augmentation transform called"
+  },
+  "evidence_type": "synthetic_noise_pipeline_validation_only",
+  "experiment_id": "day30-snr-augmentation-pipeline-smoke-v1",
+  "frozen_input_identities": {
+    "feature_config_sha256": "2b764ffad795e7bb6447126243ed349613bf92435f33aa2cc8661e663832cc11",
+    "leakage_report_sha256": "a96547812ccf4d35dbabed3a05643bc6352234f32c54d8f78c7db48a6677d0e5",
+    "model_config_sha256": "db73d84fbc43590aa2748f4c33fbf5c8c3fc0210837cf2ee025ba6adbfb0b2ca",
+    "split_csv_sha256": "80325ac404ba4989bb526a8e48ccd172e175f2a867cbca44566a95aa2db2bb8e",
+    "split_metadata_sha256": "e26c0a273c20b1e8d9369a68d08ab58a2ab1eda46d9cb65ba77e6627ae20369d"
+  },
+  "known_split_limitations": {
+    "major_real_data_experiment_authorized": false,
+    "parent_recording_lineage": "not evaluable; all source lineage is unknown in the frozen split",
+    "recording_id_and_byte_identity_exclusivity": "passed in pinned split leakage receipt",
+    "section_as_physical_machine_identity": "not verified; sections are stratification/reporting labels only"
+  },
+  "lineage_validation": {
+    "artifact_count": 26,
+    "artifact_kind_counts": {
+      "clean_training_view": 8,
+      "clean_validation_view": 2,
+      "derived_noisy_test_condition": 8,
+      "training_augmented_view": 4,
+      "training_view_not_augmented_by_probability": 4
+    },
+    "parent_recording_count": 12,
+    "parent_role_crossings": 0
+  },
+  "metrics": {
+    "accuracy": "not_calculated_no_model_scores",
+    "false_alarms_per_hour": "not_calculated_requires_streaming_alarm_event_and_exposure_policy",
+    "pauc": "not_calculated_no_model_scores",
+    "roc_auc": "not_calculated_no_model_scores"
+  },
+  "paired_experiment_plan": {
+    "conditions": [
+      "clean_training",
+      "snr_augmented_training"
+    ],
+    "model_trained": false,
+    "only_planned_variable": "train-only SNR-controlled additive noise augmentation",
+    "same_features": "Day 9 feature configuration hash pinned",
+    "same_model": "B5 compact CNN; model configuration hash pinned",
+    "same_original_split": true,
+    "same_training_seed": 22082026
+  },
+  "provenance_csv_sha256": "112e7fe608951857d770c2bbb0b98fc3dd0ca8e50e872e8116665f61a36675e4",
+  "provenance_rows": 26,
+  "schema_version": 1,
+  "scope_guard": {
+    "dataset_audio_loaded": false,
+    "dataset_augmentation_applied": false,
+    "dataset_metrics_calculated": false,
+    "demand_accessed": false,
+    "domain_generalisation_claimed": false,
+    "final_source_test_accessed": false,
+    "final_target_test_accessed": false,
+    "model_trained": false,
+    "normal_validation_augmented": false,
+    "primary_test_mutated": false,
+    "real_noise_robustness_claimed": false,
+    "threshold_fitted": false
+  }
+}

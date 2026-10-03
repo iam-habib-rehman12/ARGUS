@@ -62,7 +62,7 @@
       "id": "ARGUS-003",
       "title": "Run controlled noise-augmentation comparison",
       "scope": "research",
-      "status": "blocked_by_noise_audio_audit_and_admission",
+      "status": "in_progress_synthetic_pipeline",
       "owner": "Habib",
       "evidence": [
         "docs/noise_source_registry.md",
@@ -74,7 +74,17 @@
         "configs/data/demand_noise_audio_audit_v1.toml",
         "data/manifests/demand_noise_audio_audit_v1.csv",
         "data/manifests/demand_noise_audio_audit_v1.meta.json",
-        "docs/day28_review.md"
+        "docs/day28_review.md",
+        "docs/noise_admission_protocol.md",
+        "docs/day29_review.md",
+        "docs/noise_augmentation_experiment_protocol.md",
+        "configs/augmentation/day30_noise_pipeline_smoke_v1.toml",
+        "src/argus/audio/augmentation_pipeline.py",
+        "scripts/validate_noise_pipeline.py",
+        "tests/audio/test_augmentation_pipeline.py",
+        "results/checkpoints/day30_noise_pipeline_smoke_v1/provenance.csv",
+        "results/checkpoints/day30_noise_pipeline_smoke_v1/report.json",
+        "docs/day30_review.md"
       ]
     },
     {
@@ -868,7 +878,7 @@
       "id": "ARGUS-035",
       "title": "Review DEMAND candidate admission prerequisites and isolation groups",
       "scope": "research",
-      "status": "complete_pending_committed_builder_rerun",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "Pinned source and accepted waveform-audit receipts are reverified",
@@ -876,7 +886,7 @@
         "All 17 archive groups contain exactly the distinct 16 channel identities",
         "Unresolved licence, source-use, semantic-review, session-lineage and overlap gates fail closed",
         "No waveform samples, pump data, model, metrics, augmentation or protected roles are accessed",
-        "An unchanged committed-builder replay reproduces the admission prerequisite report"
+        "An unchanged committed-builder replay from commit ad332ba63c4f1c6bd92ef94dde9286945d09d0e6 reproduces the exact admission prerequisite report SHA-256 88233f0806a7fe90eb52fb80d16ff2a183c1aeed132ded1a72153d06866ab6cc"
       ],
       "evidence": [
         "configs/data/demand_noise_admission_review_v1.toml",
@@ -886,6 +896,33 @@
         "tests/data/test_noise_admission.py",
         "data/manifests/demand_noise_admission_review_v1.json",
         "docs/day29_review.md"
+      ]
+    },
+    {
+      "id": "ARGUS-036",
+      "title": "Build split-safe reproducible SNR augmentation pipeline",
+      "scope": "research",
+      "status": "complete_pending_committed_builder_rerun",
+      "owner": "Habib",
+      "acceptance": [
+        "Frozen split, model, feature and leakage receipt identities are hash-pinned and unchanged",
+        "Train augmentation is configuration-driven, deterministic, SNR-controlled and restricted to source-normal training",
+        "Validation pass-through is clean and deterministic",
+        "Noisy evaluation conditions are separately identified and do not mutate the clean parent",
+        "Every synthetic derivative records parent, noise source, SNR, seed, segment and waveform hashes",
+        "Machine/session lineage limitation remains explicit and blocks major real-data experiment claims",
+        "No DEMAND, external noise, dataset audio, model, threshold, metric or primary-test role is used",
+        "An unchanged committed-builder replay reproduces the provenance and report identities"
+      ],
+      "evidence": [
+        "configs/augmentation/day30_noise_pipeline_smoke_v1.toml",
+        "src/argus/audio/augmentation_pipeline.py",
+        "scripts/validate_noise_pipeline.py",
+        "tests/audio/test_augmentation_pipeline.py",
+        "docs/noise_augmentation_experiment_protocol.md",
+        "results/checkpoints/day30_noise_pipeline_smoke_v1/provenance.csv",
+        "results/checkpoints/day30_noise_pipeline_smoke_v1/report.json",
+        "docs/day30_review.md"
       ]
     }
   ]
