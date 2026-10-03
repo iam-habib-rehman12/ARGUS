@@ -1,0 +1,31 @@
+schema_version = 1
+config_id = "demand-noise-admission-review-v1"
+candidate_csv = "data/manifests/demand_noise_audio_audit_v1.csv"
+candidate_csv_sha256 = "38254cec2d41e104ce2852b20630cc5b4514a44093576bae6b02f000dd349034"
+candidate_receipt = "data/manifests/demand_noise_audio_audit_v1.meta.json"
+candidate_receipt_sha256 = "dc1741e00a8b95be36b840a7dcde69d603f7b1902d18dd3ba3cd1d88efbe3008"
+source_receipt = "data/manifests/demand_noise_source_verification_v1.json"
+source_receipt_sha256 = "42b99cc1529cbcf5b3b96b13a1cd4039b76dbb8379168ffd3592261ed3f3f3e8"
+output_report = "data/manifests/demand_noise_admission_review_v1.json"
+expected_files = 272
+expected_archives = 17
+channels_per_archive = 16
+
+[review]
+licence_conflict_resolved = false
+source_use_authorized_by_supervisor = false
+semantic_audio_review_complete = false
+recording_session_lineage_verified = false
+cross_dataset_evaluation_overlap_cleared = false
+
+[scope]
+assign_augmentation_role = false
+admit_audio = false
+select_channel = false
+mix_channels = false
+augment_audio = false
+train_model = false
+fit_threshold = false
+calculate_metrics = false
+access_target_or_final_roles = false
+authorize_redistribution = false

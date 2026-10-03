@@ -144,8 +144,13 @@ Every issue has exactly one scope label. Status is independent of scope.
   remain unassigned and unadmitted; endpoint flags do not prove clipping.
 - `ARGUS-003`: the controlled noise-augmentation model comparison remains
   blocked by the still-unmade candidate admission/isolation decision, rather
-  than archive acquisition or audit replay. Days 25–28
+  than archive acquisition or audit replay. Day 29 made the blockers explicit;
+  see `docs/day29_review.md`. Days 25–29
   do not complete that research issue or authorize real training augmentation.
+- `ARGUS-035`: Day 29 prerequisite review — pre-commit checks pass and
+  committed-builder replay is pending. The technical report keeps all 272
+  files unassigned and groups their channels by archive; five human/legal
+  prerequisites remain open.
 
 ## Team ownership and execution contingency
 

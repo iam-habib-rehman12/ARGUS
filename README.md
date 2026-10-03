@@ -27,7 +27,8 @@ per file. No exact full-file duplicates were observed. Four files hit a digital
 endpoint and nine are near-full-scale review candidates; these flags do not
 prove physical clipping. Day 28's unchanged committed-builder replay passed;
 the identity/readability audit is accepted, but its candidate manifest does
-not assign an augmentation role or admit audio. No channel was selected, no real noise was mixed, no model or
+not assign an augmentation role or admit audio. Day 29 keeps all 272 files
+unassigned pending the documented manual gates. No channel was selected, no real noise was mixed, no model or
 metric was run, no protected pump role was accessed, and no robustness claim
 was made.
 
@@ -119,8 +120,9 @@ python -m unittest discover -s tests -v
 ## Active gate
 
 Day 27 archive acquisition is accepted. Day 28's full waveform identity/
-readability audit is accepted after unchanged committed-builder replay. The
-next gate is a separately governed candidate-admission and isolation decision;
-the final H1 augmentation policy remains unselected. Real
+readability audit is accepted after unchanged committed-builder replay. Day
+29's admission prerequisite review is complete, but source-use, semantic,
+session-lineage and overlap checks remain open. The final H1 augmentation
+policy remains unselected. Real
 noise augmentation, target/final access, edge and dashboard work remain
 prohibited until their respective evidence gates pass.

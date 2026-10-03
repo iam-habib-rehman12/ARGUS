@@ -863,6 +863,30 @@
         "docs/noise_source_registry.md",
         "docs/day28_review.md"
       ]
+    },
+    {
+      "id": "ARGUS-035",
+      "title": "Review DEMAND candidate admission prerequisites and isolation groups",
+      "scope": "research",
+      "status": "complete_pending_committed_builder_rerun",
+      "owner": "Habib",
+      "acceptance": [
+        "Pinned source and accepted waveform-audit receipts are reverified",
+        "All 272 candidate rows remain unassigned and unadmitted",
+        "All 17 archive groups contain exactly the distinct 16 channel identities",
+        "Unresolved licence, source-use, semantic-review, session-lineage and overlap gates fail closed",
+        "No waveform samples, pump data, model, metrics, augmentation or protected roles are accessed",
+        "An unchanged committed-builder replay reproduces the admission prerequisite report"
+      ],
+      "evidence": [
+        "configs/data/demand_noise_admission_review_v1.toml",
+        "docs/noise_admission_protocol.md",
+        "src/argus/data/noise_admission.py",
+        "scripts/review_demand_noise_admission.py",
+        "tests/data/test_noise_admission.py",
+        "data/manifests/demand_noise_admission_review_v1.json",
+        "docs/day29_review.md"
+      ]
     }
   ]
 }

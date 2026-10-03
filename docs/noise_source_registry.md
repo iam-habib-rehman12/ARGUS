@@ -22,6 +22,7 @@ an experiment.
 | Level review flags | 4 files hit a digital endpoint; 9 are near-full-scale candidates; neither flag establishes physical clipping; 0 files were silent |
 | Candidate manifest | `data/manifests/demand_noise_audio_audit_v1.csv` and its metadata receipt; accepted identity/readability audit after committed-builder replay; no audio admitted |
 | Experimental role | `unassigned — no file is admitted for augmentation` |
+| Day 29 admission review | `withheld_pending_manual_review`; 272 rows remain unassigned; see `docs/day29_review.md` |
 | Possible future role | `augmentation_noise_train_only`, only after a separate admission and experiment gate |
 | Real training augmentation authorized | `no` |
 | Repository redistribution authorized | `no` |
@@ -54,6 +55,11 @@ Before a real noise recording can enter an experiment, record:
 6. whether any file or recording session overlaps evaluation collection;
 7. allowed roles and a prohibition on protected final-environment leakage;
 8. a frozen mixing/SNR policy and experiment ID.
+
+Day 29 adds explicit human gates for resolving the official licence conflict,
+authorizing source use, reviewing semantic suitability, and bounding session
+lineage/evaluation overlap. Passing the technical admission review is not
+itself permission to use or redistribute the audio.
 
 Unknown fields remain unknown. They are never filled from filenames or
 assumptions.
