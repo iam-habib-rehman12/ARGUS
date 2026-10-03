@@ -155,11 +155,12 @@ Every issue has exactly one scope label. Status is independent of scope.
   committed-builder replay from `f93205922d94fc0f9e0c812dd67c008d601d962e`.
   Exact report/provenance hashes are in `docs/day30_review.md`. No MIMII
   audio/model or performance metric was used.
-- `ARGUS-037`: Day 31 SNR-to-B5 integration — pre-commit synthetic-only run
-  and focused tests pass. The same 72 generated normal parents (24 per
-  synthetic section) feed the clean and augmented B5 runs, with the frozen
-  Day 9 features, B5 architecture, optimizer schedule and seed. No dataset
-  data or benchmark metric is used; committed-builder replay is still pending.
+- `ARGUS-037`: Day 31 SNR-to-B5 integration — accepted after unchanged replay
+  from committed builder `277681d`. The same 72 generated normal parents (24
+  per synthetic section) feed the clean and augmented B5 runs, with frozen
+  Day 9 features, B5 architecture, optimizer schedule and seed. The report
+  and provenance hashes are recorded in `docs/day31_review.md`; no dataset
+  data or benchmark metric is used.
 
 ## Team ownership and execution contingency
 

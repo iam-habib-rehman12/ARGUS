@@ -17,12 +17,12 @@ CONFIG = ROOT / "configs/experiments/day31_synthetic_augmented_b5_smoke_v1.toml"
 
 
 class AugmentedB5SmokeTest(unittest.TestCase):
-    def test_issue_record_does_not_claim_committed_acceptance(self) -> None:
+    def test_issue_record_pins_committed_replay_evidence(self) -> None:
         tracker = json.loads((ROOT / "project/issues.json").read_text(encoding="utf-8"))
         issues = {issue["id"]: issue for issue in tracker["issues"]}
         issue = issues["ARGUS-037"]
-        self.assertEqual(issue["status"], "in_progress_precommit_integration_replay_pending")
-        self.assertIn("An unchanged replay from the committed builder reproduces report and provenance identities", issue["acceptance"])
+        self.assertEqual(issue["status"], "done")
+        self.assertTrue(any("committed builder 277681d" in item for item in issue["acceptance"]))
 
     def test_scope_mutation_that_enables_benchmark_metrics_fails_closed(self) -> None:
         original = CONFIG.read_text(encoding="utf-8")

@@ -1,7 +1,7 @@
 # Day 31 review — synthetic SNR-to-B5 integration
 
 - Date: 2026-10-03 (Asia/Karachi)
-- Gate: pre-commit synthetic integration run complete; committed-builder acceptance pending
+- Gate: accepted after unchanged replay from committed builder `277681d`
 - Issue: `ARGUS-037`
 - Experiment: `day31-synthetic-augmented-b5-integration-smoke-v1`
 
@@ -45,15 +45,17 @@ Report SHA-256: `4908b4b053bbe0cfb6fb89a4fa0ac77bab4bc0764a9bf4362301d4ceb57e337
 Provenance CSV SHA-256: `2f76f2f8bf205c0e43bfbfa0c8e414088baa4803c376ac56244a7300bd6e0b41`.
 
 **Conclusion.** The composition path executes with paired synthetic parents,
-unchanged Day 9/B5 identities and deterministic provenance. This is only a
-pre-commit software integration result. It did not load dataset manifests or
-audio, DEMAND, any external noise, target adaptation, or primary test data. It
-did not calculate dataset metrics, fit a threshold, or make an efficacy or
-robustness claim. The original split file is only integrity-hash-checked by
-the inherited Day 30 configuration; its rows and audio are not loaded or
-modified. The real-data experiment remains blocked by unknown source
-recording/session lineage unless that limitation is resolved or a conservative
-isolation rule is formally adopted.
+unchanged Day 9/B5 identities and deterministic provenance. An unchanged replay
+from committed builder `277681d` on Python 3.12.14 reproduced the report and
+provenance hashes below exactly. This remains a synthetic-only software
+integration result. It did not load dataset manifests or audio, DEMAND, any
+external noise, target adaptation, or primary test data. It did not calculate
+dataset metrics, fit a threshold, or make an efficacy or robustness claim. The
+original split file is only integrity-hash-checked by the inherited Day 30
+configuration; its rows and audio are not loaded or modified. The real-data
+experiment remains blocked by unknown source recording/session lineage unless
+that limitation is resolved or a conservative isolation rule is formally
+adopted.
 
 ## Acceptance checks
 
@@ -68,7 +70,7 @@ isolation rule is formally adopted.
 - [x] No improvement, real-noise robustness or domain-generalisation claim is made.
 - [x] An unchanged pre-commit replay reproduced report and provenance identities exactly.
 - [x] Full repository tests and data-governance policy check passed after the final Day 31 code/config edits.
-- [ ] Unchanged replay from a committed Day 31 builder reproduces both artifact identities.
+- [x] Unchanged replay from committed builder `277681d` reproduced report SHA-256 `4908b4b053bbe0cfb6fb89a4fa0ac77bab4bc0764a9bf4362301d4ceb57e3376` and provenance SHA-256 `2f76f2f8bf205c0e43bfbfa0c8e414088baa4803c376ac56244a7300bd6e0b41` exactly.
 
 ## Files
 

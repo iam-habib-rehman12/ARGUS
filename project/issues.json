@@ -929,7 +929,7 @@
       "id": "ARGUS-037",
       "title": "Compose synthetic SNR augmentation with frozen B5 training and scoring",
       "scope": "research",
-      "status": "in_progress_precommit_integration_replay_pending",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "Day 30 SNR, Day 9 feature and B5 model configurations remain hash-pinned and unchanged",
@@ -940,7 +940,7 @@
         "B5 training, embedding and scoring execute with finite outputs in both paired conditions",
         "No MIMII/DEMAND audio, dataset metrics, threshold, target or primary final test is used",
         "No augmentation superiority, domain-generalisation or real-world robustness claim is made",
-        "An unchanged replay from the committed builder reproduces report and provenance identities"
+        "An unchanged replay from committed builder 277681d under Python 3.12.14 reproduces report SHA-256 4908b4b053bbe0cfb6fb89a4fa0ac77bab4bc0764a9bf4362301d4ceb57e3376 and provenance SHA-256 2f76f2f8bf205c0e43bfbfa0c8e414088baa4803c376ac56244a7300bd6e0b41"
       ],
       "evidence": [
         "configs/experiments/day31_synthetic_augmented_b5_smoke_v1.toml",

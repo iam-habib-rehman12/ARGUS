@@ -125,9 +125,9 @@ review are accepted. DEMAND remains frozen as an optional pending source, not
 a project dependency. Day 30's synthetic-only SNR pipeline passed committed
 replay. Day 31 now composes it with the unchanged log-mel and B5 software on
 generated fixtures only; it is not a dataset result and makes no augmentation
-benefit claim. The Day 31 worktree gate is still pending committed-builder
-acceptance. Before any major real-data experiment, resolve the frozen split's
-unknown recording/session lineage or adopt a documented conservative
-isolation rule.
+benefit claim. Day 31 also passed unchanged replay from its committed builder;
+report and provenance hashes are in `docs/day31_review.md`. Before any major
+real-data experiment, resolve the frozen split's unknown recording/session
+lineage or adopt a documented conservative isolation rule.
 Validation stays clean, and primary test data remains untouched. The final H1
 augmentation policy is unselected; edge and dashboard work remain deferred.
