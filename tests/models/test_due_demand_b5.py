@@ -234,6 +234,31 @@ class DueDemandB5IntegrationTest(unittest.TestCase):
         finally:
             context.close()
 
+    def test_scoring_window_positions_alignment(self) -> None:
+        from argus.models.due_demand_b5 import load_due_demand_training_context
+
+        config_path = PROJECT_ROOT / "configs/experiments/due_demand_b5_augmentation_v1.toml"
+        context = load_due_demand_training_context(
+            config_path, PROJECT_ROOT, predecode_audio=False
+        )
+        try:
+            lineage = context.development_lineage
+            scoring_window_positions: dict[tuple[str, int], int] = {}
+            for pos, row_idx in enumerate(lineage.scoring_indices):
+                row = lineage.rows[int(row_idx)]
+                key = (str(row["parent_file_id"]), int(row["window_index"]))
+                scoring_window_positions[key] = pos
+
+            self.assertEqual(len(scoring_window_positions), 1200)
+            for rec in context.scoring_records:
+                for w_idx in range(5):
+                    self.assertIn((rec.file_id, w_idx), scoring_window_positions)
+
+            all_positions = list(scoring_window_positions.values())
+            self.assertEqual(sorted(all_positions), list(range(1200)))
+        finally:
+            context.close()
+
 
 if __name__ == "__main__":
     unittest.main()

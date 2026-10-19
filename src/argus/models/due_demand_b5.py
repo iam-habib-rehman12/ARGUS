@@ -911,6 +911,12 @@ def run_due_demand_b5_comparison(
             # -----------------------------------------------------------------
             # Evaluation Condition 2: Held-out DEMAND Evaluation Noise Conditions
             # -----------------------------------------------------------------
+            scoring_window_positions: dict[tuple[str, int], int] = {}
+            for pos, row_idx in enumerate(lineage.scoring_indices):
+                row = lineage.rows[int(row_idx)]
+                key = (str(row["parent_file_id"]), int(row["window_index"]))
+                scoring_window_positions[key] = pos
+
             for snr_idx, snr_db in enumerate(eval_snrs):
                 cond_name = f"demand_snr_{snr_db:+g}db"
                 if progress:
@@ -918,7 +924,7 @@ def run_due_demand_b5_comparison(
 
                 noisy_windows = np.empty((240 * 5, context.model_spec.time_frames, context.model_spec.mel_bins), dtype=np.float32)
 
-                for rec_idx, rec in enumerate(context.scoring_records):
+                for rec in context.scoring_records:
                     base_wave = context.scoring_waveforms[rec.file_id]
                     rng_eval = _keyed_rng(seed, snr_idx + 100, rec.file_id, 0)
                     noise_choice = context.eval_noise_pool[int(rng_eval.integers(0, len(context.eval_noise_pool)))]
@@ -938,7 +944,8 @@ def run_due_demand_b5_comparison(
                         w_start = w_idx * 32000
                         w_end = w_start + 32000
                         window_matrix = extract_logmel_matrix(mixed.mixture[w_start:w_end], context.feature_spec, kernel)
-                        noisy_windows[rec_idx * 5 + w_idx] = window_matrix.astype(np.float32)
+                        target_pos = scoring_window_positions[(rec.file_id, w_idx)]
+                        noisy_windows[target_pos] = window_matrix.astype(np.float32)
 
                 noisy_scoring_embeddings_ctrl = extract_embeddings_from_features(
                     trained_ctrl, noisy_windows, context.standardizer, spec_seed, batch_size=64
@@ -1117,14 +1124,11 @@ def run_due_demand_b5_comparison(
             },
         }
 
+        report["artifacts"]["report_json_path"] = str(report_json_path.relative_to(context.repository_root).as_posix())
         report_json_bytes = (json.dumps(report, indent=2, sort_keys=True) + "\n").encode("utf-8")
         report_json_path.parent.mkdir(parents=True, exist_ok=True)
         report_json_path.write_bytes(report_json_bytes)
-        report["artifacts"]["report_json_path"] = str(report_json_path.relative_to(context.repository_root).as_posix())
         report["artifacts"]["report_json_sha256"] = _sha256_file(report_json_path)
-        # Update with self hash
-        report_json_bytes = (json.dumps(report, indent=2, sort_keys=True) + "\n").encode("utf-8")
-        report_json_path.write_bytes(report_json_bytes)
 
         return report
     finally:

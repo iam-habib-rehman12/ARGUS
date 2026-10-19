@@ -217,9 +217,10 @@ class CompactSectionEncoder(nn.Module):
         self.classifier = nn.Linear(spec.embedding_dimension, spec.class_count)
 
     def forward(self, values: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-        expected = (1, self.time_frames, self.mel_bins)
-        if values.ndim != 4 or tuple(values.shape[1:]) != expected:
-            raise ValueError(f"CNN input must have shape (batch, {expected})")
+        if not torch.jit.is_tracing():
+            expected = (1, self.time_frames, self.mel_bins)
+            if values.ndim != 4 or tuple(values.shape[1:]) != expected:
+                raise ValueError(f"CNN input must have shape (batch, {expected})")
         encoded = self.blocks(self.stem(values))
         pooled = self.pool(encoded).flatten(1)
         embedding = self.embedding(pooled)
