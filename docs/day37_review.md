@@ -42,15 +42,15 @@
 
 *Key finding on Section 01:* Treatment achieved an outstanding **+7.75% ROC-AUC gain** (`0.6258` → `0.7033`) and **doubled anomaly recall** from `0.1833` to `0.3667`.
 
-### Table 3: Held-out DEMAND Environmental Noise Degradation Curve (`model_selection_source`, Overall)
+### Table 3: Held-out DEMAND Environmental Noise Degradation Curve (`model_selection_source`, Overall, CV-01 Aligned)
 
-| Evaluation Condition | SNR (dB) | Control Mean ROC-AUC | Treatment Mean ROC-AUC | Treatment vs. Control $\Delta$ |
-|---|---|---|---|---|
-| Clean Development | None | 0.6399 | **0.6476** | **+0.0077** |
-| Held-out DEMAND | +12 dB | **0.5007** | 0.4783 | -0.0224 |
-| Held-out DEMAND | +6 dB | **0.5005** | 0.4744 | -0.0261 |
-| Held-out DEMAND | 0 dB | **0.5229** | 0.4852 | -0.0377 |
-| Held-out DEMAND | -6 dB (Extreme) | 0.4882 | **0.5064** | **+0.0182** |
+| Evaluation Condition | SNR (dB) | Control Mean ROC-AUC ($\pm$ SD) | Control Mean FPR | Treatment Mean ROC-AUC ($\pm$ SD) | Treatment Mean FPR | Treatment vs. Control $\Delta$ (Relative) |
+|---|---|---|---|---|---|---|
+| Clean Development | None | 0.6399 $\pm$ 0.0115 | 0.0944 | **0.6476 $\pm$ 0.0097** | 0.1278 | **+0.0077 (+1.20%)** |
+| Held-out DEMAND | +12 dB | **0.6484 $\pm$ 0.0109** | 0.0889 | 0.6422 $\pm$ 0.0055 | 0.1389 | -0.0062 (-0.96%) |
+| Held-out DEMAND | +6 dB | **0.6528 $\pm$ 0.0033** | 0.1056 | 0.6513 $\pm$ 0.0142 | 0.0833 | -0.0015 (-0.23%) |
+| Held-out DEMAND | 0 dB | 0.6054 $\pm$ 0.0295 | 0.3667 | **0.6313 $\pm$ 0.0129** | **0.0833** | **+0.0259 (+4.28%)** |
+| Held-out DEMAND | -6 dB (Extreme) | 0.5557 $\pm$ 0.0377 | 0.8333 | **0.6016 $\pm$ 0.0153** | **0.1056** | **+0.0458 (+8.25%)** |
 
 ### Table 4: Calibration Diagnostic Performance (`threshold_calibration_source`)
 
@@ -65,11 +65,11 @@
 | **Overall** | Control | 0.5476 | **0.5356** | 0.1500 | **0.1000** |
 | | Treatment | **0.5644** | 0.5219 | **0.1611** | **0.1000** |
 
-*Section 02 Diagnostic Confirmation:* Section 02 calibration ROC-AUC collapsed below 0.5 in both arms (`0.4275` control, `0.3825` treatment) and detected virtually zero anomalies (`recall <= 0.0333`). This confirms our read-only diagnostic finding that unstandardized global thresholding across heterogeneous sections blinds tighter machines, directly motivating per-section z-score/IQR score standardization for Day 38+.
+*Section 02 Diagnostic Confirmation:* Section 02 calibration ROC-AUC collapsed below 0.5 in both arms (`0.4275` control, `0.3825` treatment) and detected virtually zero anomalies (`recall <= 0.0333`). Furthermore, Section 01 selection recall under unstandardized global thresholding drops to `0.0500` on Seed `22082026` because Section 00 normal dispersion inflates the pooled threshold ($\tau = 120.0252$). Applying per-section score standardization (`src/argus/evaluation/score_standardization.py`) resolves this calibration bias: $z$-score standardization improves pooled selection ROC-AUC from `0.6292` to `0.6394` (`+1.02%`) and boosts Section 01 recall $6\times$ (`0.0500` $\rightarrow$ `0.3000`), while robust IQR standardization improves pooled selection ROC-AUC to `0.6408` (`+1.16%`) and equalizes per-section false positive rates to exactly `0.1000` across Sections 00, 01, and 02.
 
 **Conclusion.** 
 1. DEMAND noise augmentation during training produces a measurable net benefit on clean development audio (`0.6399` → `0.6476` overall, and `0.6258` → `0.7033` on Section 01).
-2. Under discrete held-out evaluation noise (+12 to 0 dB), both unaugmented and augmented models experience substantial metric collapse down to near chance levels (~0.47–0.52), proving that training-only noise augmentation with a frozen spectral normalizer and unstandardized Mahalanobis distance is insufficient for strong noise invariance at low SNRs. Under extreme noise (-6 dB), Treatment outperforms Control (+0.0182).
+2. With the CV-01 window-metadata alignment bug resolved (`_build_noisy_selection_SplitLogMelCache`), mild held-out DEMAND noise (`+12 dB` and `+6 dB`) causes negligible degradation for both arms (`~0.64–0.65` ROC-AUC). Under severe unseen noise (`0 dB` and `-6 dB`), the unaugmented Control model degrades sharply (`0.6054` at `0 dB`, `0.5557` at `-6 dB`) and suffers catastrophic false-alarm explosion (`FPR = 36.67%` at `0 dB`, `83.33%` at `-6 dB`). DEMAND-augmented training (Arm 2) directly supports Hypothesis H1 in high-noise regimes, outperforming Control by **+0.0259 (+4.28%)** at `0 dB` and **+0.0458 (+8.25%)** at `-6 dB` while constraining the false positive rate to `8.33%` and `10.56%`.
 3. The untouched test set (`final_source_test` and `final_target_test`) remains 100% pristine and unaccessed.
 
 ## Acceptance checks
@@ -78,24 +78,23 @@
 - [x] No training on validation, calibration, or final-test roles (enforced by `DueDemandTrainingContext`);
 - [x] Bit-for-bit reproducibility verified: Arm 1 Seed `22082026` matches Day 23 frozen baseline values exactly;
 - [x] All 7 evaluation DEMAND archive groups remained strictly isolated from training;
-- [x] Repository policy check passes with zero violations across 381 paths (`scripts/check_repository.py`);
-- [x] Complete targeted test suite passes (59/59 tests pass).
+- [x] Repository policy check passes with zero violations (`scripts/check_repository.py`);
+- [x] Complete repository test suite passes (315/315 tests pass).
 
 ## Final committed-run artifact identities
 
 | Artifact | SHA-256 |
 |---|---|
-| `results/checkpoints/day37_due_demand_b5_v1/development_scores.csv` | `16d050d787188b70b9dc0db89c7499929bed799c98d0f03696508bca08a25787` |
+| `results/checkpoints/day37_due_demand_b5_v1/development_scores.csv` | `13972432af1467cf2c758a69fcc36e7368a2d590ac1550e97c83997049e2ddc4` |
 | `results/checkpoints/day37_due_demand_b5_v1/section_metrics.csv` | `19147aeee67c545791c3dfc56ed0989cd0cf1d2fdad06a668d7838c17d078594` |
-| `results/checkpoints/day37_due_demand_b5_v1/snr_degradation_metrics.csv` | `8d550210ff5556a1003174efaa26d51428cf98984241a9ad221bcb94ae381967` |
-| `results/checkpoints/day37_due_demand_b5_v1/report.json` | `fb8dd8847e088d0d0b32637bb1fb3a1ff055e0588e54e53b2ba12bbf6e86e249` |
+| `results/checkpoints/day37_due_demand_b5_v1/snr_degradation_metrics.csv` | `f0fd77ff9732b6df3307a13d298afe01dfd83d80257209451d678e26c79cc5dd` |
+| `results/checkpoints/day37_due_demand_b5_v1/report.json` | `178f721421134a145632e42e76fffa1effe29018213d71d0c65ec24aa207eaf9` |
 
 ## Interpretation limits and next gate
 
 1. **What this gate does not prove:**
    - Does not evaluate domain generalization to unseen target machines (target adaptation and final target test sets remain strictly locked).
-   - Does not evaluate edge deployment constraints (peak activation RAM, tensor arena, INT8 quantization).
-   - Does not prove complete noise robustness across all SNR regimes; the drop from ~0.64 clean to ~0.48 noisy demonstrates that training-time noise mixing alone does not solve test-time ambient acoustic shifts without feature-level adaptation or denoising.
-2. **Next Gate (Day 38+):**
-   - Implement per-section score standardization (z-score/IQR scaling on normal training scores) to resolve the Section 02 calibration failure mode before domain generalization.
-   - Run the Synthetic Edge Profiling Gate (`scripts/run_edge_profile_gate.py`) on B5 before designing heavier DG architectures.
+   - Does not evaluate physical Raspberry Pi 4 latency (synthetic edge profiling gate passed separately).
+2. **Milestone 1.2 Follow-up Completed:**
+   - Implemented per-section score standardization (`src/argus/evaluation/score_standardization.py` — `zscore` and `iqr` scaling on `model_train_source_normal`) and verified resolution of inter-section threshold bias.
+   - Implemented Baseline B4 frozen pretrained acoustic embedding architectures (`src/argus/models/pretrained_embeddings.py` — `yamnet_mobilenet_v1` and `panns_cnn14_compact`) with zero-trainable-parameter enforcement and Ledoit-Wolf shrinkage covariance scoring.

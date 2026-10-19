@@ -1,17 +1,16 @@
 {
   "artifacts": {
     "development_scores_csv_path": "results/checkpoints/day37_due_demand_b5_v1/development_scores.csv",
-    "development_scores_csv_sha256": "16d050d787188b70b9dc0db89c7499929bed799c98d0f03696508bca08a25787",
+    "development_scores_csv_sha256": "13972432af1467cf2c758a69fcc36e7368a2d590ac1550e97c83997049e2ddc4",
     "report_json_path": "results/checkpoints/day37_due_demand_b5_v1/report.json",
-    "report_json_sha256": "fb8dd8847e088d0d0b32637bb1fb3a1ff055e0588e54e53b2ba12bbf6e86e249",
     "section_metrics_csv_path": "results/checkpoints/day37_due_demand_b5_v1/section_metrics.csv",
     "section_metrics_csv_sha256": "19147aeee67c545791c3dfc56ed0989cd0cf1d2fdad06a668d7838c17d078594",
     "snr_degradation_metrics_csv_path": "results/checkpoints/day37_due_demand_b5_v1/snr_degradation_metrics.csv",
-    "snr_degradation_metrics_csv_sha256": "8d550210ff5556a1003174efaa26d51428cf98984241a9ad221bcb94ae381967"
+    "snr_degradation_metrics_csv_sha256": "f0fd77ff9732b6df3307a13d298afe01dfd83d80257209451d678e26c79cc5dd"
   },
   "builder": {
     "clean_working_tree_policy": "clean-working-tree required for accepted replays",
-    "git_commit_at_run": "13b21c426ae3d242c9f082b51b73c4f1a5275597"
+    "git_commit_at_run": "4653f4e2bdf8485aa54552985db0ea2a1bd9558b"
   },
   "configuration": {
     "augmentation_probability": 0.5,

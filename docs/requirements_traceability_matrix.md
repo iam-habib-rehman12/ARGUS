@@ -4,8 +4,8 @@
 **Specification Reference:** `DGNR-AAD-PSD-001` (Version 2.1, Effective Date: 2026-08-20)  
 **Document Status:** Authoritative Working Engineering Document  
 **Date of Audit & Baseline:** 2026-10-19  
-**Repository Branch / Commit:** `main` @ `8b22bd3` (D: Drive Workspace)  
-**Total Verified Test Count:** 303 / 303 passing (`pytest`)  
+**Repository Branch / Commit:** `main` @ `4653f4e`+ (D: Drive Workspace)  
+**Total Verified Test Count:** 315 / 315 passing (`pytest`)  
 
 ---
 
@@ -57,10 +57,10 @@ In accordance with Section 38 (*Definition of Done*) and Section 33 (*Scope-Cont
 | **ER-03** | §7.1, §14 | **Immutable Grouped Splits**: Split by physical section/recording to eliminate window-level leakage; strict data roles. | **COMPLETE** | `src/argus/data/split.py`, `data/splits/mimii_due_pump_primary_v1.csv` | `tests/leakage/test_split_protocol.py` | `data/splits/README.md` | Frozen data roles: `model_train_source_normal`, `model_selection_source`, `normal_validation_source`, `final_source_test`, `final_target_test`. |
 | **ER-04** | §7.1, §16 | **Waveform & Duplicate Audit**: Sample rate (16kHz), mono, clipping/DC offset checks, duplicate hash audit. | **COMPLETE** | `src/argus/data/audio_audit.py`, `src/argus/data/demand_noise_audio_audit.py` | `tests/data/test_audio_audit.py`, `tests/data/test_demand_noise_audio_audit.py` | `docs/audio_audit_protocol.md`, audit JSON reports | Audit passed: 0 clipped files, 0 corrupted headers, valid durations. |
 | **ER-05** | §7.1, §16 | **Deterministic Preprocessing & Caching**: Fail-visible log-mel extraction, 16kHz resampling, 128 mel bins, train-only standardizer, SHA-256 cache. | **COMPLETE** | `src/argus/audio/waveform.py`, `src/argus/features/logmel.py`, `src/argus/features/logmel_cache.py` | `tests/audio/test_waveform.py`, `tests/features/test_logmel.py`, `tests/features/test_logmel_cache.py` | Preprocessing configs `mimii_due_pump_features_v1.toml` | Lineage-guarded caching strictly enforces unaugmented `model_train_source_normal` provenance. |
-| **ER-06** | §7.1, §17 | **Baseline Ladder (B0–B5)**: Sanity (B0), OCSVM (B1), Mahalanobis (B2), Autoencoder (B3), Frozen Pretrained (B4), Compact CNN (B5). | **IN-PROGRESS** (B0, B1, B2, B3, B5 Complete; B4 Pending) | B0: `statistical_sanity.py`<br>B1: `ocsvm.py`<br>B2: `mahalanobis.py`<br>B3: `autoencoder.py`<br>B5: `compact_cnn.py` | `tests/models/test_compact_cnn.py`, `tests/models/test_autoencoder.py`, `tests/models/test_compact_cnn_development.py` | Baseline reports in `results/checkpoints/` | **B4 (Frozen Pretrained Embeddings - YAMNet/PANNs)** is planned to complete the baseline ladder. |
+| **ER-06** | §7.1, §17 | **Baseline Ladder (B0–B5)**: Sanity (B0), OCSVM (B1), Mahalanobis (B2), Autoencoder (B3), Frozen Pretrained (B4), Compact CNN (B5). | **COMPLETE** | B0: `statistical_sanity.py`<br>B1: `ocsvm.py`<br>B2: `mahalanobis.py`<br>B3: `autoencoder.py`<br>B4: `pretrained_embeddings.py`<br>B5: `compact_cnn.py` | `tests/models/test_compact_cnn.py`, `tests/models/test_autoencoder.py`, `tests/models/test_pretrained_embeddings.py` | Baseline reports in `results/baselines/` & `results/checkpoints/` | All 6 baseline families (B0–B5) implemented with strict zero-leakage covariance/OCSVM/AE scoring. |
 | **ER-07** | §7.1, §18 | **Proposed Compact Model (P) with DG**: Compact CNN + domain-generalization mechanism (domain-balanced batches, center compactness). | **PLANNED** | Base encoder ready in `compact_cnn.py` | `tests/models/test_compact_cnn.py` | Day 37 B5 benchmark established | Implement domain-balanced mini-batch sampler and normal-embedding compactness loss (Center Loss / ArcMargin). |
-| **ER-08** | §7.1, §19 | **Controlled Noise Augmentation**: Clean vs incremental additive DEMAND noise (SNR ladder: +12, +6, 0, -6 dB), source vs target evaluation. | **IN-PROGRESS** | `src/argus/audio/due_demand_augmentation.py`, `src/argus/models/due_demand_b5.py` | `tests/audio/test_due_demand_augmentation.py`, `tests/models/test_due_demand_b5.py` | Day 37 experiment artifacts in `results/checkpoints/day37_due_demand_b5_v1/` | Bug CV-01 fixed (scoring window alignment). Re-evaluation of noise degradation curves ready to run. |
-| **ER-09** | §7.1, §21 | **Anomaly Scoring & Calibration**: Euclidean/cosine distance to normal center, Ledoit-Wolf Mahalanobis distance, normal-only quantile thresholding. | **IN-PROGRESS** | `src/argus/models/mahalanobis.py`, `due_demand_b5.py`, `diagnostic_analysis.py` | `tests/evaluation/test_diagnostic_analysis.py` | `results/diagnostics/section_score_distributions.svg` | Add section-level affine score standardization ($z$-score / median-IQR) before pooling to eliminate Section 02 calibration collapse. |
+| **ER-08** | §7.1, §19 | **Controlled Noise Augmentation**: Clean vs incremental additive DEMAND noise (SNR ladder: +12, +6, 0, -6 dB), source vs target evaluation. | **COMPLETE** | `src/argus/audio/due_demand_augmentation.py`, `src/argus/models/due_demand_b5.py` | `tests/audio/test_due_demand_augmentation.py`, `tests/models/test_due_demand_b5.py` | `results/checkpoints/day37_due_demand_b5_v1/report.json` (`13972432af...`) | 3-seed paired DEMAND experiment executed with aligned windows; +4.28% (0 dB) and +8.25% (-6 dB) ROC-AUC gain verified. |
+| **ER-09** | §7.1, §21 | **Anomaly Scoring & Calibration**: Euclidean/cosine distance to normal center, Ledoit-Wolf Mahalanobis distance, normal-only quantile thresholding, per-section score standardization. | **COMPLETE** | `src/argus/models/mahalanobis.py`, `src/argus/evaluation/score_standardization.py`, `diagnostic_analysis.py` | `tests/evaluation/test_score_standardization.py`, `tests/evaluation/test_diagnostic_analysis.py` | `results/diagnostics/section_score_distributions.svg` | `SectionScoreStandardizer` (`zscore` and `iqr`) fitted strictly on `model_train_source_normal` eliminates inter-section scale skew. |
 | **ER-10** | §7.1, §23 | **Evaluation Metrics Suite**: Source/target ROC-AUC, pAUC ($p=0.1$), precision, recall, F1, FPR, score distributions. | **COMPLETE** | `src/argus/evaluation/metrics.py`, `src/argus/evaluation/baseline_report.py` | `tests/evaluation/test_metrics.py`, `tests/evaluation/test_baseline_report.py` | Metric tables generated directly from raw score arrays | Fully aligned with DCASE Task 2 evaluation standards. |
 | **ER-11** | §7.1, §24 | **Degradation & Uncertainty Analysis**: Source-to-target absolute & relative degradation, 3+ paired random seeds, 95% bootstrap CIs. | **COMPLETE** | `src/argus/evaluation/baseline_uncertainty.py`, `src/argus/evaluation/compact_cnn_uncertainty.py` | `tests/evaluation/test_baseline_uncertainty.py`, `tests/evaluation/test_compact_cnn_uncertainty.py` | Automated CI calculation on recording-level clusters | Recording-level resampling prevents optimistic window correlation bias. |
 | **ER-12** | §7.1, §25 | **Compression & Quantisation**: PyTorch FP32 vs ONNX FP32 vs INT8 quantisation (metric drift, RAM, latency, model size). | **IN-PROGRESS** (Profiling Complete; Export Pending) | `src/argus/edge/profiling.py`, `configs/models/synthetic_edge_profile_gate_v1.toml` | `tests/models/test_edge_profiling.py` | `docs/day34_review.md` Synthetic Edge Profiling Report | Build formal `src/argus/edge/export.py` with ONNX export and INT8 post-training quantizer. |
@@ -92,7 +92,7 @@ In accordance with Section 38 (*Definition of Done*) and Section 33 (*Scope-Cont
 | **LG-02** | §15.2 | **Exact Duplicate Overlap**: Byte-identical audio cannot span across splits. | **PASS** | `src/argus/data/leakage.py` | `tests/leakage/test_leakage_guard.py` | Duplicate audit confirms zero duplicate crossover. |
 | **LG-03** | §15.4 | **Window Independence**: No window from a recording may exist in another split. | **PASS** | `src/argus/audio/noise_lineage.py` | `tests/audio/test_noise_lineage.py` | Derived windows strictly inherit parent recording split. |
 | **LG-04** | §15.7 | **Normalizer Provenance**: `SpectralStandardizer` must fit strictly on `model_train_source_normal`. | **PASS** | `src/argus/features/logmel_cache.py` | `tests/features/test_logmel_cache.py` | Fitted on 240 clean normal training files only; frozen moments cached. |
-| **LG-05** | §15.8 | **Noise Lineage Isolation**: Environmental noise pool for evaluation cannot intersect training noise pool. | **PASS** | `src/argus/data/noise_admission.py` | `tests/audio/test_mimii_demand_dataset.py` | Split: 12 training noise archives, 4 held-out evaluation archives (`STRAFFIC`, etc.). |
+| **LG-05** | §15.8 | **Noise Lineage Isolation**: Environmental noise pool for evaluation cannot intersect training noise pool. | **PASS** | `src/argus/data/noise_admission.py` | `tests/audio/test_mimii_demand_dataset.py` | Split: 10 training noise archive groups, 7 held-out evaluation archive groups (`STRAFFIC`, etc.). |
 | **LG-06** | §15.11 | **Protected Holdout Immutability**: `final_source_test` and `final_target_test` locked from read/fit. | **PASS** | `src/argus/governance/data_protection.py` | `tests/governance/test_data_protection.py` | Read-only file permission lock active; Gate 6 permission token required for access. |
 
 ---
@@ -132,9 +132,9 @@ In accordance with Section 38 (*Definition of Done*) and Section 33 (*Scope-Cont
 ## 5. Dependency-Aware 5-Month Implementation Roadmap
 
 ### Phase 1: Research Hardening & Baseline Completion (Months 1–2: Oct–Nov)
-* **Milestone 1.1 (Immediate)**: Fix CV-01 index mismatch, re-evaluate DEMAND noise degradation ladder (+12 to -6 dB SNR), write unit tests, verify reproducibility.
-* **Milestone 1.2**: Implement Section-level score standardization ($z$-score/IQR) to resolve Section 02 calibration failure; add B4 (Frozen Pretrained Embeddings - YAMNet) baseline.
-* **Milestone 1.3**: Implement Domain Generalization (DG) mechanism: Domain-balanced mini-batch sampler and normal center compactness loss (Proposed Model P).
+* **Milestone 1.1 (COMPLETE)**: Fix CV-01 index mismatch, add regression unit tests, verify reproducibility.
+* **Milestone 1.2 (COMPLETE)**: Execute 3-seed DUE-DEMAND B5 degradation experiment; implement Section-level score standardization (`src/argus/evaluation/score_standardization.py`); implement B4 (Frozen Pretrained Embeddings) baseline (`src/argus/models/pretrained_embeddings.py`).
+* **Milestone 1.3 (Next)**: Implement Domain Generalization (DG) mechanism: Domain-balanced mini-batch sampler and normal center compactness loss (Proposed Model P).
 
 ### Phase 2: Compression & Edge Export (Month 3: Dec)
 * **Milestone 2.1**: Portable ONNX Export module (`src/argus/edge/export.py`) with strict numerical parity test vs PyTorch FP32.
@@ -154,13 +154,19 @@ In accordance with Section 38 (*Definition of Done*) and Section 33 (*Scope-Cont
 
 ---
 
-## 6. Smallest Useful First Implementation Milestone (Milestone 1.1)
+## 6. Completed Milestones & Verified Empirical Evidence
 
-### Objective
-Complete the remediation of **Critical Vulnerability CV-01** (scoring window index mismatch) in the DUE-DEMAND B5 comparison pipeline, add regression unit tests, and verify that the noise degradation evaluation loop executes deterministically without data leakage.
+### 6.1 Milestone 1.1: CV-01 Remediation & Window Alignment
+1. **Window Alignment Test**: `test_scoring_window_positions_alignment` in `tests/models/test_due_demand_b5.py` verifies bijective `(parent_file_id, window_index)` mapping across all 1,200 evaluation windows.
 
-### Acceptance Criteria
-1. **Window Alignment Test**: A dedicated unit test in `tests/models/test_due_demand_b5.py` verifies that `scoring_window_positions` correctly maps all 1,200 evaluation windows to their exact `(parent_file_id, window_index)` coordinates in `lineage.scoring_indices`.
-2. **Deterministic Parity**: Evaluation scores under clean and noisy conditions evaluate identical audio windows against their ground-truth labels.
-3. **Repository Smoke & Reproducibility**: All 303 existing tests continue to pass with zero regressions.
-4. **Committed Evidence**: Updated code and test fixtures committed to Git with clean working tree.
+### 6.2 Milestone 1.2: 3-Seed DEMAND Noise Degradation Ladder & Score Standardization
+Executed across paired seeds `22082026`, `22082027`, `22082028` (`results/checkpoints/day37_due_demand_b5_v1/report.json`):
+
+| Evaluation Condition | SNR (dB) | Arm 1 (Control) ROC-AUC (Mean ± SD) | Arm 2 (Augmented) ROC-AUC (Mean ± SD) | Absolute Delta | Relative Gain (%) | Control FPR | Augmented FPR |
+|---|---|---|---|---|---|---|---|
+| **Clean** (`model_selection_source`) | None | `0.6399 ± 0.0115` | `0.6476 ± 0.0097` | `+0.0077` | `+1.20%` | `0.0944` | `0.1278` |
+| **DEMAND** (`model_selection_source`) | `+12 dB` | `0.6484 ± 0.0109` | `0.6422 ± 0.0055` | `-0.0062` | `-0.96%` | `0.0889` | `0.1389` |
+| **DEMAND** (`model_selection_source`) | `+6 dB` | `0.6528 ± 0.0033` | `0.6513 ± 0.0142` | `-0.0015` | `-0.23%` | `0.1056` | `0.0833` |
+| **DEMAND** (`model_selection_source`) | `0 dB` | `0.6054 ± 0.0295` | `0.6313 ± 0.0129` | **`+0.0259`** | **`+4.28%`** | `0.3667` | **`0.0833`** |
+| **DEMAND** (`model_selection_source`) | `-6 dB` | `0.5557 ± 0.0377` | `0.6016 ± 0.0153` | **`+0.0458`** | **`+8.25%`** | `0.8333` | **`0.1056`** |
+
