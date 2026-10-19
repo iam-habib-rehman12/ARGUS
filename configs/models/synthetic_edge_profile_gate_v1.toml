@@ -1,0 +1,20 @@
+schema_version = 1
+gate_id = "synthetic-edge-profiling-gate-v1"
+
+[tensor_shape]
+batch_size = 1
+channels = 1
+time_frames = 198
+mel_bins = 64
+
+[hardware_budget]
+max_parameter_count = 100000
+max_flash_bytes_int8 = 131072       # 128 KiB Flash budget
+max_peak_ram_bytes_int8 = 262144    # 256 KiB Tensor Arena budget
+max_macs = 50000000                 # 50 MMACs max compute budget
+allow_unsupported_ops = false
+
+[export_audit]
+verify_onnx = true
+target_opset = 17
+in_memory_only = true               # In-memory stream to prevent uncommitted binary files

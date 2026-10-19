@@ -93,6 +93,67 @@ class CompactCnnDevelopmentTest(unittest.TestCase):
         self.assertEqual(first.parameter_count, 45131)
         self.assertTrue(first.gradient_finite)
 
+    def test_epoch_feature_provider_preserves_the_existing_b5_control_updates(self) -> None:
+        reviewed = load_compact_cnn_spec(MODEL_CONFIG, PROJECT_ROOT)
+        spec = replace(reviewed, fixed_epochs=1, batch_size=6)
+        rng = np.random.default_rng(36042026)
+        cache = rng.normal(size=(18, 198, 64)).astype(np.float32)
+        indices = np.arange(18, dtype=np.int64)
+        labels = np.repeat(np.arange(3, dtype=np.int64), 6)
+        for section in range(3):
+            cache[labels == section, :, 8 + 16 * section] += 3.0
+        standardizer = fit_streaming_standardizer(
+            cache, indices, chunk_size=4, mel_bins=64
+        )
+        provider_epochs: list[int] = []
+
+        def clean_epoch_features(epoch: int) -> np.ndarray:
+            provider_epochs.append(epoch)
+            return np.asarray(cache[indices]).copy()
+
+        control = train_streaming_compact_cnn(
+            cache, indices, labels, standardizer, spec
+        )
+        provider_control = train_streaming_compact_cnn(
+            cache,
+            indices,
+            labels,
+            standardizer,
+            spec,
+            epoch_training_features=clean_epoch_features,
+        )
+        self.assertEqual(provider_epochs, [0])
+        self.assertEqual(
+            control.model_fingerprint_sha256,
+            provider_control.model_fingerprint_sha256,
+        )
+        self.assertEqual(control.loss_curve_sha256, provider_control.loss_curve_sha256)
+
+    def test_epoch_feature_provider_rejects_wrong_shape_or_nonfinite_values(self) -> None:
+        reviewed = load_compact_cnn_spec(MODEL_CONFIG, PROJECT_ROOT)
+        spec = replace(reviewed, fixed_epochs=1, batch_size=6)
+        cache = np.zeros((18, 198, 64), dtype=np.float32)
+        indices = np.arange(18, dtype=np.int64)
+        labels = np.repeat(np.arange(3, dtype=np.int64), 6)
+        standardizer = fit_streaming_standardizer(
+            cache, indices, chunk_size=4, mel_bins=64
+        )
+        for invalid in (
+            np.zeros((17, 198, 64), dtype=np.float32),
+            np.full((18, 198, 64), np.nan, dtype=np.float32),
+        ):
+            with self.subTest(shape=invalid.shape), self.assertRaisesRegex(
+                ValueError, "feature provider returned invalid data"
+            ):
+                train_streaming_compact_cnn(
+                    cache,
+                    indices,
+                    labels,
+                    standardizer,
+                    spec,
+                    epoch_training_features=lambda _epoch, values=invalid: values,
+                )
+
     def test_threshold_fits_only_sixty_calibration_normal_recordings(self) -> None:
         rows = [
             {

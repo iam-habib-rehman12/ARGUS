@@ -18,6 +18,13 @@ failure prevention, or safety certification.
 
 ## Current status
 
+MIMII DUE pump is the primary research benchmark, as specified by the PSD.
+The official DUE dataset provides source and target domains with differing
+operating/environmental conditions. DCASE 2020 MIMII remains an optional,
+secondary code path and is not replacing the active DUE study. See
+[`docs/decisions/ADR-008-mimii-due-primary.md`](docs/decisions/ADR-008-mimii-due-primary.md)
+and [`docs/due_demand_experiment_plan.md`](docs/due_demand_experiment_plan.md).
+
 Day 27 acquired all 17 Day 26-governed DEMAND 16 kHz archives and verified
 their published MD5 values, local SHA-256 values, ZIP CRC/path inventories and
 272 extracted-file CRC/SHA identities. Day 28 then reverified every candidate
@@ -108,11 +115,23 @@ remains reproducible. Pillow renders deterministic diagnostics; scikit-learn
 supplies classical models and covariance scoring; PyTorch supplies the compact
 CNN.
 
-Install the verified CPU CNN environment with:
+Run these steps inside the intended project virtual environment, not the
+system Python. Install the locked runtime and CPU CNN distributions, then
+register this `src/`-layout project in the same interpreter without allowing
+pip to resolve transitive versions again:
 
 ```powershell
-python -m pip install -r requirements-day22-cnn-lock.txt
+python -m pip install -r requirements-lock.txt -r requirements-day22-cnn-lock.txt
+python -m pip install --no-deps -e .
+python -m pip check
 ```
+
+Do not substitute `python -m pip install -e ".[cnn]"` for the lock files: the
+editable extra can select newer transitive versions (for example, `joblib`)
+than the verified environment. Use the same active Python for installation
+and testing.
+
+Run the suite only after installing the package and locked environment:
 
 ```powershell
 python -m unittest discover -s tests -v
@@ -121,13 +140,27 @@ python -m unittest discover -s tests -v
 ## Active gate
 
 Day 27 acquisition, Day 28 waveform audit and Day 29 admission-prerequisite
-review are accepted. DEMAND remains frozen as an optional pending source, not
-a project dependency. Day 30's synthetic-only SNR pipeline passed committed
-replay. Day 31 now composes it with the unchanged log-mel and B5 software on
-generated fixtures only; it is not a dataset result and makes no augmentation
-benefit claim. Day 31 also passed unchanged replay from its committed builder;
-report and provenance hashes are in `docs/day31_review.md`. Before any major
-real-data experiment, resolve the frozen split's unknown recording/session
-lineage or adopt a documented conservative isolation rule.
-Validation stays clean, and primary test data remains untouched. The final H1
-augmentation policy is unselected; edge and dashboard work remain deferred.
+review are retained as historical gates. Day 30/31 validated the SNR and B5
+software path with generated fixtures only; they are not dataset results and
+make no augmentation-benefit claim. The 2026-10-04 project-owner decision
+reaffirms MIMII DUE pump as primary and keeps DCASE 2020 as a secondary,
+fixture-tested software path. DEMAND has project-owner authorization for
+controlled private use; this is not an independent legal finding and does not
+permit redistribution.
+
+For the DUE path, the source-only waveform adapter, deterministic 10-train/7-
+held-out DEMAND archive assignment, and hash-pinned prospective B5 comparison
+are implemented. The initial schedule is fixed prospectively at three paired
+seeds and training augmentation probability 0.5 with SNRs 0, 6, and 12 dB; it
+has not been tuned or evaluated on real data. Nine generated-fixture tests
+cover the adapter and split safeguards. Day 36 adds a tested feature-level
+bridge: each epoch's augmented full-parent waveform is framed using the frozen
+window lineage, converted with the existing log-mel implementation, then
+passed through the unchanged B5 trainer hook. Exact clean-feature parity and
+rejection of invalid roles/shapes are tested. The real DUE manifest/split/cache
+orchestration and paired clean-versus-augmented experiment driver remain
+unfinished, so the experiment stays disabled. No real DUE+DEMAND mix,
+augmentation training run, or target-test score exists. The original split is
+unchanged, target final data remain protected, and parent/session lineage
+remains unknown. See ADR-008, `docs/day36_review.md`, and
+`docs/due_demand_experiment_plan.md`. Edge/dashboard work remains deferred.

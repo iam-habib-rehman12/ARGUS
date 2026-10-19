@@ -596,8 +596,19 @@ def _standardized_batch(
     standardizer: SpectralStandardizer,
     spec: CompactCnnSpec,
 ) -> np.ndarray:
-    raw = np.asarray(cache[indices], dtype=np.float64)
-    if raw.shape != (len(indices), spec.time_frames, spec.mel_bins):
+    raw = np.asarray(cache[indices])
+    return _standardized_values(raw, standardizer, spec)
+
+
+def _standardized_values(
+    values: np.ndarray,
+    standardizer: SpectralStandardizer,
+    spec: CompactCnnSpec,
+) -> np.ndarray:
+    """Apply the fixed clean-training normalizer to raw log-mel matrices."""
+
+    raw = np.asarray(values, dtype=np.float64)
+    if raw.ndim != 3 or raw.shape[1:] != (spec.time_frames, spec.mel_bins):
         raise ValueError("Streaming cache batch shape changed")
     values = (raw - standardizer.mean[None, None, :]) / standardizer.scale[None, None, :]
     result = values[:, None, :, :].astype(np.float32)
@@ -614,8 +625,15 @@ def train_streaming_compact_cnn(
     spec: CompactCnnSpec,
     *,
     progress: Callable[[int, float], None] | None = None,
+    epoch_training_features: Callable[[int], np.ndarray] | None = None,
 ) -> TrainedCompactCnn:
-    """Train the unchanged B5 model from deterministic memory-map batches."""
+    """Train B5 from the frozen cache or one role-checked feature matrix per epoch.
+
+    ``epoch_training_features`` is reserved for controlled waveform treatments
+    such as DUE/DEMAND augmentation. It must return only the clean cache's
+    ``training_indices`` in the same order. The clean cache remains the source
+    for normalization and post-training diagnostics.
+    """
 
     _exact_runtime()
     indices = np.asarray(training_indices, dtype=np.int64)
@@ -643,14 +661,29 @@ def train_streaming_compact_cnn(
         finite_gradients = True
         for epoch in range(spec.fixed_epochs):
             model.train()
+            epoch_features = None
+            if epoch_training_features is not None:
+                epoch_features = np.asarray(epoch_training_features(epoch))
+                if epoch_features.shape != (
+                    indices.size,
+                    spec.time_frames,
+                    spec.mel_bins,
+                ) or not np.all(np.isfinite(epoch_features)):
+                    raise ValueError("Epoch training feature provider returned invalid data")
             order = torch.randperm(indices.size, generator=shuffle).numpy()
             total_loss = 0.0
             for start in range(0, indices.size, spec.batch_size):
                 local = order[start : start + spec.batch_size]
-                batch_indices = indices[local]
-                inputs = torch.from_numpy(
-                    _standardized_batch(cache, batch_indices, standardizer, spec)
-                )
+                if epoch_features is None:
+                    batch_indices = indices[local]
+                    batch_values = _standardized_batch(
+                        cache, batch_indices, standardizer, spec
+                    )
+                else:
+                    batch_values = _standardized_values(
+                        epoch_features[local], standardizer, spec
+                    )
+                inputs = torch.from_numpy(batch_values)
                 targets = torch.from_numpy(labels[local])
                 optimizer.zero_grad(set_to_none=True)
                 logits, _ = model(inputs)

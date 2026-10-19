@@ -9,11 +9,12 @@ are otherwise unchanged?
 
 ## Gate status
 
-The Day 30 pipeline has been exercised on deterministic generated waveforms
-only. DEMAND remains frozen as an optional source pending explicit
-licence/source-use clearance; it is not a dependency of the synthetic
-pipeline. No dataset training, model score, threshold or performance result
-is produced by Day 30.
+The Day 30 pipeline was exercised on deterministic generated waveforms only.
+At that time DEMAND had no assigned experiment role and no dataset comparison
+was run. On 2026-10-04 the project owner authorized controlled private use;
+the active DUE-specific protocol is now `docs/due_demand_experiment_plan.md`.
+No dataset training, model score, threshold or performance result is produced
+by the Day 30 evidence.
 
 Day 31 adds a composition-only check: generated waveforms pass through the
 frozen SNR transform, frozen Day 9 log-mel extraction, and the unchanged B5
@@ -59,13 +60,21 @@ IDs are retained alongside the rows.
 
 ## Leakage and evaluation gates before a real run
 
+**Current interpretation:** item 3 below records the Day 34 stop condition.
+ADR-008 supersedes that stop for the existing DUE split: an experiment may
+proceed with file/recording-level separation while parent-session lineage is
+unknown, provided this is stated as a limitation and no session-independence
+claim is made. The split itself is not altered. Any detected cross-role
+parent/session overlap remains a stop condition.
+
 1. Revalidate the immutable split hash and recording-role membership.
 2. Check machine/session identity, exact/near-duplicate recording identity,
    and parent recording lineage before generating any derivatives.
-3. Refuse the real-data comparison while lineage is unknown or section IDs
-   are being treated as verified physical-machine IDs. The current leakage
-   receipt passes recording-ID and exact-byte uniqueness but explicitly says
-   parent recording lineage is unknown and cannot be proven disjoint.
+3. Do not treat unknown lineage as known or section IDs as verified physical
+   machine IDs. The current leakage receipt passes recording-ID and exact-byte
+   uniqueness but explicitly says parent recording lineage is unknown and
+   cannot be proven disjoint. This uncertainty must remain in claims and
+   reports; cross-role overlap discovered later stops the experiment.
 4. Confirm every augmented child inherits its original parent's split role;
    verify no recording/session/byte identity crosses train/validation/test.
 5. Verify validation is clean and deterministic and verify the primary test
@@ -88,3 +97,23 @@ unseen acoustic domains. Only licensed, identity-checked, prospectively split
 real noise sources can support experiments against a natural-noise condition.
 Neither the Day 30 nor Day 31 synthetic pipeline report makes an improvement,
 robustness, domain-generalisation, fault-diagnosis or edge-performance claim.
+
+## Historical DCASE 2020 secondary pipeline note — 2026-10-03
+
+The project owner superseded the earlier DEMAND use-stop and authorized its
+use for controlled MIMII pump experiments. The separate DCASE 2020 scanner
+preserves its official train/test folders and per-filename machine IDs. That
+implementation remains secondary and is not the active experiment path. The
+MIMII DUE split remains the primary, immutable split under ADR-008.
+
+The Day 35 code and its fixture tests document the DCASE 2020 branch in
+`docs/mimii_demand_pipeline.md`; they do not establish DUE compatibility or
+real-data performance. The active experiment requirements are in
+`docs/due_demand_experiment_plan.md`. DUE recordings are also not
+noise-free, and the SNR means original DUE waveform versus added DEMAND
+component. As of 2026-10-04, archive groups and a first experiment schedule
+are prospectively pinned in the DUE plan/config: 10 training versus 7 held-out
+archive groups, paired seeds 22082026-22082028, probability 0.5, and SNRs
+{0, 6, 12} dB. These are not results or a claim of optimal settings; no real
+augmentation run has occurred. The final-only noise groups must remain unused
+until the evaluation batch is frozen.

@@ -1,0 +1,181 @@
+{
+  "diagnostic_session": "section_02_bottleneck_investigation",
+  "scope": "model_selection_source only (read-only diagnostic mode)",
+  "unstandardized_stats": {
+    "00": {
+      "normal": {
+        "section": "00",
+        "condition_label": "normal",
+        "count": 20,
+        "minimum": 49.67197433473038,
+        "q25": 58.71499327474556,
+        "median": 75.78169533691653,
+        "q75": 91.46513619297733,
+        "maximum": 150.36684975851156,
+        "mean": 80.82028383441664,
+        "standard_deviation": 26.638636737085537,
+        "iqr": 32.75014291823177
+      },
+      "anomaly": {
+        "section": "00",
+        "condition_label": "anomaly",
+        "count": 20,
+        "minimum": 52.271301742986644,
+        "q25": 67.10012026719029,
+        "median": 101.83121514375858,
+        "q75": 197.38129232931792,
+        "maximum": 245.9927406296566,
+        "mean": 124.95782494511528,
+        "standard_deviation": 66.45392675266963,
+        "iqr": 130.2811720621276
+      }
+    },
+    "01": {
+      "normal": {
+        "section": "01",
+        "condition_label": "normal",
+        "count": 20,
+        "minimum": 59.774791362719256,
+        "q25": 63.851667565760906,
+        "median": 86.57743978664396,
+        "q75": 96.72885877274683,
+        "maximum": 106.73321751942449,
+        "mean": 82.03004498192362,
+        "standard_deviation": 16.29675974094444,
+        "iqr": 32.87719120698593
+      },
+      "anomaly": {
+        "section": "01",
+        "condition_label": "anomaly",
+        "count": 20,
+        "minimum": 58.599099286338756,
+        "q25": 73.351436550269,
+        "median": 82.39614841660956,
+        "q75": 101.21582073568119,
+        "maximum": 121.7184477640014,
+        "mean": 86.07466397447335,
+        "standard_deviation": 17.951585971571376,
+        "iqr": 27.86438418541219
+      }
+    },
+    "02": {
+      "normal": {
+        "section": "02",
+        "condition_label": "normal",
+        "count": 20,
+        "minimum": 57.51295013732749,
+        "q25": 70.97291350175746,
+        "median": 77.76370595651821,
+        "q75": 92.10619981850732,
+        "maximum": 200.981092754283,
+        "mean": 86.6169547293173,
+        "standard_deviation": 31.212660993085127,
+        "iqr": 21.13328631674986
+      },
+      "anomaly": {
+        "section": "02",
+        "condition_label": "anomaly",
+        "count": 20,
+        "minimum": 51.91336333634082,
+        "q25": 78.38164822098722,
+        "median": 101.27438679112849,
+        "q75": 122.2289007476128,
+        "maximum": 425.23340399297797,
+        "mean": 117.13249966670708,
+        "standard_deviation": 77.12701843569913,
+        "iqr": 43.84725252662558
+      }
+    }
+  },
+  "global_threshold_120_impact": [
+    {
+      "section": "00",
+      "threshold": 120.0252,
+      "total_normals": 20,
+      "total_anomalies": 20,
+      "true_positives": 10,
+      "false_positives": 2,
+      "false_negatives": 10,
+      "true_negatives": 18,
+      "recall": 0.5,
+      "false_positive_rate": 0.1
+    },
+    {
+      "section": "01",
+      "threshold": 120.0252,
+      "total_normals": 20,
+      "total_anomalies": 20,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 19,
+      "true_negatives": 20,
+      "recall": 0.05,
+      "false_positive_rate": 0.0
+    },
+    {
+      "section": "02",
+      "threshold": 120.0252,
+      "total_normals": 20,
+      "total_anomalies": 20,
+      "true_positives": 6,
+      "false_positives": 2,
+      "false_negatives": 14,
+      "true_negatives": 18,
+      "recall": 0.3,
+      "false_positive_rate": 0.1
+    }
+  ],
+  "per_section_standardizers": {
+    "00": [
+      80.82028383441664,
+      26.638636737085537
+    ],
+    "01": [
+      82.03004498192362,
+      16.29675974094444
+    ],
+    "02": [
+      86.6169547293173,
+      31.212660993085127
+    ]
+  },
+  "standardized_threshold_impact": [
+    {
+      "section": "00",
+      "threshold": 1.28,
+      "total_normals": 20,
+      "total_anomalies": 20,
+      "true_positives": 10,
+      "false_positives": 2,
+      "false_negatives": 10,
+      "true_negatives": 18,
+      "recall": 0.5,
+      "false_positive_rate": 0.1
+    },
+    {
+      "section": "01",
+      "threshold": 1.28,
+      "total_normals": 20,
+      "total_anomalies": 20,
+      "true_positives": 4,
+      "false_positives": 2,
+      "false_negatives": 16,
+      "true_negatives": 18,
+      "recall": 0.2,
+      "false_positive_rate": 0.1
+    },
+    {
+      "section": "02",
+      "threshold": 1.28,
+      "total_normals": 20,
+      "total_anomalies": 20,
+      "true_positives": 4,
+      "false_positives": 1,
+      "false_negatives": 16,
+      "true_negatives": 19,
+      "recall": 0.2,
+      "false_positive_rate": 0.05
+    }
+  ],
+  "prospective_hypothesis": "Because each machine section exhibits distinct score scales and variances, a single unstandardized global threshold systematically blinds the detector on tighter sections (e.g. sections 01 and 02). In future prospective experiment gates, anomaly scores must undergo per-section standardization (z-score or IQR scaling) fitted solely on training normals before threshold calibration."
+}

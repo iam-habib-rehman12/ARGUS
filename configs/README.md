@@ -135,6 +135,23 @@ sizes/MD5 values and unresolved official count/licence discrepancies. It
 authorizes metadata verification only, not download, extraction, decoding,
 channel choice, real augmentation, model work or protected-role access.
 
+`data/demand_archive_roles_v1.toml` pins a deterministic, disjoint archive-
+group assignment for the primary MIMII DUE augmentation study: 10 DEMAND
+archive SHA-256 groups are reserved for source-training augmentation and 7 for
+held-out noisy evaluation. It verifies the accepted audit-manifest SHA-256 and
+the complete 17-group inventory without opening audio. The evaluation groups
+must not be used for development or SNR/threshold/model selection; they are
+reserved for the final frozen evaluation batch. Archive identity is not a
+verified independent-environment label.
+
+`experiments/due_demand_b5_augmentation_v1.toml` preregisters the first
+MIMII DUE unaugmented-control versus DEMAND-augmented B5 comparison, pins all
+input identities, and freezes paired seeds and the SNR schedule. Its
+`run_enabled` and data-access flags remain false: the DUE adapter still needs
+integration with the accepted DUE manifest and B5/log-mel training path, plus
+end-to-end source-role tests, before any real-data training. The held-out
+DEMAND archive groups are reserved for the frozen final evaluation batch.
+
 `data/demand_noise_acquisition_v1.toml` composes the accepted Day 26 source
 configuration and receipt by exact SHA-256. It freezes four concurrent
 archive transfers, the 5 GiB storage reserve, safe ZIP path/CRC validation and

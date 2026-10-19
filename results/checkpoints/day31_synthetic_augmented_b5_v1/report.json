@@ -50,7 +50,7 @@
     "deterministic_algorithms": true,
     "device": "cpu",
     "numpy": "2.3.5",
-    "python": "3.12.14",
+    "python": "3.12.10",
     "scikit_learn": "1.9.0",
     "torch": "2.7.1+cpu"
   },

@@ -142,15 +142,15 @@ Every issue has exactly one scope label. Status is independent of scope.
   decoded as 16 kHz mono PCM S16LE with a measured duration of 300.004 seconds.
   No exact file duplicates or extraction-tree extras were observed. The rows
   remain unassigned and unadmitted; endpoint flags do not prove clipping.
-- `ARGUS-003`: the controlled noise-augmentation model comparison remains
-  active through the synthetic SNR pipeline; DEMAND licensing/source-use is a
-  pending source option, not a project dependency. Day 30 validates software
-  only. A reported real-noise comparison still needs a legally cleared source
-  plus split/session-lineage gates.
+- `ARGUS-003`: the controlled noise-augmentation comparison remains active,
+  now on MIMII DUE as the primary dataset under ADR-008. The DCASE 2020
+  parser/loader remains a secondary tested implementation. No DUE-specific
+  DEMAND adapter or real-data augmentation result exists yet.
 - `ARGUS-035`: Day 29 prerequisite review — accepted after unchanged replay
   from `ad332ba63c4f1c6bd92ef94dde9286945d09d0e6`. The technical report keeps
-  all 272 files unassigned and groups their channels by archive; five
-  human/legal prerequisites remain open.
+  all 272 files unassigned and groups their channels by archive. That was the
+  status at the time; the project owner later authorized controlled private
+  use, while file groups and experiment roles remain to be selected.
 - `ARGUS-036`: Day 30 synthetic SNR pipeline — accepted after unchanged
   committed-builder replay from `f93205922d94fc0f9e0c812dd67c008d601d962e`.
   Exact report/provenance hashes are in `docs/day30_review.md`. No MIMII
@@ -161,6 +161,36 @@ Every issue has exactly one scope label. Status is independent of scope.
   Day 9 features, B5 architecture, optimizer schedule and seed. The report
   and provenance hashes are recorded in `docs/day31_review.md`; no dataset
   data or benchmark metric is used.
+- `ARGUS-038`: Day 32 locked environment bootstrap — accepted from the
+  user's local verification: `pip check` clean, repository policy pass (338
+  paths), and 259 tests pass. The full suite includes the exact Day 14 runtime
+  lock check, including `joblib==1.5.3`.
+- `ARGUS-039`: Day 33 frozen split lineage gate — accepted as a documentation
+  and evidence audit. Recording-level IDs, paths and hashes are unique, but
+  parent/session lineage remains unknown; the split README now states this
+  limitation and no split or model experiment was changed.
+- `ARGUS-040`: Day 34 controlled-noise experiment readiness audit — accepted
+  as a historical no-go decision. It was superseded for a new dataset path by
+  the project owner's later authorization; it remains accurate for the old
+  MIMII DUE split and the time of that audit. No dataset/model run occurred.
+- `ARGUS-041`: Per-machine DCASE 2020 MIMII + DEMAND data pipeline — done as a
+  tested software pipeline. It strictly parses the official filename pattern,
+  preserves train/test roles, builds hash-bearing machine manifests, and
+  creates deterministic SNR-mixed PyTorch views from explicitly authorized,
+  archive-selected DEMAND noise. Tests use generated WAV fixtures only; the
+  local MIMII DUE tree is deliberately rejected and no scientific SNR settings
+  or model results are claimed; see `docs/day35_review.md`.
+- `ARGUS-042`: DUE-primary noise-augmentation path — active. ADR-008 keeps the
+  existing MIMII DUE pump dataset and split v1 as primary, with DCASE 2020
+  retained as secondary code only. The prospective plan defines source-only
+  fitting, archive-disjoint DEMAND roles, clean validation, sealed target
+  final evaluation, and the unknown-session-lineage limitation. A
+  source-only DUE waveform adapter, pinned 10/7 archive roles, prospective
+  three-seed experiment configuration, and fixture tests are implemented.
+  Day 36 adds a feature-level bridge from DUE+DEMAND training views to the
+  unchanged B5/log-mel trainer; real manifest/split/cache orchestration,
+  paired-run driver, and frozen source-only evaluation are still pending. No
+  real-data augmentation result exists; see `docs/day36_review.md`.
 
 ## Team ownership and execution contingency
 

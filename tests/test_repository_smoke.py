@@ -128,9 +128,15 @@ class RepositorySmokeTest(unittest.TestCase):
             "docs/reproducibility_protocol.md",
             "docs/decisions/ADR-004-solo-execution.md",
             "docs/decisions/ADR-007-psd-v2-team-and-title-alignment.md",
+            "docs/decisions/ADR-008-mimii-due-primary.md",
+            "docs/due_demand_experiment_plan.md",
+            "src/argus/audio/due_demand_augmentation.py",
+            "tests/audio/test_due_demand_augmentation.py",
             "data/manifests/mimii_due_pump_recordings_v1.csv",
             "data/manifests/mimii_due_pump_recordings_v1.meta.json",
             "configs/splits/mimii_due_pump_primary_v1.toml",
+            "configs/data/demand_archive_roles_v1.toml",
+            "configs/experiments/due_demand_b5_augmentation_v1.toml",
             "data/splits/mimii_due_pump_primary_v1.csv",
             "data/splits/mimii_due_pump_primary_v1.meta.json",
             "configs/leakage/mimii_due_pump_primary_v1.toml",
@@ -911,6 +917,13 @@ class RepositorySmokeTest(unittest.TestCase):
                 "threshold_calibration_source": 120,
             },
         )
+        split_readme = (PROJECT_ROOT / "data/splits/README.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("mimii_due_pump_primary_v1.csv", split_readme)
+        self.assertNotIn("No split file exists yet", split_readme)
+        self.assertIn("Parent-recording and session lineage", split_readme)
+        self.assertIn("remain unknown for every row", split_readme)
         self.assertEqual(metadata["final_test"]["file_count"], 960)
         for permission in (
             "may_fit_model",

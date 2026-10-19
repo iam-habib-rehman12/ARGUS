@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" style="background-color: #1e1e2e; font-family: monospace;">
+<text x="350.0" y="25" fill="#cdd6f4" font-size="14" font-weight="bold" text-anchor="middle">Diagnostic Score Distributions by Section (Normal vs Anomaly)</text>
+<line x1="70" y1="40" x2="70" y2="350" stroke="#6c7086" stroke-width="1.5"/>
+<line x1="70" y1="350" x2="670" y2="350" stroke="#6c7086" stroke-width="1.5"/>
+<line x1="70" y1="350.0" x2="670" y2="350.0" stroke="#313244" stroke-dasharray="4,4"/>
+<text x="62" y="354.0" fill="#a6adc8" font-size="10" text-anchor="end">30.9</text>
+<line x1="70" y1="288.0" x2="670" y2="288.0" stroke="#313244" stroke-dasharray="4,4"/>
+<text x="62" y="292.0" fill="#a6adc8" font-size="10" text-anchor="end">113.5</text>
+<line x1="70" y1="226.0" x2="670" y2="226.0" stroke="#313244" stroke-dasharray="4,4"/>
+<text x="62" y="230.0" fill="#a6adc8" font-size="10" text-anchor="end">196.1</text>
+<line x1="70" y1="164.00000000000003" x2="670" y2="164.00000000000003" stroke="#313244" stroke-dasharray="4,4"/>
+<text x="62" y="168.00000000000003" fill="#a6adc8" font-size="10" text-anchor="end">278.8</text>
+<line x1="70" y1="102.00000000000003" x2="670" y2="102.00000000000003" stroke="#313244" stroke-dasharray="4,4"/>
+<text x="62" y="106.00000000000003" fill="#a6adc8" font-size="10" text-anchor="end">361.4</text>
+<line x1="70" y1="40.0" x2="670" y2="40.0" stroke="#313244" stroke-dasharray="4,4"/>
+<text x="62" y="44.0" fill="#a6adc8" font-size="10" text-anchor="end">444.0</text>
+<text x="170.0" y="370" fill="#cdd6f4" font-size="12" font-weight="bold" text-anchor="middle">Section 00</text>
+<line x1="152.0" y1="335.90909090909093" x2="152.0" y2="260.34849157874606" stroke="#89b4fa" stroke-width="1.5"/>
+<rect x="140.0" y="304.547848893259" width="24" height="24.5754356082316" fill="#89b4fa" fill-opacity="0.6" stroke="#89b4fa" stroke-width="1.5"/>
+<line x1="140.0" y1="316.31657282939386" x2="164.0" y2="316.31657282939386" stroke="#ffffff" stroke-width="2"/>
+<line x1="187.0" y1="333.95857718138586" x2="187.0" y2="188.59161621331506" stroke="#f38ba8" stroke-width="1.5"/>
+<rect x="175.0" y="225.06924382277515" width="24" height="97.76191093185707" fill="#f38ba8" fill-opacity="0.6" stroke="#f38ba8" stroke-width="1.5"/>
+<line x1="175.0" y1="296.7692292273597" x2="199.0" y2="296.7692292273597" stroke="#ffffff" stroke-width="2"/>
+<text x="370.0" y="370" fill="#cdd6f4" font-size="12" font-weight="bold" text-anchor="middle">Section 01</text>
+<line x1="352.0" y1="328.3280208064969" x2="352.0" y2="293.0908073030538" stroke="#89b4fa" stroke-width="1.5"/>
+<rect x="340.0" y="300.5979951279886" width="24" height="24.67077159034352" fill="#89b4fa" fill-opacity="0.6" stroke="#89b4fa" stroke-width="1.5"/>
+<line x1="340.0" y1="308.2155357368349" x2="364.0" y2="308.2155357368349" stroke="#ffffff" stroke-width="2"/>
+<line x1="387.0" y1="329.2102503891383" x2="387.0" y2="281.84601481864865" stroke="#f38ba8" stroke-width="1.5"/>
+<rect x="375.0" y="297.23101608695083" width="24" height="20.909202778788938" fill="#f38ba8" fill-opacity="0.6" stroke="#f38ba8" stroke-width="1.5"/>
+<line x1="375.0" y1="311.35314210026644" x2="399.0" y2="311.35314210026644" stroke="#ffffff" stroke-width="2"/>
+<text x="570.0" y="370" fill="#cdd6f4" font-size="12" font-weight="bold" text-anchor="middle">Section 02</text>
+<line x1="552.0" y1="330.0252877017725" x2="552.0" y2="222.36798344149705" stroke="#89b4fa" stroke-width="1.5"/>
+<rect x="540.0" y="304.0668000657981" width="24" height="15.858242767499064" fill="#89b4fa" fill-opacity="0.6" stroke="#89b4fa" stroke-width="1.5"/>
+<line x1="540.0" y1="314.8292884997204" x2="564.0" y2="314.8292884997204" stroke="#ffffff" stroke-width="2"/>
+<line x1="587.0" y1="334.22717119290513" x2="587.0" y2="54.090909090909065" stroke="#f38ba8" stroke-width="1.5"/>
+<rect x="575.0" y="281.4629751335672" width="24" height="32.90261461625829" fill="#f38ba8" fill-opacity="0.6" stroke="#f38ba8" stroke-width="1.5"/>
+<line x1="575.0" y1="297.1870686047042" x2="599.0" y2="297.1870686047042" stroke="#ffffff" stroke-width="2"/>
+<rect x="530" y="50" width="12" height="12" fill="#89b4fa" fill-opacity="0.6" stroke="#89b4fa"/>
+<text x="550" y="60" fill="#cdd6f4" font-size="11">Normal</text>
+<rect x="600" y="50" width="12" height="12" fill="#f38ba8" fill-opacity="0.6" stroke="#f38ba8"/>
+<text x="620" y="60" fill="#cdd6f4" font-size="11">Anomaly</text>
+</svg>

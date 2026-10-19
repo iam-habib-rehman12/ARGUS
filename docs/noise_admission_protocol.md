@@ -1,5 +1,11 @@
 # DEMAND candidate admission review protocol
 
+> Historical Day 29 prerequisite protocol. The project owner later authorized
+> controlled private DEMAND use for the primary MIMII DUE study, superseding
+> its source-use hold. The Day 29 receipt and code remain immutable historical
+> evidence; current DUE experiment requirements are in
+> `docs/due_demand_experiment_plan.md`. No redistribution is authorized.
+
 ## Question
 
 Do the accepted source-governance and waveform-audit evidence, plus explicit

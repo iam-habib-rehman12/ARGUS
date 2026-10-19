@@ -86,6 +86,18 @@ class ReproducibilityCheckpointTest(unittest.TestCase):
         self.assertEqual(environment["requirements"]["direct_dependency_count"], 3)
         self.assertEqual(environment["requirements"]["locked_distribution_count"], 7)
 
+    def test_readme_bootstraps_locked_environment_before_editable_install(self) -> None:
+        readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+        environment_section = readme.split("## Python environment", maxsplit=1)[1]
+        environment_section = environment_section.split("## Active gate", maxsplit=1)[0]
+        self.assertIn(
+            "python -m pip install -r requirements-lock.txt -r requirements-day22-cnn-lock.txt",
+            environment_section,
+        )
+        self.assertIn("python -m pip install --no-deps -e .", environment_section)
+        self.assertIn('Do not substitute `python -m pip install -e ".[cnn]"`', environment_section)
+        self.assertIn("python -m unittest discover -s tests -v", environment_section)
+
     def test_baseline_commit_is_in_head_and_origin_history(self) -> None:
         result = verify_baseline_commit(self.spec)
         self.assertTrue(result["commit_object_exists"])

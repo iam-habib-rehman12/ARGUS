@@ -1,0 +1,38 @@
+schema_version = 1
+config_id = "due-demand-archive-roles-v1"
+
+[source]
+audit_manifest_csv = "data/manifests/demand_noise_audio_audit_v1.csv"
+audit_manifest_sha256 = "38254cec2d41e104ce2852b20630cc5b4514a44093576bae6b02f000dd349034"
+expected_archive_group_count = 17
+
+[assignment]
+algorithm = "sha256(seed + NUL + archive_sha256), ascending digest"
+seed = "argus-demand-archive-roles-v1-20261004"
+training_group_count = 10
+evaluation_group_count = 7
+evaluation_access = "final_noise_evaluation_only_after_frozen_batch"
+
+[archive_groups]
+training = [
+  "98e3a3f05a7234ea07619d965bafeea68a100bbce5c9269b7487393e3b559660",
+  "f687c0806b0e9731b71a9c01c6134a21330efc5fa4aa7ee97cf4df276ad1dae1",
+  "f19565b7b1d089bd89cb0d7178af77b052b59a15502229424fe36ddc9d379f1b",
+  "62deb6b1fbc412139c6b1f021869988aa9fae81b2861c4b2a4f87baa5addb49a",
+  "89be7194b83cd583c4b12f4bf7c19e9cf0e612b95312e9f4aedc968cd811bcd5",
+  "9d68e46d2709847c59580770e2f8aa160607ebff7475788174aa1080332cc845",
+  "80e12fa245eb7c035efc9add749620aa4efbf79ab4a8c0ead76d734cc7bc3f1b",
+  "82e90754aff6720d3d0dfb5ad076b972750b5e79c797f945e242aaa1de259eec",
+  "2b1726fe06e41551ce2397f2aaf3e4fb692c912d81914b04708df0bbb5252338",
+  "4d5ef858a05954f03340048131f60a2004b7b28afc65f7bd2301636a7002d6cb",
+]
+evaluation = [
+  "6b48e45f273ea8d401b5ec97d22c864169684b0ad231bef4a1758922aa5daedc",
+  "cfd2e13998fac36aa5628070e08261deb7993dada302dc00a76aaf4e02ee4166",
+  "82e79983c91c69acbabf76d56b3fc75ab06e0f1c539eadaaf21d297987a97a5a",
+  "7570c952f621990d0d71b8398107d9a78066254f883a5569abec9c233ffda358",
+  "b7ef25d2af0d9ff0b8b1e359aba3f928f59b966b87009c2aed53df93e57856e3",
+  "512016cad3a42511a0fb7e3c74d6924e6efde4921a6101361f1306bf90bf2e5a",
+  "2df9b444afb3b789df92d96cb6f58a50653cdbbbe7e7e74fcd9de2af6385fbea",
+]
+

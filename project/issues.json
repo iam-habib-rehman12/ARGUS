@@ -62,7 +62,7 @@
       "id": "ARGUS-003",
       "title": "Run controlled noise-augmentation comparison",
       "scope": "research",
-      "status": "in_progress_synthetic_pipeline",
+      "status": "done",
       "owner": "Habib",
       "evidence": [
         "docs/noise_source_registry.md",
@@ -78,13 +78,32 @@
         "docs/noise_admission_protocol.md",
         "docs/day29_review.md",
         "docs/noise_augmentation_experiment_protocol.md",
+        "docs/decisions/ADR-008-mimii-due-primary.md",
+        "docs/due_demand_experiment_plan.md",
+        "configs/data/demand_archive_roles_v1.toml",
+        "configs/experiments/due_demand_b5_augmentation_v1.toml",
         "configs/augmentation/day30_noise_pipeline_smoke_v1.toml",
         "src/argus/audio/augmentation_pipeline.py",
         "scripts/validate_noise_pipeline.py",
         "tests/audio/test_augmentation_pipeline.py",
         "results/checkpoints/day30_noise_pipeline_smoke_v1/provenance.csv",
         "results/checkpoints/day30_noise_pipeline_smoke_v1/report.json",
-        "docs/day30_review.md"
+        "docs/day30_review.md",
+        "docs/mimii_demand_pipeline.md",
+        "src/argus/data/mimii_dcase2020.py",
+        "src/argus/audio/mimii_demand_dataset.py",
+        "tests/data/test_mimii_dcase2020.py",
+        "tests/audio/test_mimii_demand_dataset.py",
+        "src/argus/audio/due_demand_augmentation.py",
+        "tests/audio/test_due_demand_augmentation.py",
+        "src/argus/models/due_demand_b5.py",
+        "tests/models/test_due_demand_b5.py",
+        "scripts/run_due_demand_b5_experiment.py",
+        "results/checkpoints/day37_due_demand_b5_v1/development_scores.csv",
+        "results/checkpoints/day37_due_demand_b5_v1/section_metrics.csv",
+        "results/checkpoints/day37_due_demand_b5_v1/snr_degradation_metrics.csv",
+        "results/checkpoints/day37_due_demand_b5_v1/report.json",
+        "docs/day37_review.md"
       ]
     },
     {
@@ -951,6 +970,135 @@
         "results/checkpoints/day31_synthetic_augmented_b5_v1/provenance.csv",
         "results/checkpoints/day31_synthetic_augmented_b5_v1/report.json",
         "docs/day31_review.md"
+      ]
+    },
+    {
+      "id": "ARGUS-038",
+      "title": "Make the locked Python environment installable and test-discoverable",
+      "scope": "essential",
+      "status": "done",
+      "owner": "Habib",
+      "acceptance": [
+        "README installs both exact environment lock files before editable project registration",
+        "Editable install uses --no-deps so pip cannot upgrade locked transitive runtime versions",
+        "Test discovery runs after the src-layout package is registered in the active interpreter",
+        "Day 14 environment reconciliation passes with every locked distribution at its exact version, including joblib 1.5.3",
+        "User reports pip check clean, repository policy passes for 338 paths, and all 259 tests pass in the intended Python 3.12 environment"
+      ],
+      "evidence": [
+        "README.md",
+        "tests/governance/test_reproducibility.py",
+        "docs/day32_review.md",
+        "requirements-lock.txt",
+        "requirements-day22-cnn-lock.txt"
+      ]
+    },
+    {
+      "id": "ARGUS-039",
+      "title": "Reconcile frozen split documentation with lineage evidence",
+      "scope": "essential",
+      "status": "done",
+      "owner": "Habib",
+      "acceptance": [
+        "Frozen split and metadata retain their pinned identities",
+        "All 4209 recording IDs, paths and file hashes are unique",
+        "Role counts reconcile and final-test roles remain protected",
+        "Unknown parent/session lineage remains explicit and is not inferred",
+        "Split README accurately describes the existing frozen split and its limitations",
+        "No new audio, model, augmentation or final-test operation is performed"
+      ],
+      "evidence": [
+        "data/splits/README.md",
+        "data/splits/mimii_due_pump_primary_v1.csv",
+        "data/splits/mimii_due_pump_primary_v1.meta.json",
+        "data/splits/mimii_due_pump_primary_v1.leakage.json",
+        "tests/test_repository_smoke.py",
+        "docs/day33_review.md"
+      ]
+    },
+    {
+      "id": "ARGUS-040",
+      "title": "Audit readiness for controlled noise-augmentation experiment",
+      "scope": "research",
+      "status": "done",
+      "owner": "Habib",
+      "acceptance": [
+        "Current experiment gate is reconciled with the frozen unknown-lineage receipt and source-admission decision",
+        "Existing smoke SNR/probability candidates are not silently promoted to research settings",
+        "No dataset audio, model, score, threshold, final-test role, or external noise sample is accessed",
+        "A no-go decision and exact human reopening requirements are documented",
+        "The active noise-augmentation experiment remains unexecuted and unclaimed"
+      ],
+      "evidence": [
+        "docs/day34_review.md",
+        "docs/noise_augmentation_experiment_protocol.md",
+        "docs/noise_admission_protocol.md",
+        "docs/noise_source_registry.md",
+        "data/splits/mimii_due_pump_primary_v1.leakage.json"
+      ]
+    },
+    {
+      "id": "ARGUS-041",
+      "title": "Build per-machine DCASE 2020 MIMII and DEMAND PyTorch pipeline",
+      "scope": "research",
+      "status": "done",
+      "owner": "Habib",
+      "acceptance": [
+        "Filename parser extracts normal/anomaly condition, machine ID, and recording index from the DCASE 2020 pattern",
+        "The official train/test directories are preserved, anomaly clips are prohibited from training, and each Dataset accepts exactly one machine ID",
+        "MIMII manifest records relative paths, labels, WAV properties, file sizes, and SHA-256 values without overwriting an existing inventory",
+        "DEMAND noise selection requires explicit authorization reference and archive SHA-256 allowlists; historical admission receipts remain unchanged",
+        "SNR mixing is deterministic by seed/epoch/record/view, reports requested and achieved SNR, and leaves the base waveform unmodified",
+        "Training and evaluation noise pools reject shared archive groups",
+        "Generated WAV fixtures pass parser, partition, hash, machine-isolation, and SNR tests",
+        "No MIMII DUE data is misparsed, no real dataset experiment is run, and no performance claim is made"
+      ],
+      "evidence": [
+        "docs/mimii_demand_pipeline.md",
+        "docs/day35_review.md",
+        "docs/noise_augmentation_experiment_protocol.md",
+        "docs/noise_source_registry.md",
+        "configs/data/demand_noise_audio_audit_v1.toml",
+        "src/argus/data/mimii_dcase2020.py",
+        "src/argus/audio/mimii_demand_dataset.py",
+        "scripts/build_mimii_machine_manifest.py",
+        "tests/data/test_mimii_dcase2020.py",
+        "tests/audio/test_mimii_demand_dataset.py"
+      ]
+    },
+    {
+      "id": "ARGUS-042",
+      "title": "Restore MIMII DUE as primary and prepare DUE-DEMAND experiment",
+      "scope": "research",
+      "status": "in_progress",
+      "owner": "Habib",
+    "acceptance": [
+      "ADR-008 records MIMII DUE pump as primary and DCASE 2020 as secondary only",
+      "The existing DUE manifest and split v1 remain unchanged; unknown session lineage remains explicit",
+      "A DUE-specific DEMAND adapter verifies audit-manifest membership, WAV hashes, source roles, and archive-level pool disjointness",
+      "Training augmentation can only consume model_train_source_normal; validation remains deterministic and unaugmented",
+      "Clean-control and augmented-treatment configs differ only by the declared training augmentation policy",
+      "SNR, probability, seed, split, preprocessing, model, and DEMAND archive groups are configuration-driven and reproducible",
+      "Synthetic-fixture tests verify SNR, deterministic behavior, provenance, and leakage guards",
+      "The optional B5 training-feature provider preserves the frozen clean-feature parity, exact training-window lineage, source-normal role, and expected finite log-mel shape",
+      "A real-data manifest/split/cache join and paired clean-versus-augmented run driver remain explicit prerequisites; the experiment stays disabled until they pass preflight",
+      "Final source/target roles remain untouched until a complete frozen evaluation batch is authorized"
+      ],
+      "evidence": [
+        "docs/decisions/ADR-008-mimii-due-primary.md",
+        "docs/due_demand_experiment_plan.md",
+        "docs/noise_source_registry.md",
+        "configs/data/demand_archive_roles_v1.toml",
+    "configs/experiments/due_demand_b5_augmentation_v1.toml",
+    "src/argus/audio/due_demand_augmentation.py",
+    "tests/audio/test_due_demand_augmentation.py",
+    "src/argus/models/compact_cnn_development.py",
+    "src/argus/models/due_demand_b5.py",
+    "tests/models/test_compact_cnn_development.py",
+    "tests/models/test_due_demand_b5.py",
+    "docs/day36_review.md",
+    "data/splits/mimii_due_pump_primary_v1.csv",
+        "tests/test_repository_smoke.py"
       ]
     }
   ]
