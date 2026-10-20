@@ -227,6 +227,52 @@ def _array_sha256(values: np.ndarray) -> str:
     return hashlib.sha256(canonical.tobytes()).hexdigest()
 
 
+def apply_safe_gain_variation(
+    waveform: np.ndarray,
+    gain_db: float,
+    *,
+    peak_limit: float = 0.99,
+) -> tuple[np.ndarray, float, bool]:
+    """Apply deterministic dB gain scaling with peak-ceiling anti-clipping protection.
+
+    Implements PSD §19 Noise Ladder Step 4 (random SNR + random gain variation with
+    clipping prevention). Returns `(scaled_waveform_f32, achieved_gain_db, clipping_prevented)`.
+    """
+    arr = np.asarray(waveform, dtype=np.float64)
+    if arr.ndim != 1 or arr.size == 0 or not np.all(np.isfinite(arr)):
+        raise ValueError("Gain input waveform must be a non-empty finite 1D array")
+    if not math.isfinite(float(gain_db)):
+        raise ValueError("gain_db must be finite")
+    if not (0.0 < float(peak_limit) <= 1.0):
+        raise ValueError("peak_limit must be in (0, 1]")
+
+    input_peak = float(np.max(np.abs(arr)))
+    if input_peak == 0.0:
+        raise ValueError("Cannot apply gain variation to a silent all-zero waveform")
+
+    requested_linear = 10.0 ** (float(gain_db) / 20.0)
+    candidate_peak = input_peak * requested_linear
+    clipping_prevented = False
+    if candidate_peak > float(peak_limit):
+        effective_linear = float(peak_limit) / input_peak
+        clipping_prevented = True
+    else:
+        effective_linear = requested_linear
+
+    scaled = (arr * effective_linear).astype(np.float32)
+    # Guard against float32 rounding pushing slightly above peak_limit
+    for _ in range(2):
+        f32_peak = float(np.max(np.abs(scaled)))
+        if f32_peak <= float(peak_limit):
+            break
+        effective_linear *= (float(peak_limit) / f32_peak) * (1.0 - 1.0e-7)
+        scaled = np.asarray(arr * effective_linear, dtype=np.float32)
+        clipping_prevented = True
+
+    achieved_gain_db = 20.0 * math.log10(float(np.max(np.abs(scaled))) / input_peak)
+    return scaled, float(achieved_gain_db), clipping_prevented
+
+
 @lru_cache(maxsize=512)
 def _load_verified_demand(
     path_text: str,
@@ -292,6 +338,7 @@ class DueDemandTrainingDataset(Dataset[dict[str, object]]):
         view_index: int = 0,
         peak_limit: float = 0.99,
         maximum_snr_error_db: float = 1.0e-4,
+        gain_db_range: tuple[float, float] | None = None,
         base_waveforms: Mapping[str, np.ndarray] | Sequence[np.ndarray] | None = None,
         base_waveform_hashes: Mapping[str, str] | Sequence[str] | None = None,
     ) -> None:
@@ -343,14 +390,34 @@ class DueDemandTrainingDataset(Dataset[dict[str, object]]):
         self.view_index = int(view_index)
         self.peak_limit = float(peak_limit)
         self.maximum_snr_error_db = float(maximum_snr_error_db)
+        self.gain_db_range = (
+            (float(gain_db_range[0]), float(gain_db_range[1]))
+            if gain_db_range is not None
+            else None
+        )
         self.base_waveforms = base_waveforms
         self.base_waveform_hashes = base_waveform_hashes
         self.epoch = 0
 
         if mode == "unaugmented_train":
-            if self.noise_records or self.snr_db_values or augmentation_probability is not None:
+            if (
+                self.noise_records
+                or self.snr_db_values
+                or augmentation_probability is not None
+                or self.gain_db_range is not None
+            ):
                 raise ValueError("Unaugmented DUE control cannot receive noise settings")
         else:
+            if self.gain_db_range is not None:
+                min_gain_db, max_gain_db = self.gain_db_range
+                if (
+                    not math.isfinite(min_gain_db)
+                    or not math.isfinite(max_gain_db)
+                    or min_gain_db > max_gain_db
+                ):
+                    raise ValueError(
+                        "gain_db_range must be a finite (min_db, max_db) pair with min_db <= max_db"
+                    )
             if not self.noise_records:
                 raise ValueError("DEMAND training requires an explicit audited noise pool")
             if any(item.pool_role != TRAIN_NOISE_ROLE for item in self.noise_records):
@@ -488,6 +555,27 @@ class DueDemandTrainingDataset(Dataset[dict[str, object]]):
                 if mixed.absolute_snr_error_db > self.maximum_snr_error_db:
                     raise ValueError("Achieved DUE/DEMAND mix SNR exceeds configured tolerance")
                 waveform = mixed.mixture.copy()
+                if self.gain_db_range is not None:
+                    min_gain_db, max_gain_db = self.gain_db_range
+                    requested_gain_db = (
+                        min_gain_db
+                        if min_gain_db == max_gain_db
+                        else float(rng.uniform(min_gain_db, max_gain_db))
+                    )
+                    waveform, achieved_gain_db, gain_clipping_prevented = (
+                        apply_safe_gain_variation(
+                            waveform,
+                            requested_gain_db,
+                            peak_limit=self.peak_limit,
+                        )
+                    )
+                    provenance.update(
+                        {
+                            "requested_gain_db": float(requested_gain_db),
+                            "achieved_gain_db": float(achieved_gain_db),
+                            "gain_clipping_prevented": bool(gain_clipping_prevented),
+                        }
+                    )
                 provenance.update(
                     {
                         "augmentation_applied": True,
@@ -522,6 +610,7 @@ __all__ = [
     "DueDemandTrainingDataset",
     "DueTrainingRecording",
     "DueTrainingMode",
+    "apply_safe_gain_variation",
     "load_due_demand_archive_role_spec",
     "load_due_demand_training_noise_pool",
 ]

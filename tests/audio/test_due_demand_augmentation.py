@@ -18,6 +18,7 @@ from argus.audio.due_demand_augmentation import (
     DueDemandArchiveRoleSpec,
     DueDemandTrainingDataset,
     DueTrainingRecording,
+    apply_safe_gain_variation,
     load_due_demand_archive_role_spec,
     load_due_demand_training_noise_pool,
 )
@@ -340,6 +341,46 @@ class DueDemandAugmentationTest(unittest.TestCase):
         row = dataset[0]
         np.testing.assert_array_equal(row["waveform"].numpy(), row["base_waveform"].numpy())
         self.assertFalse(row["provenance"]["augmentation_applied"])
+
+    def test_apply_safe_gain_variation_scales_and_prevents_clipping(self) -> None:
+        waveform = np.asarray([0.1, -0.2, 0.25, -0.15], dtype=np.float32)
+        scaled, achieved_db, clipped = apply_safe_gain_variation(
+            waveform, 6.0, peak_limit=0.99
+        )
+        self.assertFalse(clipped)
+        self.assertAlmostEqual(achieved_db, 6.0, places=4)
+        self.assertLessEqual(float(np.max(np.abs(scaled))), 0.99)
+
+        # +20 dB on 0.25 peak would reach 2.5 (> 0.99), so anti-clipping must clamp to 0.99
+        clamped, clamped_db, was_clipped = apply_safe_gain_variation(
+            waveform, 20.0, peak_limit=0.99
+        )
+        self.assertTrue(was_clipped)
+        self.assertLessEqual(float(np.max(np.abs(clamped))), 0.99)
+        self.assertLess(clamped_db, 20.0)
+
+    def test_noise_plus_gain_variation_step4_records_provenance_and_respects_peak_limit(self) -> None:
+        record = make_recording(self.root)
+        noise = make_noise(self.root)
+        dataset = DueDemandTrainingDataset(
+            (record,),
+            waveform_spec=self.spec,
+            mode="demand_augmented_train",
+            seed=29,
+            noise_records=(noise,),
+            snr_db_values=(6.0,),
+            augmentation_probability=1.0,
+            gain_db_range=(-6.0, 6.0),
+        )
+        sample = dataset[0]
+        prov = sample["provenance"]
+        self.assertTrue(prov["augmentation_applied"])
+        self.assertIn("requested_gain_db", prov)
+        self.assertIn("achieved_gain_db", prov)
+        self.assertIn("gain_clipping_prevented", prov)
+        self.assertGreaterEqual(float(prov["requested_gain_db"]), -6.0)
+        self.assertLessEqual(float(prov["requested_gain_db"]), 6.0)
+        self.assertLessEqual(float(np.max(np.abs(sample["waveform"].numpy()))), 0.99)
 
 
 if __name__ == "__main__":

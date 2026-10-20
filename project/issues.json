@@ -1070,7 +1070,7 @@
       "id": "ARGUS-042",
       "title": "Restore MIMII DUE as primary and prepare DUE-DEMAND experiment",
       "scope": "research",
-      "status": "in_progress",
+      "status": "done",
       "owner": "Habib",
     "acceptance": [
       "ADR-008 records MIMII DUE pump as primary and DCASE 2020 as secondary only",
@@ -1097,8 +1097,38 @@
     "tests/models/test_compact_cnn_development.py",
     "tests/models/test_due_demand_b5.py",
     "docs/day36_review.md",
+    "docs/day37_review.md",
     "data/splits/mimii_due_pump_primary_v1.csv",
         "tests/test_repository_smoke.py"
+      ]
+    },
+    {
+      "id": "ARGUS-043",
+      "title": "Implement PSD Group B/C/D/E/H modular building blocks and parity verification",
+      "scope": "research",
+      "status": "done",
+      "owner": "Habib",
+      "acceptance": [
+        "Per-section score standardization (zscore and iqr) and temporal window aggregation (mean, max, top-k, percentile, trimmed_mean) fit strictly on model_train_source_normal",
+        "Clipping-safe random gain variation (Noise Ladder Step 4) preserves exact backward compatibility when disabled and enforces peak_limit <= 0.99 when enabled",
+        "SectionBalancedBatchSampler and SectionCenterCompactnessLoss enforce source-normal training provenance and tighten intra-section clusters",
+        "Frozen Pretrained Audio Encoder (B4) and in-memory FP32/INT8 quantization parity engine pass zero-leakage and PSD metric-drift gates without leaving binary files on disk"
+      ],
+      "evidence": [
+        "src/argus/evaluation/score_standardization.py",
+        "tests/evaluation/test_score_standardization.py",
+        "src/argus/evaluation/temporal_aggregation.py",
+        "tests/evaluation/test_temporal_aggregation.py",
+        "src/argus/audio/due_demand_augmentation.py",
+        "tests/audio/test_due_demand_augmentation.py",
+        "src/argus/models/pretrained_embeddings.py",
+        "tests/models/test_pretrained_embeddings.py",
+        "src/argus/models/domain_generalization.py",
+        "tests/models/test_domain_generalization.py",
+        "src/argus/edge/quantization_parity.py",
+        "tests/models/test_quantization_parity.py",
+        "docs/day38_review.md",
+        "docs/requirements_traceability_matrix.md"
       ]
     }
   ]
