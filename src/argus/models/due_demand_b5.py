@@ -66,6 +66,7 @@ from argus.evaluation.metrics import (
     roc_auc_binary,
     threshold_metrics_binary,
 )
+from argus.evaluation.temporal_aggregation import build_recording_window_score_rows
 from argus.features.logmel import FeatureSpec, load_feature_spec
 from argus.features.logmel_cache import (
     LogMelKernel,
@@ -119,6 +120,29 @@ SCORE_COLUMNS = (
     "condition_label",
     "label",
     "parent_file_sha256",
+    "score",
+)
+
+WINDOW_SCORE_COLUMNS = (
+    "seed",
+    "arm_id",
+    "condition",
+    "evaluation_condition",
+    "snr_db",
+    "method_id",
+    "record_id",
+    "section",
+    "domain",
+    "condition_label",
+    "label",
+    "split_role",
+    "parent_file_sha256",
+    "window_count",
+    "window_0_score",
+    "window_1_score",
+    "window_2_score",
+    "window_3_score",
+    "window_4_score",
     "score",
 )
 
@@ -587,6 +611,62 @@ def load_due_demand_training_context(
     )
 
 
+def _condition_window_rows(
+    lineage: DevelopmentLineage,
+    window_scores: np.ndarray,
+    record_rows: Sequence[Mapping[str, object]],
+    *,
+    seed: int,
+    arm_id: str,
+    condition: str,
+    evaluation_condition: str,
+    snr_db: object,
+) -> list[dict[str, object]]:
+    """Build K=5 window-score rows for one seed/arm/condition and verify mean parity.
+
+    The recording-level `score` written to `development_scores.csv` is the arithmetic
+    mean of the five window scores. This helper re-builds the window rows and asserts
+    that their mean reproduces the already-computed recording score exactly.
+    """
+    window_rows = build_recording_window_score_rows(
+        lineage.rows,
+        lineage.scoring_indices,
+        window_scores,
+        method_id=METHOD_ID,
+    )
+    record_by_id = {str(row["record_id"]): row for row in record_rows}
+    if len(record_by_id) != len(record_rows):
+        raise ValueError("Duplicate record_id in B5 recording scores")
+    if len(record_by_id) != len(window_rows):
+        raise ValueError(
+            f"Window/record count mismatch: {len(window_rows)} windows vs {len(record_by_id)} records"
+        )
+
+    merged: list[dict[str, object]] = []
+    for window_row in window_rows:
+        record_id = str(window_row["record_id"])
+        if record_id not in record_by_id:
+            raise ValueError(f"Window row {record_id!r} has no recording score")
+        record_score = float(record_by_id[record_id]["score"])
+        window_score = float(window_row["score"])
+        if abs(window_score - record_score) > 1e-12:
+            raise ValueError(
+                f"Window-mean parity failure for {record_id!r}: "
+                f"{window_score:.17g} != {record_score:.17g}"
+            )
+        merged.append(
+            {
+                "seed": seed,
+                "arm_id": arm_id,
+                "condition": condition,
+                "evaluation_condition": evaluation_condition,
+                "snr_db": snr_db,
+                **window_row,
+            }
+        )
+    return merged
+
+
 def _fit_normal_threshold(score_rows: Sequence[Mapping[str, object]], max_fpr: float = 0.1) -> float:
     records = [
         ScoreRecord(
@@ -692,11 +772,15 @@ def run_due_demand_b5_comparison(
         score_csv_path = context.repository_root / Path(output_cfg.get("score_csv_path", output_dir / "development_scores.csv"))
         snr_metric_csv_path = context.repository_root / Path(output_cfg.get("snr_metric_csv_path", output_dir / "snr_degradation_metrics.csv"))
         section_metric_csv_path = context.repository_root / Path(output_cfg.get("section_metric_csv_path", output_dir / "section_metrics.csv"))
+        window_score_csv_path = context.repository_root / Path(
+            output_cfg.get("window_score_csv_path", output_dir / "development_window_scores.csv")
+        )
         report_json_path = context.repository_root / Path(output_cfg.get("report_json_path", output_dir / "report.json"))
 
         all_score_rows: list[dict[str, object]] = []
         all_section_metric_rows: list[dict[str, object]] = []
         all_snr_metric_rows: list[dict[str, object]] = []
+        all_window_rows: list[dict[str, object]] = []
         seed_summaries: list[dict[str, object]] = []
 
         lineage = context.development_lineage
@@ -810,6 +894,18 @@ def run_due_demand_b5_comparison(
             )
             clean_record_scores_ctrl = aggregate_recording_scores(lineage, clean_window_scores_ctrl, 5)
             threshold_ctrl = _fit_normal_threshold(clean_record_scores_ctrl, max_fpr=0.1)
+            all_window_rows.extend(
+                _condition_window_rows(
+                    lineage,
+                    clean_window_scores_ctrl,
+                    clean_record_scores_ctrl,
+                    seed=seed,
+                    arm_id=CONTROL_ID,
+                    condition="unaugmented_control",
+                    evaluation_condition="clean",
+                    snr_db="none",
+                )
+            )
 
             clean_scoring_embeddings_aug = extract_streaming_embeddings(
                 trained_aug, context.clean_cache, lineage.scoring_indices, spec_seed, batch_size=64
@@ -819,6 +915,18 @@ def run_due_demand_b5_comparison(
             )
             clean_record_scores_aug = aggregate_recording_scores(lineage, clean_window_scores_aug, 5)
             threshold_aug = _fit_normal_threshold(clean_record_scores_aug, max_fpr=0.1)
+            all_window_rows.extend(
+                _condition_window_rows(
+                    lineage,
+                    clean_window_scores_aug,
+                    clean_record_scores_aug,
+                    seed=seed,
+                    arm_id=TREATMENT_ID,
+                    condition="demand_augmented_treatment",
+                    evaluation_condition="clean",
+                    snr_db="none",
+                )
+            )
 
             for row in clean_record_scores_ctrl:
                 all_score_rows.append({
@@ -954,6 +1062,18 @@ def run_due_demand_b5_comparison(
                     noisy_scoring_embeddings_ctrl, lineage.scoring_labels, references_ctrl, spec_seed.embedding_dimension
                 )
                 noisy_record_scores_ctrl = aggregate_recording_scores(lineage, noisy_window_scores_ctrl, 5)
+                all_window_rows.extend(
+                    _condition_window_rows(
+                        lineage,
+                        noisy_window_scores_ctrl,
+                        noisy_record_scores_ctrl,
+                        seed=seed,
+                        arm_id=CONTROL_ID,
+                        condition="unaugmented_control",
+                        evaluation_condition=cond_name,
+                        snr_db=snr_db,
+                    )
+                )
 
                 noisy_scoring_embeddings_aug = extract_embeddings_from_features(
                     trained_aug, noisy_windows, context.standardizer, spec_seed, batch_size=64
@@ -962,6 +1082,18 @@ def run_due_demand_b5_comparison(
                     noisy_scoring_embeddings_aug, lineage.scoring_labels, references_aug, spec_seed.embedding_dimension
                 )
                 noisy_record_scores_aug = aggregate_recording_scores(lineage, noisy_window_scores_aug, 5)
+                all_window_rows.extend(
+                    _condition_window_rows(
+                        lineage,
+                        noisy_window_scores_aug,
+                        noisy_record_scores_aug,
+                        seed=seed,
+                        arm_id=TREATMENT_ID,
+                        condition="demand_augmented_treatment",
+                        evaluation_condition=cond_name,
+                        snr_db=snr_db,
+                    )
+                )
 
                 for row in noisy_record_scores_ctrl:
                     all_score_rows.append({
@@ -1070,10 +1202,12 @@ def run_due_demand_b5_comparison(
         score_text = _csv_text(all_score_rows, SCORE_COLUMNS)
         section_text = _csv_text(all_section_metric_rows, SECTION_METRIC_COLUMNS)
         snr_text = _csv_text(all_snr_metric_rows, SNR_DEGRADATION_COLUMNS)
+        window_text = _csv_text(all_window_rows, WINDOW_SCORE_COLUMNS)
 
         _atomic_write_text(score_csv_path, score_text)
         _atomic_write_text(section_metric_csv_path, section_text)
         _atomic_write_text(snr_metric_csv_path, snr_text)
+        _atomic_write_text(window_score_csv_path, window_text)
 
         builder = _git_builder_state(context.repository_root)
         report = {
@@ -1121,6 +1255,8 @@ def run_due_demand_b5_comparison(
                 "section_metrics_csv_sha256": _sha256_file(section_metric_csv_path),
                 "snr_degradation_metrics_csv_path": str(snr_metric_csv_path.relative_to(context.repository_root).as_posix()),
                 "snr_degradation_metrics_csv_sha256": _sha256_file(snr_metric_csv_path),
+                "development_window_scores_csv_path": str(window_score_csv_path.relative_to(context.repository_root).as_posix()),
+                "development_window_scores_csv_sha256": _sha256_file(window_score_csv_path),
             },
         }
 

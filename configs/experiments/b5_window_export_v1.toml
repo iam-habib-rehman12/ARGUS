@@ -1,0 +1,94 @@
+schema_version = 1
+experiment_id = "due-demand-b5-augmentation-v1"
+run_purpose = "b5_window_score_export_replay"
+status = "executed_source_development_paired_b5_v1"
+research_question = "Replay the Day 37 B5 paired experiment and export K=5 window scores for the pre-registered temporal-aggregation ablation."
+
+[dataset]
+dataset_config_id = "mimii-due-pump-development-v1"
+split_id = "mimii-due-pump-primary-v1"
+protocol_family = "source_only_domain_generalisation"
+machine_type = "pump"
+sections = ["00", "01", "02"]
+training_role = "model_train_source_normal"
+validation_role = "normal_validation_source"
+model_selection_role = "model_selection_source"
+threshold_role = "threshold_calibration_source"
+final_source_role = "final_source_test"
+final_target_role = "final_target_test"
+
+[inputs]
+manifest_csv_path = "data/manifests/mimii_due_pump_recordings_v1.csv"
+manifest_csv_sha256 = "999a2072415fe29d4e8b5f92d863f40edee93148bce2595fd5fbe74b93fb2d39"
+audio_audit_csv_path = "data/manifests/mimii_due_pump_audio_audit_v1.csv"
+audio_audit_csv_sha256 = "49d22cd93c68444acb2dd16edb5d23bebfc0a1b326be3a2604225af0c90ee5f8"
+split_csv_path = "data/splits/mimii_due_pump_primary_v1.csv"
+split_csv_sha256 = "80325ac404ba4989bb526a8e48ccd172e175f2a867cbca44566a95aa2db2bb8e"
+model_config_path = "configs/models/compact_cnn_v1.toml"
+model_config_sha256 = "db73d84fbc43590aa2748f4c33fbf5c8c3fc0210837cf2ee025ba6adbfb0b2ca"
+feature_config_path = "configs/preprocessing/mimii_due_pump_features_v1.toml"
+feature_config_sha256 = "2b764ffad795e7bb6447126243ed349613bf92435f33aa2cc8661e663832cc11"
+demand_audit_manifest_path = "data/manifests/demand_noise_audio_audit_v1.csv"
+demand_audit_manifest_sha256 = "38254cec2d41e104ce2852b20630cc5b4514a44093576bae6b02f000dd349034"
+demand_archive_roles_path = "configs/data/demand_archive_roles_v1.toml"
+demand_archive_roles_sha256 = "6e1fb300d3eac5200963132aa53d312f5b5d1188c570a0ffe2da8cf00c9b7640"
+
+[conditions]
+control_id = "due-b5-unaugmented-v1"
+treatment_id = "due-b5-demand-augmented-v1"
+control_training_mode = "unaugmented_train"
+treatment_training_mode = "demand_augmented_train"
+same_parent_recordings = true
+same_preprocessing_and_model = true
+same_normalizer_from_unaugmented_training_data = true
+same_clean_validation = true
+
+[training]
+paired_seeds = [22082026, 22082027, 22082028]
+fixed_epochs = 12
+seed_22082026_reproduces_day23 = true
+augmentation_training_probability = 0.5
+augmentation_snr_db_values = [-6.0, 0.0, 6.0, 12.0]
+snr_sampling = "uniform_discrete_per_parent_epoch"
+snr_definition = "20_log10_rms_original_due_waveform_over_rms_added_demand_component"
+augmentation_scope = "full_parent_recording_before_fixed_2_second_windows"
+validation_augmentation = "none"
+early_stopping = false
+
+[threshold]
+fit_role = "threshold_calibration_source"
+fit_condition = "normal_only"
+apply_to_source_and_target_without_refit = true
+
+[evaluation]
+primary_metrics = ["roc_auc", "standardized_pauc_max_fpr_0.1"]
+secondary_metrics = ["false_positive_rate", "precision", "recall", "f1", "confusion_matrix"]
+report_domains_separately = true
+report_sections_separately = true
+original_final_recordings_immutable = true
+derived_noise_snr_db_values = [12.0, 6.0, 0.0, -6.0]
+heldout_noise_role = "augmentation_noise_eval_only"
+heldout_noise_access = "after_full_final_batch_freeze_only"
+heldout_archive_claim = "archive_group_only_not_verified_environment"
+
+[output]
+output_directory = "results/experiments/b5_window_export_v1"
+score_csv_path = "results/experiments/b5_window_export_v1/development_scores.csv"
+window_score_csv_path = "results/experiments/b5_window_export_v1/development_window_scores.csv"
+snr_metric_csv_path = "results/experiments/b5_window_export_v1/snr_degradation_metrics.csv"
+section_metric_csv_path = "results/experiments/b5_window_export_v1/section_metrics.csv"
+report_json_path = "results/experiments/b5_window_export_v1/report.json"
+
+[scope]
+run_enabled = true
+real_demand_audio_read = true
+real_training_started = true
+fit_threshold = true
+calculate_final_source_metrics = false
+calculate_final_target_metrics = false
+access_final_source_test = false
+access_final_target_test = false
+use_target_adaptation = false
+select_model_from_final_scores = false
+claim_noise_robustness = false
+claim_unseen_machine_generalization = false

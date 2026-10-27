@@ -1,0 +1,14 @@
+# Taste Profile
+- Wants blunt, adversarial technical review: explicitly asks the assistant to act as a "rigorous technical reviewer", to challenge the user's own assumptions and prior AI-generated conclusions, and to avoid motivational/assistant-style reassurance. Confidence: 0.9
+- Rejects activity-for-its-own-sake as evidence of progress — the number of scripts, tests, modules, or reports must not be treated as proof that work is correct or advancing. Confidence: 0.8
+- Expects a fixed, numbered output structure when one is specified (executive verdict → completion vs evidence → validity → findings → single action → execution spec → deferred tasks → schedule → limitations → one next instruction). Confidence: 0.8
+- Wants exactly one recommended next action, chosen from explicitly scored alternatives, rather than several competing options offered in parallel. Confidence: 0.75
+- Values concise, decision-oriented endings: finish with one concrete next instruction. Confidence: 0.7
+- Strict anti-fabrication rule: never claim or imply to have opened files, inspected git history, run tests, reproduced results, or created documents unless actually done; say so plainly when access is missing. Confidence: 0.9
+- Wants conclusions tagged by evidence provenance — directly inspected vs reported by the project vs independently reproduced vs interpretation vs unresolved. Confidence: 0.85
+- Wants maturity tracked as distinct, non-collapsing states (planned → code implemented → unit tested → integration tested → executed on real data → evaluated on permitted data → reproduced from frozen artifacts → evaluated on authorised final test → benchmarked on physical hardware), and dislikes conflating them. Confidence: 0.8
+- Expects claims to be cited with concrete references (file path, section, line range, experiment ID, artifact name) and to avoid invented sample counts or dataset properties. Confidence: 0.8
+- Never overwrite or modify existing artifacts (source, configs, datasets, manifests, frozen results, checkpoints); create a new uniquely named directory for new output. Confidence: 0.85
+- Prefers deliverables written as real files in the repository when access exists (markdown docs plus CSV matrices), and stated inline only when files cannot be written. Confidence: 0.75
+- Prefers resuming in-progress work from where it stopped ("start from where you left") over restarting the task. Confidence: 0.6
+- Prefers verification and small safe checks over launching experiments or large-scale work before uncertainty is resolved; explicitly asks for stop/go criteria and fallbacks. Confidence: 0.7
