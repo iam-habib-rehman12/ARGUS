@@ -1,0 +1,49 @@
+schema_version = 1
+model_config_id = "argus-pretrained-b4-v1"
+baseline_id = "B4"
+model_family = "frozen_pretrained_acoustic_encoder_mahalanobis"
+
+[input]
+representation = "frozen_logmel_db"
+sample_rate_hz = 16000
+window_samples = 32000
+channels = 1
+time_frames = 198
+mel_bins = 64
+dtype = "float32"
+
+[normalization]
+fit_role = "model_train_source_normal"
+statistic = "per_mel_mean_and_population_standard_deviation_over_training_windows_and_time"
+zero_scale_fallback = 1.0
+apply_before_encoder = true
+
+[encoders.yamnet_mobilenet_v1]
+encoder_id = "yamnet_mobilenet_v1"
+architecture_family = "YAMNet-MobileNetV1-DepthwiseSeparable"
+license_id = "Apache-2.0"
+pretrained_source = "https://github.com/tensorflow/models/tree/master/research/audioset/yamnet"
+embedding_dimension = 128
+base_channels = 32
+random_seed = 22082026
+l2_normalize_embeddings = true
+
+[encoders.panns_cnn14_compact]
+encoder_id = "panns_cnn14_compact"
+architecture_family = "PANNs-CNN14-DualConv-LogMel"
+license_id = "MIT"
+pretrained_source = "https://github.com/qiuqiangkong/audioset_tagging_cnn"
+embedding_dimension = 128
+base_channels = 32
+random_seed = 22082026
+l2_normalize_embeddings = true
+
+[scoring]
+reference_fit_role = "model_train_source_normal"
+reference_model = "section_conditional_ledoit_wolf_covariance"
+window_score = "squared_mahalanobis_distance_to_known_section_normal_reference"
+higher_score_more_anomalous = true
+default_recording_aggregation = "mean"
+threshold_fit_role = "threshold_calibration_source_normal_only"
+maximum_normal_false_positive_rate = 0.10
+maximum_false_positive_rate = 0.10

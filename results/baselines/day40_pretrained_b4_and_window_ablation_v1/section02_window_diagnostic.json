@@ -1,0 +1,502 @@
+{
+  "all_features_ledoit_wolf_mahalanobis_sq": {
+    "section_00_Pooled_Development_AUCs": {
+      "disjoint_window_level_roc_auc": 0.552025,
+      "recording_max_roc_auc": 0.5025000000000001,
+      "recording_mean_roc_auc": 0.52625,
+      "recording_top_2_mean_roc_auc": 0.5081249999999999,
+      "recording_trimmed_mean_roc_auc": 0.5462499999999999
+    },
+    "section_00_anomaly": {
+      "mean_max_to_mean_ratio": 1.1863306098998303,
+      "mean_of_recording_max": 175.60610983630474,
+      "mean_of_recording_means": 146.44255665171096,
+      "mean_range_max_minus_min": 50.61409961019159,
+      "mean_within_recording_cv": 0.11736555473734156,
+      "median_max_to_mean_ratio": 1.1465555648687462,
+      "median_of_recording_means": 122.94042627379164,
+      "peak_window_index_histogram": [
+        13,
+        6,
+        5,
+        7,
+        9
+      ],
+      "recording_count": 40
+    },
+    "section_00_normal": {
+      "mean_max_to_mean_ratio": 1.3600271757762419,
+      "mean_of_recording_max": 209.4029737913607,
+      "mean_of_recording_means": 136.5454466046715,
+      "mean_range_max_minus_min": 109.43835927367718,
+      "mean_within_recording_cv": 0.21335207858573585,
+      "median_max_to_mean_ratio": 1.2010841003088508,
+      "median_of_recording_means": 123.90567322937505,
+      "peak_window_index_histogram": [
+        8,
+        7,
+        7,
+        10,
+        8
+      ],
+      "recording_count": 40
+    },
+    "section_01_Pooled_Development_AUCs": {
+      "disjoint_window_level_roc_auc": 0.7605750000000001,
+      "recording_max_roc_auc": 0.70625,
+      "recording_mean_roc_auc": 0.7587499999999999,
+      "recording_top_2_mean_roc_auc": 0.726875,
+      "recording_trimmed_mean_roc_auc": 0.765625
+    },
+    "section_01_anomaly": {
+      "mean_max_to_mean_ratio": 1.2941274931847264,
+      "mean_of_recording_max": 322.2844034428921,
+      "mean_of_recording_means": 227.1284350620399,
+      "mean_range_max_minus_min": 143.9581773132914,
+      "mean_within_recording_cv": 0.17289103335144637,
+      "median_max_to_mean_ratio": 1.1215971588923241,
+      "median_of_recording_means": 181.19391728612538,
+      "peak_window_index_histogram": [
+        9,
+        8,
+        9,
+        6,
+        8
+      ],
+      "recording_count": 40
+    },
+    "section_01_normal": {
+      "mean_max_to_mean_ratio": 1.335164510492309,
+      "mean_of_recording_max": 209.12185919125827,
+      "mean_of_recording_means": 146.16338877703137,
+      "mean_range_max_minus_min": 100.85972246539188,
+      "mean_within_recording_cv": 0.20029275628509274,
+      "median_max_to_mean_ratio": 1.2019176358881767,
+      "median_of_recording_means": 131.5648340283654,
+      "peak_window_index_histogram": [
+        9,
+        5,
+        8,
+        5,
+        13
+      ],
+      "recording_count": 40
+    },
+    "section_02_Pooled_Development_AUCs": {
+      "disjoint_window_level_roc_auc": 0.555125,
+      "recording_max_roc_auc": 0.5725,
+      "recording_mean_roc_auc": 0.5725,
+      "recording_top_2_mean_roc_auc": 0.5743750000000001,
+      "recording_trimmed_mean_roc_auc": 0.5687500000000001
+    },
+    "section_02_anomaly": {
+      "mean_max_to_mean_ratio": 1.3601415008496058,
+      "mean_of_recording_max": 248.69104555422237,
+      "mean_of_recording_means": 173.97351364394086,
+      "mean_range_max_minus_min": 121.01597516157236,
+      "mean_within_recording_cv": 0.21931958809500518,
+      "median_max_to_mean_ratio": 1.1757386625840915,
+      "median_of_recording_means": 142.44889640152314,
+      "peak_window_index_histogram": [
+        11,
+        4,
+        9,
+        7,
+        9
+      ],
+      "recording_count": 40
+    },
+    "section_02_normal": {
+      "mean_max_to_mean_ratio": 1.2937799512657082,
+      "mean_of_recording_max": 192.34538782865957,
+      "mean_of_recording_means": 141.88823232480354,
+      "mean_range_max_minus_min": 81.35027915192809,
+      "mean_within_recording_cv": 0.17903482168495635,
+      "median_max_to_mean_ratio": 1.1830891613744692,
+      "median_of_recording_means": 114.34480966141166,
+      "peak_window_index_histogram": [
+        7,
+        10,
+        6,
+        7,
+        10
+      ],
+      "recording_count": 40
+    }
+  },
+  "b4_panns_cnn14_compact_ledoit_wolf_mahalanobis_sq": {
+    "section_00_Pooled_Development_AUCs": {
+      "disjoint_window_level_roc_auc": 0.5080250000000001,
+      "recording_max_roc_auc": 0.4831249999999999,
+      "recording_mean_roc_auc": 0.484375,
+      "recording_top_2_mean_roc_auc": 0.475,
+      "recording_trimmed_mean_roc_auc": 0.49062500000000003
+    },
+    "section_00_anomaly": {
+      "mean_max_to_mean_ratio": 1.2393601189416585,
+      "mean_of_recording_max": 171.9629067618386,
+      "mean_of_recording_means": 138.64063403819296,
+      "mean_range_max_minus_min": 58.05331352066064,
+      "mean_within_recording_cv": 0.15095223519091214,
+      "median_max_to_mean_ratio": 1.1982075730497144,
+      "median_of_recording_means": 130.2396557574409,
+      "peak_window_index_histogram": [
+        12,
+        9,
+        4,
+        7,
+        8
+      ],
+      "recording_count": 40
+    },
+    "section_00_normal": {
+      "mean_max_to_mean_ratio": 1.338858434542198,
+      "mean_of_recording_max": 207.20249202803817,
+      "mean_of_recording_means": 145.86573579570714,
+      "mean_range_max_minus_min": 101.7591706145323,
+      "mean_within_recording_cv": 0.2172497552053482,
+      "median_max_to_mean_ratio": 1.2188453747409693,
+      "median_of_recording_means": 136.72683007458704,
+      "peak_window_index_histogram": [
+        7,
+        9,
+        6,
+        8,
+        10
+      ],
+      "recording_count": 40
+    },
+    "section_01_Pooled_Development_AUCs": {
+      "disjoint_window_level_roc_auc": 0.58065,
+      "recording_max_roc_auc": 0.5081249999999999,
+      "recording_mean_roc_auc": 0.555,
+      "recording_top_2_mean_roc_auc": 0.5331250000000001,
+      "recording_trimmed_mean_roc_auc": 0.5800000000000001
+    },
+    "section_01_anomaly": {
+      "mean_max_to_mean_ratio": 1.2106753992061585,
+      "mean_of_recording_max": 186.21860709900642,
+      "mean_of_recording_means": 151.81623991317298,
+      "mean_range_max_minus_min": 63.044055055979854,
+      "mean_within_recording_cv": 0.1439885604525348,
+      "median_max_to_mean_ratio": 1.1380676725616565,
+      "median_of_recording_means": 140.43125000274415,
+      "peak_window_index_histogram": [
+        11,
+        6,
+        11,
+        4,
+        8
+      ],
+      "recording_count": 40
+    },
+    "section_01_normal": {
+      "mean_max_to_mean_ratio": 1.3060785776884631,
+      "mean_of_recording_max": 184.9416550509182,
+      "mean_of_recording_means": 135.47338338286022,
+      "mean_range_max_minus_min": 82.71740365136795,
+      "mean_within_recording_cv": 0.18892328394666782,
+      "median_max_to_mean_ratio": 1.2357018207266672,
+      "median_of_recording_means": 132.5259985783763,
+      "peak_window_index_histogram": [
+        8,
+        6,
+        10,
+        8,
+        8
+      ],
+      "recording_count": 40
+    },
+    "section_02_Pooled_Development_AUCs": {
+      "disjoint_window_level_roc_auc": 0.59155,
+      "recording_max_roc_auc": 0.590625,
+      "recording_mean_roc_auc": 0.61375,
+      "recording_top_2_mean_roc_auc": 0.6043750000000001,
+      "recording_trimmed_mean_roc_auc": 0.610625
+    },
+    "section_02_anomaly": {
+      "mean_max_to_mean_ratio": 1.3208189544714375,
+      "mean_of_recording_max": 215.19830368726474,
+      "mean_of_recording_means": 159.673151759228,
+      "mean_range_max_minus_min": 93.13980547510478,
+      "mean_within_recording_cv": 0.20526017433011087,
+      "median_max_to_mean_ratio": 1.217819952065227,
+      "median_of_recording_means": 148.10092714334112,
+      "peak_window_index_histogram": [
+        7,
+        9,
+        13,
+        1,
+        10
+      ],
+      "recording_count": 40
+    },
+    "section_02_normal": {
+      "mean_max_to_mean_ratio": 1.3110590342338446,
+      "mean_of_recording_max": 177.95950987842247,
+      "mean_of_recording_means": 133.5801320323667,
+      "mean_range_max_minus_min": 78.02627594741001,
+      "mean_within_recording_cv": 0.2010306974666493,
+      "median_max_to_mean_ratio": 1.226770704908375,
+      "median_of_recording_means": 117.57824374356392,
+      "peak_window_index_histogram": [
+        9,
+        8,
+        7,
+        8,
+        8
+      ],
+      "recording_count": 40
+    }
+  },
+  "b4_yamnet_mobilenet_v1_ledoit_wolf_mahalanobis_sq": {
+    "section_00_Pooled_Development_AUCs": {
+      "disjoint_window_level_roc_auc": 0.44735,
+      "recording_max_roc_auc": 0.428125,
+      "recording_mean_roc_auc": 0.39812500000000006,
+      "recording_top_2_mean_roc_auc": 0.4025,
+      "recording_trimmed_mean_roc_auc": 0.39125
+    },
+    "section_00_anomaly": {
+      "mean_max_to_mean_ratio": 1.1947431191830808,
+      "mean_of_recording_max": 154.15026925730587,
+      "mean_of_recording_means": 128.24366016805592,
+      "mean_range_max_minus_min": 48.15651115026475,
+      "mean_within_recording_cv": 0.13081394884490066,
+      "median_max_to_mean_ratio": 1.170042876990696,
+      "median_of_recording_means": 125.78844392387228,
+      "peak_window_index_histogram": [
+        9,
+        5,
+        4,
+        8,
+        14
+      ],
+      "recording_count": 40
+    },
+    "section_00_normal": {
+      "mean_max_to_mean_ratio": 1.2046534292083464,
+      "mean_of_recording_max": 161.32592607704981,
+      "mean_of_recording_means": 132.8595500564923,
+      "mean_range_max_minus_min": 52.55924280893028,
+      "mean_within_recording_cv": 0.13763053739995917,
+      "median_max_to_mean_ratio": 1.1605523457269693,
+      "median_of_recording_means": 131.3165848093712,
+      "peak_window_index_histogram": [
+        9,
+        3,
+        12,
+        9,
+        7
+      ],
+      "recording_count": 40
+    },
+    "section_01_Pooled_Development_AUCs": {
+      "disjoint_window_level_roc_auc": 0.44755,
+      "recording_max_roc_auc": 0.413125,
+      "recording_mean_roc_auc": 0.41937500000000005,
+      "recording_top_2_mean_roc_auc": 0.41500000000000004,
+      "recording_trimmed_mean_roc_auc": 0.41875
+    },
+    "section_01_anomaly": {
+      "mean_max_to_mean_ratio": 1.1796147455469872,
+      "mean_of_recording_max": 153.3872672206682,
+      "mean_of_recording_means": 129.91245181351928,
+      "mean_range_max_minus_min": 43.740774229487585,
+      "mean_within_recording_cv": 0.11959428837554187,
+      "median_max_to_mean_ratio": 1.180139019992179,
+      "median_of_recording_means": 129.639255170304,
+      "peak_window_index_histogram": [
+        5,
+        8,
+        7,
+        10,
+        10
+      ],
+      "recording_count": 40
+    },
+    "section_01_normal": {
+      "mean_max_to_mean_ratio": 1.1981823465212593,
+      "mean_of_recording_max": 160.9759045342705,
+      "mean_of_recording_means": 134.01867014060153,
+      "mean_range_max_minus_min": 50.12572801336396,
+      "mean_within_recording_cv": 0.13294168169712783,
+      "median_max_to_mean_ratio": 1.1696563097183916,
+      "median_of_recording_means": 133.82006164296587,
+      "peak_window_index_histogram": [
+        6,
+        9,
+        8,
+        7,
+        10
+      ],
+      "recording_count": 40
+    },
+    "section_02_Pooled_Development_AUCs": {
+      "disjoint_window_level_roc_auc": 0.547075,
+      "recording_max_roc_auc": 0.606875,
+      "recording_mean_roc_auc": 0.568125,
+      "recording_top_2_mean_roc_auc": 0.5943750000000001,
+      "recording_trimmed_mean_roc_auc": 0.563125
+    },
+    "section_02_anomaly": {
+      "mean_max_to_mean_ratio": 1.2083496197904604,
+      "mean_of_recording_max": 160.86967835779723,
+      "mean_of_recording_means": 132.8348413374366,
+      "mean_range_max_minus_min": 50.27883055067757,
+      "mean_within_recording_cv": 0.13529412568142857,
+      "median_max_to_mean_ratio": 1.1957107590270684,
+      "median_of_recording_means": 128.76819047635422,
+      "peak_window_index_histogram": [
+        5,
+        7,
+        9,
+        10,
+        9
+      ],
+      "recording_count": 40
+    },
+    "section_02_normal": {
+      "mean_max_to_mean_ratio": 1.1899438787088452,
+      "mean_of_recording_max": 152.88875271019316,
+      "mean_of_recording_means": 128.07132567732023,
+      "mean_range_max_minus_min": 45.11880347429083,
+      "mean_within_recording_cv": 0.12777323992102546,
+      "median_max_to_mean_ratio": 1.1819189807796044,
+      "median_of_recording_means": 126.34621669511681,
+      "peak_window_index_histogram": [
+        11,
+        12,
+        6,
+        4,
+        7
+      ],
+      "recording_count": 40
+    }
+  },
+  "dense_feature_autoencoder_reconstruction_mse": {
+    "section_00_Pooled_Development_AUCs": {
+      "disjoint_window_level_roc_auc": 0.56115,
+      "recording_max_roc_auc": 0.5175,
+      "recording_mean_roc_auc": 0.530625,
+      "recording_top_2_mean_roc_auc": 0.52125,
+      "recording_trimmed_mean_roc_auc": 0.55125
+    },
+    "section_00_anomaly": {
+      "mean_max_to_mean_ratio": 1.2929176936365128,
+      "mean_of_recording_max": 0.3582311040957637,
+      "mean_of_recording_means": 0.27236306187783466,
+      "mean_range_max_minus_min": 0.149499381844484,
+      "mean_within_recording_cv": 0.18542018079083386,
+      "median_max_to_mean_ratio": 1.2239429182064305,
+      "median_of_recording_means": 0.18770126791204378,
+      "peak_window_index_histogram": [
+        8,
+        9,
+        3,
+        8,
+        12
+      ],
+      "recording_count": 40
+    },
+    "section_00_normal": {
+      "mean_max_to_mean_ratio": 1.443501274613434,
+      "mean_of_recording_max": 0.4000688644381089,
+      "mean_of_recording_means": 0.23585822162559963,
+      "mean_range_max_minus_min": 0.24499544017942876,
+      "mean_within_recording_cv": 0.26768691889701385,
+      "median_max_to_mean_ratio": 1.2830479711504708,
+      "median_of_recording_means": 0.1997729313603156,
+      "peak_window_index_histogram": [
+        9,
+        7,
+        5,
+        10,
+        9
+      ],
+      "recording_count": 40
+    },
+    "section_01_Pooled_Development_AUCs": {
+      "disjoint_window_level_roc_auc": 0.69065,
+      "recording_max_roc_auc": 0.64375,
+      "recording_mean_roc_auc": 0.6956249999999999,
+      "recording_top_2_mean_roc_auc": 0.65375,
+      "recording_trimmed_mean_roc_auc": 0.69375
+    },
+    "section_01_anomaly": {
+      "mean_max_to_mean_ratio": 1.4344653801070437,
+      "mean_of_recording_max": 0.803975975442906,
+      "mean_of_recording_means": 0.45680961242171786,
+      "mean_range_max_minus_min": 0.4987816777058261,
+      "mean_within_recording_cv": 0.25004224880517956,
+      "median_max_to_mean_ratio": 1.2088205073452944,
+      "median_of_recording_means": 0.3414305813201034,
+      "peak_window_index_histogram": [
+        9,
+        6,
+        11,
+        8,
+        6
+      ],
+      "recording_count": 40
+    },
+    "section_01_normal": {
+      "mean_max_to_mean_ratio": 1.389190141850001,
+      "mean_of_recording_max": 0.44800740246438203,
+      "mean_of_recording_means": 0.29853779431482674,
+      "mean_range_max_minus_min": 0.24525141133736214,
+      "mean_within_recording_cv": 0.2422534588139591,
+      "median_max_to_mean_ratio": 1.246144158847188,
+      "median_of_recording_means": 0.2580598543050747,
+      "peak_window_index_histogram": [
+        10,
+        3,
+        8,
+        7,
+        12
+      ],
+      "recording_count": 40
+    },
+    "section_02_Pooled_Development_AUCs": {
+      "disjoint_window_level_roc_auc": 0.519475,
+      "recording_max_roc_auc": 0.551875,
+      "recording_mean_roc_auc": 0.5462499999999999,
+      "recording_top_2_mean_roc_auc": 0.545625,
+      "recording_trimmed_mean_roc_auc": 0.53
+    },
+    "section_02_anomaly": {
+      "mean_max_to_mean_ratio": 1.435738302611366,
+      "mean_of_recording_max": 0.417022621520447,
+      "mean_of_recording_means": 0.27197225821700516,
+      "mean_range_max_minus_min": 0.23753026569125585,
+      "mean_within_recording_cv": 0.26599362982411884,
+      "median_max_to_mean_ratio": 1.2270313566179305,
+      "median_of_recording_means": 0.22704889421396052,
+      "peak_window_index_histogram": [
+        11,
+        4,
+        8,
+        8,
+        9
+      ],
+      "recording_count": 40
+    },
+    "section_02_normal": {
+      "mean_max_to_mean_ratio": 1.3484517048303823,
+      "mean_of_recording_max": 0.36009309253504895,
+      "mean_of_recording_means": 0.25313976197806226,
+      "mean_range_max_minus_min": 0.17398775363661825,
+      "mean_within_recording_cv": 0.21393650714219997,
+      "median_max_to_mean_ratio": 1.2314306142390206,
+      "median_of_recording_means": 0.1746577861850156,
+      "peak_window_index_histogram": [
+        6,
+        11,
+        7,
+        9,
+        7
+      ],
+      "recording_count": 40
+    }
+  }
+}

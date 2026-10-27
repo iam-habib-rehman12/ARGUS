@@ -35,7 +35,9 @@ from argus.evaluation.metrics import (
     threshold_metrics_binary,
 )
 from argus.evaluation.score_standardization import (
+    CALIBRATION_FIT_SCORE_ROLE,
     FIT_SCORE_ROLE,
+    PERMITTED_STANDARDIZER_FIT_ROLES,
     PROTECTED_HOLD_OUT_ROLES,
     ScoreStandardizationLeakageError,
     fit_section_score_standardizer,
@@ -49,6 +51,7 @@ SUPPORTED_AGGREGATION_METHODS: tuple[str, ...] = (
     "top_2_mean",
     "top_3_mean",
     "percentile_80",
+    "percentile_90",
     "trimmed_mean",
 )
 
@@ -56,6 +59,24 @@ SUPPORTED_STANDARDIZATION_MODES: tuple[str, ...] = (
     "none",
     "zscore",
     "iqr",
+)
+
+WINDOW_SCORE_COLUMNS: tuple[str, ...] = (
+    "method_id",
+    "record_id",
+    "section",
+    "domain",
+    "condition_label",
+    "label",
+    "split_role",
+    "parent_file_sha256",
+    "window_count",
+    "window_0_score",
+    "window_1_score",
+    "window_2_score",
+    "window_3_score",
+    "window_4_score",
+    "score",
 )
 
 
@@ -74,6 +95,7 @@ class AggregationAblationCell:
     precision: float
     f1: float
     false_positive_rate: float
+    standardizer_fit_role: str = FIT_SCORE_ROLE
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -109,6 +131,8 @@ def reduce_window_scores(
         return float(np.mean(sorted_desc[:k], dtype=np.float64))
     if method == "percentile_80":
         return float(np.percentile(arr, 80.0))
+    if method == "percentile_90":
+        return float(np.percentile(arr, 90.0))
     if method == "trimmed_mean":
         if arr.size < 3:
             return float(np.mean(arr, dtype=np.float64))
@@ -239,6 +263,77 @@ def aggregate_windows_to_recordings(
     return tuple(csv_rows), tuple(score_records)
 
 
+def build_recording_window_score_rows(
+    lineage_rows: Sequence[Mapping[str, str]],
+    window_indices: np.ndarray,
+    window_scores: np.ndarray,
+    *,
+    method_id: str = "compact_cnn_b5",
+    expected_windows_per_recording: int = 5,
+) -> tuple[dict[str, object], ...]:
+    """Build recording-level rows retaining all K ordered window scores (`window_0_score`..`window_{K-1}_score`).
+
+    Resolves Blocker BLK-001 and BLK-002 by exporting both the K individual window scores
+    and their arithmetic mean (`score`) while enforcing strict window ordering (`0..K-1`)
+    and rejecting protected holdout roles.
+    """
+    if expected_windows_per_recording <= 0:
+        raise ValueError("expected_windows_per_recording must be positive")
+    indices = np.asarray(window_indices, dtype=np.int64)
+    scores = np.asarray(window_scores, dtype=np.float64)
+    if indices.ndim != 1 or scores.ndim != 1 or indices.shape != scores.shape:
+        raise ValueError("window_indices and window_scores must be 1D arrays of equal length")
+    if indices.size == 0:
+        raise ValueError("Cannot build window score rows from empty arrays")
+    if not np.all(np.isfinite(scores)):
+        raise ValueError("window_scores contains non-finite values")
+
+    grouped: dict[str, list[tuple[int, Mapping[str, str], float]]] = defaultdict(list)
+    for row_index, score in zip(indices.tolist(), scores.tolist(), strict=True):
+        row = lineage_rows[int(row_index)]
+        role = str(row["inherited_split_role"])
+        if role in PROTECTED_HOLD_OUT_ROLES:
+            raise ScoreStandardizationLeakageError(
+                f"Forbidden protected split role {role!r} encountered during window score "
+                f"export on recording {row.get('parent_file_id')!r}."
+            )
+        grouped[str(row["parent_file_id"])].append(
+            (int(row["window_index"]), row, float(score))
+        )
+
+    rows: list[dict[str, object]] = []
+    expected_indices = list(range(expected_windows_per_recording))
+    for record_id in sorted(grouped):
+        entries = sorted(grouped[record_id], key=lambda item: item[0])
+        if [item[0] for item in entries] != expected_indices:
+            raise ValueError(
+                f"Recording {record_id} does not have complete ordered windows "
+                f"0..{expected_windows_per_recording - 1}"
+            )
+        first = entries[0][1]
+        ordered_scores = [item[2] for item in entries]
+        mean_score = float(np.mean(ordered_scores, dtype=np.float64))
+        row_dict: dict[str, object] = {
+            "method_id": method_id,
+            "record_id": record_id,
+            "section": first["section"],
+            "domain": first["domain"],
+            "condition_label": first["condition_label"],
+            "label": int(first["label"]),
+            "split_role": first["inherited_split_role"],
+            "parent_file_sha256": first["parent_file_sha256"],
+            "window_count": expected_windows_per_recording,
+        }
+        for w_idx, w_score in enumerate(ordered_scores):
+            row_dict[f"window_{w_idx}_score"] = w_score
+        row_dict["score"] = mean_score
+        rows.append(row_dict)
+
+    return tuple(
+        sorted(rows, key=lambda r: (str(r["split_role"]), str(r["section"]), str(r["record_id"])))
+    )
+
+
 def evaluate_scoring_and_aggregation_grid(
     lineage_rows: Sequence[Mapping[str, str]],
     training_indices: np.ndarray,
@@ -248,6 +343,7 @@ def evaluate_scoring_and_aggregation_grid(
     *,
     aggregation_methods: Sequence[str] = SUPPORTED_AGGREGATION_METHODS,
     standardization_modes: Sequence[str] = SUPPORTED_STANDARDIZATION_MODES,
+    standardizer_fit_role: str = FIT_SCORE_ROLE,
     maximum_normal_false_positive_rate: float = 0.10,
     maximum_pauc_false_positive_rate: float = 0.10,
     expected_windows_per_recording: int | None = 5,
@@ -259,13 +355,19 @@ def evaluate_scoring_and_aggregation_grid(
     2. Aggregates `model_selection_source` and `threshold_calibration_source` window scores
        using the exact same `aggregation_method`.
     3. If `standardization_mode` is `'zscore'` or `'iqr'`, fits `SectionScoreStandardizer`
-       strictly on the aggregated `model_train_source_normal` recording scores and transforms
-       calibration and selection recording scores without leakage.
+       strictly on the normal recording scores of `standardizer_fit_role` (`model_train_source_normal`
+       by default per ADR-001 Option A, or `threshold_calibration_source` per ADR-001 Option B)
+       and transforms calibration and selection recording scores without leakage.
     4. Fits the conservative normal threshold strictly on `threshold_calibration_source`
        normal recordings (`maximum_normal_false_positive_rate = 0.10`).
     5. Computes overall and per-section (`00`, `01`, `02`) ROC-AUC, pAUC@0.1, Recall,
        Precision, F1, and FPR on both `model_selection_source` and `threshold_calibration_source`.
     """
+    if standardizer_fit_role not in PERMITTED_STANDARDIZER_FIT_ROLES:
+        raise ScoreStandardizationLeakageError(
+            f"Unsupported standardizer_fit_role {standardizer_fit_role!r}; "
+            f"expected one of {sorted(PERMITTED_STANDARDIZER_FIT_ROLES)}"
+        )
     cells: list[AggregationAblationCell] = []
     for agg_method in aggregation_methods:
         _, train_records = aggregate_windows_to_recordings(
@@ -292,13 +394,23 @@ def evaluate_scoring_and_aggregation_grid(
                 raise ValueError(f"Unsupported standardization mode: {std_mode!r}")
             if std_mode == "none":
                 active_eval_records = eval_records
+                active_fit_role = "none"
             else:
+                if standardizer_fit_role == FIT_SCORE_ROLE:
+                    fit_pool = train_records
+                else:
+                    fit_pool = tuple(
+                        rec
+                        for rec in eval_records
+                        if rec.data_role == CALIBRATION_FIT_SCORE_ROLE and rec.label == 0
+                    )
                 standardizer = fit_section_score_standardizer(
-                    train_records, method=std_mode
+                    fit_pool, method=std_mode, fit_role=standardizer_fit_role
                 )
                 active_eval_records = tuple(
                     standardize_scores(eval_records, standardizer)
                 )
+                active_fit_role = standardizer_fit_role
 
             calibration_normals = [
                 rec
@@ -347,6 +459,7 @@ def evaluate_scoring_and_aggregation_grid(
                             false_positive_rate=float(
                                 thresh_metrics["false_positive_rate"] or 0.0
                             ),
+                            standardizer_fit_role=active_fit_role,
                         )
                     )
     return tuple(cells)

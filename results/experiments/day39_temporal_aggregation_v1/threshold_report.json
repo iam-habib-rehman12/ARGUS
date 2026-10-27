@@ -1,0 +1,712 @@
+{
+  "experiment_id": "day39-temporal-aggregation-and-standardization-ablation-v1",
+  "preflight_standardization_blocker": {
+    "day37_development_scores_has_window_index": false,
+    "day37_development_scores_roles_present": [
+      "model_selection_source",
+      "threshold_calibration_source"
+    ],
+    "day37_development_scores_training_normal_row_count": 0,
+    "day37_review_line_68_reconciliation": "The Day 37 review claim (0.6292 -> 0.6394 zscore and 0.6408 iqr on Seed 22082026) was reproduced bit-for-bit only when fitting zscore/iqr on the 60 threshold_calibration_source normal recording scores, which raises ScoreStandardizationLeakageError in fit_section_score_standardizer().",
+    "enforced_fit_role_in_code": "model_train_source_normal",
+    "forbidden_fit_roles_in_code": [
+      "final_source_test",
+      "final_target_test",
+      "model_selection_source",
+      "normal_validation_source",
+      "reserved_target_adaptation_normal",
+      "threshold_calibration_source"
+    ],
+    "psd_v2_1_section_14_specification": "normal calibration (threshold_calibration_source): permitted normal data used for score normalisation and threshold fitting",
+    "score_standardization_module": "src/argus/evaluation/score_standardization.py",
+    "status": "BLOCKED_ON_CANONICAL_TRAINING_FIT_AND_WINDOW_SCORES",
+    "verified_exception_on_calibration_fit": "Zero-leakage violation: record 'mddp-0025a9658f7f352caa91d5c266ae90d94a3aceb52b238f2d88036c5c59a21546' has role 'threshold_calibration_source'. SectionScoreStandardizer must be fitted strictly on 'model_train_source_normal'."
+  },
+  "schema_version": 1,
+  "threshold_fits": [
+    {
+      "achieved_calibration_normal_fpr": 0.1,
+      "aggregation_method": "mean",
+      "arm_id": "due-b5-unaugmented-v1",
+      "cell_status": "ELIGIBLE_EVALUATED",
+      "false_positives_on_calibration_normals": 6,
+      "maximum_normal_false_positive_rate": 0.1,
+      "protocol_variant": "canonical_grid_eligible",
+      "section_moments": {
+        "00": {
+          "center": 0.0,
+          "effective_denominator": 1.0,
+          "epsilon": 0.0,
+          "sample_count": 20,
+          "scale": 1.0
+        },
+        "01": {
+          "center": 0.0,
+          "effective_denominator": 1.0,
+          "epsilon": 0.0,
+          "sample_count": 20,
+          "scale": 1.0
+        },
+        "02": {
+          "center": 0.0,
+          "effective_denominator": 1.0,
+          "epsilon": 0.0,
+          "sample_count": 20,
+          "scale": 1.0
+        }
+      },
+      "seed": 22082026,
+      "standardization_mode": "none",
+      "standardizer_fit_role": "none",
+      "threshold": 120.02521644045348,
+      "threshold_fit_normal_count": 60,
+      "threshold_fit_role": "threshold_calibration_source"
+    },
+    {
+      "achieved_calibration_normal_fpr": 0.1,
+      "aggregation_method": "mean",
+      "arm_id": "due-b5-unaugmented-v1",
+      "cell_status": "DIAGNOSTIC_EVALUATED_ROLE_CONFLICT",
+      "false_positives_on_calibration_normals": 6,
+      "maximum_normal_false_positive_rate": 0.1,
+      "protocol_variant": "diagnostic_cal_normal_fit_psd_sec14",
+      "section_moments": {
+        "00": {
+          "center": 81.67264173762126,
+          "effective_denominator": 25.402297420856563,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 25.402297410856562
+        },
+        "01": {
+          "center": 79.32780328660739,
+          "effective_denominator": 12.844034622841875,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 12.844034612841874
+        },
+        "02": {
+          "center": 88.46311172759584,
+          "effective_denominator": 21.58948282417737,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 21.58948281417737
+        }
+      },
+      "seed": 22082026,
+      "standardization_mode": "zscore",
+      "standardizer_fit_role": "threshold_calibration_source_normal",
+      "threshold": 1.6681637545020558,
+      "threshold_fit_normal_count": 60,
+      "threshold_fit_role": "threshold_calibration_source"
+    },
+    {
+      "achieved_calibration_normal_fpr": 0.1,
+      "aggregation_method": "mean",
+      "arm_id": "due-b5-unaugmented-v1",
+      "cell_status": "DIAGNOSTIC_EVALUATED_ROLE_CONFLICT",
+      "false_positives_on_calibration_normals": 6,
+      "maximum_normal_false_positive_rate": 0.1,
+      "protocol_variant": "diagnostic_cal_normal_fit_psd_sec14",
+      "section_moments": {
+        "00": {
+          "center": 74.70454146162196,
+          "effective_denominator": 33.76647815322462,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 33.76647814322462
+        },
+        "01": {
+          "center": 79.85638104393477,
+          "effective_denominator": 18.72036302979324,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 18.72036301979324
+        },
+        "02": {
+          "center": 83.31847682706947,
+          "effective_denominator": 22.907676005353373,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 22.907675995353372
+        }
+      },
+      "seed": 22082026,
+      "standardization_mode": "iqr",
+      "standardizer_fit_role": "threshold_calibration_source_normal",
+      "threshold": 1.3421795063487691,
+      "threshold_fit_normal_count": 60,
+      "threshold_fit_role": "threshold_calibration_source"
+    },
+    {
+      "achieved_calibration_normal_fpr": 0.1,
+      "aggregation_method": "mean",
+      "arm_id": "due-b5-demand-augmented-v1",
+      "cell_status": "ELIGIBLE_EVALUATED",
+      "false_positives_on_calibration_normals": 6,
+      "maximum_normal_false_positive_rate": 0.1,
+      "protocol_variant": "canonical_grid_eligible",
+      "section_moments": {
+        "00": {
+          "center": 0.0,
+          "effective_denominator": 1.0,
+          "epsilon": 0.0,
+          "sample_count": 20,
+          "scale": 1.0
+        },
+        "01": {
+          "center": 0.0,
+          "effective_denominator": 1.0,
+          "epsilon": 0.0,
+          "sample_count": 20,
+          "scale": 1.0
+        },
+        "02": {
+          "center": 0.0,
+          "effective_denominator": 1.0,
+          "epsilon": 0.0,
+          "sample_count": 20,
+          "scale": 1.0
+        }
+      },
+      "seed": 22082026,
+      "standardization_mode": "none",
+      "standardizer_fit_role": "none",
+      "threshold": 119.67513902704971,
+      "threshold_fit_normal_count": 60,
+      "threshold_fit_role": "threshold_calibration_source"
+    },
+    {
+      "achieved_calibration_normal_fpr": 0.1,
+      "aggregation_method": "mean",
+      "arm_id": "due-b5-demand-augmented-v1",
+      "cell_status": "DIAGNOSTIC_EVALUATED_ROLE_CONFLICT",
+      "false_positives_on_calibration_normals": 6,
+      "maximum_normal_false_positive_rate": 0.1,
+      "protocol_variant": "diagnostic_cal_normal_fit_psd_sec14",
+      "section_moments": {
+        "00": {
+          "center": 82.80710812937437,
+          "effective_denominator": 38.50552874768678,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 38.50552873768678
+        },
+        "01": {
+          "center": 77.52268431938572,
+          "effective_denominator": 21.40562512650036,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 21.40562511650036
+        },
+        "02": {
+          "center": 82.90212054010743,
+          "effective_denominator": 27.34761064927818,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 27.34761063927818
+        }
+      },
+      "seed": 22082026,
+      "standardization_mode": "zscore",
+      "standardizer_fit_role": "threshold_calibration_source_normal",
+      "threshold": 1.5269930179743483,
+      "threshold_fit_normal_count": 60,
+      "threshold_fit_role": "threshold_calibration_source"
+    },
+    {
+      "achieved_calibration_normal_fpr": 0.1,
+      "aggregation_method": "mean",
+      "arm_id": "due-b5-demand-augmented-v1",
+      "cell_status": "DIAGNOSTIC_EVALUATED_ROLE_CONFLICT",
+      "false_positives_on_calibration_normals": 6,
+      "maximum_normal_false_positive_rate": 0.1,
+      "protocol_variant": "diagnostic_cal_normal_fit_psd_sec14",
+      "section_moments": {
+        "00": {
+          "center": 79.35195430280906,
+          "effective_denominator": 49.07035453007743,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 49.07035452007743
+        },
+        "01": {
+          "center": 72.77639520009977,
+          "effective_denominator": 35.46845386981068,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 35.46845385981068
+        },
+        "02": {
+          "center": 78.58077691754539,
+          "effective_denominator": 25.960293510443982,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 25.96029350044398
+        }
+      },
+      "seed": 22082026,
+      "standardization_mode": "iqr",
+      "standardizer_fit_role": "threshold_calibration_source_normal",
+      "threshold": 1.2686443367662243,
+      "threshold_fit_normal_count": 60,
+      "threshold_fit_role": "threshold_calibration_source"
+    },
+    {
+      "achieved_calibration_normal_fpr": 0.1,
+      "aggregation_method": "mean",
+      "arm_id": "due-b5-unaugmented-v1",
+      "cell_status": "ELIGIBLE_EVALUATED",
+      "false_positives_on_calibration_normals": 6,
+      "maximum_normal_false_positive_rate": 0.1,
+      "protocol_variant": "canonical_grid_eligible",
+      "section_moments": {
+        "00": {
+          "center": 0.0,
+          "effective_denominator": 1.0,
+          "epsilon": 0.0,
+          "sample_count": 20,
+          "scale": 1.0
+        },
+        "01": {
+          "center": 0.0,
+          "effective_denominator": 1.0,
+          "epsilon": 0.0,
+          "sample_count": 20,
+          "scale": 1.0
+        },
+        "02": {
+          "center": 0.0,
+          "effective_denominator": 1.0,
+          "epsilon": 0.0,
+          "sample_count": 20,
+          "scale": 1.0
+        }
+      },
+      "seed": 22082027,
+      "standardization_mode": "none",
+      "standardizer_fit_role": "none",
+      "threshold": 119.35248573064571,
+      "threshold_fit_normal_count": 60,
+      "threshold_fit_role": "threshold_calibration_source"
+    },
+    {
+      "achieved_calibration_normal_fpr": 0.1,
+      "aggregation_method": "mean",
+      "arm_id": "due-b5-unaugmented-v1",
+      "cell_status": "DIAGNOSTIC_EVALUATED_ROLE_CONFLICT",
+      "false_positives_on_calibration_normals": 6,
+      "maximum_normal_false_positive_rate": 0.1,
+      "protocol_variant": "diagnostic_cal_normal_fit_psd_sec14",
+      "section_moments": {
+        "00": {
+          "center": 91.61510475757906,
+          "effective_denominator": 28.90992360737461,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 28.909923597374608
+        },
+        "01": {
+          "center": 76.3896743823606,
+          "effective_denominator": 15.5636953592995,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 15.563695349299499
+        },
+        "02": {
+          "center": 88.07335414609656,
+          "effective_denominator": 24.413130629579083,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 24.413130619579082
+        }
+      },
+      "seed": 22082027,
+      "standardization_mode": "zscore",
+      "standardizer_fit_role": "threshold_calibration_source_normal",
+      "threshold": 1.2434414062016035,
+      "threshold_fit_normal_count": 60,
+      "threshold_fit_role": "threshold_calibration_source"
+    },
+    {
+      "achieved_calibration_normal_fpr": 0.1,
+      "aggregation_method": "mean",
+      "arm_id": "due-b5-unaugmented-v1",
+      "cell_status": "DIAGNOSTIC_EVALUATED_ROLE_CONFLICT",
+      "false_positives_on_calibration_normals": 6,
+      "maximum_normal_false_positive_rate": 0.1,
+      "protocol_variant": "diagnostic_cal_normal_fit_psd_sec14",
+      "section_moments": {
+        "00": {
+          "center": 87.96654114739194,
+          "effective_denominator": 50.19075864487269,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 50.19075863487269
+        },
+        "01": {
+          "center": 78.17931640173765,
+          "effective_denominator": 22.599403418550033,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 22.59940340855003
+        },
+        "02": {
+          "center": 80.16482202216166,
+          "effective_denominator": 30.409581112047526,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 30.409581102047525
+        }
+      },
+      "seed": 22082027,
+      "standardization_mode": "iqr",
+      "standardizer_fit_role": "threshold_calibration_source_normal",
+      "threshold": 0.9252266214046093,
+      "threshold_fit_normal_count": 60,
+      "threshold_fit_role": "threshold_calibration_source"
+    },
+    {
+      "achieved_calibration_normal_fpr": 0.1,
+      "aggregation_method": "mean",
+      "arm_id": "due-b5-demand-augmented-v1",
+      "cell_status": "ELIGIBLE_EVALUATED",
+      "false_positives_on_calibration_normals": 6,
+      "maximum_normal_false_positive_rate": 0.1,
+      "protocol_variant": "canonical_grid_eligible",
+      "section_moments": {
+        "00": {
+          "center": 0.0,
+          "effective_denominator": 1.0,
+          "epsilon": 0.0,
+          "sample_count": 20,
+          "scale": 1.0
+        },
+        "01": {
+          "center": 0.0,
+          "effective_denominator": 1.0,
+          "epsilon": 0.0,
+          "sample_count": 20,
+          "scale": 1.0
+        },
+        "02": {
+          "center": 0.0,
+          "effective_denominator": 1.0,
+          "epsilon": 0.0,
+          "sample_count": 20,
+          "scale": 1.0
+        }
+      },
+      "seed": 22082027,
+      "standardization_mode": "none",
+      "standardizer_fit_role": "none",
+      "threshold": 129.92244298583373,
+      "threshold_fit_normal_count": 60,
+      "threshold_fit_role": "threshold_calibration_source"
+    },
+    {
+      "achieved_calibration_normal_fpr": 0.1,
+      "aggregation_method": "mean",
+      "arm_id": "due-b5-demand-augmented-v1",
+      "cell_status": "DIAGNOSTIC_EVALUATED_ROLE_CONFLICT",
+      "false_positives_on_calibration_normals": 6,
+      "maximum_normal_false_positive_rate": 0.1,
+      "protocol_variant": "diagnostic_cal_normal_fit_psd_sec14",
+      "section_moments": {
+        "00": {
+          "center": 89.67867806716018,
+          "effective_denominator": 54.0306169499032,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 54.0306169399032
+        },
+        "01": {
+          "center": 82.90234561533788,
+          "effective_denominator": 27.37797000141935,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 27.37796999141935
+        },
+        "02": {
+          "center": 89.53596991427762,
+          "effective_denominator": 33.14526197475263,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 33.14526196475263
+        }
+      },
+      "seed": 22082027,
+      "standardization_mode": "zscore",
+      "standardizer_fit_role": "threshold_calibration_source_normal",
+      "threshold": 1.272074877338065,
+      "threshold_fit_normal_count": 60,
+      "threshold_fit_role": "threshold_calibration_source"
+    },
+    {
+      "achieved_calibration_normal_fpr": 0.1,
+      "aggregation_method": "mean",
+      "arm_id": "due-b5-demand-augmented-v1",
+      "cell_status": "DIAGNOSTIC_EVALUATED_ROLE_CONFLICT",
+      "false_positives_on_calibration_normals": 6,
+      "maximum_normal_false_positive_rate": 0.1,
+      "protocol_variant": "diagnostic_cal_normal_fit_psd_sec14",
+      "section_moments": {
+        "00": {
+          "center": 62.754809023377234,
+          "effective_denominator": 73.15434375064227,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 73.15434374064228
+        },
+        "01": {
+          "center": 73.97382162402678,
+          "effective_denominator": 54.446912820181765,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 54.446912810181765
+        },
+        "02": {
+          "center": 90.6189174627021,
+          "effective_denominator": 55.79415188683776,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 55.79415187683776
+        }
+      },
+      "seed": 22082027,
+      "standardization_mode": "iqr",
+      "standardizer_fit_role": "threshold_calibration_source_normal",
+      "threshold": 0.8694538836458762,
+      "threshold_fit_normal_count": 60,
+      "threshold_fit_role": "threshold_calibration_source"
+    },
+    {
+      "achieved_calibration_normal_fpr": 0.1,
+      "aggregation_method": "mean",
+      "arm_id": "due-b5-unaugmented-v1",
+      "cell_status": "ELIGIBLE_EVALUATED",
+      "false_positives_on_calibration_normals": 6,
+      "maximum_normal_false_positive_rate": 0.1,
+      "protocol_variant": "canonical_grid_eligible",
+      "section_moments": {
+        "00": {
+          "center": 0.0,
+          "effective_denominator": 1.0,
+          "epsilon": 0.0,
+          "sample_count": 20,
+          "scale": 1.0
+        },
+        "01": {
+          "center": 0.0,
+          "effective_denominator": 1.0,
+          "epsilon": 0.0,
+          "sample_count": 20,
+          "scale": 1.0
+        },
+        "02": {
+          "center": 0.0,
+          "effective_denominator": 1.0,
+          "epsilon": 0.0,
+          "sample_count": 20,
+          "scale": 1.0
+        }
+      },
+      "seed": 22082028,
+      "standardization_mode": "none",
+      "standardizer_fit_role": "none",
+      "threshold": 119.36459167658752,
+      "threshold_fit_normal_count": 60,
+      "threshold_fit_role": "threshold_calibration_source"
+    },
+    {
+      "achieved_calibration_normal_fpr": 0.1,
+      "aggregation_method": "mean",
+      "arm_id": "due-b5-unaugmented-v1",
+      "cell_status": "DIAGNOSTIC_EVALUATED_ROLE_CONFLICT",
+      "false_positives_on_calibration_normals": 6,
+      "maximum_normal_false_positive_rate": 0.1,
+      "protocol_variant": "diagnostic_cal_normal_fit_psd_sec14",
+      "section_moments": {
+        "00": {
+          "center": 85.05030353586895,
+          "effective_denominator": 34.644686079510144,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 34.64468606951014
+        },
+        "01": {
+          "center": 76.36441948693314,
+          "effective_denominator": 16.447009339970947,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 16.447009329970946
+        },
+        "02": {
+          "center": 87.27332915456222,
+          "effective_denominator": 24.649390638683705,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 24.649390628683705
+        }
+      },
+      "seed": 22082028,
+      "standardization_mode": "zscore",
+      "standardizer_fit_role": "threshold_calibration_source_normal",
+      "threshold": 1.4807560412047764,
+      "threshold_fit_normal_count": 60,
+      "threshold_fit_role": "threshold_calibration_source"
+    },
+    {
+      "achieved_calibration_normal_fpr": 0.1,
+      "aggregation_method": "mean",
+      "arm_id": "due-b5-unaugmented-v1",
+      "cell_status": "DIAGNOSTIC_EVALUATED_ROLE_CONFLICT",
+      "false_positives_on_calibration_normals": 6,
+      "maximum_normal_false_positive_rate": 0.1,
+      "protocol_variant": "diagnostic_cal_normal_fit_psd_sec14",
+      "section_moments": {
+        "00": {
+          "center": 79.22538377212342,
+          "effective_denominator": 36.44116182431591,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 36.44116181431591
+        },
+        "01": {
+          "center": 78.49217719144522,
+          "effective_denominator": 23.909823375494554,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 23.909823365494553
+        },
+        "02": {
+          "center": 89.19328709891393,
+          "effective_denominator": 31.430363492735033,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 31.430363482735032
+        }
+      },
+      "seed": 22082028,
+      "standardization_mode": "iqr",
+      "standardizer_fit_role": "threshold_calibration_source_normal",
+      "threshold": 1.1419232685863467,
+      "threshold_fit_normal_count": 60,
+      "threshold_fit_role": "threshold_calibration_source"
+    },
+    {
+      "achieved_calibration_normal_fpr": 0.1,
+      "aggregation_method": "mean",
+      "arm_id": "due-b5-demand-augmented-v1",
+      "cell_status": "ELIGIBLE_EVALUATED",
+      "false_positives_on_calibration_normals": 6,
+      "maximum_normal_false_positive_rate": 0.1,
+      "protocol_variant": "canonical_grid_eligible",
+      "section_moments": {
+        "00": {
+          "center": 0.0,
+          "effective_denominator": 1.0,
+          "epsilon": 0.0,
+          "sample_count": 20,
+          "scale": 1.0
+        },
+        "01": {
+          "center": 0.0,
+          "effective_denominator": 1.0,
+          "epsilon": 0.0,
+          "sample_count": 20,
+          "scale": 1.0
+        },
+        "02": {
+          "center": 0.0,
+          "effective_denominator": 1.0,
+          "epsilon": 0.0,
+          "sample_count": 20,
+          "scale": 1.0
+        }
+      },
+      "seed": 22082028,
+      "standardization_mode": "none",
+      "standardizer_fit_role": "none",
+      "threshold": 141.50217980383712,
+      "threshold_fit_normal_count": 60,
+      "threshold_fit_role": "threshold_calibration_source"
+    },
+    {
+      "achieved_calibration_normal_fpr": 0.1,
+      "aggregation_method": "mean",
+      "arm_id": "due-b5-demand-augmented-v1",
+      "cell_status": "DIAGNOSTIC_EVALUATED_ROLE_CONFLICT",
+      "false_positives_on_calibration_normals": 6,
+      "maximum_normal_false_positive_rate": 0.1,
+      "protocol_variant": "diagnostic_cal_normal_fit_psd_sec14",
+      "section_moments": {
+        "00": {
+          "center": 91.21052988591438,
+          "effective_denominator": 46.6991355977725,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 46.699135587772496
+        },
+        "01": {
+          "center": 82.6978621866564,
+          "effective_denominator": 28.73248867757215,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 28.73248866757215
+        },
+        "02": {
+          "center": 98.0231993219266,
+          "effective_denominator": 31.611527261251357,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 31.611527251251356
+        }
+      },
+      "seed": 22082028,
+      "standardization_mode": "zscore",
+      "standardizer_fit_role": "threshold_calibration_source_normal",
+      "threshold": 1.2707995738179638,
+      "threshold_fit_normal_count": 60,
+      "threshold_fit_role": "threshold_calibration_source"
+    },
+    {
+      "achieved_calibration_normal_fpr": 0.1,
+      "aggregation_method": "mean",
+      "arm_id": "due-b5-demand-augmented-v1",
+      "cell_status": "DIAGNOSTIC_EVALUATED_ROLE_CONFLICT",
+      "false_positives_on_calibration_normals": 6,
+      "maximum_normal_false_positive_rate": 0.1,
+      "protocol_variant": "diagnostic_cal_normal_fit_psd_sec14",
+      "section_moments": {
+        "00": {
+          "center": 77.16407671043049,
+          "effective_denominator": 62.74095271926087,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 62.74095270926087
+        },
+        "01": {
+          "center": 75.53448657904957,
+          "effective_denominator": 40.17839108057509,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 40.17839107057509
+        },
+        "02": {
+          "center": 97.52669439954192,
+          "effective_denominator": 47.54874869459956,
+          "epsilon": 1e-08,
+          "sample_count": 20,
+          "scale": 47.54874868459956
+        }
+      },
+      "seed": 22082028,
+      "standardization_mode": "iqr",
+      "standardizer_fit_role": "threshold_calibration_source_normal",
+      "threshold": 0.9370170556390488,
+      "threshold_fit_normal_count": 60,
+      "threshold_fit_role": "threshold_calibration_source"
+    }
+  ]
+}

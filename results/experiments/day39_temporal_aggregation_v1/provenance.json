@@ -1,0 +1,43 @@
+{
+  "environment": {
+    "numpy": "2.3.5",
+    "python": "3.12.10",
+    "scikit_learn": "1.9.0",
+    "torch": "2.7.1+cpu"
+  },
+  "experiment_id": "day39-temporal-aggregation-and-standardization-ablation-v1",
+  "git_commit": "a473eca897e53be84dc661b137e04c949a3e9673",
+  "input_artifacts": {
+    "data/splits/mimii_due_pump_primary_v1.csv": "80325ac404ba4989bb526a8e48ccd172e175f2a867cbca44566a95aa2db2bb8e",
+    "data/splits/mimii_due_pump_primary_v1.leakage.json": "a96547812ccf4d35dbabed3a05643bc6352234f32c54d8f78c7db48a6677d0e5",
+    "docs/project_specification.md": "08af7a7e47177fb7c6169ac804c3eae3e38b54229b7a3ebccf7b89ee2a520425",
+    "docs/requirements_traceability_matrix.md": "2294d342c987f232521fa2199d6de41a261bab367bd7335442a66ba81be617e1",
+    "outputs/representations/day21_logmel_cache_v1/lineage.csv": "69e8b40c99b9431712f8fc967f6849cc2a62b3de748702f2a2b9937716a1267d",
+    "results/baselines/day23_compact_cnn_development_v1/development_scores.csv": "1c2ba5faf8b35b80b17f0a6dd5f64cb9b6716b7449e01573c804d366b069ebd9",
+    "results/checkpoints/day37_due_demand_b5_v1/development_scores.csv": "13972432af1467cf2c758a69fcc36e7368a2d590ac1550e97c83997049e2ddc4",
+    "results/checkpoints/day37_due_demand_b5_v1/report.json": "178f721421134a145632e42e76fffa1effe29018213d71d0c65ec24aa207eaf9",
+    "src/argus/evaluation/score_standardization.py": "addf6128563f1d12fd4f7dc05731f61025d2e3245654c6146a52cdecaf3a350e",
+    "src/argus/evaluation/temporal_aggregation.py": "0ea6f6265f98a11ae4eb497d479ce29a3fd7975ecf9d8dfb2cba63d471cd26e6"
+  },
+  "omitted_artifacts": {
+    "window_aggregation_comparison_svg": "Intentionally omitted per Phase 7 rule: non-mean window aggregation methods (max, top_2_mean, top_3_mean, percentile_80, trimmed_mean) are blocked because results/checkpoints/day37_due_demand_b5_v1/development_scores.csv stores only pre-aggregated recording-level mean scores without window_index (0..4)."
+  },
+  "output_artifacts": {
+    "results/experiments/day39_temporal_aggregation_v1/config.toml": "4f0a58af2f0655dbdf4e9a9b3289e9d52fa5e1ceab840fa5abd35e85fcd20f20",
+    "results/experiments/day39_temporal_aggregation_v1/experiment_report.md": "aa591990f79dfb972b21f626ea16dbf94d30d1db20fabf2bf1bc084d19ac508d",
+    "results/experiments/day39_temporal_aggregation_v1/metrics_by_seed.csv": "2e79bd8ca8739d87b18d039f668a9ba3db4db75d8f02346e0afdfb4f73ad6a9c",
+    "results/experiments/day39_temporal_aggregation_v1/per_section_performance.svg": "3d1a201f94261589333b59cb9a53072dd261a6a0ba52713c405718e1f770847b",
+    "results/experiments/day39_temporal_aggregation_v1/protocol.md": "a9e1e5e0b79c707dc657bf7bc5003283ba84808021cb5541325c6e457e2dab8d",
+    "results/experiments/day39_temporal_aggregation_v1/seed_paired_differences.svg": "c7b310bd5a031d0287273d59dde1fd8c2e9aed6041225bbedc01519588230d87",
+    "results/experiments/day39_temporal_aggregation_v1/summary.csv": "d52dc7cc279aa9c8958402fdd2530bbd030d7aac5677bd2e80c5efcd772e74d1",
+    "results/experiments/day39_temporal_aggregation_v1/threshold_report.json": "1489acae52e14e462a87eea09f55f16312ca6ccdfe0c6250c4f2107916932424"
+  },
+  "protected_roles_accessed": {
+    "final_source_test": false,
+    "final_target_test": false,
+    "normal_validation_source": false,
+    "reserved_target_adaptation_normal": false
+  },
+  "schema_version": 1,
+  "work_package_id": "WP-1.1"
+}

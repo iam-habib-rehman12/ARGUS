@@ -1,0 +1,113 @@
+schema_version = 1
+experiment_id = "day39-temporal-aggregation-and-standardization-ablation-v1"
+work_package_id = "WP-1.1"
+protocol_family = "source_only_domain_generalisation"
+status = "executed_eligible_cells_with_documented_window_and_train_score_blockers"
+
+[research]
+primary_question = "Does recording-level temporal aggregation and score standardisation improve detection performance and operating behaviour compared with the existing unstandardised mean baseline?"
+baseline_aggregation_method = "mean"
+baseline_standardization_mode = "none"
+paired_seeds = [22082026, 22082027, 22082028]
+arms = ["due-b5-unaugmented-v1", "due-b5-demand-augmented-v1"]
+evaluation_conditions = [
+  "clean",
+  "demand_snr_+12db",
+  "demand_snr_+6db",
+  "demand_snr_+0db",
+  "demand_snr_-6db",
+]
+derived_noise_snr_db_values = [12.0, 6.0, 0.0, -6.0]
+
+[factors]
+standardization_modes = ["none", "zscore", "iqr"]
+standardization_epsilon = 1e-8
+zscore_ddof = 0
+iqr_percentiles = [25.0, 50.0, 75.0]
+aggregation_methods = [
+  "mean",
+  "max",
+  "top_2_mean",
+  "top_3_mean",
+  "percentile_80",
+  "trimmed_mean",
+]
+expected_windows_per_recording = 5
+window_duration_seconds = 2.0
+window_hop_seconds = 2.0
+
+[roles]
+training_reference_role = "model_train_source_normal"
+model_selection_role = "model_selection_source"
+threshold_calibration_role = "threshold_calibration_source"
+protected_prohibited_roles = [
+  "normal_validation_source",
+  "reserved_target_adaptation_normal",
+  "final_source_test",
+  "final_target_test",
+]
+
+[inputs]
+project_specification_path = "docs/project_specification.md"
+rtm_path = "docs/requirements_traceability_matrix.md"
+split_csv_path = "data/splits/mimii_due_pump_primary_v1.csv"
+split_csv_sha256 = "80325ac404ba4989bb526a8e48ccd172e175f2a867cbca44566a95aa2db2bb8e"
+leakage_receipt_path = "data/splits/mimii_due_pump_primary_v1.leakage.json"
+leakage_receipt_sha256 = "a96547812ccf4d35dbabed3a05643bc6352234f32c54d8f78c7db48a6677d0e5"
+day21_lineage_csv_path = "outputs/representations/day21_logmel_cache_v1/lineage.csv"
+day21_lineage_csv_sha256 = "69e8b40c99b9431712f8fc967f6849cc2a62b3de748702f2a2b9937716a1267d"
+day37_scores_csv_path = "results/checkpoints/day37_due_demand_b5_v1/development_scores.csv"
+day37_scores_csv_sha256 = "13972432af1467cf2c758a69fcc36e7368a2d590ac1550e97c83997049e2ddc4"
+day37_report_json_path = "results/checkpoints/day37_due_demand_b5_v1/report.json"
+day37_report_json_sha256 = "178f721421134a145632e42e76fffa1effe29018213d71d0c65ec24aa207eaf9"
+
+[preflight_audit]
+total_grid_cells = 18
+canonical_eligible_cells = 1
+canonical_blocked_missing_train_normal_cells = 2
+canonical_blocked_missing_window_cells = 15
+diagnostic_calibration_normal_fit_cells_evaluated = 2
+window_scores_present_in_day37_csv = false
+training_normal_scores_present_in_day37_csv = false
+specification_vs_code_fit_role_conflict = true
+
+[evaluation]
+primary_ranking_metrics = ["roc_auc", "standardized_pauc_at_0_1"]
+operating_threshold_metrics = [
+  "precision",
+  "recall",
+  "f1",
+  "false_positive_rate",
+  "false_negative_rate",
+  "true_negative",
+  "false_positive",
+  "false_negative",
+  "true_positive",
+]
+maximum_normal_false_positive_rate = 0.10
+maximum_pauc_false_positive_rate = 0.10
+bootstrap_replicates = 5000
+bootstrap_random_seed = 20261020
+bootstrap_resampling_unit = "recording_stratified_by_section_and_label"
+
+[outputs]
+output_directory = "results/experiments/day39_temporal_aggregation_v1"
+protocol_md_path = "results/experiments/day39_temporal_aggregation_v1/protocol.md"
+config_toml_path = "results/experiments/day39_temporal_aggregation_v1/config.toml"
+metrics_by_seed_csv_path = "results/experiments/day39_temporal_aggregation_v1/metrics_by_seed.csv"
+summary_csv_path = "results/experiments/day39_temporal_aggregation_v1/summary.csv"
+threshold_report_json_path = "results/experiments/day39_temporal_aggregation_v1/threshold_report.json"
+experiment_report_md_path = "results/experiments/day39_temporal_aggregation_v1/experiment_report.md"
+per_section_svg_path = "results/experiments/day39_temporal_aggregation_v1/per_section_performance.svg"
+seed_differences_svg_path = "results/experiments/day39_temporal_aggregation_v1/seed_paired_differences.svg"
+provenance_json_path = "results/experiments/day39_temporal_aggregation_v1/provenance.json"
+
+[scope_guard]
+retrained_models = false
+regenerated_window_scores = false
+modified_frozen_baselines = false
+modified_split_csv = false
+accessed_normal_validation_source = false
+accessed_reserved_target_adaptation_normal = false
+accessed_final_source_test = false
+accessed_final_target_test = false

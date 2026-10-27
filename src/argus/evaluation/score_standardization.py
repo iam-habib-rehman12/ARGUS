@@ -29,6 +29,13 @@ from argus.evaluation.metrics import ScoreRecord
 
 
 FIT_SCORE_ROLE = "model_train_source_normal"
+CALIBRATION_FIT_SCORE_ROLE = "threshold_calibration_source"
+PERMITTED_STANDARDIZER_FIT_ROLES = frozenset(
+    {
+        FIT_SCORE_ROLE,
+        CALIBRATION_FIT_SCORE_ROLE,
+    }
+)
 SUPPORTED_METHODS = frozenset({"zscore", "iqr"})
 
 FORBIDDEN_FIT_ROLES = frozenset(
@@ -165,18 +172,23 @@ def fit_section_score_standardizer(
     train_scores: Sequence[ScoreRecord | DiagnosticScoreRecord | Mapping[str, Any]],
     method: str = "zscore",
     epsilon: float = 1e-8,
+    *,
+    fit_role: str = FIT_SCORE_ROLE,
 ) -> SectionScoreStandardizer:
-    """Fit per-section affine standardization strictly on `model_train_source_normal` scores.
+    """Fit per-section affine standardization strictly on normal records of `fit_role`.
 
     Parameters
     ----------
     train_scores:
-        Sequence of score records originating strictly from `model_train_source_normal`.
+        Sequence of normal score records originating strictly from `fit_role`.
     method:
         Either `"zscore"` (mean / standard deviation) or `"iqr"` (median / interquartile range).
     epsilon:
         Strictly positive additive constant in the denominator `(scale + epsilon)` for
         numerical stability under near-zero variance.
+    fit_role:
+        Governance role permitted for fitting location/scale moments (`"model_train_source_normal"`
+        by default per ADR-001 Option A, or `"threshold_calibration_source"` per ADR-001 Option B / PSD §14).
     """
     if method not in SUPPORTED_METHODS:
         raise ValueError(
@@ -184,21 +196,26 @@ def fit_section_score_standardizer(
         )
     if not math.isfinite(epsilon) or epsilon <= 0.0:
         raise ValueError(f"epsilon must be finite and strictly positive, got {epsilon}")
+    if fit_role not in PERMITTED_STANDARDIZER_FIT_ROLES or fit_role in PROTECTED_HOLD_OUT_ROLES:
+        raise ScoreStandardizationLeakageError(
+            f"Zero-leakage violation: fit_role {fit_role!r} is not permitted for "
+            f"SectionScoreStandardizer (permitted: {sorted(PERMITTED_STANDARDIZER_FIT_ROLES)})."
+        )
     if not train_scores:
         raise ValueError("train_scores cannot be empty when fitting SectionScoreStandardizer")
 
     grouped: dict[str, list[float]] = {}
     for item in train_scores:
         record_id, section, condition_label, label, role, score = _extract_record_fields(item)
-        if role in FORBIDDEN_FIT_ROLES or role != FIT_SCORE_ROLE:
+        if role in PROTECTED_HOLD_OUT_ROLES or role != fit_role:
             raise ScoreStandardizationLeakageError(
                 f"Zero-leakage violation: record {record_id!r} has role {role!r}. "
-                f"SectionScoreStandardizer must be fitted strictly on {FIT_SCORE_ROLE!r}."
+                f"SectionScoreStandardizer must be fitted strictly on {fit_role!r}."
             )
         if label != 0 or condition_label != "normal":
             raise ScoreStandardizationLeakageError(
                 f"Zero-leakage violation: record {record_id!r} has label={label}, "
-                f"condition_label={condition_label!r}. Only normal training records are permitted."
+                f"condition_label={condition_label!r}. Only normal records are permitted."
             )
         if not math.isfinite(score):
             raise ValueError(f"Training record {record_id!r} has non-finite score {score}")
@@ -230,11 +247,11 @@ def fit_section_score_standardizer(
             near_zero_scale=near_zero,
         )
 
-    digest = _compute_standardizer_hash(method, float(epsilon), FIT_SCORE_ROLE, moments_by_section)
+    digest = _compute_standardizer_hash(method, float(epsilon), fit_role, moments_by_section)
     return SectionScoreStandardizer(
         method=method,
         epsilon=float(epsilon),
-        fit_role=FIT_SCORE_ROLE,
+        fit_role=fit_role,
         moments_by_section=moments_by_section,
         standardizer_sha256=digest,
     )
@@ -357,8 +374,10 @@ def aggregate_training_recording_scores(
 
 
 __all__ = [
+    "CALIBRATION_FIT_SCORE_ROLE",
     "FIT_SCORE_ROLE",
     "FORBIDDEN_FIT_ROLES",
+    "PERMITTED_STANDARDIZER_FIT_ROLES",
     "PROTECTED_HOLD_OUT_ROLES",
     "SUPPORTED_METHODS",
     "ScoreStandardizationLeakageError",

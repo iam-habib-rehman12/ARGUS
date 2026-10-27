@@ -282,6 +282,37 @@ class ScoreStandardizationTest(unittest.TestCase):
         with self.assertRaises(ScoreStandardizationLeakageError):
             aggregate_training_recording_scores(bad_rows, indices, window_scores, expected_windows=5)
 
+    def test_adr001_calibration_normal_fit_role_supported_when_explicit(self) -> None:
+        cal_normals = [
+            _make_score_record(
+                f"cal:{sec}:{i}",
+                sec,
+                float(50.0 + i),
+                role="threshold_calibration_source",
+                label=0,
+                condition_label="normal",
+            )
+            for sec in ("00", "01", "02")
+            for i in range(10)
+        ]
+        # Default fit_role="model_train_source_normal" rejects calibration rows
+        with self.assertRaises(ScoreStandardizationLeakageError):
+            fit_section_score_standardizer(cal_normals, method="zscore")
+
+        # Explicit fit_role="threshold_calibration_source" succeeds for normal records
+        std_cal = fit_section_score_standardizer(
+            cal_normals, method="zscore", fit_role="threshold_calibration_source"
+        )
+        self.assertEqual(std_cal.fit_role, "threshold_calibration_source")
+        self.assertEqual(std_cal.moments_by_section["00"].sample_count, 10)
+
+        # Protected roles and model_selection_source remain unconditionally rejected even if passed as fit_role
+        for illegal_role in ("model_selection_source", *PROTECTED_HOLD_OUT_ROLES):
+            with self.assertRaises(ScoreStandardizationLeakageError):
+                fit_section_score_standardizer(
+                    cal_normals, method="zscore", fit_role=illegal_role
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

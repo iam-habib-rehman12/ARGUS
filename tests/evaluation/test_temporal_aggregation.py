@@ -10,6 +10,7 @@ from argus.evaluation.score_standardization import ScoreStandardizationLeakageEr
 from argus.evaluation.temporal_aggregation import (
     SUPPORTED_AGGREGATION_METHODS,
     aggregate_windows_to_recordings,
+    build_recording_window_score_rows,
     evaluate_scoring_and_aggregation_grid,
     reduce_window_scores,
 )
@@ -101,6 +102,7 @@ class TemporalAggregationTest(unittest.TestCase):
         self.assertAlmostEqual(reduce_window_scores(scores, "top_2_mean"), 70.0)
         self.assertAlmostEqual(reduce_window_scores(scores, "top_3_mean"), 170.0 / 3.0)
         self.assertAlmostEqual(reduce_window_scores(scores, "percentile_80"), 52.0)
+        self.assertAlmostEqual(reduce_window_scores(scores, "percentile_90"), 76.0)
         self.assertAlmostEqual(reduce_window_scores(scores, "trimmed_mean"), 30.0)
 
     def test_reduce_window_scores_rejects_invalid_inputs(self) -> None:
@@ -191,6 +193,42 @@ class TemporalAggregationTest(unittest.TestCase):
         self.assertGreater(max_iqr.roc_auc, mean_none.roc_auc)
         self.assertGreater(top2_zscore.roc_auc, mean_none.roc_auc)
         self.assertGreater(max_iqr.recall, mean_none.recall)
+
+    def test_build_recording_window_score_rows_and_calibration_fit_role(self) -> None:
+        lineage_rows, train_idx, train_scores, eval_idx, eval_scores = (
+            _build_synthetic_lineage()
+        )
+        win_rows = build_recording_window_score_rows(
+            lineage_rows,
+            eval_idx,
+            eval_scores,
+            method_id="test_b5",
+            expected_windows_per_recording=5,
+        )
+        self.assertEqual(len(win_rows), 120)
+        first = win_rows[0]
+        for w in range(5):
+            self.assertIn(f"window_{w}_score", first)
+        expected_mean = np.mean([float(first[f"window_{w}_score"]) for w in range(5)])
+        self.assertAlmostEqual(float(first["score"]), float(expected_mean), places=12)
+
+        cal_cells = evaluate_scoring_and_aggregation_grid(
+            lineage_rows,
+            train_idx,
+            train_scores,
+            eval_idx,
+            eval_scores,
+            aggregation_methods=("mean", "max", "percentile_90"),
+            standardization_modes=("none", "zscore", "iqr"),
+            standardizer_fit_role="threshold_calibration_source",
+        )
+        self.assertTrue(
+            any(
+                c.standardizer_fit_role == "threshold_calibration_source"
+                for c in cal_cells
+                if c.standardization_mode != "none"
+            )
+        )
 
 
 if __name__ == "__main__":
