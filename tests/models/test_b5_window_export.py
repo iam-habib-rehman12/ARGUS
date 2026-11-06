@@ -12,6 +12,7 @@ from argus.models.due_demand_b5 import (
     METHOD_ID,
     WINDOW_SCORE_COLUMNS,
     _condition_window_rows,
+    _train_window_rows,
 )
 
 
@@ -102,6 +103,58 @@ class B5WindowExportTest(unittest.TestCase):
                 condition="unaugmented_control",
                 evaluation_condition="clean",
                 snr_db="none",
+            )
+
+    def test_train_window_rows_are_fit_role_only(self) -> None:
+        rows = [
+            _row(f"train_{i}", window_index, role="model_train_source_normal")
+            for i in range(2700)
+            for window_index in range(5)
+        ]
+        lineage = DevelopmentLineage(
+            rows=tuple(rows),
+            training_indices=np.arange(len(rows), dtype=np.int64),
+            training_labels=np.zeros(len(rows), dtype=np.int64),
+            scoring_indices=np.asarray([], dtype=np.int64),
+            scoring_labels=np.asarray([], dtype=np.int64),
+        )
+        scores = np.arange(len(rows), dtype=np.float64)
+        merged = _train_window_rows(
+            lineage,
+            scores,
+            seed=22082026,
+            arm_id=CONTROL_ID,
+            condition="unaugmented_control",
+        )
+
+        self.assertEqual(len(merged), 2700)
+        for row in merged:
+            self.assertEqual(row["split_role"], "model_train_source_normal")
+            self.assertEqual(row["evaluation_condition"], "train_normal")
+            self.assertEqual(row["seed"], 22082026)
+            self.assertEqual(row["arm_id"], CONTROL_ID)
+            self.assertEqual(row["window_count"], 5)
+
+    def test_train_window_rows_reject_non_fit_role(self) -> None:
+        rows = [
+            _row(f"train_{i}", window_index, role="model_selection_source")
+            for i in range(2700)
+            for window_index in range(5)
+        ]
+        lineage = DevelopmentLineage(
+            rows=tuple(rows),
+            training_indices=np.arange(len(rows), dtype=np.int64),
+            training_labels=np.zeros(len(rows), dtype=np.int64),
+            scoring_indices=np.asarray([], dtype=np.int64),
+            scoring_labels=np.asarray([], dtype=np.int64),
+        )
+        with self.assertRaises(ValueError):
+            _train_window_rows(
+                lineage,
+                np.arange(len(rows), dtype=np.float64),
+                seed=22082026,
+                arm_id=CONTROL_ID,
+                condition="unaugmented_control",
             )
 
     def test_protected_role_is_rejected(self) -> None:

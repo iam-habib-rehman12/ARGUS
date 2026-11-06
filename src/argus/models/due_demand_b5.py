@@ -667,6 +667,46 @@ def _condition_window_rows(
     return merged
 
 
+def _train_window_rows(
+    lineage: DevelopmentLineage,
+    window_scores: np.ndarray,
+    *,
+    seed: int,
+    arm_id: str,
+    condition: str,
+) -> list[dict[str, object]]:
+    """Build K=5 window rows for `model_train_source_normal` (fit-role export)."""
+    window_rows = build_recording_window_score_rows(
+        lineage.rows,
+        lineage.training_indices,
+        window_scores,
+        method_id=METHOD_ID,
+    )
+    if len(window_rows) != 2700:
+        raise ValueError(f"Expected 2,700 training recordings, got {len(window_rows)}")
+    merged: list[dict[str, object]] = []
+    for window_row in window_rows:
+        if window_row["split_role"] != "model_train_source_normal":
+            raise ValueError(
+                f"Training window export encountered role {window_row['split_role']!r}"
+            )
+        if int(window_row["label"]) != 0:
+            raise ValueError(
+                f"Training window export encountered label {window_row['label']!r}"
+            )
+        merged.append(
+            {
+                "seed": seed,
+                "arm_id": arm_id,
+                "condition": condition,
+                "evaluation_condition": "train_normal",
+                "snr_db": "none",
+                **window_row,
+            }
+        )
+    return merged
+
+
 def _fit_normal_threshold(score_rows: Sequence[Mapping[str, object]], max_fpr: float = 0.1) -> float:
     records = [
         ScoreRecord(
@@ -775,12 +815,16 @@ def run_due_demand_b5_comparison(
         window_score_csv_path = context.repository_root / Path(
             output_cfg.get("window_score_csv_path", output_dir / "development_window_scores.csv")
         )
+        train_window_score_csv_path = context.repository_root / Path(
+            output_cfg.get("train_window_score_csv_path", output_dir / "train_normal_window_scores.csv")
+        )
         report_json_path = context.repository_root / Path(output_cfg.get("report_json_path", output_dir / "report.json"))
 
         all_score_rows: list[dict[str, object]] = []
         all_section_metric_rows: list[dict[str, object]] = []
         all_snr_metric_rows: list[dict[str, object]] = []
         all_window_rows: list[dict[str, object]] = []
+        all_train_window_rows: list[dict[str, object]] = []
         seed_summaries: list[dict[str, object]] = []
 
         lineage = context.development_lineage
@@ -821,6 +865,21 @@ def run_due_demand_b5_comparison(
             )
             references_ctrl = fit_section_references(
                 train_embeddings_ctrl, lineage.training_labels, spec_seed.embedding_dimension
+            )
+            train_window_scores_ctrl = score_known_sections(
+                train_embeddings_ctrl,
+                lineage.training_labels,
+                references_ctrl,
+                spec_seed.embedding_dimension,
+            )
+            all_train_window_rows.extend(
+                _train_window_rows(
+                    lineage,
+                    train_window_scores_ctrl,
+                    seed=seed,
+                    arm_id=CONTROL_ID,
+                    condition="unaugmented_control",
+                )
             )
 
             # -----------------------------------------------------------------
@@ -878,6 +937,21 @@ def run_due_demand_b5_comparison(
             )
             references_aug = fit_section_references(
                 train_embeddings_aug, lineage.training_labels, spec_seed.embedding_dimension
+            )
+            train_window_scores_aug = score_known_sections(
+                train_embeddings_aug,
+                lineage.training_labels,
+                references_aug,
+                spec_seed.embedding_dimension,
+            )
+            all_train_window_rows.extend(
+                _train_window_rows(
+                    lineage,
+                    train_window_scores_aug,
+                    seed=seed,
+                    arm_id=TREATMENT_ID,
+                    condition="demand_augmented_treatment",
+                )
             )
 
             # -----------------------------------------------------------------
@@ -1203,11 +1277,13 @@ def run_due_demand_b5_comparison(
         section_text = _csv_text(all_section_metric_rows, SECTION_METRIC_COLUMNS)
         snr_text = _csv_text(all_snr_metric_rows, SNR_DEGRADATION_COLUMNS)
         window_text = _csv_text(all_window_rows, WINDOW_SCORE_COLUMNS)
+        train_window_text = _csv_text(all_train_window_rows, WINDOW_SCORE_COLUMNS)
 
         _atomic_write_text(score_csv_path, score_text)
         _atomic_write_text(section_metric_csv_path, section_text)
         _atomic_write_text(snr_metric_csv_path, snr_text)
         _atomic_write_text(window_score_csv_path, window_text)
+        _atomic_write_text(train_window_score_csv_path, train_window_text)
 
         builder = _git_builder_state(context.repository_root)
         report = {
@@ -1257,6 +1333,8 @@ def run_due_demand_b5_comparison(
                 "snr_degradation_metrics_csv_sha256": _sha256_file(snr_metric_csv_path),
                 "development_window_scores_csv_path": str(window_score_csv_path.relative_to(context.repository_root).as_posix()),
                 "development_window_scores_csv_sha256": _sha256_file(window_score_csv_path),
+                "train_normal_window_scores_csv_path": str(train_window_score_csv_path.relative_to(context.repository_root).as_posix()),
+                "train_normal_window_scores_csv_sha256": _sha256_file(train_window_score_csv_path),
             },
         }
 

@@ -1,0 +1,38 @@
+schema_version = 1
+experiment_id = "b5-scoring-ablation-v1"
+research_question = "Does any per-section standardisation and K=5 temporal aggregation rule beat mean+none for the compact CNN B5 on permitted development data?"
+
+[inputs]
+development_window_scores_csv = "results/experiments/b5_window_export_v1/development_window_scores.csv"
+train_normal_window_scores_csv = "results/experiments/b5_window_export_v1/train_normal_window_scores.csv"
+development_scores_csv = "results/experiments/b5_window_export_v1/development_scores.csv"
+
+[ablation]
+aggregation_methods = ["mean", "max", "top_2_mean", "percentile_90", "trimmed_mean"]
+standardization_modes = ["none", "zscore", "iqr"]
+standardizer_fit_roles = ["model_train_source_normal", "threshold_calibration_source"]
+conditions = ["clean", "demand_snr_+12db", "demand_snr_+6db", "demand_snr_+0db", "demand_snr_-6db"]
+maximum_normal_false_positive_rate = 0.10
+maximum_pauc_false_positive_rate = 0.10
+
+[bootstrap]
+replicates = 5000
+seed = 20260341
+confidence_level = 0.95
+condition = "clean"
+top_candidates_per_group = 3
+
+[decision]
+baseline_aggregation = "mean"
+baseline_standardization = "none"
+require_ci_excludes_zero = true
+maximum_calibration_fpr = 0.10
+
+[output]
+output_directory = "results/experiments/b5_scoring_ablation_v1"
+metrics_by_seed_csv = "results/experiments/b5_scoring_ablation_v1/metrics_by_seed.csv"
+summary_csv = "results/experiments/b5_scoring_ablation_v1/summary.csv"
+bootstrap_csv = "results/experiments/b5_scoring_ablation_v1/bootstrap.csv"
+decision_json = "results/experiments/b5_scoring_ablation_v1/decision.json"
+report_md = "results/experiments/b5_scoring_ablation_v1/experiment_report.md"
+provenance_json = "results/experiments/b5_scoring_ablation_v1/provenance.json"

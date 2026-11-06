@@ -1,0 +1,22 @@
+{
+  "cell_counts": {
+    "bootstrap_rows": 36,
+    "metric_rows": 6000,
+    "summary_rows": 250
+  },
+  "config_path": "D:/FYP/Argus/configs/experiments/b5_scoring_ablation_v1.toml",
+  "config_sha256": "43ad34162cbaca740a9b0348c768a28e08929118d9683cb70a6d6d6b21af93a3",
+  "experiment_id": "b5-scoring-ablation-v1",
+  "inputs": {
+    "development_window_scores_csv": "D:/FYP/Argus/results/experiments/b5_window_export_v1/development_window_scores.csv",
+    "development_window_scores_csv_sha256": "5273a3ce51e100687585a5a640874fa1c31ee1da5dbfcf97f60440dbf455c69c",
+    "train_normal_window_scores_csv": "D:/FYP/Argus/results/experiments/b5_window_export_v1/train_normal_window_scores.csv",
+    "train_normal_window_scores_csv_sha256": "b08a474c533bf355c0c3d404d2b547e25b4987ff1ea7ea7bc0019341255bbac4"
+  },
+  "protected_roles_accessed": false,
+  "roles_used": [
+    "model_selection_source",
+    "threshold_calibration_source",
+    "model_train_source_normal"
+  ]
+}

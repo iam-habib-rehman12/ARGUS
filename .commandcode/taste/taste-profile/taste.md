@@ -12,3 +12,5 @@
 - Prefers deliverables written as real files in the repository when access exists (markdown docs plus CSV matrices), and stated inline only when files cannot be written. Confidence: 0.75
 - Prefers resuming in-progress work from where it stopped ("start from where you left") over restarting the task. Confidence: 0.6
 - Prefers verification and small safe checks over launching experiments or large-scale work before uncertainty is resolved; explicitly asks for stop/go criteria and fallbacks. Confidence: 0.7
+- Expects immediate forward motion once a plan is agreed: terse directives like "start with the next step" mean begin executing the recommended action, not re-planning, re-summarising, or asking for confirmation. Confidence: 0.6
+- When delegating a large audit or planning effort to another AI coding agent, wants the assistant to author a reusable master prompt built with advanced structured-prompting techniques (phased workflow, seeded hypotheses with re-verification probes, defect taxonomy, anti-hallucination/evidence contracts, adversarial self-review, explicit stop-before-executing rule), not a short informal instruction. Confidence: 0.6

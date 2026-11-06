@@ -1,0 +1,121 @@
+{
+  "artifacts": {
+    "development_scores_csv_path": "results/experiments/b5_window_export_v1/development_scores.csv",
+    "development_scores_csv_sha256": "13972432af1467cf2c758a69fcc36e7368a2d590ac1550e97c83997049e2ddc4",
+    "development_window_scores_csv_path": "results/experiments/b5_window_export_v1/development_window_scores.csv",
+    "development_window_scores_csv_sha256": "5273a3ce51e100687585a5a640874fa1c31ee1da5dbfcf97f60440dbf455c69c",
+    "report_json_path": "results/experiments/b5_window_export_v1/report.json",
+    "section_metrics_csv_path": "results/experiments/b5_window_export_v1/section_metrics.csv",
+    "section_metrics_csv_sha256": "19147aeee67c545791c3dfc56ed0989cd0cf1d2fdad06a668d7838c17d078594",
+    "snr_degradation_metrics_csv_path": "results/experiments/b5_window_export_v1/snr_degradation_metrics.csv",
+    "snr_degradation_metrics_csv_sha256": "f0fd77ff9732b6df3307a13d298afe01dfd83d80257209451d678e26c79cc5dd",
+    "train_normal_window_scores_csv_path": "results/experiments/b5_window_export_v1/train_normal_window_scores.csv",
+    "train_normal_window_scores_csv_sha256": "b08a474c533bf355c0c3d404d2b547e25b4987ff1ea7ea7bc0019341255bbac4"
+  },
+  "builder": {
+    "clean_working_tree_policy": "clean-working-tree required for accepted replays",
+    "git_commit_at_run": "9f961d2d0808b9dae9c88fb45d374bf2b8f8bbf7"
+  },
+  "configuration": {
+    "augmentation_probability": 0.5,
+    "augmentation_snr_db_values": [
+      -6.0,
+      0.0,
+      6.0,
+      12.0
+    ],
+    "control_id": "due-b5-unaugmented-v1",
+    "derived_noise_snr_db_values": [
+      12.0,
+      6.0,
+      0.0,
+      -6.0
+    ],
+    "fixed_epochs": 12,
+    "paired_seeds": [
+      22082026,
+      22082027,
+      22082028
+    ],
+    "treatment_id": "due-b5-demand-augmented-v1"
+  },
+  "data_governance": {
+    "demand_evaluation_archive_groups": 7,
+    "demand_split_leakage_detected": false,
+    "demand_training_archive_groups": 10,
+    "final_source_test_accessed": false,
+    "final_target_test_accessed": false,
+    "normal_validation_source_accessed": false,
+    "reserved_target_adaptation_normal_accessed": false,
+    "scoring_parents_count": 240,
+    "scoring_windows_count": 1200,
+    "training_parents_count": 2700,
+    "training_windows_count": 13500
+  },
+  "environment": {
+    "deterministic_algorithms": true,
+    "device": "cpu",
+    "numpy": "2.3.5",
+    "python": "3.12.10",
+    "scikit_learn": "1.9.0",
+    "torch": "2.7.1+cpu"
+  },
+  "evidence_type": "paired_source_development_real_demand_experiment",
+  "experiment_id": "due-demand-b5-augmentation-v1",
+  "research_question": "Does training-only DEMAND augmentation improve the frozen MIMII DUE pump source-to-target detector?",
+  "schema_version": 1,
+  "seed_summaries": [
+    {
+      "control": {
+        "clean_selection_pauc": 0.5862573099415205,
+        "clean_selection_roc_auc": 0.6291666666666667,
+        "final_loss": 0.1574015446945473,
+        "threshold": 120.02521644045348,
+        "training_accuracy": 0.9704444444444444
+      },
+      "seed": 22082026,
+      "treatment": {
+        "clean_selection_pauc": 0.5453216374269005,
+        "clean_selection_roc_auc": 0.6588888888888889,
+        "final_loss": 0.26486119461942603,
+        "threshold": 119.67513902704971,
+        "training_accuracy": 0.9279259259259259
+      }
+    },
+    {
+      "control": {
+        "clean_selection_pauc": 0.5804093567251463,
+        "clean_selection_roc_auc": 0.6347222222222222,
+        "final_loss": 0.15320096228299318,
+        "threshold": 119.35248573064571,
+        "training_accuracy": 0.971037037037037
+      },
+      "seed": 22082027,
+      "treatment": {
+        "clean_selection_pauc": 0.5716374269005848,
+        "clean_selection_roc_auc": 0.6352777777777778,
+        "final_loss": 0.27669702047771877,
+        "threshold": 129.92244298583373,
+        "training_accuracy": 0.9281481481481482
+      }
+    },
+    {
+      "control": {
+        "clean_selection_pauc": 0.5818713450292398,
+        "clean_selection_roc_auc": 0.6558333333333333,
+        "final_loss": 0.15370535673035515,
+        "threshold": 119.36459167658752,
+        "training_accuracy": 0.9632592592592593
+      },
+      "seed": 22082028,
+      "treatment": {
+        "clean_selection_pauc": 0.5730994152046783,
+        "clean_selection_roc_auc": 0.648611111111111,
+        "final_loss": 0.2713650447350961,
+        "threshold": 141.50217980383712,
+        "training_accuracy": 0.9083703703703704
+      }
+    }
+  ],
+  "status": "executed_source_development_paired_b5_v1"
+}
