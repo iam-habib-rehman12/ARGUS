@@ -8,8 +8,9 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from argus.audio.augmented_b5_smoke import run_augmented_b5_smoke
+from argus.audio.augmented_b5_smoke import _path, run_augmented_b5_smoke
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -35,7 +36,21 @@ class AugmentedB5SmokeTest(unittest.TestCase):
                 run_augmented_b5_smoke(candidate, ROOT)
 
     def test_end_to_end_synthetic_pair_uses_frozen_b5_and_keeps_roles_clean(self) -> None:
-        report, provenance_bytes, report_bytes = run_augmented_b5_smoke(CONFIG, ROOT)
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        output_root = Path(temporary.name)
+        frozen_report_path = ROOT / "results/checkpoints/day31_synthetic_augmented_b5_v1/report.json"
+        frozen_provenance_path = ROOT / "results/checkpoints/day31_synthetic_augmented_b5_v1/provenance.csv"
+        frozen_report_bytes = frozen_report_path.read_bytes()
+        frozen_provenance_bytes = frozen_provenance_path.read_bytes()
+
+        def isolated_output_path(root: Path, value: object, field: str) -> Path:
+            if field in {"output.provenance_csv_path", "output.report_json_path"}:
+                return output_root / Path(str(value)).name
+            return _path(root, value, field)
+
+        with patch("argus.audio.augmented_b5_smoke._path", side_effect=isolated_output_path):
+            report, provenance_bytes, report_bytes = run_augmented_b5_smoke(CONFIG, ROOT)
         self.assertEqual(report["evidence_type"], "synthetic_pipeline_integration_only")
         self.assertEqual(report["paired_training"]["parent_count"], 72)
         self.assertTrue(report["paired_training"]["same_parent_sequence"])
@@ -65,9 +80,12 @@ class AugmentedB5SmokeTest(unittest.TestCase):
         self.assertEqual(len(rows), report["augmentation_provenance"]["row_count"])
         self.assertEqual(report["augmentation_provenance"]["validation"]["parent_role_crossings"], 0)
         self.assertFalse(any(row["split_role"] in {"final_source_test", "final_target_test"} for row in rows))
-        self.assertTrue((ROOT / "results/checkpoints/day31_synthetic_augmented_b5_v1/report.json").is_file())
-        on_disk = json.loads((ROOT / "results/checkpoints/day31_synthetic_augmented_b5_v1/report.json").read_text(encoding="utf-8"))
+        self.assertTrue((output_root / "report.json").is_file())
+        on_disk = json.loads((output_root / "report.json").read_text(encoding="utf-8"))
         self.assertEqual(on_disk, report)
+        self.assertEqual((output_root / "provenance.csv").read_bytes(), provenance_bytes)
+        self.assertEqual(frozen_report_path.read_bytes(), frozen_report_bytes)
+        self.assertEqual(frozen_provenance_path.read_bytes(), frozen_provenance_bytes)
         self.assertTrue(report_bytes.endswith(b"\n"))
 
 

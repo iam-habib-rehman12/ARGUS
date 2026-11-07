@@ -1,7 +1,8 @@
 schema_version = 1
 model_config_id = "argus-pretrained-b4-v1"
 baseline_id = "B4"
-model_family = "frozen_pretrained_acoustic_encoder_mahalanobis"
+model_family = "frozen_random_weight_topology_mahalanobis"
+description = "Untrained Random-Weight Topology Baseline (Deterministic Frozen Init Control)"
 
 [input]
 representation = "frozen_logmel_db"
@@ -21,8 +22,10 @@ apply_before_encoder = true
 [encoders.yamnet_mobilenet_v1]
 encoder_id = "yamnet_mobilenet_v1"
 architecture_family = "YAMNet-MobileNetV1-DepthwiseSeparable"
+description = "Untrained Random-Weight Topology Baseline (Deterministic Frozen Init Control)"
+weights_provenance = "deterministic_frozen_init:seed_22082026"
 license_id = "Apache-2.0"
-pretrained_source = "https://github.com/tensorflow/models/tree/master/research/audioset/yamnet"
+topology_source = "https://github.com/tensorflow/models/tree/master/research/audioset/yamnet"
 embedding_dimension = 128
 base_channels = 32
 random_seed = 22082026
@@ -31,8 +34,10 @@ l2_normalize_embeddings = true
 [encoders.panns_cnn14_compact]
 encoder_id = "panns_cnn14_compact"
 architecture_family = "PANNs-CNN14-DualConv-LogMel"
+description = "Untrained Random-Weight Topology Baseline (Deterministic Frozen Init Control)"
+weights_provenance = "deterministic_frozen_init:seed_22082026"
 license_id = "MIT"
-pretrained_source = "https://github.com/qiuqiangkong/audioset_tagging_cnn"
+topology_source = "https://github.com/qiuqiangkong/audioset_tagging_cnn"
 embedding_dimension = 128
 base_channels = 32
 random_seed = 22082026

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from pathlib import Path
 import unittest
 
 import numpy as np
@@ -18,6 +19,7 @@ from argus.evaluation.metrics import (
 from argus.evaluation.score_standardization import (
     FIT_SCORE_ROLE,
     FORBIDDEN_FIT_ROLES,
+    PERMITTED_STANDARDIZER_FIT_ROLES,
     PROTECTED_HOLD_OUT_ROLES,
     ScoreStandardizationLeakageError,
     aggregate_training_recording_scores,
@@ -282,7 +284,7 @@ class ScoreStandardizationTest(unittest.TestCase):
         with self.assertRaises(ScoreStandardizationLeakageError):
             aggregate_training_recording_scores(bad_rows, indices, window_scores, expected_windows=5)
 
-    def test_adr001_calibration_normal_fit_role_supported_when_explicit(self) -> None:
+    def test_adr009_calibration_fit_role_rejected_even_when_explicit(self) -> None:
         cal_normals = [
             _make_score_record(
                 f"cal:{sec}:{i}",
@@ -295,23 +297,32 @@ class ScoreStandardizationTest(unittest.TestCase):
             for sec in ("00", "01", "02")
             for i in range(10)
         ]
-        # Default fit_role="model_train_source_normal" rejects calibration rows
-        with self.assertRaises(ScoreStandardizationLeakageError):
-            fit_section_score_standardizer(cal_normals, method="zscore")
+        for method in ("zscore", "iqr"):
+            with self.subTest(method=method), self.assertRaises(ScoreStandardizationLeakageError):
+                fit_section_score_standardizer(cal_normals, method=method)
+            for illegal_role in FORBIDDEN_FIT_ROLES:
+                with self.subTest(method=method, fit_role=illegal_role), self.assertRaises(
+                    ScoreStandardizationLeakageError
+                ):
+                    fit_section_score_standardizer(
+                        cal_normals, method=method, fit_role=illegal_role
+                    )
 
-        # Explicit fit_role="threshold_calibration_source" succeeds for normal records
-        std_cal = fit_section_score_standardizer(
-            cal_normals, method="zscore", fit_role="threshold_calibration_source"
-        )
-        self.assertEqual(std_cal.fit_role, "threshold_calibration_source")
-        self.assertEqual(std_cal.moments_by_section["00"].sample_count, 10)
+    def test_adr009_fit_role_permission_sets_are_disjoint(self) -> None:
+        self.assertEqual(PERMITTED_STANDARDIZER_FIT_ROLES, ("model_train_source_normal",))
+        self.assertIn("threshold_calibration_source", FORBIDDEN_FIT_ROLES)
+        self.assertTrue(set(PERMITTED_STANDARDIZER_FIT_ROLES).isdisjoint(FORBIDDEN_FIT_ROLES))
 
-        # Protected roles and model_selection_source remain unconditionally rejected even if passed as fit_role
-        for illegal_role in ("model_selection_source", *PROTECTED_HOLD_OUT_ROLES):
-            with self.assertRaises(ScoreStandardizationLeakageError):
-                fit_section_score_standardizer(
-                    cal_normals, method="zscore", fit_role=illegal_role
-                )
+    def test_adr009_records_authorised_approval_and_scoring_freeze(self) -> None:
+        adr = (
+            Path(__file__).resolve().parents[2]
+            / "docs/decisions/ADR-009-score-standardisation-fit-role.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn("**Status:** Approved", adr)
+        self.assertIn("**Approved decision: Option A.**", adr)
+        self.assertIn("2026-11-06 | Academic Supervisor & Team Leads | Approved", adr)
+        self.assertIn("**`mean + none`**", adr)
+        self.assertIn("**Option B is not permitted for new execution**", adr)
 
 
 if __name__ == "__main__":

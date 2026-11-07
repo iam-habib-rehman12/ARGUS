@@ -1,19 +1,11 @@
-"""Day 40 (WP-1.2 & WP-1.3): Baseline B4 real-audio evaluation and K=5 window aggregation ablation.
+"""Day 40: Untrained Random-Weight Topology Baseline (Deterministic Frozen Init Control).
 
-Executes:
-1. Baseline B4 (`yamnet_mobilenet_v1` and `panns_cnn14_compact`) frozen pretrained embedding
-   extraction on the hash-pinned Day 21 log-mel cache (`14,700` windows = `2,940` recordings)
-   with train-normal-only `SpectralStandardizer` and per-section Ledoit-Wolf shrinkage
-   Mahalanobis references (`model_train_source_normal`).
-2. Complete K=5 window-level score export (`window_0_score`..`window_4_score` + `score`) for
-   both `model_train_source_normal` (`2,700` recordings) and `model_selection_source` +
-   `threshold_calibration_source` (`240` recordings) across `B1`, `B3`, `B4-YAMNet`, and
-   `B4-PANNs`, with bit-exact parity checks against frozen Day 16 (`B1`) and Day 19 (`B3`)
-   recording-level scores.
-3. Full 7 (aggregation) x 3 (standardisation) x 2 (fit role: `model_train_source_normal`
-   n=900/section vs `threshold_calibration_source` n=20/section) factorial ablation with
-   5,000-replicate paired stratified recording-level bootstrap confidence intervals.
-4. Section 02 window-level transient vs. stationary anomaly diagnostic.
+B4 uses deterministic frozen random-weight projections inspired by YAMNet and PANNs
+encoder topologies, not pretrained AudioSet checkpoints. References are fitted on
+`model_train_source_normal` only. The historical K=5 ablation included calibration-normal
+standardiser fits; approved ADR-009 Option A now prohibits those new executions.
+Table-only comparison repair reuses recorded development metrics without audio,
+embedding extraction, model training, or changes to frozen encoder weights.
 """
 
 from __future__ import annotations
@@ -47,6 +39,7 @@ from argus.evaluation.score_standardization import (
     CALIBRATION_FIT_SCORE_ROLE,
     FIT_SCORE_ROLE,
     PERMITTED_STANDARDIZER_FIT_ROLES,
+    ScoreStandardizationLeakageError,
     fit_section_score_standardizer,
     standardize_scores,
 )
@@ -102,6 +95,8 @@ from argus.models.statistical_sanity import (
 
 B4_YAMNET_METHOD_ID = "b4_yamnet_mobilenet_v1_ledoit_wolf_mahalanobis_sq"
 B4_PANNS_METHOD_ID = "b4_panns_cnn14_compact_ledoit_wolf_mahalanobis_sq"
+B4_CONTROL_DESCRIPTION = "Untrained Random-Weight Topology Baseline (Deterministic Frozen Init Control)"
+B4_CONTROL_STATUS = "day40_deterministic_frozen_init_control"
 
 ENCODER_ID_TO_METHOD_ID: Mapping[str, str] = {
     "yamnet_mobilenet_v1": B4_YAMNET_METHOD_ID,
@@ -252,6 +247,108 @@ def _csv_text(rows: Sequence[Mapping[str, object]], columns: Sequence[str]) -> s
     for row in rows:
         writer.writerow({column: row.get(column, "") for column in columns})
     return stream.getvalue()
+
+
+def _build_baseline_summary_row(
+    split_role: str,
+    baseline_id: str,
+    method_id: str,
+    method_status: str,
+    m_rows: Sequence[Mapping[str, object]],
+    param_count: int | str,
+    edge_gate: bool | str,
+    note: str,
+) -> Mapping[str, object]:
+    by_sec = {
+        (str(row["method_id"]), str(row["section"])): row
+        for row in m_rows
+        if str(row["split_role"]) == split_role
+    }
+    overall = by_sec[(method_id, "overall")]
+    return {
+        "split_role": split_role,
+        "baseline_id": baseline_id,
+        "method_id": method_id,
+        "method_status": method_status,
+        "overall_roc_auc": float(overall["roc_auc"]),
+        "overall_standardized_pauc_at_0_1": float(overall["standardized_pauc_at_0_1"]),
+        "section_00_roc_auc": float(by_sec[(method_id, "00")]["roc_auc"]),
+        "section_01_roc_auc": float(by_sec[(method_id, "01")]["roc_auc"]),
+        "section_02_roc_auc": float(by_sec[(method_id, "02")]["roc_auc"]),
+        "false_positive_rate": float(overall["false_positive_rate"]),
+        "recall": float(overall["recall"]),
+        "f1": "" if overall.get("f1") in (None, "") else float(overall["f1"]),
+        "parameter_count": param_count,
+        "edge_mcu_gate_passed": edge_gate,
+        "interpretation": note,
+    }
+
+
+def regenerate_frozen_baseline_comparison(
+    b4_section_metrics_csv: Path,
+    baseline_comparison_csv: Path,
+) -> Mapping[str, object]:
+    """Repair B4 comparison rows from recorded development metrics without model execution."""
+    with b4_section_metrics_csv.open("r", encoding="utf-8", newline="") as stream:
+        metric_rows = tuple(csv.DictReader(stream))
+    expected_metric_keys = {
+        (method_id, role, section)
+        for method_id in (B4_YAMNET_METHOD_ID, B4_PANNS_METHOD_ID)
+        for role in SCORE_ROLES
+        for section in ("overall", *SECTIONS)
+    }
+    metric_keys = {
+        (row["method_id"], row["split_role"], row["section"])
+        for row in metric_rows
+    }
+    if metric_keys != expected_metric_keys or len(metric_rows) != len(expected_metric_keys):
+        raise ValueError("B4 metrics must contain unique, complete method/role/section keys")
+
+    with baseline_comparison_csv.open("r", encoding="utf-8", newline="") as stream:
+        reader = csv.DictReader(stream)
+        if tuple(reader.fieldnames or ()) != BASELINE_COMPARISON_COLUMNS:
+            raise ValueError("Unexpected frozen baseline comparison schema")
+        comparison_rows = tuple(reader)
+    if any(row["split_role"] not in SCORE_ROLES for row in comparison_rows):
+        raise ValueError("Baseline comparison may contain only permitted development roles")
+
+    topology_notes = {
+        B4_YAMNET_METHOD_ID: "YAMNet MobileNetV1-style topology + Ledoit-Wolf Mahalanobis",
+        B4_PANNS_METHOD_ID: "PANNs CNN14 compact-style topology + Ledoit-Wolf Mahalanobis",
+    }
+    b4_keys = [
+        (row["method_id"], row["split_role"])
+        for row in comparison_rows
+        if row["method_id"] in topology_notes
+    ]
+    expected_b4_keys = {
+        (method_id, role) for method_id in topology_notes for role in SCORE_ROLES
+    }
+    if set(b4_keys) != expected_b4_keys or len(b4_keys) != len(expected_b4_keys):
+        raise ValueError("Baseline comparison must contain one B4 row per method and role")
+
+    repaired_rows = [
+        _build_baseline_summary_row(
+            split_role=row["split_role"],
+            baseline_id=row["baseline_id"],
+            method_id=row["method_id"],
+            method_status=B4_CONTROL_STATUS,
+            m_rows=metric_rows,
+            param_count=row["parameter_count"],
+            edge_gate=row["edge_mcu_gate_passed"],
+            note=f"{B4_CONTROL_DESCRIPTION}; {topology_notes[row['method_id']]}",
+        )
+        if row["method_id"] in topology_notes
+        else row
+        for row in comparison_rows
+    ]
+    _atomic_write_text(
+        baseline_comparison_csv, _csv_text(repaired_rows, BASELINE_COMPARISON_COLUMNS)
+    )
+    return {
+        "b4_rows_updated": len(b4_keys),
+        "baseline_comparison_sha256": _sha256_file(baseline_comparison_csv),
+    }
 
 
 def load_b4_encoder_specs(
@@ -843,9 +940,15 @@ def run_day40_pretrained_b4_and_window_ablation(
     experiment_config_path: Path,
     repository_root: Path,
 ) -> Mapping[str, Any]:
-    """Execute Day 40 (WP-1.2 & WP-1.3) end-to-end and write governed artifacts."""
+    """Execute the Day 40 untrained random-weight B4 topology controls and aggregation pipeline."""
     t_start = time.perf_counter()
     spec = load_day40_experiment_spec(experiment_config_path, repository_root)
+    for fit_role in spec.standardizer_fit_roles:
+        if fit_role not in PERMITTED_STANDARDIZER_FIT_ROLES:
+            raise ScoreStandardizationLeakageError(
+                f"ADR-009 forbids Day 40 standardiser fit role {fit_role!r}; "
+                "use --verify-table-only to repair the archived comparison without model execution."
+            )
 
     # 1. Verify hashes of frozen caches and baseline score files
     _require_hash(
@@ -978,39 +1081,10 @@ def run_day40_pretrained_b4_and_window_ablation(
     # Load frozen Day 13 OCSVM (B2) metrics for comparison completeness
     ocsvm_metrics_path = repository_root / "results/baselines/day13_ocsvm_evaluation_v1/section_metrics.csv"
     with ocsvm_metrics_path.open("r", encoding="utf-8", newline="") as stream:
-        b2_raw_rows = tuple(csv.DictReader(stream))
-
-    def _build_baseline_summary_row(
-        split_role: str,
-        baseline_id: str,
-        method_id: str,
-        method_status: str,
-        m_rows: Sequence[Mapping[str, object]],
-        param_count: int | str,
-        edge_gate: bool | str,
-        note: str,
-    ) -> Mapping[str, object]:
-        by_sec = {
-            str(r["section"]): r for r in m_rows if str(r["split_role"]) == split_role
-        }
-        ov = by_sec["overall"]
-        return {
-            "split_role": split_role,
-            "baseline_id": baseline_id,
-            "method_id": method_id,
-            "method_status": method_status,
-            "overall_roc_auc": float(ov["roc_auc"]),
-            "overall_standardized_pauc_at_0_1": float(ov["standardized_pauc_at_0_1"]),
-            "section_00_roc_auc": float(by_sec["00"]["roc_auc"]),
-            "section_01_roc_auc": float(by_sec["01"]["roc_auc"]),
-            "section_02_roc_auc": float(by_sec["02"]["roc_auc"]),
-            "false_positive_rate": float(ov["false_positive_rate"]),
-            "recall": float(ov["recall"]),
-            "f1": "" if ov.get("f1") in (None, "") else float(ov["f1"]),
-            "parameter_count": param_count,
-            "edge_mcu_gate_passed": edge_gate,
-            "interpretation": note,
-        }
+        b2_raw_rows = tuple(
+            {**row, "method_id": "handcrafted_rbf_ocsvm_frozen_day13"}
+            for row in csv.DictReader(stream)
+        )
 
     comparison_rows: list[Mapping[str, object]] = []
     for role in SCORE_ROLES:
@@ -1055,11 +1129,11 @@ def run_day40_pretrained_b4_and_window_ablation(
                 role,
                 "B4-YAMNet",
                 B4_YAMNET_METHOD_ID,
-                "day40_frozen_pretrained_encoder",
+                B4_CONTROL_STATUS,
                 b4_metric_rows,
                 b4_diagnostics[B4_YAMNET_METHOD_ID]["governance"]["parameter_count"],
                 b4_diagnostics[B4_YAMNET_METHOD_ID]["edge_profile"]["gate_passed"],
-                "Frozen YAMNet MobileNetV1 topology + Ledoit-Wolf Mahalanobis",
+                f"{B4_CONTROL_DESCRIPTION}; YAMNet MobileNetV1-style topology + Ledoit-Wolf Mahalanobis",
             )
         )
         comparison_rows.append(
@@ -1067,11 +1141,11 @@ def run_day40_pretrained_b4_and_window_ablation(
                 role,
                 "B4-PANNs",
                 B4_PANNS_METHOD_ID,
-                "day40_frozen_pretrained_encoder",
+                B4_CONTROL_STATUS,
                 b4_metric_rows,
                 b4_diagnostics[B4_PANNS_METHOD_ID]["governance"]["parameter_count"],
                 b4_diagnostics[B4_PANNS_METHOD_ID]["edge_profile"]["gate_passed"],
-                "Frozen PANNs CNN14 compact topology + Ledoit-Wolf Mahalanobis",
+                f"{B4_CONTROL_DESCRIPTION}; PANNs CNN14 compact-style topology + Ledoit-Wolf Mahalanobis",
             )
         )
         comparison_rows.append(
@@ -1539,6 +1613,7 @@ __all__ = [
     "compute_section02_window_diagnostic",
     "load_b4_encoder_specs",
     "load_day40_experiment_spec",
+    "regenerate_frozen_baseline_comparison",
     "run_day40_pretrained_b4_and_window_ablation",
     "verify_cache_and_lineage_alignment",
     "verify_frozen_score_parity",

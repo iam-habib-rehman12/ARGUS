@@ -194,7 +194,7 @@ class TemporalAggregationTest(unittest.TestCase):
         self.assertGreater(top2_zscore.roc_auc, mean_none.roc_auc)
         self.assertGreater(max_iqr.recall, mean_none.recall)
 
-    def test_build_recording_window_score_rows_and_calibration_fit_role(self) -> None:
+    def test_build_recording_window_score_rows_and_reject_calibration_fit_role(self) -> None:
         lineage_rows, train_idx, train_scores, eval_idx, eval_scores = (
             _build_synthetic_lineage()
         )
@@ -212,23 +212,17 @@ class TemporalAggregationTest(unittest.TestCase):
         expected_mean = np.mean([float(first[f"window_{w}_score"]) for w in range(5)])
         self.assertAlmostEqual(float(first["score"]), float(expected_mean), places=12)
 
-        cal_cells = evaluate_scoring_and_aggregation_grid(
-            lineage_rows,
-            train_idx,
-            train_scores,
-            eval_idx,
-            eval_scores,
-            aggregation_methods=("mean", "max", "percentile_90"),
-            standardization_modes=("none", "zscore", "iqr"),
-            standardizer_fit_role="threshold_calibration_source",
-        )
-        self.assertTrue(
-            any(
-                c.standardizer_fit_role == "threshold_calibration_source"
-                for c in cal_cells
-                if c.standardization_mode != "none"
+        with self.assertRaises(ScoreStandardizationLeakageError):
+            evaluate_scoring_and_aggregation_grid(
+                lineage_rows,
+                train_idx,
+                train_scores,
+                eval_idx,
+                eval_scores,
+                aggregation_methods=("mean", "max", "percentile_90"),
+                standardization_modes=("none", "zscore", "iqr"),
+                standardizer_fit_role="threshold_calibration_source",
             )
-        )
 
 
 if __name__ == "__main__":

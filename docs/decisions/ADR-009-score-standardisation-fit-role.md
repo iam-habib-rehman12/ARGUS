@@ -1,73 +1,83 @@
 # ADR-009: Score-Standardisation Fit Role
 
-- **Status:** Proposed — pending supervisor sign-off (Decision D2 / ARGUS-011)
+- **Status:** Approved
 - **Date:** 2026-10-27
-- **Supersedes:** the mislabelled "ADR-001 standardisation" references in the Day 39/Day 40 reports
+- **Approval date:** 2026-11-06
+- **Decision:** Option A — training-normal records exclusively for standardiser fitting
+- **Supersedes:** the mislabelled "ADR-001 standardisation" references in the Day 39/Day 40 reports and the former diagnostic calibration-fit exception
 - **Related:** `docs/project_specification.md` §14; `src/argus/evaluation/score_standardization.py`; `docs/roadmap_2026_10_to_2027_03/research_decisions_required.md` (D2)
 
 ---
 
 ## Context
 
-Two documents disagree about which normal recordings may fit per-section score-standardisation parameters:
+PSD §14 historically permitted normal calibration recordings for score normalisation and threshold fitting, whereas the original standardiser implementation fitted only training-normal scores. A subsequent implementation permitted both roles while still listing `threshold_calibration_source` as forbidden. This contradictory permission set is resolved by the approved decision below.
 
-- **PSD §14** states that *normal calibration* data are permitted for score normalisation and threshold fitting.
-- **`score_standardization.py`** originally hard-coded `model_train_source_normal` and rejected `threshold_calibration_source`.
+The recorded Day 39 development ablation retained `mean + none` because the evaluated standardisation changes were inconclusive and increased selection false-positive rates. In its clean control-arm comparison, selection FPR was `0.0944` for `none`, `0.1222` for calibration-fit `zscore`, and `0.1111` for calibration-fit `iqr`. The reported paired 95% ROC-AUC difference intervals crossed zero: `[-0.0082, +0.0240]` for `zscore` and `[-0.0072, +0.0210]` for `iqr`.
 
-The Day 39 ablation showed that fitting on the 60 calibration normals (20 per section) inflates out-of-sample FPR from `0.0944` (`none`) to `0.1222` (`zscore`) and `0.1111` (`iqr`) on clean data. Every 95% paired bootstrap interval crossed zero. Fitting on the 900 train normals per section is statistically more stable, but it uses data that were also used to train the encoder; that is not leakage for a *post-hoc affine rescaling* of held-out scores, but it must be declared.
-
-The code now permits both roles (`PERMITTED_STANDARDIZER_FIT_ROLES`), while `FORBIDDEN_FIT_ROLES` still lists `threshold_calibration_source`. That contradiction must be resolved.
+These are historical development findings, not final-test estimates or proof of statistical equivalence. Positive affine rescaling preserves within-section ranks; this does not establish the cause of a section's ranking failure.
 
 ---
 
 ## Decision
 
-**Option A is the default for all primary experiments:**
+**Approved decision: Option A.**
 
-1. Fit per-section location/scale `(μ_s, σ_s)` or `(median_s, IQR_s)` on **normal recordings from `model_train_source_normal`**.
-2. Fit the scalar decision threshold `τ` on **normal recordings from `threshold_calibration_source`** after standardisation.
-3. Report the calibration-set metrics as **diagnostic**, not as out-of-sample generalisation.
+1. Fit any per-section score-standardisation location/scale parameters exclusively on **normal recordings from `model_train_source_normal`**. The public permission contract is:
+   ```python
+   PERMITTED_STANDARDIZER_FIT_ROLES = ("model_train_source_normal",)
+   ```
+2. Keep **`threshold_calibration_source` exclusively in `FORBIDDEN_FIT_ROLES` for standardiser fitting**, including when explicitly supplied as `fit_role`. No diagnostic flag may bypass this restriction.
+3. Fit the scalar decision threshold exclusively on **normal recordings from `threshold_calibration_source`**, using the frozen scoring rule. Threshold fitting and score-standardiser fitting are distinct operations.
+4. Retain **`mean + none`** as the approved scoring rule for downstream experiments: arithmetic mean of the five window scores, with no score standardisation.
+5. Report calibration metrics as threshold-fit diagnostics, not out-of-sample generalisation estimates. `model_selection_source` may compare candidates but may not fit standardisation parameters or thresholds.
+6. Never read or process `normal_validation_source`, `reserved_target_adaptation_normal`, `final_source_test`, or `final_target_test` during development.
 
-**Option B remains permitted only as a labelled diagnostic:**
+**Option B is not permitted for new execution**, including labelled diagnostics. Previously generated calibration-fit results remain historical evidence; their existence does not authorise further calibration-fit processing.
 
-- Fit the standardiser on `threshold_calibration_source` normals (20/section) and report it explicitly as `fit_role=threshold_calibration_source, in_sample_calibration=true`.
-- It may not be used to select the default pipeline.
+---
 
-No other role may fit standardisation parameters. The four protected roles remain prohibited.
+## Ratified scoring outcome and evidence
+
+- `results/experiments/day39_temporal_aggregation_v1/experiment_report.md`, §§1–4: partially blocked aggregation inputs and inconclusive standardisation; explicitly retains the unstandardised mean baseline.
+- `results/experiments/b5_scoring_ablation_v1/experiment_report.md`, Decision: the later B5 window-score ablation records 6,000 metric rows and 25 distinct scoring cells per group, and also selects `mean:none`.
+- `results/experiments/b5_scoring_ablation_v1/decision.json`: `selected_rule = "mean:none"`, `passing_candidates = []`. Its recorded criterion requires a higher three-seed mean ROC-AUC, paired 95% CI lower bounds above zero for at least two of three seeds, and selection FPR ≤ 0.10 for every seed.
+
+The later B5 outcome is supporting evidence, not a claim that all 6,000 metric rows were executed in the original Day 39 experiment. Its ranked-candidate bootstrap intervals are conditional on selection and not multiplicity-corrected. Retention of the simplest scoring rule does not certify baseline performance, all-arm FPR compliance, noise robustness, or unseen-domain generalisation.
 
 ---
 
 ## Consequences
 
-- `score_standardization.py` must expose a single, non-contradictory permission set. `threshold_calibration_source` is permitted only under an explicit diagnostic flag.
-- Every reported standardisation result must record `fit_role`, `sample_count`, `standardizer_sha256`, and whether the evaluation role was used for fitting.
-- Day 39 and Day 40 tables must be relabelled: the calibration-fit rows are in-sample diagnostics.
-- The default `mean + none` rule is retained until a candidate beats it with a paired 95% CI excluding zero and calibration FPR ≤ 0.10.
+- Permitted and forbidden standardiser-fit roles must be disjoint; only training-normal records may fit `zscore` or `iqr` moments.
+- Reusing training-normal scores for post-hoc scaling must be declared. It does not turn training diagnostics into held-out evidence.
+- Any future approved standardisation result must record its fit role, sample counts and standardiser hash; none may fit on the evaluation or calibration role.
+- Historical calibration-fit tables, frozen scores and experiment receipts remain unchanged. They are not reinterpreted as compliant prospective executions.
+- Replacing `mean + none` requires a separately approved protocol and new permitted-development evidence; this ADR does not authorise retraining or holdout access.
 
 ---
 
 ## Alternatives considered
 
-1. **Option B as default (PSD-literal).** Rejected: n=20/section makes the scale estimate unstable and inflates FPR.
-2. **No standardisation.** Retained as the current default; the ablation will decide whether any standardisation earns adoption.
-3. **Fit on `normal_validation_source`.** Rejected: it is a protected holdout reserved for a single Gate 4 check.
+1. **Option B as default or diagnostic (PSD-literal).** Rejected prospectively: calibration recordings are reserved for threshold fitting, not standardiser fitting.
+2. **No standardisation.** Retained as the frozen scoring rule; the evaluated candidates did not satisfy the recorded replacement criterion.
+3. **Fit on protected normal-validation or final-test data.** Rejected: protected roles cannot influence development fitting or selection.
 
 ---
 
 ## Implementation notes
 
-- Add `fit_role` and `in_sample_calibration` columns to the standardisation receipts.
-- Keep the strict rejection of anomalous records and protected roles.
-- Do not change the frozen Day 37 scores.
-- The B5 ablation (`results/experiments/b5_window_export_v1`) must report both fit roles side by side under this ADR.
+- Enforce the singleton tuple and reject anomalous, calibration, selection and protected-role fit inputs.
+- Update regression tests so an explicit calibration fit role is rejected rather than accepted.
+- Preserve the original Day 37 scores and Day 39/Day 40 experiment receipts.
+- The separately authorised B4 comparison CSV correction is a table-only join repair, not a model rerun. Its corrected hash differs from the historical Day 40 receipt; that receipt remains evidence of the original output, not verification of the repaired table.
 
 ---
 
 ## Approval
 
-| Role | Name | Signature | Date |
-|---|---|---|---|
-| Student A (ML/statistics) | | | |
-| Student B (data/governance) | | | |
-| Student C (edge/systems) | | | |
-| Supervisor | | | |
+Approval is recorded from the Sprint 1 task authorization dated 2026-11-06; no individual names or signatures are inferred.
+
+| Date | Role | Status |
+|---|---|---|
+| 2026-11-06 | Academic Supervisor & Team Leads | Approved |

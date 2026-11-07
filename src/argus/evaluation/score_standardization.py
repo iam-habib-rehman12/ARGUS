@@ -30,12 +30,7 @@ from argus.evaluation.metrics import ScoreRecord
 
 FIT_SCORE_ROLE = "model_train_source_normal"
 CALIBRATION_FIT_SCORE_ROLE = "threshold_calibration_source"
-PERMITTED_STANDARDIZER_FIT_ROLES = frozenset(
-    {
-        FIT_SCORE_ROLE,
-        CALIBRATION_FIT_SCORE_ROLE,
-    }
-)
+PERMITTED_STANDARDIZER_FIT_ROLES = ("model_train_source_normal",)
 SUPPORTED_METHODS = frozenset({"zscore", "iqr"})
 
 FORBIDDEN_FIT_ROLES = frozenset(
@@ -187,8 +182,9 @@ def fit_section_score_standardizer(
         Strictly positive additive constant in the denominator `(scale + epsilon)` for
         numerical stability under near-zero variance.
     fit_role:
-        Governance role permitted for fitting location/scale moments (`"model_train_source_normal"`
-        by default per ADR-001 Option A, or `"threshold_calibration_source"` per ADR-001 Option B / PSD §14).
+        Governance role permitted for fitting location/scale moments:
+        `"model_train_source_normal"` exclusively under approved ADR-009 Option A.
+        Calibration normals may fit thresholds, not score-standardisation parameters.
     """
     if method not in SUPPORTED_METHODS:
         raise ValueError(
