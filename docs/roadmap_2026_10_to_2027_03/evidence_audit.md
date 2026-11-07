@@ -5,6 +5,9 @@
 **Planning Horizon:** 20 October 2026 – 20 March 2027  
 **Git Baseline:** Branch `main` @ Commit `a473eca897e53be84dc661b137e04c949a3e9673`  
 **Audit Date:** 20 October 2026  
+**Scoped Amendment Date:** 7 November 2026 (DEF-005)
+
+Only the Day 37 3-seed summary and added noise table were rechecked by this amendment; other sections and evidence-state labels remain the historical audit, not a current re-verification. Frozen experiment receipts remain unchanged.
 
 ---
 
@@ -86,7 +89,25 @@ All executed baselines were evaluated on `model_selection_source` ($n=120$: 60 n
 | **B3** | Log-Mel Conv Autoencoder (`day19`) | `REPRODUCED_FROM_FROZEN_ARTIFACTS` | `0.5792` | `0.5561` | `0.5978` | Reconstruction MSE dominated by background variance (`day20`). |
 | **B4** | Frozen Pretrained Embeddings | `UNIT_TESTED` | *Not Run* | *Not Run* | *Not Run* | Code in `src/argus/models/pretrained_embeddings.py`; no real-audio run or checkpoint weights yet. |
 | **B5 (1-seed)** | Compact CNN Section Encoder (`day23`) | `REPRODUCED_FROM_FROZEN_ARTIFACTS` | `0.6428` | `0.5272` | `0.4936` | Seed `22082026`: Sec `00` (`0.6100`), Sec `01` (`0.8375`), Sec `02` (`0.5450`). |
-| **B5 (3-seed)** | Unaugmented vs. DEMAND-Augmented (`day37`) | `REPRODUCED_FROM_FROZEN_ARTIFACTS` | `0.6456` vs `0.6396` (clean) | `0.5240` vs `0.5225` (clean) | `0.5008` vs `0.4933` (clean) | Augmentation did not improve noisy AUC (`-0.006` to `-0.025` delta). |
+| **B5 (3-seed)** | Unaugmented vs. DEMAND-Augmented (`day37`) | `REPRODUCED_FROM_FROZEN_ARTIFACTS` | `0.6399` vs `0.6476` (clean) | `0.5828` vs `0.5634` (clean) | `0.5476` vs `0.5644` (clean) | Mean ROC-AUC deltas are positive for clean, 0 dB and -6 dB, but negative for +12 dB and +6 dB; covariance-reference asymmetry prevents causal attribution. |
+
+### 4.1.1 Day 37 Noise Summary — DEF-005 Correction (2026-11-07)
+
+**Verification level:** Arithmetic recomputed from the frozen `results/checkpoints/day37_due_demand_b5_v1/snr_degradation_metrics.csv`, SHA-256 `f0fd77ff9732b6df3307a13d298afe01dfd83d80257209451d678e26c79cc5dd`. This is not a model replay. No Day 37 model was retrained, and no score or metric artifact was regenerated.
+
+The following are three-seed means for `model_selection_source`, section `overall`, using seeds `22082026`, `22082027`, and `22082028`. Control is `due-b5-unaugmented-v1`; treatment is `due-b5-demand-augmented-v1`. Each delta is treatment minus control, calculated before rounding. Calibration ROC-AUC values in the baseline row above are separate `threshold_calibration_source` diagnostics, not pooled with selection.
+
+| Evaluation Condition | Control Mean ROC-AUC | Treatment Mean ROC-AUC | Mean Delta ROC-AUC | Control Mean FPR | Treatment Mean FPR |
+|---|---:|---:|---:|---:|---:|
+| `clean` | 0.6399 | 0.6476 | +0.0077 | 0.0944 | 0.1278 |
+| `demand_snr_+12db` | 0.6484 | 0.6422 | -0.0062 | 0.0889 | 0.1389 |
+| `demand_snr_+6db` | 0.6528 | 0.6513 | -0.0015 | 0.1056 | 0.0833 |
+| `demand_snr_+0db` | 0.6054 | 0.6313 | +0.0259 | 0.3667 | 0.0833 |
+| `demand_snr_-6db` | 0.5557 | 0.6016 | +0.0458 | 0.8333 | 0.1056 |
+
+Per-seed clean deltas: `+0.0297`, `+0.0006`, `-0.0072`. Per-seed 0 dB deltas: `+0.0819`, `-0.0103`, `+0.0061`. The positive 0 dB mean therefore includes a negative seed result; neither clean nor 0 dB improves for every seed.
+
+**Interpretation:** These are recorded point estimates, not proof of a causal augmentation benefit. The original experiment has covariance-reference asymmetry (DEF-004): the control reference uses clean training representations, while treatment uses post-epoch-12 augmented representations (`provider(12)`), as recorded in `docs/day37_review.md`. Representation learning and reference fitting both change between arms. Positive clean/severe-noise mean deltas coexist with negative mild-noise mean deltas, and treatment clean FPR exceeds 0.10. Matched clean-reference evaluation and paired recording-level uncertainty remain necessary before claiming a reliable augmentation effect or noise robustness. This reporting correction does not resolve DEF-004 or establish unseen-domain generalisation.
 
 ### 4.2 Critical Statistical & Methodological Audit of Day 39 (`WP-1.1`)
 In Day 39 (`results/experiments/day39_temporal_aggregation_v1/`), we audited whether post-hoc per-section score standardisation and temporal aggregation could be evaluated on `results/checkpoints/day37_due_demand_b5_v1/development_scores.csv`. Four foundational forensic findings govern all subsequent roadmap work:
