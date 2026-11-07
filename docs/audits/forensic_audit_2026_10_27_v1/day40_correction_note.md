@@ -56,6 +56,23 @@
 
 **Consequence:** the temporal-aggregation and standardisation ablation did not evaluate the primary model. The Day 40 statement "`BLK-001` & `BLK-002` Resolved" must be replaced with "resolved for B1/B3/B4; open for B5".
 
+### 3.1 Scoped DEF-011 tracking and receipt-preservation amendment — 2026-11-07
+
+**Status: artifact tracking resolved; historical producing-code provenance and model replay remain unverified.** Section 3 describes the original Day 40 outputs. The later, separate B5 exports do not retroactively add B5 rows to that original experiment.
+
+A read-only audit from clean checkout `4df53fd` directly verified:
+
+- All 13 files in `results/experiments/b5_window_export_v1/` and `results/experiments/b5_scoring_ablation_v1/`, plus both verifier/ablation scripts, are tracked. The two scripts entered Git in `670409a3ac6546722e53a60ab45844e777bf05be`; the audit's claim that they exist only uncommitted on disk is stale.
+- Five export artifact hashes, two ablation input-hash references, and the ablation configuration hash match their receipts: eight references covering six unique files. This is a consistency check, not eight independent reproduction results.
+- Twelve of the 13 artifact files match the checkout commit's raw Git bytes. The original `verification_receipt.json` has 720 CRLF line endings while its Git blob uses LF. Parsed JSON and LF-normalised bytes are identical, but raw SHA-256 values differ: working file `741f880eb0650afc6a3c649e8270b836fbd1f76661e4673075e541a7d0c7e314`; Git blob `98f0fb410b9302b92e5d828d90d9634e1b0b77965d9d63eecf79278f2d6684c2`. The original file is preserved, not reformatted.
+- The export report records `9f961d2d0808b9dae9c88fb45d374bf2b8f8bbf7`, which lacks both the verifier and ablation scripts. This does not identify the code that actually produced the original neural-model run. The ablation's `provenance.json` contains no producing Git identity. Neither later commit is substituted into either historical receipt.
+
+`scripts/verify_b5_window_export.py` now requires an explicit `--output`, rejects an existing destination before reading scores, and uses exclusive creation with LF output bytes. It also refuses a destination created concurrently after the preflight check. Verification must use a new directory, not the archived receipt destination.
+
+**Observed development checks:** 11 B5 export/verifier tests (including five new receipt-safety cases), 22 B4 tests, and 57 evaluation tests passed: 90 scoped tests, plus repository-policy and whitespace checks. Re-verification from the hash-checked saved scores covered 7,200 development window/recording rows and 16,200 train-normal rows; both maximum absolute window-mean discrepancies were `0.0`. The newly written scratch verification receipt matched the committed LF receipt byte-for-byte at SHA-256 `98f0fb410b9302b92e5d828d90d9634e1b0b77965d9d63eecf79278f2d6684c2`. The original CRLF receipt retained its original hash. This reproduces a derived verification receipt from persisted scores, not the neural-model experiment, a new scoring ablation, or a clean-tree committed-builder replay. The complete test suite was not run for this amendment.
+
+The archived calibration-fit ablation remains historical evidence under ADR-009, not an authorised prospective execution. `mean:none` remains the approved rule; retention does not prove optimality or robustness. These checks do not certify original input lineage, all dependencies, protected-role access during the historical run, or a clean-tree model replay. No audio/cache access, training, new scoring ablation, weight change or protected-recording access is authorised by this amendment.
+
 ---
 
 ## 4. The ablation accounting is 336 rows, not 168

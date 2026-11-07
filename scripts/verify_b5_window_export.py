@@ -1,6 +1,7 @@
 """Verify the B5 window-score export and produce a per-role Section 02 diagnostic.
 
-This script is read-only with respect to the experiment outputs. It:
+This script preserves the experiment outputs and requires an explicit new receipt
+path. Existing destinations are refused; new receipts use canonical LF bytes. It:
 1. Loads `development_window_scores.csv` and `development_scores.csv`.
 2. Checks row counts, key uniqueness, permitted roles, and that the arithmetic mean
    of the five exported window scores reproduces the recording score (<= 1e-12).
@@ -13,7 +14,7 @@ Usage:
     python scripts/verify_b5_window_export.py \
         --window-csv results/experiments/b5_window_export_v1/development_window_scores.csv \
         --score-csv results/experiments/b5_window_export_v1/development_scores.csv \
-        --output results/experiments/b5_window_export_v1/verification_receipt.json
+        --output results/experiments/b5_window_export_verification_v2/verification_receipt.json
 """
 
 from __future__ import annotations
@@ -93,6 +94,8 @@ def _verify_train_rows(train_rows: Sequence[Mapping[str, str]]) -> tuple[int, fl
 
 
 def verify(window_csv: Path, score_csv: Path, train_window_csv: Path, output: Path) -> Mapping[str, Any]:
+    if output.exists():
+        raise FileExistsError(f"Refusing to overwrite existing verification receipt: {output}")
     window_rows = _load(window_csv)
     score_rows = _load(score_csv)
 
@@ -198,7 +201,8 @@ def verify(window_csv: Path, score_csv: Path, train_window_csv: Path, output: Pa
         "section_02_by_role": section02,
     }
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    with output.open("x", encoding="utf-8", newline="") as stream:
+        stream.write(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
     return receipt
 
 
@@ -222,7 +226,8 @@ def main() -> int:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("results/experiments/b5_window_export_v1/verification_receipt.json"),
+        required=True,
+        help="Write a new verification receipt; existing destinations are never overwritten.",
     )
     arguments = parser.parse_args()
     receipt = verify(

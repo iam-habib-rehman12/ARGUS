@@ -2,7 +2,13 @@
 
 from __future__ import annotations
 
+import importlib.util
+from io import StringIO
+import json
+from pathlib import Path
+import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -174,6 +180,141 @@ class B5WindowExportTest(unittest.TestCase):
                 evaluation_condition="clean",
                 snr_db="none",
             )
+
+
+class B5WindowExportVerifierTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.script = Path(__file__).resolve().parents[2] / "scripts/verify_b5_window_export.py"
+        spec = importlib.util.spec_from_file_location("b5_window_export_verifier_test", self.script)
+        self.verifier = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.verifier)
+
+    @staticmethod
+    def _synthetic_rows() -> tuple[tuple[dict[str, str], ...], tuple[dict[str, str], ...]]:
+        seeds = ("22082026", "22082027", "22082028")
+        arms = ("due-b5-unaugmented-v1", "due-b5-demand-augmented-v1")
+        conditions = (
+            "clean", "demand_snr_+12db", "demand_snr_+6db",
+            "demand_snr_+0db", "demand_snr_-6db",
+        )
+        roles = ("model_selection_source", "threshold_calibration_source")
+
+        def row(seed: str, arm: str, condition: str, role: str, index: int) -> dict[str, str]:
+            label = int(role != "model_train_source_normal" and index >= 60)
+            score = "9.0" if label else "1.0"
+            return {
+                "seed": seed,
+                "arm_id": arm,
+                "evaluation_condition": condition,
+                "record_id": f"synthetic-{role}-{index}",
+                "split_role": role,
+                "label": str(label),
+                "section": f"{index % 3:02d}",
+                "score": score,
+                "window_count": "5",
+                **{f"window_{window}_score": score for window in range(5)},
+            }
+
+        windows = tuple(
+            row(seed, arm, condition, role, index)
+            for seed in seeds for arm in arms for condition in conditions
+            for role in roles for index in range(120)
+        )
+        training = tuple(
+            row(seed, arm, "train_normal", "model_train_source_normal", index)
+            for seed in seeds for arm in arms for index in range(2700)
+        )
+        return windows, training
+
+    def test_cli_requires_explicit_output_before_input_access(self) -> None:
+        with patch.object(
+            self.verifier, "_load", side_effect=AssertionError("Must not read input scores")
+        ) as load, patch("sys.argv", [str(self.script)]), patch(
+            "sys.stderr", new_callable=StringIO
+        ) as stderr, self.assertRaises(SystemExit) as result:
+            self.verifier.main()
+        self.assertEqual(result.exception.code, 2)
+        self.assertIn("--output", stderr.getvalue())
+        load.assert_not_called()
+
+    def test_existing_receipt_is_preserved_before_input_access(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            output = root / "existing_receipt.json"
+            payload = b"synthetic existing receipt\n"
+            output.write_bytes(payload)
+            with patch.object(
+                self.verifier, "_load", side_effect=AssertionError("Must not read input scores")
+            ) as load, self.assertRaisesRegex(FileExistsError, "Refusing to overwrite"):
+                self.verifier.verify(
+                    root / "windows.csv", root / "scores.csv", root / "train.csv", output
+                )
+            self.assertEqual(output.read_bytes(), payload)
+            load.assert_not_called()
+
+    def test_cli_refuses_existing_receipt_before_input_access(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / "existing_receipt.json"
+            payload = b"synthetic existing receipt\n"
+            output.write_bytes(payload)
+            with patch.object(
+                self.verifier, "_load", side_effect=AssertionError("Must not read input scores")
+            ) as load, patch("sys.argv", [
+                str(self.script), "--output", str(output)
+            ]), self.assertRaisesRegex(FileExistsError, "Refusing to overwrite"):
+                self.verifier.main()
+            self.assertEqual(output.read_bytes(), payload)
+            load.assert_not_called()
+
+    def test_fresh_receipt_uses_canonical_lf_bytes(self) -> None:
+        windows, training = self._synthetic_rows()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            output = root / "new_run/verification_receipt.json"
+            with patch.object(self.verifier, "_load", side_effect=(
+                windows, windows, training,
+            )) as load:
+                receipt = self.verifier.verify(
+                    root / "windows.csv", root / "scores.csv", root / "train.csv", output
+                )
+            self.assertEqual(load.call_count, 3)
+            payload = output.read_bytes()
+            self.assertEqual(
+                payload, (json.dumps(receipt, indent=2, sort_keys=True) + "\n").encode("utf-8")
+            )
+            self.assertNotIn(b"\r\n", payload)
+            self.assertEqual(receipt["window_rows"], 7200)
+            self.assertEqual(receipt["train_window_rows"], 16200)
+            self.assertEqual(receipt["max_abs_parity_diff"], 0.0)
+            self.assertEqual(receipt["train_max_abs_parity_diff"], 0.0)
+            self.assertEqual(receipt["role_counts"], {
+                "model_selection_source": 3600, "threshold_calibration_source": 3600,
+            })
+
+    def test_concurrently_created_receipt_is_not_overwritten(self) -> None:
+        windows, training = self._synthetic_rows()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            output = root / "verification_receipt.json"
+            payload = b"synthetic concurrently created receipt\n"
+            sources = {
+                root / "windows.csv": windows,
+                root / "scores.csv": windows,
+                root / "train.csv": training,
+            }
+
+            def load(path: Path) -> tuple[dict[str, str], ...]:
+                if not output.exists():
+                    output.write_bytes(payload)
+                return sources[path]
+
+            with patch.object(self.verifier, "_load", side_effect=load), self.assertRaises(
+                FileExistsError
+            ):
+                self.verifier.verify(
+                    root / "windows.csv", root / "scores.csv", root / "train.csv", output
+                )
+            self.assertEqual(output.read_bytes(), payload)
 
 
 if __name__ == "__main__":

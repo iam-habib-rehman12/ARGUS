@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "audit_id": "project-status-2026-11-07-v1",
+  "date": "2026-11-07",
+  "evidence_type": "bounded_project_status_audit_with_synthetic_development_checks_not_experiment_replay",
+  "audited_head": "4df53fd6a388afa23ec5c34ee703093fbdeffe26",
+  "working_tree_clean_at_start": false,
+  "preexisting_modified_paths": [
+    "docs/audits/forensic_audit_2026_10_27_v1/day40_correction_note.md",
+    "scripts/verify_b5_window_export.py",
+    "tests/models/test_b5_window_export.py"
+  ],
+  "audit_changes": "New documentation files only in docs/audits/project_status_2026_11_07_v1; preexisting changes preserved; no commits created",
+  "lineage_scope": "Documentation and inspected source/config parents only; no feature/cache/dataset derivative was generated",
+  "source_sha256": {
+    "scripts/verify_b5_window_export.py": "97ab006894110836a520d82640bfe7debd614fd0a19da3340f5e62b0ba74322e",
+    "tests/models/test_b5_window_export.py": "ac4dc4264c5f362d412cb9f647f598753f300fcbd03f28da4780b79b35fce917",
+    "docs/audits/forensic_audit_2026_10_27_v1/day40_correction_note.md": "ebb38967b1b1886607ed2f50ad7020c463d8b9672ec9585f39afc8d35cb606fd",
+    "src/argus/models/pretrained_b4_development.py": "6c1f36a3bdec930945c3219305ad905bbaf0d4072cfaf1bb0a5f6ca26719c0ec",
+    "src/argus/models/due_demand_b5.py": "6e1d241b35fee0c6debf5036b50986582847dc9e460bc23eb7923ca63b3719b2",
+    "src/argus/audio/due_demand_augmentation.py": "d2a713b2b2882650d4aec3e13bb4c48e56ea0a110f5805d4f1b0a4715cf958b4",
+    "scripts/run_b5_scoring_ablation.py": "796672e67950cb546e31c26bffd65074ed6410635d923de1ce63e7e1393197ca",
+    "src/argus/models/compact_cnn.py": "bdf5b3bfac13f2e38a7f6b02a763c0362c06209a84d76bd8082d3b2b250e5e63",
+    "configs/models/compact_cnn_v1.toml": "db73d84fbc43590aa2748f4c33fbf5c8c3fc0210837cf2ee025ba6adbfb0b2ca",
+    "src/argus/edge/quantization_parity.py": "2b053a005a02e258c627d742052335bb1b306d0eba4c9afb71e3129374af009d",
+    "src/argus/edge/profiling.py": "322ef8d5f64386910ca4eac225998383cfbfba80876181417e75eafa62236c91",
+    "src/argus/data/leakage.py": "dd27ee6b2e44d970fd4695993cbc9292e42c18916243172afce917f864946aed",
+    "docs/decisions/ADR-009-score-standardisation-fit-role.md": "89a9756d21f02d519a784ca32b9d542ed2f8c9e923cc2f942487f4970108a241",
+    "pyproject.toml": "f9a2082d585a708188761a98dd7d43f03cf2d401d853bf894e637b8826c83003"
+  },
+  "audit_output_sha256": {
+    "audit.md": "b80a384ff9a06ceb0326850d754c94fb6286caca01e4b679f8fae54c72da5a2c",
+    "audit.html": "4c48bf555a99d5b1773f75603ee84f0a2f22d855f9504dc37fa844ce4daf3bc4",
+    "maturity_matrix.csv": "18795a80d62600d8643978d67c585f4a0f730bcc64432845a9ac14e5da5bfb10",
+    "findings.csv": "020c1f612951b566c01d35243dd2d7e55d36e777f83ebd6a1817902d05ec64a5"
+  },
+  "validation": {
+    "allowlisted_tests": {
+      "passed": 21,
+      "deselected": 1,
+      "selectors": [
+        "tests/models/test_b5_window_export.py",
+        "tests/models/test_pretrained_b4_development.py::Day40CommittedBuilderTest"
+      ],
+      "selection_filter": "not test_original_day40_receipt_is_not_reanchored",
+      "external_pytest_plugins_disabled": true,
+      "conftest_and_cacheprovider_disabled": true,
+      "temporary_outputs": "session scratchpad only",
+      "scope": "synthetic export/verifier and code-only provenance tests; dirty-tree development validation"
+    },
+    "synthetic_contract_probes": {
+      "runner_executed": false,
+      "decision_ast_branch_executed": true,
+      "train_row_validator_executed": true,
+      "nan_train_parity_accepted": true,
+      "nan_reported_max_abs_difference": 0.0,
+      "one_seed_two_arms_replacement_accepted": true,
+      "negative_three_seed_mean_replacement_accepted": true,
+      "negative_mean_delta": -0.20000000000000004,
+      "values_are_synthetic_not_dataset_metrics": true
+    },
+    "configured_b5_parameter_count": {
+      "method": "analytical arithmetic from inspected layers and configuration; no model constructed",
+      "stem_and_blocks": 28232,
+      "embedding": 16512,
+      "classifier": 387,
+      "total": 45131,
+      "excludes": "BatchNorm buffers and external covariance references"
+    },
+    "repository_policy": "PASS observed after four audit deliverables; rechecked after receipt creation",
+    "whitespace": "git diff --check PASS observed; final check after receipt creation",
+    "matrix_schemas": "24 maturity rows and 24 finding rows validated with unique component/finding IDs",
+    "report_html": {
+      "single_main_and_h1": true,
+      "fragment_links_valid": true,
+      "external_resources_or_scripts": false,
+      "browser_storage_or_network_code": false,
+      "normal_viewport_widths_checked": [320, 375, 768, 1024, 1440, 2560],
+      "page_overflow_at_normal_sizes": false,
+      "keyboard_disclosure_checked": true,
+      "final_200_percent_text_size_at_320_px_page_overflow": false,
+      "final_wide_view_axe": {
+        "version": "4.12.1",
+        "passes": 41,
+        "inapplicable": 48,
+        "incomplete": 0,
+        "violations": 0,
+        "viewport_width": 2560,
+        "limit": "Automated report accessibility check, not comprehensive product compliance; mobile horizontal-table contrast initially incomplete"
+      },
+      "isolated_browser_closed": true,
+      "browser_cli_version": "0.41.0"
+    }
+  },
+  "environment_inspected": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.3.5",
+    "scikit_learn": "1.9.0",
+    "torch": "2.7.1+cpu",
+    "pytest": "8.4.2",
+    "setuptools": "78.1.0",
+    "complete_wheel_or_interpreter_hash_closure": false
+  },
+  "historical_git_objects": [
+    {"commit": "a473eca897e53be84dc661b137e04c949a3e9673", "paths": ["src/argus/models/pretrained_b4_development.py", "scripts/run_pretrained_baseline.py"], "both_present": false},
+    {"commit": "bb6e8d72ba4b6b4c3a13afa858e1e35601bf358c", "paths": ["src/argus/models/pretrained_b4_development.py", "scripts/run_pretrained_baseline.py"], "both_present": true},
+    {"commit": "9f961d2d0808b9dae9c88fb45d374bf2b8f8bbf7", "paths": ["scripts/verify_b5_window_export.py", "scripts/run_b5_scoring_ablation.py"], "both_present": false},
+    {"commit": "670409a3ac6546722e53a60ab45844e777bf05be", "paths": ["scripts/verify_b5_window_export.py", "scripts/run_b5_scoring_ablation.py"], "both_present": true}
+  ],
+  "not_performed": [
+    "full test suite",
+    "clean-tree gate or committed-builder replay",
+    "raw audio/cache/checkpoint/split or manifest-row inspection",
+    "recording or window-score row processing",
+    "protected-role or final-evaluation output access",
+    "new fitting/training/scoring ablation or neural-model construction",
+    "hardware profiling or product service execution",
+    "source/config/frozen artifact edits or Git commits"
+  ],
+  "historical_protected_access_verified": false,
+  "historical_neural_model_reproduction_verified": false,
+  "physical_hardware_benchmarked": false,
+  "selected_next_action": "One recorded baseline-integrity/Gate0 reconciliation and bounded authorization decision, before experiment execution",
+  "limitations": "Bounded six-domain project-status audit; source metadata and synthetic counterexamples are not historical raw-data/authorization/access or deployment proof"
+}
