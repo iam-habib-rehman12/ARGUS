@@ -1376,7 +1376,7 @@ def _git_state(repository_root: Path) -> Mapping[str, object]:
         text=True,
     ).stdout.strip().lower()
     status = subprocess.run(
-        ["git", "status", "--porcelain"],
+        ["git", "status", "--porcelain", "--untracked-files=all"],
         cwd=repository_root,
         check=True,
         capture_output=True,

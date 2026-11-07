@@ -2,11 +2,17 @@
 
 from __future__ import annotations
 
+import ast
+from contextlib import ExitStack
 import csv
+from dataclasses import replace
 import hashlib
 from io import StringIO
+import inspect
+import json
 from pathlib import Path
 import runpy
+import subprocess
 import tempfile
 import tomllib
 import unittest
@@ -263,6 +269,236 @@ class PretrainedB4DevelopmentTest(unittest.TestCase):
             self.assertIn(f"section_{sec}_Pooled_Development_AUCs", method_diag)
             aucs = method_diag[f"section_{sec}_Pooled_Development_AUCs"]
             self.assertEqual(aucs["recording_mean_roc_auc"], 1.0)
+
+
+class Day40CommittedBuilderTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.commit = "a" * 40
+        self.spec = replace(
+            load_day40_experiment_spec(EXP_CONFIG, PROJECT_ROOT),
+            standardizer_fit_roles=("model_train_source_normal",),
+        )
+        self.builder_bytes = {
+            path: (PROJECT_ROOT / path).read_bytes()
+            for path in (
+                "src/argus/models/pretrained_b4_development.py",
+                "scripts/run_pretrained_baseline.py",
+            )
+        }
+        self.stack = ExitStack()
+        self.addCleanup(self.stack.close)
+        self.stack.enter_context(patch(
+            "argus.models.pretrained_b4_development.load_day40_experiment_spec",
+            return_value=self.spec,
+        ))
+        self.git_state = self.stack.enter_context(patch(
+            "argus.models.pretrained_b4_development._git_state",
+            return_value={"git_commit": self.commit, "working_tree_clean": True},
+        ))
+        self.git_run = self.stack.enter_context(patch(
+            "argus.models.pretrained_b4_development.subprocess.run",
+            side_effect=self._committed_builder,
+        ))
+        self.unsafe_calls = {
+            name: self.stack.enter_context(patch(
+                f"argus.models.pretrained_b4_development.{name}",
+                side_effect=AssertionError(f"Provenance tests must not call {name}"),
+            ))
+            for name in (
+                "_require_hash",
+                "load_and_validate_lineage",
+                "load_logmel_cache",
+                "load_day12_cache",
+                "fit_streaming_standardizer",
+                "compute_all_window_scores_b1",
+                "compute_all_window_scores_b3",
+                "compute_all_window_scores_b4",
+                "build_frozen_pretrained_encoder",
+                "_atomic_write_text",
+            )
+        }
+
+    def _committed_builder(
+        self, arguments: list[str], **kwargs: object
+    ) -> subprocess.CompletedProcess[bytes]:
+        path = arguments[2].split(":", 1)[1]
+        self.assertEqual(arguments, ["git", "show", f"{self.commit}:{path}"])
+        self.assertEqual(
+            kwargs, {"cwd": PROJECT_ROOT, "check": True, "capture_output": True}
+        )
+        return subprocess.CompletedProcess(arguments, 0, stdout=self.builder_bytes[path])
+
+    def _assert_no_input_access(self) -> None:
+        for name, mocked in self.unsafe_calls.items():
+            with self.subTest(operation=name):
+                mocked.assert_not_called()
+
+    def test_git_state_explicitly_includes_untracked_files(self) -> None:
+        from argus.models.ocsvm import _git_state
+
+        for status in ("", "?? synthetic_untracked_builder.py\n"):
+            with self.subTest(status=status):
+                self.git_run.reset_mock()
+                self.git_run.side_effect = (
+                    subprocess.CompletedProcess([], 0, stdout=self.commit + "\n"),
+                    subprocess.CompletedProcess([], 0, stdout=status),
+                )
+                state = _git_state(PROJECT_ROOT)
+                self.assertEqual(state["git_commit"], self.commit)
+                self.assertEqual(state["working_tree_clean"], not status)
+                self.git_run.assert_any_call(
+                    ["git", "status", "--porcelain", "--untracked-files=all"],
+                    cwd=PROJECT_ROOT, check=True, capture_output=True, text=True,
+                )
+        self._assert_no_input_access()
+
+    def test_dirty_or_unknown_tree_fails_before_input_access(self) -> None:
+        for clean in (False, None, "clean"):
+            with self.subTest(working_tree_clean=clean):
+                self.git_state.return_value = {
+                    "git_commit": self.commit, "working_tree_clean": clean,
+                }
+                with self.assertRaisesRegex(ValueError, "clean working tree"):
+                    run_day40_pretrained_b4_and_window_ablation(EXP_CONFIG, PROJECT_ROOT)
+        self.git_run.assert_not_called()
+        self._assert_no_input_access()
+
+    def test_invalid_commit_fails_before_input_access(self) -> None:
+        for commit in ("", "HEAD", "a" * 39, "g" * 40, None):
+            with self.subTest(commit=commit):
+                self.git_state.return_value = {
+                    "git_commit": commit, "working_tree_clean": True,
+                }
+                with self.assertRaisesRegex(ValueError, "full hexadecimal"):
+                    run_day40_pretrained_b4_and_window_ablation(EXP_CONFIG, PROJECT_ROOT)
+        self.git_run.assert_not_called()
+        self._assert_no_input_access()
+
+    def test_git_failure_fails_before_input_access(self) -> None:
+        self.git_state.side_effect = subprocess.CalledProcessError(
+            128, ["git", "rev-parse", "HEAD"]
+        )
+        with self.assertRaises(subprocess.CalledProcessError):
+            run_day40_pretrained_b4_and_window_ablation(EXP_CONFIG, PROJECT_ROOT)
+        self.git_run.assert_not_called()
+        self._assert_no_input_access()
+
+    def test_wrong_checkout_fails_before_input_access(self) -> None:
+        with self.assertRaisesRegex(ValueError, "loaded Day 40 builder"):
+            run_day40_pretrained_b4_and_window_ablation(
+                EXP_CONFIG, PROJECT_ROOT / "synthetic_wrong_checkout"
+            )
+        self.git_state.assert_not_called()
+        self.git_run.assert_not_called()
+        self._assert_no_input_access()
+
+    def test_missing_builder_or_cli_fails_before_input_access(self) -> None:
+        for missing in self.builder_bytes:
+            with self.subTest(path=missing):
+                def committed(
+                    arguments: list[str], **kwargs: object
+                ) -> subprocess.CompletedProcess[bytes]:
+                    if arguments[2] == f"{self.commit}:{missing}":
+                        raise subprocess.CalledProcessError(128, arguments)
+                    return self._committed_builder(arguments, **kwargs)
+
+                self.git_run.side_effect = committed
+                with self.assertRaises(subprocess.CalledProcessError):
+                    run_day40_pretrained_b4_and_window_ablation(EXP_CONFIG, PROJECT_ROOT)
+        self._assert_no_input_access()
+
+    def test_mismatched_builder_or_cli_fails_before_input_access(self) -> None:
+        for mismatched in self.builder_bytes:
+            with self.subTest(path=mismatched):
+                def committed(
+                    arguments: list[str], **kwargs: object
+                ) -> subprocess.CompletedProcess[bytes]:
+                    result = self._committed_builder(arguments, **kwargs)
+                    if arguments[2] == f"{self.commit}:{mismatched}":
+                        result.stdout = b"synthetic different source\n"
+                    return result
+
+                self.git_run.side_effect = committed
+                with self.assertRaisesRegex(ValueError, "does not match commit"):
+                    run_day40_pretrained_b4_and_window_ablation(EXP_CONFIG, PROJECT_ROOT)
+        self._assert_no_input_access()
+
+    def test_verified_start_commit_is_captured_before_input_access(self) -> None:
+        self.git_state.side_effect = (
+            {"git_commit": self.commit, "working_tree_clean": True},
+            {"git_commit": "b" * 40, "working_tree_clean": True},
+        )
+        self.unsafe_calls["_require_hash"].side_effect = RuntimeError(
+            "Stop before frozen input access"
+        )
+        with self.assertRaisesRegex(RuntimeError, "Stop before frozen input access"):
+            run_day40_pretrained_b4_and_window_ablation(EXP_CONFIG, PROJECT_ROOT)
+        self.git_state.assert_called_once_with(PROJECT_ROOT)
+        self.assertEqual(self.git_run.call_count, len(self.builder_bytes))
+        self.unsafe_calls["_require_hash"].assert_called_once()
+        for name, mocked in self.unsafe_calls.items():
+            if name != "_require_hash":
+                mocked.assert_not_called()
+
+    def test_report_uses_only_the_captured_start_commit(self) -> None:
+        function = ast.parse(inspect.getsource(
+            run_day40_pretrained_b4_and_window_ablation
+        )).body[0]
+        assignments = [
+            node for node in ast.walk(function)
+            if isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == "commit"
+                    for target in node.targets)
+        ]
+        self.assertEqual(len(assignments), 1)
+        captured = assignments[0]
+        self.assertIsInstance(captured.value, ast.Subscript)
+        self.assertEqual(captured.value.value.id, "git_state")
+        self.assertEqual(captured.value.slice.value, "git_commit")
+        first_input = min(
+            node.lineno for node in ast.walk(function)
+            if isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Name) and node.func.id == "_require_hash"
+        )
+        self.assertLess(captured.lineno, first_input)
+        payload = next(
+            node.value for node in ast.walk(function)
+            if isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == "report_payload"
+                    for target in node.targets)
+        )
+        commit_value = next(
+            value for key, value in zip(payload.keys, payload.values, strict=True)
+            if isinstance(key, ast.Constant) and key.value == "git_commit"
+        )
+        self.assertIsInstance(commit_value, ast.Name)
+        self.assertEqual(commit_value.id, "commit")
+        self._assert_no_input_access()
+
+    def test_full_cli_rejects_dirty_code_before_input_access(self) -> None:
+        script = PROJECT_ROOT / "scripts/run_pretrained_baseline.py"
+        self.git_state.return_value = {
+            "git_commit": self.commit, "working_tree_clean": False,
+        }
+        with patch("sys.argv", [
+            str(script), "--config", str(EXP_CONFIG),
+            "--repository-root", str(PROJECT_ROOT),
+        ]), self.assertRaisesRegex(ValueError, "clean working tree"):
+            runpy.run_path(str(script), run_name="__main__")
+        self.git_run.assert_not_called()
+        self._assert_no_input_access()
+
+    def test_original_day40_receipt_is_not_reanchored(self) -> None:
+        receipt_bytes = self.spec.report_json.read_bytes()
+        self.assertEqual(
+            hashlib.sha256(receipt_bytes).hexdigest(),
+            "b5d3279f1fa238537b63272206b234cfa13930b2cec07e08633fbc59f6776908",
+        )
+        self.assertEqual(
+            json.loads(receipt_bytes)["git_commit"],
+            "a473eca897e53be84dc661b137e04c949a3e9673",
+        )
+        self._assert_no_input_access()
 
 
 if __name__ == "__main__":

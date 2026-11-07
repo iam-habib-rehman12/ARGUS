@@ -78,6 +78,7 @@ from argus.models.mahalanobis import (
     load_model_spec as load_day16_model_spec,
     squared_mahalanobis_scores,
 )
+from argus.models.ocsvm import _git_state
 from argus.models.pretrained_embeddings import (
     PretrainedEncoderSpec,
     PretrainedGovernanceRecord,
@@ -950,6 +951,34 @@ def run_day40_pretrained_b4_and_window_ablation(
                 "use --verify-table-only to repair the archived comparison without model execution."
             )
 
+    builder_paths = (
+        "src/argus/models/pretrained_b4_development.py",
+        "scripts/run_pretrained_baseline.py",
+    )
+    if (repository_root / builder_paths[0]).resolve() != Path(__file__).resolve():
+        raise ValueError("Repository root must contain the loaded Day 40 builder")
+    git_state = _git_state(repository_root)
+    if git_state["working_tree_clean"] is not True:
+        raise ValueError("Day 40 requires a clean working tree before input access")
+    commit = git_state["git_commit"]
+    if (
+        not isinstance(commit, str)
+        or len(commit) != 40
+        or any(character not in "0123456789abcdef" for character in commit)
+    ):
+        raise ValueError("Git did not return a full hexadecimal Day 40 commit identity")
+    for builder_path in builder_paths:
+        committed_bytes = subprocess.run(
+            ["git", "show", f"{commit}:{builder_path}"],
+            cwd=repository_root,
+            check=True,
+            capture_output=True,
+        ).stdout
+        if committed_bytes != (repository_root / builder_path).read_bytes():
+            raise ValueError(
+                f"Day 40 builder {builder_path!r} does not match commit {commit}"
+            )
+
     # 1. Verify hashes of frozen caches and baseline score files
     _require_hash(
         spec.day23_experiment_config_path,
@@ -1361,14 +1390,6 @@ def run_day40_pretrained_b4_and_window_ablation(
     )
 
     # 10. Assemble and write report.json and experiment_report.md
-    commit = subprocess.run(
-        ["git", "rev-parse", "HEAD"],
-        cwd=repository_root,
-        check=True,
-        capture_output=True,
-        text=True,
-    ).stdout.strip()
-
     report_payload = {
         "schema_version": 1,
         "experiment_id": spec.experiment_id,

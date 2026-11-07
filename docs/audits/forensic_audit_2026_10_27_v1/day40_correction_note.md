@@ -75,6 +75,40 @@
 
 **Required fix:** re-run from a clean commit that contains the code and record that commit; do not cite `a473eca`.
 
+### 5.1 Scoped DEF-003 containment — 2026-11-07
+
+**Status: OPEN for historical replay.** The pre-execution provenance guard prevents recurrence; it does not recover or certify the original execution.
+
+A read-only Git-object check from clean checkout `ea31457` directly verified the following, without reading audio, feature caches or protected recordings:
+
+| Git identity | Day 40 builder module present | Declared CLI present | Evidence meaning |
+|---|---|---|---|
+| `a473eca897e53be84dc661b137e04c949a3e9673` | No | No | The original report anchor cannot reproduce the Day 40 builder |
+| `bb6e8d72ba4b6b4c3a13afa858e1e35601bf358c` | Yes | Yes | A later committed code snapshot, not proof that this commit produced the original run |
+
+The original `report.json` remains unchanged at SHA-256 `b5d3279f1fa238537b63272206b234cfa13930b2cec07e08633fbc59f6776908`. Its `git_commit` is not replaced with a later commit. The separately authorised comparison-table correction retains its own changed hash; it is not a replay of the original receipt.
+
+The implementation in `run_day40_pretrained_b4_and_window_ablation` now:
+
+1. Preserves ADR-009's forbidden-fit-role rejection before input access.
+2. Requires the repository root to contain the loaded builder, a clean working tree including non-ignored untracked files, and a full hexadecimal commit identity.
+3. Checks both declared builder/CLI files exist in that captured commit and match checkout bytes before the first frozen-input hash read, cache load or model call.
+4. Uses the captured start commit in the report instead of querying `HEAD` after computation/output writes.
+
+Guard verification uses mocked Git and code-only failure fixtures, including a synthetic CLI invocation that stops before input access. These checks establish guard behavior, not a real-data replay, model reproduction, all-dependency provenance, or a lock against later workspace modification. Byte comparison is deliberately exact; a checkout/filter or line-ending mismatch is rejected rather than silently accepted. The declared CLI check does not prove the origin of an arbitrary copied launcher outside the checkout.
+
+**Observed development checks:**
+
+- `pytest tests/models/test_pretrained_b4_development.py`: 22 passed, including 11 new committed-builder guard tests.
+- `pytest tests/evaluation`: 57 passed; these are evaluation regressions, not a new experiment.
+- Repository-policy and `git diff --check` checks passed.
+- Nine existing Day 40 artifact hashes and both experiment/model configuration hashes matched their pre-amendment SHA-256 values.
+- An additional live-Git negative check rejected the actual dirty working tree before frozen-input access, using a synthetic configuration binding without changing the archived configuration.
+
+These are scoped development checks. The complete test suite and committed-builder model replay were not run for this amendment; the earlier 352-test result must not be attributed to this working tree.
+
+**Residual blocker:** ADR-009 prohibits new calibration-fit standardisation, including labelled diagnostics. The historical configuration and hard-coded calibration-fit contrast remain incompatible with a prospective replay. No training, alternate protocol, weight change or holdout access is authorised by this amendment. Closing DEF-003 requires a separately authorised, hash-pinned clean-tree protocol and a new uniquely named receipt directory; the original artifacts must remain intact.
+
 ---
 
 ## 6. What remains valid
