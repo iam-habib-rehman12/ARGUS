@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "request_id": "gate0-reconciliation-2026-11-07-v1",
+  "record_kind": "unapproved_human_decision_template_not_permission_mechanism",
+  "status": "PENDING_REVIEW",
+  "prepared_date": "2026-11-07",
+  "prepared_head": "679c7ba3274e8b3bd2b3cc8a1e4a52203efe53c1",
+  "request_path": "docs/audits/gate0_reconciliation_2026_11_07_v1/decision_request.md",
+  "gate0_passed": false,
+  "experiment_execution_authorised": false,
+  "authorised_data_query_budget": 0,
+  "authorised_actions": [],
+  "commit_authorised": false,
+  "protected_roles_remain_sealed_during_development": [
+    "normal_validation_source",
+    "reserved_target_adaptation_normal",
+    "final_source_test",
+    "final_target_test"
+  ],
+  "retained_scoring_rule_from_ADR_009": "mean:none",
+  "decisions": {
+    "D1_gate_authority_and_crosswalk": null,
+    "D2_preservation_and_reproduction_disposition": null,
+    "D3_bounded_contract_reporting_repair_scope": null,
+    "D4_matched_reference_protocol_preparation": null,
+    "D5_noise_authority_query_ledger_and_stop_go": null
+  },
+  "reviewer_records": [],
+  "approval_date": null,
+  "approval_evidence_reference": null,
+  "approved_document_sha256": null,
+  "exceptions": [],
+  "historical_reproduction_established": false,
+  "scope_note": "Preparation does not constitute supervisor/team approval, gate acceptance, a replay, a repair, data execution permission or final-test access. Record an attributable approved decision separately; preserve this prepared template and its evidence receipt."
+}

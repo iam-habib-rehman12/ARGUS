@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Gate 0 reconciliation request · Argus</title>
+<style>
+:root { color-scheme: light; --ink: #202823; --muted: #46524b; --line: #bcc6bf; --paper: #ffffff; --wash: #f3f6f3; --link: #17472e; --pending: #68420a; }
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 "Segoe UI", system-ui, sans-serif; overflow-wrap: anywhere; }
+main { max-inline-size: 76ch; margin-inline: auto; padding: 2.25rem 1rem 3rem; }
+h1, h2, h3 { line-height: 1.3; }
+h1 { font-size: clamp(2rem, 5vw, 2.75rem); margin-block: 1rem; }
+h2 { font-size: 1.5rem; margin-block: 0 1rem; }
+h3 { font-size: 1.125rem; margin-block: 0 .5rem; }
+p { margin-block: .5rem 1rem; }
+section { margin-block-start: 2.25rem; padding-block-start: 1.5rem; border-block-start: 1px solid var(--line); scroll-margin-block-start: 1rem; }
+a { color: var(--link); text-decoration-thickness: .1em; text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.skip { position: absolute; inset-inline-start: 1rem; inset-block-start: .5rem; transform: translateY(-200%); background: var(--paper); padding: .5rem 1rem; }
+.skip:focus-visible { transform: none; }
+.stamp { color: var(--muted); margin: 0; font-size: .875rem; }
+.status { padding: 1rem; border: 1px solid var(--line); background: var(--wash); }
+.status strong { color: var(--pending); }
+nav ul { display: flex; flex-wrap: wrap; gap: .5rem 1rem; padding: 0; margin: 1rem 0 0; list-style: none; }
+nav a { display: inline-flex; align-items: center; min-block-size: 44px; padding: .25rem; }
+code { font-family: Consolas, "Courier New", monospace; font-size: .9em; overflow-wrap: anywhere; }
+dl { margin: 0; }
+dt { font-weight: 600; margin-block-start: 1rem; }
+dd { margin-inline-start: 0; margin-block: .25rem 1rem; }
+ol { padding-inline-start: 1.5rem; }
+.decisions li { padding-block: .5rem 1rem; }
+li { margin-block: .5rem; }
+.note { color: var(--muted); }
+footer { margin-block-start: 2.25rem; border-block-start: 1px solid var(--line); padding-block-start: 1rem; font-size: .875rem; }
+@media print { main { max-inline-size: none; padding: 0; } nav, .skip { display: none; } section { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to review request</a>
+<main id="main" tabindex="-1">
+<header>
+<p class="stamp">Argus · Supervisor/team decision request · 2026-11-07</p>
+<h1>Gate 0 reconciliation</h1>
+<div class="status">
+<p><strong>Pending review. Gate 0 is not declared passed.</strong></p>
+<p>No experiment execution, protected-data access or Git commit is authorised by this package.</p>
+</div>
+<p>One recorded decision is needed before dependent research work resumes: reconcile gate authority, historical acceptance and bounded follow-up scope.</p>
+<nav aria-label="Review sections"><ul>
+<li><a href="#decisions">Five decision points</a></li>
+<li><a href="#evidence">Verified snapshot</a></li>
+<li><a href="#scope">Stop/go boundary</a></li>
+<li><a href="#record">Record the decision</a></li>
+</ul></nav>
+</header>
+<section id="decisions" aria-labelledby="decisions-heading">
+<h2 id="decisions-heading">Five decision points</h2>
+<p class="note">Every item below is a proposal awaiting attributable supervisor/team disposition, not an approval.</p>
+<ol class="decisions">
+<li><h3>D1 · Gate authority and crosswalk</h3><p>Proposed: retain PSD scope gates as the base framework, with explicit superseding decisions such as ADR-009. Distinguish <code>PSD-G1–G6</code> from <code>REV-G0–G7</code>. Resolve the source/target prerequisite without unsealing protected roles; defer advanced DG meanwhile.</p></li>
+<li><h3>D2 · Preservation and historical acceptance</h3><p>Preserve original receipts and qualify historical claims with separately identified amendments. A corrected table or later commit is not model reproduction. Day 40/B5 historical producing-code identity remains unresolved.</p></li>
+<li><h3>D3 · Bounded contract/reporting repairs</h3><p>Request source-only, synthetic-tested repairs for AUD-001 mixed-arm/distinct-seed/mean decision failures and AUD-002 non-finite parity/metadata failures. Keep archived scores and the retained rule unchanged. Name files, tests, reviewer and any separate commit permission.</p></li>
+<li><h3>D4 · Prospective protocol preparation</h3><p>Decide whether a new matched-reference B5 protocol may be prepared after approved repairs. Both arms must use the same clean-training reference-fitting policy on their respective embeddings. Preparing a protocol is not permission to execute it.</p></li>
+<li><h3>D5 · Noise authority and query limits</h3><p>Bind effective environmental-noise admission authority and a fixed development-query/multiplicity ledger before future data execution. The present package grants zero data queries. Historical authorisation authenticity remains unresolved; unauthorised use has not been proven.</p></li>
+</ol>
+</section>
+<section id="evidence" aria-labelledby="evidence-heading">
+<h2 id="evidence-heading">Verified snapshot, not a replay</h2>
+<dl>
+<dt>Preparation HEAD</dt><dd><code>679c7ba3274e8b3bd2b3cc8a1e4a52203efe53c1</code>, clean before the new review files were written.</dd>
+<dt>Earlier audit preserved</dt><dd>All 14 recorded source/config/document parent hashes and all four recorded audit deliverable hashes match. This is byte-identity validation, not research effectiveness.</dd>
+<dt>Receipt safety now committed</dt><dd>The correction note, B5 verifier and its tests match current committed bytes. This supersedes the older snapshot's uncommitted status, not the open historical-reproduction finding.</dd>
+<dt>ADR-009 retained</dt><dd>The repository records Approved Option A and <code>mean:none</code>. External signatures were not authenticated. Calibration may not fit score standardisation.</dd>
+<dt>Tests and defects</dt><dd>The earlier audit passed 21 allowlisted tests and reproduced AUD-001/AUD-002 with synthetic values. No fresh unit-test run, repair, full-suite result or neural reproduction is claimed here. Relevant source bytes are unchanged.</dd>
+</dl>
+<p class="note">DI: directly inspected. RV: independently checked only in the stated scope. PR: project-reported. U: unresolved. P: proposal. Structural/browser validation of this sheet does not establish Argus deployment or gate readiness.</p>
+</section>
+<section id="scope" aria-labelledby="scope-heading">
+<h2 id="scope-heading">Stop/go boundary</h2>
+<p><strong>Stop:</strong> no training, fitting, scoring sweeps, archived-score reprocessing, historical calibration-fit replay, Model P execution, hardware purchase or API/dashboard work follows from this request.</p>
+<p><strong>Go:</strong> only the exact follow-up actions named in a later attributable approval. Experiment execution requires its own frozen prospective protocol, parent/source/environment identities, eligible clean checkout, query budget and stop/go conditions.</p>
+<p>The frozen scoring rule remains <code>mean:none</code>. Separately authorised standardisers may fit normal <code>model_train_source_normal</code> only; threshold fitting is normal-only on <code>threshold_calibration_source</code>.</p>
+<p>Protected roles remain unread during development:</p>
+<ul>
+<li><code>normal_validation_source</code></li>
+<li><code>reserved_target_adaptation_normal</code></li>
+<li><code>final_source_test</code></li>
+<li><code>final_target_test</code></li>
+</ul>
+</section>
+<section id="record" aria-labelledby="record-heading">
+<h2 id="record-heading">Record the decision</h2>
+<p><strong>One next action:</strong> have the authorised supervisor/team record D1–D5 against the full package. Keep experiment execution blocked.</p>
+<p>Record reviewer identity and authority, date, approval-evidence reference, approved document hashes, explicit exceptions and authorised actions. Preserve the prepared template; record the attributable outcome separately. A browser view or a filled placeholder is not a signature.</p>
+<p>Canonical package in the repository:</p>
+<p><code>docs/audits/gate0_reconciliation_2026_11_07_v1/</code></p>
+<ul>
+<li><code>decision_request.md</code>: full scope and repair acceptance contract.</li>
+<li><code>gate_crosswalk.csv</code>: gate mappings with no passage claims.</li>
+<li><code>acceptance_matrix.csv</code>: evidence and unresolved prerequisites.</li>
+<li><code>decision_record.json</code>: unapproved template, not a permission mechanism.</li>
+<li><code>evidence_receipt.json</code>: hashes and explicitly scoped checks.</li>
+</ul>
+<p class="note">This reading copy contains no approval controls or persistent state. Review the full Markdown/CSV package before sign-off.</p>
+</section>
+<footer>Request ID: <code>gate0-reconciliation-2026-11-07-v1</code>. Documentation only. No protected recordings, score-table rows, materialised caches or checkpoints were accessed; no experiment, source repair or hardware measurement was performed.</footer>
+</main>
+</body>
+</html>

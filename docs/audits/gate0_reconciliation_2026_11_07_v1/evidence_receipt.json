@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "request_id": "gate0-reconciliation-2026-11-07-v1",
+  "date": "2026-11-07",
+  "evidence_type": "documentation_reconciliation_and_metadata_validation_not_gate_acceptance_or_experiment",
+  "prepared_head": "679c7ba3274e8b3bd2b3cc8a1e4a52203efe53c1",
+  "working_tree_clean_at_preparation_start": true,
+  "working_tree_clean_after_package_creation": false,
+  "changes": "New documentation files only in docs/audits/gate0_reconciliation_2026_11_07_v1; existing source, configuration, audit and research artifacts preserved; no Git commit created",
+  "gate0_passed": false,
+  "supervisor_team_approval_recorded": false,
+  "experiment_execution_authorised": false,
+  "authorised_data_queries_from_this_package": 0,
+  "retained_scoring_rule": "mean:none",
+  "document_parent_sha256": {
+    "AGENTS.md": "231335f66ecf451170ca1630b5d7af81e3f2f6acc7aa914b9d380577adceab61",
+    "docs/project_specification.md": "08af7a7e47177fb7c6169ac804c3eae3e38b54229b7a3ebccf7b89ee2a520425",
+    "docs/decisions/ADR-009-score-standardisation-fit-role.md": "89a9756d21f02d519a784ca32b9d542ed2f8c9e923cc2f942487f4970108a241",
+    "docs/audits/agent_audit_2026-11-06_v1/gate_definitions.md": "2f726354c2387b7c3b0c556d8d014aca6e2f66b7411d15e9f21a32ef481a23f9",
+    "docs/audits/project_status_2026_11_07_v1/audit.md": "b80a384ff9a06ceb0326850d754c94fb6286caca01e4b679f8fae54c72da5a2c",
+    "docs/audits/project_status_2026_11_07_v1/audit_receipt.json": "f600953791f6d5e0bbb6563593df06c192949eabf9a126619bf20bb78b11d687",
+    "docs/audits/project_status_2026_11_07_v1/findings.csv": "020c1f612951b566c01d35243dd2d7e55d36e777f83ebd6a1817902d05ec64a5",
+    "docs/audits/project_status_2026_11_07_v1/maturity_matrix.csv": "18795a80d62600d8643978d67c585f4a0f730bcc64432845a9ac14e5da5bfb10"
+  },
+  "package_output_sha256": {
+    "acceptance_matrix.csv": "5e08a115fa6ebce6bb4fff1af62d02f3b9252538c804f087b66616ed4bea56df",
+    "decision_record.json": "c5ede73816f89c693bfc637e11f06bff142654c6f5ff7d1ef35a98f5e8623d97",
+    "decision_request.md": "becc584edf2138b2744de12ec6c9a65f6c3b0a8220226220d94b66e98116c62a",
+    "gate_crosswalk.csv": "0e20f0dc837c5cec2dcf32b63ccc3b4c6990fd9ab25930f15ce71f5f6ccc6b29",
+    "review.html": "48267114a9b6e71e21dde5b30cfad2f7ad20a57e2384318e577b132440e5fb20"
+  },
+  "current_committed_receipt_safety_sha256": {
+    "docs/audits/forensic_audit_2026_10_27_v1/day40_correction_note.md": "ebb38967b1b1886607ed2f50ad7020c463d8b9672ec9585f39afc8d35cb606fd",
+    "scripts/verify_b5_window_export.py": "97ab006894110836a520d82640bfe7debd614fd0a19da3340f5e62b0ba74322e",
+    "tests/models/test_b5_window_export.py": "ac4dc4264c5f362d412cb9f647f598753f300fcbd03f28da4780b79b35fce917"
+  },
+  "validation": {
+    "package_checks": "PASS",
+    "previous_audit_source_parent_hashes_matched": 14,
+    "previous_audit_output_hashes_matched": 4,
+    "receipt_safety_working_and_current_head_bytes_equal": true,
+    "crosswalk_rows": 11,
+    "acceptance_matrix_rows": 13,
+    "matrix_schemas_unique_ids_and_evidence_paths_valid": true,
+    "all_six_psd_and_eight_reviewed_gates_mapped_without_pass_claims": true,
+    "approval_template_pending_empty_and_zero_query_defaults_valid": true,
+    "html_single_main_and_h1_unique_ids_fragment_links_valid": true,
+    "html_scripts_external_resources_forms_storage_and_approval_controls": false,
+    "new_file_whitespace_valid": true,
+    "only_new_package_paths_changed": true,
+    "git_diff_check": "PASS observed before receipt creation; final check required after receipt creation",
+    "repository_policy_checker": "NOT RUN for this package; do not infer a policy or Gate 0 pass from structural checks",
+    "full_test_suite": "NOT RUN",
+    "fresh_project_unit_tests": "NOT RUN; no project-code repair was made",
+    "prior_audit_tests": "Earlier audit: 21 allowlisted synthetic/code-only tests passed and one deselected; unchanged source hashes were revalidated here, not a fresh test run",
+    "validator_path": "session scratchpad/validate-gate0-package-95b4e328.py",
+    "validator_command": ".venv/Scripts/python.exe -I -B <session-scratchpad>/validate-gate0-package-95b4e328.py",
+    "report_browser": {
+      "cli_version": "0.41.0",
+      "normal_viewport_widths_checked": [320, 375, 768, 1024, 1440, 2560],
+      "normal_page_overflow": false,
+      "text_size_200_percent_at_320_px": {
+        "root_font_size_px": 32,
+        "page_width_px": 320,
+        "overflow": false
+      },
+      "axe_core": {
+        "version": "4.12.1",
+        "viewport_width_px": 320,
+        "text_size_percent": 200,
+        "passes": 32,
+        "violations": 0,
+        "incomplete": 0,
+        "limit": "Automated static-sheet check only, not exhaustive accessibility certification or Argus deployment evidence"
+      },
+      "keyboard": {
+        "skip_link_focus_visible": true,
+        "skip_enter_reached_main_fragment_and_main_focus": true,
+        "first_navigation_link_focus_visible": true,
+        "navigation_enter_reached_decisions_fragment": true,
+        "limit": "Skip and first section-anchor paths checked; no full screen-reader session or institutional-signature flow exists"
+      },
+      "wide_screenshot_visually_inspected": true,
+      "temporary_screenshots": "session scratchpad only",
+      "owned_browser_session": "argus-gate0-03bdc3fc",
+      "owned_browser_closed": true,
+      "project_service_started": false
+    },
+    "known_execution_issue": "Initial inline PowerShell validation exceeded Windows command-line length; the identical checks passed from a dedicated scratchpad Python script"
+  },
+  "lineage_scope": "Documentation parents and source-byte identities only; no feature/cache/window/dataset derivative generated and no development_cache_write acceptance claimed",
+  "not_performed": [
+    "source/config/historical artifact repair or overwrite",
+    "Git commit or push",
+    "full-suite or clean-tree gate verification",
+    "raw audio/materialised cache/checkpoint/split or manifest-row access",
+    "recording/window score-table row processing",
+    "protected-role or final-evaluation output access",
+    "training/fitting/calibration/scoring sweeps or model replay",
+    "hardware purchase/profiling or capture/API/dashboard deployment",
+    "supervisor/team approval or authenticated external signature"
+  ],
+  "one_next_action": "Record attributable supervisor/team D1-D5 disposition against the full package; keep experiment execution blocked"
+}
