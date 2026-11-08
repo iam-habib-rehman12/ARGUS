@@ -60,6 +60,18 @@ def _auc(rows: Sequence[Mapping[str, str]], section: str | None) -> float | None
     return float(roc_auc_binary(labels, scores))
 
 
+def _validate_metadata(row: Mapping[str, str]) -> None:
+    for column in (*KEY_COLUMNS, "split_role", "label", "section"):
+        if column not in row or row[column] is None or not str(row[column]).strip():
+            raise ValueError(f"Missing metadata field {column!r}")
+    if row["split_role"] not in PERMITTED_ROLES:
+        raise ValueError(f"Prohibited split role in export: {row['split_role']!r}")
+    if row["label"] not in ("0", "1"):
+        raise ValueError(f"Invalid label in export: {row['label']!r}")
+    if row["section"] not in ("00", "01", "02"):
+        raise ValueError(f"Invalid section in export: {row['section']!r}")
+
+
 def _verify_train_rows(train_rows: Sequence[Mapping[str, str]]) -> tuple[int, float, Counter]:
     if len(train_rows) != 16200:
         raise ValueError(f"Expected 16,200 train-normal window rows, got {len(train_rows)}")
@@ -67,16 +79,25 @@ def _verify_train_rows(train_rows: Sequence[Mapping[str, str]]) -> tuple[int, fl
     seen: set[tuple[str, str, str, str]] = set()
     max_abs_diff = 0.0
     for row in train_rows:
+        _validate_metadata(row)
         if row["split_role"] != "model_train_source_normal":
             raise ValueError(f"Train export contains role {row['split_role']!r}")
         if int(row["label"]) != 0:
             raise ValueError(f"Train export contains label {row['label']!r}")
+        if row.get("window_count") != "5":
+            raise ValueError(f"Unexpected train window_count for {row['record_id']}: {row.get('window_count')}")
         key = _key(row)
         if key in seen:
             raise ValueError(f"Duplicate train key {key}")
         seen.add(key)
         values = [float(row[column]) for column in WINDOW_COLUMNS]
-        diff = abs(float(np.mean(values, dtype=np.float64)) - float(row["score"]))
+        recorded = float(row["score"])
+        if not np.isfinite([*values, recorded]).all():
+            raise ValueError(f"Non-finite train score for {key}")
+        mean_value = float(np.mean(values, dtype=np.float64))
+        if not np.isfinite(mean_value):
+            raise ValueError(f"Non-finite train window mean for {key}")
+        diff = abs(mean_value - recorded)
         max_abs_diff = max(max_abs_diff, diff)
         if diff > 1e-12:
             raise ValueError(f"Train window-mean mismatch for {key}: {diff:.3e}")
@@ -106,40 +127,50 @@ def verify(window_csv: Path, score_csv: Path, train_window_csv: Path, output: Pa
 
     score_by_key: dict[tuple[str, str, str, str], dict[str, str]] = {}
     for row in score_rows:
+        _validate_metadata(row)
         key = _key(row)
         if key in score_by_key:
             raise ValueError(f"Duplicate score key {key}")
+        if not np.isfinite(float(row["score"])):
+            raise ValueError(f"Non-finite recording score for {key}")
         score_by_key[key] = row
 
     window_by_key: dict[tuple[str, str, str, str], dict[str, str]] = {}
     max_abs_diff = 0.0
     for row in window_rows:
-        if row["split_role"] not in PERMITTED_ROLES:
-            raise ValueError(f"Prohibited split role in window export: {row['split_role']!r}")
+        _validate_metadata(row)
         if row["window_count"] != "5":
             raise ValueError(f"Unexpected window_count for {row['record_id']}: {row['window_count']}")
         key = _key(row)
         if key in window_by_key:
             raise ValueError(f"Duplicate window key {key}")
         window_by_key[key] = row
+        if key not in score_by_key:
+            raise ValueError(f"Window key {key} missing from recording scores")
+        reference = score_by_key[key]
+        for column in ("split_role", "label", "section"):
+            if row[column] != reference[column]:
+                raise ValueError(f"Window/recording metadata mismatch for {key}: {column}")
 
         values = [float(row[column]) for column in WINDOW_COLUMNS]
-        mean_value = float(np.mean(values, dtype=np.float64))
         recorded = float(row["score"])
+        if not np.isfinite([*values, recorded]).all():
+            raise ValueError(f"Non-finite window score for {key}")
+        mean_value = float(np.mean(values, dtype=np.float64))
+        if not np.isfinite(mean_value):
+            raise ValueError(f"Non-finite window mean for {key}")
         diff = abs(mean_value - recorded)
         max_abs_diff = max(max_abs_diff, diff)
         if diff > 1e-12:
             raise ValueError(
                 f"Window-mean mismatch for {key}: {mean_value:.17g} vs {recorded:.17g}"
             )
-        if key not in score_by_key:
-            raise ValueError(f"Window key {key} missing from recording scores")
-        score_diff = abs(recorded - float(score_by_key[key]["score"]))
+        score_diff = abs(recorded - float(reference["score"]))
         max_abs_diff = max(max_abs_diff, score_diff)
         if score_diff > 1e-12:
             raise ValueError(
                 f"Recording score mismatch for {key}: {recorded:.17g} vs "
-                f"{score_by_key[key]['score']!r}"
+                f"{reference['score']!r}"
             )
 
     if set(score_by_key) != set(window_by_key):

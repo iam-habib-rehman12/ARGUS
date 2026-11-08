@@ -226,6 +226,136 @@ class B5WindowExportVerifierTest(unittest.TestCase):
         )
         return windows, training
 
+    def _assert_rows_rejected(self, windows, scores, training, *, message=None) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            output = root / "verification_receipt.json"
+            with patch.object(self.verifier, "_load", side_effect=(windows, scores, training)):
+                if message is None:
+                    with self.assertRaises(ValueError):
+                        self.verifier.verify(
+                            root / "windows.csv", root / "scores.csv", root / "train.csv", output
+                        )
+                else:
+                    with self.assertRaisesRegex(ValueError, message):
+                        self.verifier.verify(
+                            root / "windows.csv", root / "scores.csv", root / "train.csv", output
+                        )
+            self.assertFalse(output.exists())
+
+    def test_non_finite_window_quantities_are_rejected_before_arithmetic(self) -> None:
+        windows, training = self._synthetic_rows()
+        scores = tuple(dict(row) for row in windows)
+        for column in (*self.verifier.WINDOW_COLUMNS, "score"):
+            for value in ("nan", "inf", "-inf"):
+                with self.subTest(column=column, value=value):
+                    invalid = ({**windows[0], column: value}, *windows[1:])
+                    with patch.object(
+                        self.verifier.np, "mean", side_effect=AssertionError("Non-finite inputs must be rejected before arithmetic")
+                    ):
+                        self._assert_rows_rejected(invalid, scores, training, message="Non-finite")
+
+    def test_non_finite_recording_reference_scores_are_rejected_before_arithmetic(self) -> None:
+        windows, training = self._synthetic_rows()
+        for value in ("nan", "inf", "-inf"):
+            with self.subTest(value=value):
+                scores = ({**windows[0], "score": value}, *windows[1:])
+                with patch.object(
+                    self.verifier.np, "mean", side_effect=AssertionError("Non-finite inputs must be rejected before arithmetic")
+                ):
+                    self._assert_rows_rejected(windows, scores, training, message="Non-finite")
+
+    def test_non_finite_train_quantities_are_rejected_before_arithmetic(self) -> None:
+        _, training = self._synthetic_rows()
+        for column in (*self.verifier.WINDOW_COLUMNS, "score"):
+            for value in ("nan", "inf", "-inf"):
+                with self.subTest(column=column, value=value):
+                    invalid = ({**training[0], column: value}, *training[1:])
+                    with patch.object(
+                        self.verifier.np, "mean", side_effect=AssertionError("Non-finite inputs must be rejected before arithmetic")
+                    ), self.assertRaisesRegex(ValueError, "Non-finite"):
+                        self.verifier._verify_train_rows(invalid)
+
+    def test_window_recording_metadata_mismatch_is_rejected(self) -> None:
+        windows, training = self._synthetic_rows()
+        for column, value in (("split_role", "threshold_calibration_source"), ("label", "1"), ("section", "01")):
+            with self.subTest(column=column):
+                scores = ({**windows[0], column: value}, *windows[1:])
+                self._assert_rows_rejected(windows, scores, training, message="metadata mismatch")
+
+    def test_missing_metadata_is_rejected(self) -> None:
+        windows, training = self._synthetic_rows()
+        for column in ("split_role", "label", "section", "record_id"):
+            for source in ("window", "recording"):
+                with self.subTest(column=column, source=source):
+                    incomplete = dict(windows[0])
+                    incomplete.pop(column)
+                    changed = (incomplete, *windows[1:])
+                    self._assert_rows_rejected(
+                        changed if source == "window" else windows,
+                        changed if source == "recording" else windows,
+                        training,
+                        message="Missing metadata",
+                    )
+
+    def test_empty_metadata_is_rejected(self) -> None:
+        windows, training = self._synthetic_rows()
+        for column in ("split_role", "label", "section", "record_id"):
+            with self.subTest(column=column):
+                changed = ({**windows[0], column: ""}, *windows[1:])
+                self._assert_rows_rejected(changed, windows, training, message="Missing metadata")
+
+    def test_recording_role_is_validated_independently(self) -> None:
+        windows, training = self._synthetic_rows()
+        scores = ({**windows[0], "split_role": "final_source_test"}, *windows[1:])
+        self._assert_rows_rejected(windows, scores, training, message="Prohibited split role")
+
+    def test_duplicate_window_or_recording_key_is_rejected(self) -> None:
+        windows, training = self._synthetic_rows()
+        changed = (windows[0], windows[0], *windows[2:])
+        for source in ("window", "recording"):
+            with self.subTest(source=source):
+                self._assert_rows_rejected(
+                    changed if source == "window" else windows,
+                    changed if source == "recording" else windows,
+                    training,
+                    message="Duplicate",
+                )
+
+    def test_missing_recording_identity_is_rejected(self) -> None:
+        windows, training = self._synthetic_rows()
+        scores = ({**windows[0], "record_id": "synthetic-other-recording"}, *windows[1:])
+        self._assert_rows_rejected(windows, scores, training, message="missing from recording scores")
+
+    def test_window_and_recording_counts_are_required(self) -> None:
+        windows, training = self._synthetic_rows()
+        for source in ("window", "recording"):
+            with self.subTest(source=source):
+                self._assert_rows_rejected(
+                    windows[:-1] if source == "window" else windows,
+                    windows[:-1] if source == "recording" else windows,
+                    training,
+                    message="Expected 7,200",
+                )
+
+    def test_window_count_is_required(self) -> None:
+        windows, training = self._synthetic_rows()
+        changed = ({**windows[0], "window_count": "4"}, *windows[1:])
+        self._assert_rows_rejected(changed, windows, training, message="Unexpected window_count")
+
+    def test_train_key_and_counts_are_required(self) -> None:
+        windows, training = self._synthetic_rows()
+        for changed in (training[:-1], (training[0], training[0], *training[2:])):
+            with self.subTest(rows=len(changed)):
+                self._assert_rows_rejected(windows, windows, changed)
+
+    def test_finite_window_and_recording_parity_mismatches_are_rejected(self) -> None:
+        windows, training = self._synthetic_rows()
+        changed = ({**windows[0], "window_0_score": "2.0"}, *windows[1:])
+        self._assert_rows_rejected(changed, windows, training, message="Window-mean mismatch")
+        scores = ({**windows[0], "score": "2.0"}, *windows[1:])
+        self._assert_rows_rejected(windows, scores, training, message="Recording score mismatch")
+
     def test_cli_requires_explicit_output_before_input_access(self) -> None:
         with patch.object(
             self.verifier, "_load", side_effect=AssertionError("Must not read input scores")

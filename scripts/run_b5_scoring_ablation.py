@@ -234,6 +234,97 @@ def _sorted_for_bootstrap(records: Sequence[Mapping[str, Any]]) -> list[Mapping[
     return sorted(records, key=lambda record: (str(record["section"]), str(record["record_id"])))
 
 
+def _decision(
+    metric_rows: Sequence[Mapping[str, Any]],
+    decision_groups: Sequence[Mapping[str, Any]],
+    *,
+    maximum_fpr: float = 0.10,
+) -> Mapping[str, Any]:
+    required_seeds = ("22082026", "22082027", "22082028")
+    if not np.isfinite(maximum_fpr) or maximum_fpr < 0.0:
+        raise ValueError("Decision FPR limit must be finite and non-negative")
+    fpr_limit = min(maximum_fpr, 0.10)
+    full_grid: dict[tuple[str, str, str], list[Mapping[str, Any]]] = defaultdict(list)
+    for row in metric_rows:
+        if row["split_role"] != "model_selection_source" or row["section"] != "overall":
+            continue
+        candidate = f"{row['aggregation_method']}:{row['standardization_mode']}:{row['standardizer_fit_role']}"
+        full_grid[(str(row["arm_id"]), str(row["evaluation_condition"]), candidate)].append(row)
+
+    by_candidate: dict[tuple[str, str, str], list[Mapping[str, Any]]] = defaultdict(list)
+    for row in decision_groups:
+        key = (str(row["arm_id"]), str(row["evaluation_condition"]), str(row["candidate"]))
+        by_candidate[key].append(row)
+
+    passing: list[dict[str, Any]] = []
+    for (arm, condition, candidate), intervals in sorted(by_candidate.items()):
+        if candidate == "mean:none:none":
+            continue
+        candidates = full_grid.get((arm, condition, candidate), [])
+        baselines = full_grid.get((arm, condition, "mean:none:none"), [])
+        if not all(
+            len(rows) == len(required_seeds)
+            and {str(row["seed"]) for row in rows} == set(required_seeds)
+            for rows in (candidates, baselines, intervals)
+        ):
+            continue
+        candidate_by_seed = {str(row["seed"]): row for row in candidates}
+        baseline_by_seed = {str(row["seed"]): row for row in baselines}
+        interval_by_seed = {str(row["seed"]): row for row in intervals}
+        try:
+            full_values = np.asarray([
+                [
+                    float(candidate_by_seed[seed]["roc_auc"]),
+                    float(baseline_by_seed[seed]["roc_auc"]),
+                    float(candidate_by_seed[seed]["false_positive_rate"]),
+                ]
+                for seed in required_seeds
+            ], dtype=np.float64)
+            interval_values = np.asarray([
+                [
+                    float(interval_by_seed[seed]["candidate_selection_roc_auc"]),
+                    float(interval_by_seed[seed]["baseline_selection_roc_auc"]),
+                    float(interval_by_seed[seed]["candidate_selection_fpr"]),
+                    float(interval_by_seed[seed]["roc_auc_ci_lower"]),
+                    float(interval_by_seed[seed]["roc_auc_ci_upper"]),
+                ]
+                for seed in required_seeds
+            ], dtype=np.float64)
+        except (KeyError, TypeError, ValueError):
+            continue
+        if not np.isfinite(full_values).all() or not np.isfinite(interval_values).all():
+            continue
+        if not np.array_equal(full_values, interval_values[:, :3]):
+            continue
+        if np.any(interval_values[:, 3] > interval_values[:, 4]):
+            continue
+        mean_delta = float(np.mean(full_values[:, 0] - full_values[:, 1]))
+        ci_positive = int(np.count_nonzero(interval_values[:, 3] > 0.0))
+        fpr_ok = bool(np.all((full_values[:, 2] >= 0.0) & (full_values[:, 2] <= fpr_limit)))
+        if np.isfinite(mean_delta) and mean_delta > 0.0 and ci_positive >= 2 and fpr_ok:
+            passing.append({
+                "candidate": candidate,
+                "arm_id": arm,
+                "evaluation_condition": condition,
+                "standardizer_fit_role": str(candidates[0]["standardizer_fit_role"]),
+                "mean_delta": mean_delta,
+                "seeds": list(required_seeds),
+            })
+    passing.sort(key=lambda item: item["mean_delta"], reverse=True)
+    return {
+        "selected_rule": "mean:none",
+        "baseline_rule": "mean:none",
+        "passing_candidates": list(dict.fromkeys(item["candidate"] for item in passing)),
+        "passing_candidate_groups": passing,
+        "criterion": (
+            "Complete same-arm preregistered 3-seed full-grid evidence; mean ROC-AUC > baseline; "
+            f">=2/3 distinct seeds with paired 95% CI lower > 0; selection FPR <= {fpr_limit:.2f} for all seeds; "
+            "passing groups do not authorise replacing retained mean:none"
+        ),
+        "evidence": list(decision_groups),
+    }
+
+
 def run(config_path: Path, repository_root: Path) -> Mapping[str, Any]:
     payload = tomllib.loads(config_path.read_text(encoding="utf-8"))
     inputs = payload["inputs"]
@@ -467,6 +558,7 @@ def run(config_path: Path, repository_root: Path) -> Mapping[str, Any]:
                     {
                         "seed": seed,
                         "arm_id": arm,
+                        "evaluation_condition": bootstrap_condition,
                         "candidate": f"{candidate['aggregation_method']}:{candidate['standardization_mode']}:{candidate['standardizer_fit_role']}",
                         "candidate_selection_roc_auc": float(candidate["roc_auc"]),
                         "baseline_selection_roc_auc": float(baseline["roc_auc"]),
@@ -479,37 +571,11 @@ def run(config_path: Path, repository_root: Path) -> Mapping[str, Any]:
     _write(output_paths["bootstrap_csv"], _csv_text(bootstrap_rows, BOOTSTRAP_COLUMNS))
 
     # Decision rule.
-    by_candidate: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for row in decision_groups:
-        by_candidate[row["candidate"]].append(row)
-    passing: list[dict[str, Any]] = []
-    for candidate, rows in by_candidate.items():
-        improving = sum(
-            1 for row in rows if row["candidate_selection_roc_auc"] > row["baseline_selection_roc_auc"]
-        )
-        ci_positive = sum(1 for row in rows if row["roc_auc_ci_lower"] > 0.0)
-        fpr_ok = all(
-            row["candidate_selection_fpr"] <= float(decision_cfg["maximum_calibration_fpr"])
-            for row in rows
-        )
-        mean_delta = float(
-            np.mean(
-                [
-                    row["candidate_selection_roc_auc"] - row["baseline_selection_roc_auc"]
-                    for row in rows
-                ]
-            )
-        )
-        if improving >= 2 and ci_positive >= 2 and fpr_ok:
-            passing.append({"candidate": candidate, "mean_delta": mean_delta, "rows": rows})
-    passing.sort(key=lambda item: item["mean_delta"], reverse=True)
-    decision = {
-        "selected_rule": "mean:none" if not passing else passing[0]["candidate"],
-        "baseline_rule": "mean:none",
-        "passing_candidates": [item["candidate"] for item in passing],
-        "criterion": "3-seed mean ROC-AUC > baseline; >=2/3 seeds with paired 95% CI lower > 0; selection FPR <= 0.10 for all seeds",
-        "evidence": decision_groups,
-    }
+    decision = _decision(
+        metric_rows,
+        decision_groups,
+        maximum_fpr=float(decision_cfg["maximum_calibration_fpr"]),
+    )
     _write(output_paths["decision_json"], json.dumps(decision, indent=2, sort_keys=True) + "\n")
 
     provenance = {
