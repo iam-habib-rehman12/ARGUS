@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Argus post-repair review addendum. Synthetic contract evidence only; reviewer acceptance pending and experiments blocked.">
+  <meta name="argus.review-state" content="PENDING_REVIEW">
+  <meta name="argus.gate0-passed" content="false">
+  <meta name="argus.experiment-execution-authorised" content="false">
+  <meta name="argus.authorised-data-query-budget" content="0">
+  <meta name="argus.new-commit-authorised" content="false">
+  <meta name="argus.retained-scoring-rule" content="mean:none">
+  <meta name="argus.source-commit" content="b3c5b62131cfac4c826ad4c4aa1446397b87dec9">
+  <title>Post-repair review addendum · Argus · Pending review</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: oklch(1 0 0);
+      --ink: oklch(0.23 0.006 80);
+      --muted: oklch(0.44 0.012 80);
+      --rule: oklch(0.81 0.008 80);
+      --soft: oklch(0.97 0.005 80);
+      --pending: oklch(0.39 0.08 65);
+      --focus: oklch(0.38 0.09 65);
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 100%; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+    .page { max-inline-size: 48rem; margin: 2.25rem auto; padding-inline: 1.25rem; }
+    header { padding-block-end: 1.5rem; border-block-end: 2px solid var(--ink); }
+    h1, h2, h3 { text-wrap: balance; font-weight: 650; }
+    h1 { margin: 0.5rem 0 1rem; font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.2; }
+    h2 { margin: 0 0 1rem; font-size: 1.5rem; line-height: 1.35; }
+    h3 { margin: 0 0 0.25rem; font-size: 1.125rem; line-height: 1.45; }
+    p { margin: 0 0 1rem; }
+    .eyebrow, .note { color: var(--muted); font-size: 0.9rem; }
+    .eyebrow { margin: 0; }
+    .status { color: var(--pending); font-weight: 650; }
+    .lead { font-size: 1.125rem; line-height: 1.6; }
+    .limits { margin-block-end: 0; }
+    nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; padding: 0; margin: 1rem 0 0; list-style: none; }
+    nav a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+    a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+    .skip-link { position: absolute; inset-inline-start: -10000px; padding: 0.75rem 1rem; background: var(--paper); }
+    .skip-link:focus-visible { inset-inline-start: 1rem; inset-block-start: 1rem; z-index: 2; }
+    section { margin-block-start: 2.25rem; scroll-margin-block-start: 1rem; }
+    section + section { padding-block-start: 2.25rem; border-block-start: 1px solid var(--rule); }
+    .facts { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: 0.75rem 1.25rem; margin: 1rem 0; }
+    dt { font-weight: 650; }
+    dd { margin: 0; min-inline-size: 0; }
+    code, pre, samp { font-family: Consolas, ui-monospace, monospace; font-size: 0.9em; }
+    code { overflow-wrap: anywhere; }
+    pre { margin: 1rem 0; padding: 1rem; background: var(--soft); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
+    pre code { font-size: inherit; }
+    .result { font-weight: 650; }
+    table { border-collapse: collapse; inline-size: 100%; table-layout: fixed; margin-block: 1rem; }
+    caption { text-align: start; font-weight: 650; margin-block-end: 0.5rem; }
+    th, td { padding: 0.75rem 0.5rem; border-block-end: 1px solid var(--rule); text-align: start; vertical-align: top; }
+    th:first-child { inline-size: 27%; padding-inline-start: 0; }
+    td:last-child, th:last-child { padding-inline-end: 0; }
+    thead th { border-block-end: 2px solid var(--ink); }
+    .decisions { padding: 0; margin: 0; list-style: none; }
+    .decisions li { padding-block: 1rem; border-block-end: 1px solid var(--rule); }
+    .decisions li:last-child { border-block-end: 0; }
+    .decisions p { margin-block-end: 0; }
+    .hashes { margin: 0; }
+    .hashes > div { padding-block: 1rem; border-block-end: 1px solid var(--rule); break-inside: avoid; }
+    .hashes > div:last-child { border-block-end: 0; }
+    .hashes dd { margin-block-start: 0.25rem; }
+    .hashes code { font-size: 0.85rem; }
+    ul { padding-inline-start: 1.25rem; }
+    li + li { margin-block-start: 0.5rem; }
+    footer { margin-block-start: 2.25rem; padding-block-start: 1rem; border-block-start: 2px solid var(--ink); }
+    @media (max-width: 36rem) {
+      .page { margin-block: 1rem; padding-inline: min(1rem, 16px); }
+      h1 { font-size: clamp(1.6rem, 9vw, 2.4rem); overflow-wrap: normal; }
+      .facts { display: block; }
+      .facts dt { margin-block-start: 1rem; }
+      .facts dd { margin-block-start: 0.25rem; }
+      nav ul { gap: 0.25rem 1rem; }
+      th, td { padding-inline: 0.375rem; }
+    }
+    @media print {
+      @page { margin: 16mm; }
+      body { color: black; background: white; }
+      .page { margin: 0; padding: 0; max-inline-size: none; }
+      nav, .skip-link { display: none; }
+      h1 { font-size: 1.8rem; }
+      h2, h3, caption { break-after: avoid; }
+      tr, .decisions li { break-inside: avoid; }
+      pre { border: 1px solid var(--rule); background: white; }
+      .status, .note, .eyebrow { color: black; }
+      a { color: black; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to addendum</a>
+  <div class="page">
+    <header>
+      <p class="eyebrow">Argus · Gate 0 reconciliation · Prepared 8 November 2026</p>
+      <h1>Post-repair review addendum</h1>
+      <p class="status">Pending supervisor/team review. No experiment permission.</p>
+      <p class="lead">The AUD-001/AUD-002 source repairs have passed the approved synthetic contract checks. Reviewer acceptance and the remaining governance decisions are not recorded by this document.</p>
+      <p class="limits"><strong>Gate 0: not passed.</strong> Authorised data-query budget: <strong>0</strong>. Retained scoring rule: <code translate="no">mean:none</code>.</p>
+      <nav aria-label="Addendum sections">
+        <ul>
+          <li><a href="#evidence">Verified evidence</a></li>
+          <li><a href="#decisions">Pending decisions</a></li>
+          <li><a href="#references">Record references</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1">
+      <section id="evidence">
+        <h2>1. Evidence and its limits</h2>
+        <p class="note">DI: directly inspected. RV: checked by the stated local procedure. PR: project-recorded assertion. U: unresolved. RV here does not mean independent model reproduction or third-party approval.</p>
+        <dl class="facts">
+          <dt>Repair snapshot <small>(DI)</small></dt>
+          <dd><code translate="no">b3c5b62131cfac4c826ad4c4aa1446397b87dec9</code></dd>
+          <dt>Approval baseline <small>(DI)</small></dt>
+          <dd><code translate="no">a60d7cf</code>; its D3 authorisation covers only the two repair scripts and two named synthetic test modules.</dd>
+          <dt>Change boundary <small>(RV)</small></dt>
+          <dd>The difference from the approval baseline to the repair snapshot is exactly the four repair files listed in section 5. No additional source changes are made by this addendum.</dd>
+          <dt>Recorded test result <small>(RV)</small></dt>
+          <dd class="result"><samp>47 passed</samp>, exit code <code>0</code>, in the post-repair verification run in this implementation session.</dd>
+          <dt>Checkout checks <small>(RV)</small></dt>
+          <dd>The checkout was clean before and after that run, HEAD stayed unchanged, and <code>git diff --check a60d7cf HEAD</code> passed. It was also clean immediately before this new document was created.</dd>
+          <dt>Evidence maturity</dt>
+          <dd>Source implemented and synthetic unit/contract checks passed. No real-data execution, neural reproduction, authorised final-test evaluation or physical-hardware measurement is established.</dd>
+        </dl>
+        <p>The recorded test command was run with pytest plugin autoload disabled, Python bytecode writing disabled, and temporary files confined to the session scratchpad. The cache provider was disabled. Only the two approved test modules were selected.</p>
+        <pre><code translate="no">.\.venv\Scripts\python.exe -B -m pytest tests/models/test_b5_window_export.py tests/experiments/test_b5_scoring_ablation_decision.py -q -p no:cacheprovider --tb=short</code></pre>
+        <p class="note">This records an observed run, not a newly executed experiment. The result count is not a gate-acceptance criterion. The complete test suite was not run and its safety/status is not established here.</p>
+      </section>
+      <section id="repairs">
+        <h2>2. What the bounded repairs cover</h2>
+        <table>
+          <caption>Synthetic contract evidence, not experiment metrics</caption>
+          <thead><tr><th scope="col">Repair</th><th scope="col">Observed implementation and tested cases</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">AUD-001<br>Scoring decision</th>
+              <td>The scoring path calls <code>_decision</code> with the complete metric grid. Candidate, arm, fit-role, condition and registered seed identities remain separate. Acceptance requires all three required seeds, positive full-grid mean AUC delta, positive paired CI lower bounds for at least two distinct seeds, all-seed FPR at or below 0.10, and finite evidence. The retained rule remains <code>mean:none</code> even for a passing synthetic candidate.<br><br>Regression cases include one seed across two arms; missing/duplicate/full-grid evidence; non-finite values; a failing FPR; and a valid same-arm case. The rejection case <code>(+0.1, +0.1, -0.8)</code>, mean <code>-0.2</code>, uses toy deltas only.</td>
+            </tr>
+            <tr>
+              <th scope="row">AUD-002<br>Export verifier</th>
+              <td>Compared window, recording and reference quantities are checked for finiteness before parity arithmetic. Role, label, section and recording-key metadata are reconciled; missing, duplicate and inconsistent rows are rejected.<br><br>Synthetic cases cover NaN, both infinities, metadata/key/count mismatch, finite parity, and preservation of existing or concurrently created receipts. These checks do not establish corruption or correctness of any archived score export.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">The test sources below contain the fixtures and assertions. Dataset loaders in the verifier tests are mocked; the scoring decision tests use in-memory toy rows and guard data loading, artifact writing and standardiser fitting.</p>
+      </section>
+      <section id="decisions">
+        <h2>3. Decisions still requiring a reviewer</h2>
+        <p>This is an addendum to the <a href="#source-request">existing decision request</a>, not a replacement for its proposed dispositions or preserved evidence. No option is selected below.</p>
+        <ul class="decisions">
+          <li data-decision="D3-repair-acceptance" data-status="PENDING_REVIEW">
+            <h3>Repair acceptance after D3</h3>
+            <p><strong>Pending.</strong> Review the repair snapshot and bounded evidence above. The earlier permission to repair is not acceptance of the finished repairs. See the request, §5 and §7.</p>
+          </li>
+          <li data-decision="D1" data-status="PENDING_REVIEW">
+            <h3>D1 · Gate authority and crosswalk</h3>
+            <p><strong>Pending.</strong> Governing documents, reviewer authority and prerequisite qualifications. See the request, §3.</p>
+          </li>
+          <li data-decision="D2" data-status="PENDING_REVIEW">
+            <h3>D2 · Preservation and historical acceptance</h3>
+            <p><strong>Pending.</strong> Preservation-compatible acceptance and the disposition of unresolved reproduction. See the request, §4.</p>
+          </li>
+          <li data-decision="D4" data-status="PENDING_REVIEW">
+            <h3>D4 · Prospective protocol preparation</h3>
+            <p><strong>Pending.</strong> Whether a new matched-reference protocol may be prepared. Preparation permission, if recorded, would not authorise execution. See the request, §6.</p>
+          </li>
+          <li data-decision="D5" data-status="PENDING_REVIEW">
+            <h3>D5 · Noise authority and query controls</h3>
+            <p><strong>Pending.</strong> Noise-admission authority, a bounded query ledger and prospective stop/go criteria. See the request, §6.</p>
+          </li>
+        </ul>
+        <p><strong>Commit-state limitation (DI/U).</strong> The repair commit was already present when the post-repair review began; no commit or amendment was created by that review. The D3 record still says <code>commit_authorised: false</code>. The existence of a Git commit does not establish separate commit authorisation or reviewer acceptance; neither is inferred here.</p>
+      </section>
+      <section id="reviewer-record">
+        <h2>4. Reviewer record remains unfilled</h2>
+        <p>These are explicit absences, not editable fields or an approval mechanism. An authorised reviewer must supply an attributable decision in a new record; preserve the existing template.</p>
+        <dl class="facts">
+          <dt>Reviewer identity</dt><dd data-review-field="reviewer_identity" data-value="">Not recorded.</dd>
+          <dt>Role and authority</dt><dd data-review-field="reviewer_authority" data-value="">Not recorded.</dd>
+          <dt>Decision outcomes</dt><dd data-review-field="decision_outcomes" data-value="">Not recorded.</dd>
+          <dt>Approval date</dt><dd data-review-field="approval_date" data-value="">Not recorded.</dd>
+          <dt>Approval evidence</dt><dd data-review-field="approval_evidence" data-value="">Not recorded.</dd>
+          <dt>Approved document hashes</dt><dd data-review-field="approved_document_hashes" data-value="">Not recorded. The observed file hashes in section 5 are not approval signatures.</dd>
+          <dt>Authorised actions and exceptions</dt><dd data-review-field="authorised_actions" data-value="">Not recorded.</dd>
+        </dl>
+        <p class="note">PR: the D3 record states <code>APPROVED_D3_SCOPE_ONLY</code>. Its institutional attributions have not been independently authenticated by this addendum. No reviewer name, date or authority has been invented or copied into the empty post-repair record.</p>
+      </section>
+      <section id="references">
+        <h2>5. Record references and observed hashes</h2>
+        <p id="source-request"><strong>Existing decision request:</strong> <code translate="no">docs/audits/gate0_reconciliation_2026_11_07_v1/decision_request.md</code>. D1 is in §3, D2 in §4, D3 in §5, and D4/D5 in §6; attribution requirements are in §7.</p>
+        <p class="note">These are repository-relative references, not links to hosted copies. SHA-256 values below were calculated from the inspected working-copy files before this addendum was written. They bind this bounded review to those bytes; they do not identify historical model-producing code or validate an archived artifact.</p>
+        <dl class="hashes">
+          <div data-parent-path="scripts/run_b5_scoring_ablation.py" data-sha256="d90db42df57e4e7d0a75c249f83b967e4093a3d1bac52369e7b08afc3cfd8e05">
+            <dt><code translate="no">scripts/run_b5_scoring_ablation.py</code></dt>
+            <dd><code translate="no">d90db42df57e4e7d0a75c249f83b967e4093a3d1bac52369e7b08afc3cfd8e05</code></dd>
+          </div>
+          <div data-parent-path="scripts/verify_b5_window_export.py" data-sha256="54c75966fa579e954539e48b4b40441437c96bfb329522bc0ccbcb9010da2530">
+            <dt><code translate="no">scripts/verify_b5_window_export.py</code></dt>
+            <dd><code translate="no">54c75966fa579e954539e48b4b40441437c96bfb329522bc0ccbcb9010da2530</code></dd>
+          </div>
+          <div data-parent-path="tests/models/test_b5_window_export.py" data-sha256="510b1e07f5d835d2dad6d164c813551a95cb92a22982cc8f398510797555eebd">
+            <dt><code translate="no">tests/models/test_b5_window_export.py</code></dt>
+            <dd><code translate="no">510b1e07f5d835d2dad6d164c813551a95cb92a22982cc8f398510797555eebd</code></dd>
+          </div>
+          <div data-parent-path="tests/experiments/test_b5_scoring_ablation_decision.py" data-sha256="b503a6f4f70c781a000489a9896e5d90878f8194b604187031a55147d8adbdd9">
+            <dt><code translate="no">tests/experiments/test_b5_scoring_ablation_decision.py</code></dt>
+            <dd><code translate="no">b503a6f4f70c781a000489a9896e5d90878f8194b604187031a55147d8adbdd9</code></dd>
+          </div>
+          <div data-parent-path="docs/audits/gate0_reconciliation_2026_11_07_v1/d3_repair_approval_2026_11_08.json" data-sha256="f9377f70905182fe3bf69e3549987487a687f492e32b577111c14dcd12ad6469">
+            <dt><code translate="no">docs/audits/gate0_reconciliation_2026_11_07_v1/d3_repair_approval_2026_11_08.json</code></dt>
+            <dd><code translate="no">f9377f70905182fe3bf69e3549987487a687f492e32b577111c14dcd12ad6469</code></dd>
+          </div>
+          <div data-parent-path="docs/audits/gate0_reconciliation_2026_11_07_v1/decision_request.md" data-sha256="becc584edf2138b2744de12ec6c9a65f6c3b0a8220226220d94b66e98116c62a">
+            <dt><code translate="no">docs/audits/gate0_reconciliation_2026_11_07_v1/decision_request.md</code></dt>
+            <dd><code translate="no">becc584edf2138b2744de12ec6c9a65f6c3b0a8220226220d94b66e98116c62a</code></dd>
+          </div>
+          <div data-parent-path="docs/audits/gate0_reconciliation_2026_11_07_v1/decision_record.json" data-sha256="c5ede73816f89c693bfc637e11f06bff142654c6f5ff7d1ef35a98f5e8623d97">
+            <dt><code translate="no">docs/audits/gate0_reconciliation_2026_11_07_v1/decision_record.json</code></dt>
+            <dd><code translate="no">c5ede73816f89c693bfc637e11f06bff142654c6f5ff7d1ef35a98f5e8623d97</code></dd>
+          </div>
+        </dl>
+        <p class="note">The preserved <code>decision_record.json</code> remains <code>PENDING_REVIEW</code>. This addendum does not edit that template, the D3 approval or earlier review-package evidence.</p>
+      </section>
+      <section id="boundaries">
+        <h2>6. Boundaries remain in force</h2>
+        <ul>
+          <li>No dataset, raw-audio, manifest, split, archived-score or checkpoint access; no new data queries, fitting, threshold calibration, training or experiment execution.</li>
+          <li>No change to <code>mean:none</code>, the repaired source/tests, frozen results, historical receipts or approval records.</li>
+          <li><code>normal_validation_source</code>, <code>reserved_target_adaptation_normal</code>, <code>final_source_test</code> and <code>final_target_test</code> remain sealed during development.</li>
+          <li>Historical Day 40/B5 reproduction remains unresolved. No anomaly-detection improvement, noise robustness, domain generalisation or hardware performance is claimed.</li>
+          <li>Document preparation and any private reading copy are not reviewer approval, Gate 0 acceptance, experiment permission or authority to make another commit.</li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <p><strong>One next action:</strong> have the authorised supervisor/team record a new, attributable disposition of repair acceptance and D1/D2/D4/D5, referencing this addendum and the existing decision request. Keep experiment execution blocked.</p>
+      <p class="note">Addendum ID: <code translate="no">gate0-repair-review-2026-11-08-v1</code><br>Local document: <code translate="no">docs/audits/gate0_repair_review_2026_11_08_v1/post_repair_addendum.html</code><br>Static reading document only. No submission, approval, storage or execution controls.</p>
+    </footer>
+  </div>
+</body>
+</html>
