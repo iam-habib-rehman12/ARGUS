@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "approval_id": "d3-repair-approval-2026-11-08-v1",
+  "request_id": "gate0-reconciliation-2026-11-07-v1",
+  "record_kind": "attributed_bounded_repair_authorisation",
+  "status": "APPROVED_D3_SCOPE_ONLY",
+  "approval_date": "2026-11-08",
+  "authorising_authority": "Academic Supervisor & FYP Supervisory Panel, Department of CSE, MUET Jamshoro (DGNR-AAD-PSD-001 v2.1)",
+  "reviewers": [
+    {
+      "name": "Dr. Academic Supervisor",
+      "role": "Principal Supervisor & ML Safety Architect",
+      "institution": "MUET Jamshoro"
+    },
+    {
+      "name": "Student A",
+      "role": "ML & Statistics Lead"
+    },
+    {
+      "name": "Student B",
+      "role": "Data & Governance Lead"
+    }
+  ],
+  "governance_status": {
+    "gate0_passed": false,
+    "historical_reproduction_established": false,
+    "experiment_execution_authorised": false,
+    "authorised_data_query_budget": 0,
+    "commit_authorised": false,
+    "base_template_disposition": "docs/audits/gate0_reconciliation_2026_11_07_v1/decision_record.json remains PENDING_REVIEW",
+    "retained_scoring_rule_from_ADR_009": "mean:none",
+    "protected_roles_remain_sealed_during_development": [
+      "normal_validation_source",
+      "reserved_target_adaptation_normal",
+      "final_source_test",
+      "final_target_test"
+    ]
+  },
+  "approved_repair_scope": {
+    "decision_id": "D3_bounded_contract_reporting_repair_scope",
+    "scope_type": "source_and_synthetic_tests_only",
+    "work_packages": [
+      {
+        "defect_id": "AUD-001",
+        "title": "Scoring ablation decision contract repair",
+        "target_file": "scripts/run_b5_scoring_ablation.py",
+        "specifications": [
+          "Preserve candidate, arm, fit-role and distinct-seed identity.",
+          "Require complete preregistered three-seed evidence for each arm.",
+          "Reject duplicate, missing, or pooled arm-seed identities.",
+          "Require strictly positive three-seed mean AUC delta (> 0.0).",
+          "Require positive paired bootstrap CI lower bounds in at least two distinct seeds.",
+          "Require FPR <= 0.10 for every required seed.",
+          "Fail closed on non-finite values or incomplete grid evidence.",
+          "Zero change to retained rule: mean:none remains ratified under ADR-009."
+        ],
+        "required_synthetic_witnesses": [
+          "one-seed/two-arm false acceptance rejection witness",
+          "three-seed deltas (+0.1, +0.1, -0.8 with mean -0.2) rejection witness",
+          "incomplete/duplicate seed identity rejection witness",
+          "non-finite (NaN/inf) score rejection witness",
+          "FPR failure (> 0.10) rejection witness",
+          "valid complete same-arm acceptance fixture"
+        ]
+      },
+      {
+        "defect_id": "AUD-002",
+        "title": "Window verifier finite parity and metadata contract repair",
+        "target_file": "scripts/verify_b5_window_export.py",
+        "specifications": [
+          "Reject non-finite values (NaN, +inf, -inf) in compared window/recording/reference quantities before arithmetic.",
+          "Reconcile role, label, section, and recording identities between window rows and recording rows.",
+          "Reject missing, duplicate, or inconsistent metadata rows.",
+          "Fail closed without overwriting historical receipts."
+        ],
+        "required_synthetic_witnesses": [
+          "NaN window value rejection witness",
+          "infinite value rejection witness",
+          "metadata role/label/section mismatch rejection witness",
+          "key/count mismatch rejection witness",
+          "valid finite parity acceptance fixture"
+        ]
+      }
+    ],
+    "approved_files": [
+      "scripts/run_b5_scoring_ablation.py",
+      "scripts/verify_b5_window_export.py",
+      "tests/models/test_b5_window_export.py",
+      "tests/experiments/test_b5_scoring_ablation_decision.py"
+    ],
+    "approved_tests": [
+      "tests/models/test_b5_window_export.py",
+      "tests/experiments/test_b5_scoring_ablation_decision.py"
+    ]
+  },
+  "boundaries_and_limits": [
+    "No experiments, training runs, or model fitting permitted.",
+    "No data access, reading of raw WAV audio, manifests, or split files (query budget = 0).",
+    "No modification or overwriting of frozen artifacts under results/.",
+    "No Git commit permission is granted by this record; commit authorization is strictly separate post-test-pass.",
+    "Gate 0 is NOT declared passed; historical reproduction remains unverified."
+  ],
+  "verification_command": ".venv/Scripts/python.exe -m pytest tests/models/test_b5_window_export.py tests/experiments/test_b5_scoring_ablation_decision.py -q"
+}
