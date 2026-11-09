@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "record_id": "gate0-ai-review-2026-11-09-v1",
+  "request_id": "gate0-reconciliation-2026-11-07-v1",
+  "record_kind": "ai_technical_review_recommendations_not_authorisation",
+  "status": "RECOMMENDATIONS_ONLY",
+  "recorded_date": "2026-11-09",
+  "project_display_name": "PumpGuard Edge",
+  "repository_path": "D:/FYP/Argus",
+  "repository_renamed": false,
+  "reviewer": {
+    "label": "GPT Sol",
+    "kind": "AI",
+    "designation_source": "User-provided PumpGuard Edge Reviewer Designation in this conversation",
+    "institutional_role": null,
+    "institutional_authority_authenticated": false,
+    "prior_implementation_involvement": true,
+    "independence": "DISCLOSED_SELF_REVIEW",
+    "disclosure": "The reviewer helped implement AUD-001 and AUD-002. This is an AI technical self-review, not independent validation, experimental reproduction or university/department approval."
+  },
+  "review_basis": {
+    "commit": "e9d0194fde4170b55d85720ad3866c8e15e14b89",
+    "branch": "main",
+    "clean_at_evidence_capture": true,
+    "evidence_observed_at_utc": "2026-11-09T04:38:51.8756585+00:00",
+    "repair_commit": "b3c5b62131cfac4c826ad4c4aa1446397b87dec9",
+    "mode": "Read-only source, documentation and Git-metadata review; creation of this recommendation record only",
+    "hash_basis": "SHA-256 of the ten listed working-copy files at evidence capture; not historical model-producing artifact validation"
+  },
+  "provenance_legend": {
+    "DI": "Directly inspected source, documentation or repository metadata in this conversation",
+    "RV": "Locally checked bytes or stated test procedure; not independent scientific replication",
+    "PR": "Project-recorded evidence not independently reproduced by this review",
+    "U": "Unresolved or not evidenced in the inspected records",
+    "REC": "AI technical recommendation only, not an authorisation"
+  },
+  "is_authorisation": false,
+  "institutional_approval_granted": false,
+  "gate0_passed": false,
+  "experiment_execution_authorised": false,
+  "authorised_data_query_budget": 0,
+  "protocol_preparation_authorised_by_this_record": false,
+  "commit_authorised": false,
+  "authorised_actions": [],
+  "historical_reproduction_established": false,
+  "retained_scoring_rule": "mean:none",
+  "protected_roles_remain_sealed_during_development": [
+    "normal_validation_source",
+    "reserved_target_adaptation_normal",
+    "final_source_test",
+    "final_target_test"
+  ],
+  "prior_test_evidence": {
+    "provenance": "RV",
+    "status": "PREVIOUSLY_OBSERVED_IN_THIS_CONVERSATION",
+    "source_commit": "b3c5b62131cfac4c826ad4c4aa1446397b87dec9",
+    "command": ".\\.venv\\Scripts\\python.exe -B -m pytest tests/models/test_b5_window_export.py tests/experiments/test_b5_scoring_ablation_decision.py -q -p no:cacheprovider --tb=short",
+    "environment_controls": [
+      "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "TEMP and TMP confined to the session scratchpad"
+    ],
+    "passed": 47,
+    "failed": 0,
+    "exit_code": 0,
+    "rerun_during_this_record_creation": false,
+    "summary_evidence_id": "post_repair_addendum",
+    "limit": "Synthetic unit/contract evidence only. This does not establish full-suite safety, archived-export correctness, model improvement, historical reproduction, final-test performance or physical-hardware performance."
+  },
+  "recommendations": [
+    {
+      "item": "D3_TECHNICAL_REPAIR_ACCEPTANCE",
+      "recommendation": "APPROVE",
+      "qualification": "Bounded technical scope only; self-review disclosure applies",
+      "provenance": ["DI", "RV", "REC"],
+      "reason": "The inspected AUD-001/AUD-002 implementations address the specified decision and verifier contracts, supported by the previously observed allowlisted synthetic test passes.",
+      "conditions": [
+        "Keep mean:none unchanged; passing synthetic candidates do not replace the retained scoring rule.",
+        "Do not infer correctness of archived scores, experiment performance or historical reproduction.",
+        "Keep the separate Section 02 reporting limitation outside this bounded acceptance."
+      ],
+      "evidence_ids": ["scoring_source", "verifier_source", "scoring_tests", "verifier_tests", "d3_scope", "post_repair_addendum"],
+      "evidence_locator": "_decision and its run call; _validate_metadata, _verify_train_rows and verify; D3 work packages; addendum sections 1 and 2"
+    },
+    {
+      "item": "EXISTING_COMMIT_AUTHORISATION",
+      "recommendation": "DEFER",
+      "qualification": "Authorisation-evidence gap, not a proven absence of all possible separate approval",
+      "provenance": ["DI", "U", "REC"],
+      "reason": "The inspected D3 record denies commit permission and no separate commit-authorisation evidence is established by this review. The presence of b3c5b62 and e9d0194 does not establish approval or reviewer acceptance.",
+      "conditions": [
+        "Preserve both existing commits and the original approval records.",
+        "Record a current, attributable disposition if supplied by the responsible authority; do not backdate approval, amend history or invent missing permission.",
+        "This AI recommendation does not ratify those commits or authorise another commit."
+      ],
+      "evidence_ids": ["d3_scope", "post_repair_addendum"],
+      "evidence_locator": "governance_status.commit_authorised and boundaries_and_limits; addendum section 3 commit-state limitation"
+    },
+    {
+      "item": "D1_GATE_AUTHORITY_AND_CROSSWALK",
+      "recommendation": "APPROVE",
+      "qualification": "Approve the conservative proposal as a technical recommendation, not institutional adoption",
+      "provenance": ["DI", "REC"],
+      "reason": "Namespaced gate identifiers prevent numerical equivalence from being mistaken for equivalent prerequisites or authority.",
+      "conditions": [
+        "Retain the PSD scope-control framework and expressly recorded superseding ADRs.",
+        "Distinguish PSD-G1 through PSD-G6 from REV-G0 through REV-G7.",
+        "Keep advanced DG deferred until the PSD-G2 source/target prerequisite conflict is resolved by the responsible authority.",
+        "Do not unseal protected roles or present source-only evidence as demonstrated target generalisation."
+      ],
+      "evidence_ids": ["decision_request", "adr009"],
+      "evidence_locator": "Decision request section 3; ADR-009 Decision and Consequences"
+    },
+    {
+      "item": "D2_PRESERVATION_AND_REPRODUCTION_DISPOSITION",
+      "recommendation": "APPROVE",
+      "qualification": "Preservation-compatible, maturity-limited acceptance only",
+      "provenance": ["DI", "PR", "U", "REC"],
+      "reason": "Historical evidence can be described at its supported maturity without rewriting frozen artifacts or relabelling reporting corrections as model reproduction.",
+      "conditions": [
+        "Treat the B4 table correction as a reporting repair, not pretrained transfer or replay; disclose random-frozen controls accurately.",
+        "Preserve historical artifact bytes and keep Day 40/B5 producing-code and reproduction gaps OPEN.",
+        "Do not repeat historical calibration-fit score-standardiser processing, including labelled diagnostics.",
+        "Any parameter or reporting erratum must be variant-bound and have a separately specified repair scope.",
+        "Do not waive independent-reproduction requirements or infer full-suite acceptance from a test count."
+      ],
+      "evidence_ids": ["decision_request", "adr009", "status_audit"],
+      "evidence_locator": "Decision request section 4; ADR-009 Decision and Implementation notes; audit sections 4 and 5"
+    },
+    {
+      "item": "D4_MATCHED_REFERENCE_PROTOCOL_PREPARATION",
+      "recommendation": "APPROVE",
+      "qualification": "Recommend documentation-only preparation; this record does not grant preparation or execution permission",
+      "provenance": ["DI", "PR", "REC"],
+      "reason": "A prospective matched-reference protocol addresses the documented clean-versus-augmented reference-fitting confound rather than retrospectively reinterpreting the old comparison.",
+      "conditions": [
+        "Retain mean:none and specify clean training-normal reference fitting for both arms under the same reference-fitting policy.",
+        "Specify permitted development roles, parent-recording identities, byte hashes and sample bounds without opening data while the query budget remains zero.",
+        "Freeze comparison units, seeds, uncertainty methods, selection-query and multiplicity limits, stop/go criteria and a new immutable receipt destination before execution.",
+        "Keep threshold fitting distinct from score-standardiser fitting and comply with ADR-009 if either is later separately authorised.",
+        "Obtain an explicit preparation scope before creating the protocol; do not execute experiments under a preparation recommendation."
+      ],
+      "evidence_ids": ["decision_request", "adr009", "status_audit"],
+      "evidence_locator": "Decision request section 6; ADR-009 Decision; audit section 4.2"
+    },
+    {
+      "item": "D5_NOISE_AUTHORITY_QUERY_LEDGER_AND_STOP_GO",
+      "recommendation": "DEFER",
+      "qualification": "Retain a zero authorised data-query budget",
+      "provenance": ["DI", "U", "REC"],
+      "reason": "The conflicting noise-admission records and required fixed query controls remain unresolved in the inspected evidence.",
+      "conditions": [
+        "Bind the authoritative admission decision and exact parent-safe noise/protocol scope before future permitted-data execution.",
+        "Establish a fixed query ledger, multiplicity budget and explicit stop/go controls before granting execution scope.",
+        "Do not infer unauthorised historical use merely from contradictory records, or treat reused historical metric rows as a fresh selection set."
+      ],
+      "evidence_ids": ["decision_request", "status_audit"],
+      "evidence_locator": "Decision request section 6; audit defect-remediation and validity assessments"
+    },
+    {
+      "item": "GATE0_PASSAGE_OR_EXPERIMENT_EXECUTION_NOW",
+      "recommendation": "REJECT",
+      "qualification": "Reject passage or execution under the currently inspected evidence and scope",
+      "provenance": ["DI", "U", "REC"],
+      "reason": "Necessary acceptance, authority and protocol prerequisites are not closed. Technical repair acceptance does not satisfy the entire gate or grant data access.",
+      "conditions": [
+        "Keep gate0_passed and experiment_execution_authorised false and authorised_data_query_budget at zero.",
+        "No protected-role access, fitting, training, recalibration, archived-score processing or experiment execution follows from this record."
+      ],
+      "evidence_ids": ["d3_scope", "human_decision_template", "decision_request", "post_repair_addendum"],
+      "evidence_locator": "Existing governance flags; decision request sections 7 and 8; addendum sections 3, 4 and 6"
+    }
+  ],
+  "remaining_reporting_limitation": {
+    "provenance": "DI",
+    "evidence_id": "scoring_source",
+    "locator": "Section 02 report builder, lines 670-680",
+    "finding": "The report groups by split_role, aggregation_method and standardization_mode, omitting arm_id and standardizer_fit_role. It still pools those identities in the displayed summary.",
+    "scope_limit": "This does not change the repaired _decision contract. A correction requires a separately bounded reporting-repair scope, not an archived-score rerun under D3."
+  },
+  "evidence_files": [
+    {
+      "id": "scoring_source",
+      "path": "scripts/run_b5_scoring_ablation.py",
+      "sha256": "d90db42df57e4e7d0a75c249f83b967e4093a3d1bac52369e7b08afc3cfd8e05"
+    },
+    {
+      "id": "verifier_source",
+      "path": "scripts/verify_b5_window_export.py",
+      "sha256": "54c75966fa579e954539e48b4b40441437c96bfb329522bc0ccbcb9010da2530"
+    },
+    {
+      "id": "verifier_tests",
+      "path": "tests/models/test_b5_window_export.py",
+      "sha256": "510b1e07f5d835d2dad6d164c813551a95cb92a22982cc8f398510797555eebd"
+    },
+    {
+      "id": "scoring_tests",
+      "path": "tests/experiments/test_b5_scoring_ablation_decision.py",
+      "sha256": "b503a6f4f70c781a000489a9896e5d90878f8194b604187031a55147d8adbdd9"
+    },
+    {
+      "id": "d3_scope",
+      "path": "docs/audits/gate0_reconciliation_2026_11_07_v1/d3_repair_approval_2026_11_08.json",
+      "sha256": "f9377f70905182fe3bf69e3549987487a687f492e32b577111c14dcd12ad6469"
+    },
+    {
+      "id": "decision_request",
+      "path": "docs/audits/gate0_reconciliation_2026_11_07_v1/decision_request.md",
+      "sha256": "becc584edf2138b2744de12ec6c9a65f6c3b0a8220226220d94b66e98116c62a"
+    },
+    {
+      "id": "human_decision_template",
+      "path": "docs/audits/gate0_reconciliation_2026_11_07_v1/decision_record.json",
+      "sha256": "c5ede73816f89c693bfc637e11f06bff142654c6f5ff7d1ef35a98f5e8623d97"
+    },
+    {
+      "id": "post_repair_addendum",
+      "path": "docs/audits/gate0_repair_review_2026_11_08_v1/post_repair_addendum.html",
+      "sha256": "fa5fcae9677e4f8132cb08829010e0c7e4a361670797d4a3cee1d595ad774322"
+    },
+    {
+      "id": "adr009",
+      "path": "docs/decisions/ADR-009-score-standardisation-fit-role.md",
+      "sha256": "89a9756d21f02d519a784ca32b9d542ed2f8c9e923cc2f942487f4970108a241"
+    },
+    {
+      "id": "status_audit",
+      "path": "docs/audits/project_status_2026_11_07_v1/audit.md",
+      "sha256": "b80a384ff9a06ceb0326850d754c94fb6286caca01e4b679f8fae54c72da5a2c"
+    }
+  ],
+  "record_creation_limits": [
+    "One new recommendation JSON only; existing source, tests, configurations, approval templates, addendum and historical records remain unchanged.",
+    "No dataset, raw-audio, manifest, split, archived-score or checkpoint access; no model imports, fitting, training, experiment execution or full-suite run.",
+    "Record validation is limited to JSON structure, recommendation semantics, source/document hashes and Git scope.",
+    "No new Git commit, history rewrite, external message or publication is authorised by this record.",
+    "Recommendations do not substitute for institutional approval where it is required and do not automatically authorise implementation."
+  ],
+  "next_recommended_action": "Obtain an explicit documentation-only D4 protocol-preparation scope from the responsible authority; this record recommends it but grants no preparation or execution permission."
+}
