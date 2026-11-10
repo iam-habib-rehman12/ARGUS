@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "record_id": "d4-research-disposition-2026-11-10-v1",
+  "record_kind": "user_directed_metric_adoption_and_ai_technical_review",
+  "status": "PARTIAL_DISPOSITION_PROTOCOL_NOT_FROZEN",
+  "prepared_date": "2026-11-10",
+  "review_checkpoint_commit": "7a98b99cd38709357fca2011536c3a3b2d4031a5",
+  "source_hash_capture_utc": "2026-11-10T09:35:18.0989597Z",
+  "clean_at_source_capture": true,
+  "decision_namespace": "gate0-reconciliation-2026-11-07-v1/D4_matched_reference_protocol_preparation",
+  "scope": "Record the user's metric-role adoption and the designated LLM's technical review of the remaining D4 design choices. Documentation only.",
+  "conversation_evidence": {
+    "metric_adoption": {
+      "source": "User reply to the D4 metric-role question in the current conversation",
+      "exact_reply": "Adopt Option A: ROC-AUC and standardised pAUC as co-primary",
+      "attribution": "Current user; no institutional title or approval inferred"
+    },
+    "reviewer_designation": {
+      "source": "User reply to the reviewer/criteria question in the current conversation",
+      "exact_reply": "you are the reviewer the llm",
+      "scope_interpretation": "Designation as AI technical reviewer; does not supply numerical criteria, adopt other proposals or authenticate institutional authority"
+    }
+  },
+  "reviewer": {
+    "label": "Codex (LLM)",
+    "kind": "AI",
+    "designation_source": "conversation_evidence.reviewer_designation",
+    "independence": "DISCLOSED_SELF_REVIEW",
+    "prior_document_preparation_involvement": true,
+    "institutional_authority_authenticated": false,
+    "disclosure": "The assistant prepared this disposition and participated in the D4 documentation. The predecessor AI review also disclosed prior implementation involvement. This review is not independent experimental reproduction or institutional approval."
+  },
+  "adopted_decisions": {
+    "metric_roles": {
+      "status": "ADOPTED_BY_CURRENT_USER",
+      "option": "A",
+      "primary_metrics": ["roc_auc", "standardized_pauc_max_fpr_0.1"],
+      "maximum_fpr_for_standardized_pauc": 0.1,
+      "joint_claim_requires_both_endpoints": true,
+      "one_endpoint_may_compensate_for_other": false,
+      "decision_date": "2026-11-10",
+      "evidence_reference": "conversation_evidence.metric_adoption",
+      "limit": "Adopts the metric roles and conjunctive endpoint requirement only. Does not set estimands, margins, uncertainty, clean guards, multiplicity or execution permission."
+    }
+  },
+  "ai_review": {
+    "overall_disposition": "DEFER_PROTOCOL_FREEZE",
+    "recommendations_adopted": false,
+    "historical_outcome_exposure": "NOT_OUTCOME_BLIND; predecessor review already disclosed historical development exposure",
+    "estimand_and_weighting": {
+      "recommendation": "RETAIN_WORKSHEET_PROPOSAL_FOR_REVIEW",
+      "noisy_delta": "For each endpoint, equally average paired treatment-minus-control within-section metric differences over sections, noisy conditions and paired seeds.",
+      "clean_delta": "Analyse clean separately; preserve section-specific results.",
+      "required_reporting": "All seed/condition/section cells, both arms and both endpoint differences; no pooling scores across sections or renormalising an incomplete grid.",
+      "adopted": false
+    },
+    "benefit_margins": {
+      "recommendation": "PROPOSE_ZERO_MARGINS_FOR_A_BOUNDED_ANY_POSITIVE_AVERAGE_BENEFIT_CLAIM",
+      "proposed_values": {
+        "roc_auc": 0.0,
+        "standardized_pauc_max_fpr_0.1": 0.0
+      },
+      "proposed_rule": "The adopted lower uncertainty bound must be strictly greater than the margin for each noisy endpoint.",
+      "rationale": "Zero states an any-positive-average-difference question without inventing a practically meaningful industrial effect size. It is an explicit proposal, not a default substituted for an unset criterion.",
+      "limitation": "Passing would not establish practical usefulness or an improvement in every noisy section/condition. Valid uncertainty and prior-exposure qualifications remain required.",
+      "adopted": false
+    },
+    "clean_harm_guard": {
+      "recommendation": "PROPOSE_ZERO_TOLERATED_DECREASE_WITH_PER_SECTION_GUARDS",
+      "proposed_maximum_decrease": {
+        "roc_auc": 0.0,
+        "standardized_pauc_max_fpr_0.1": 0.0
+      },
+      "proposed_scope": "Each declared section and each co-primary metric, averaging paired differences over the fixed seeds within that section.",
+      "proposed_rule": "Each adopted section-specific lower uncertainty bound must be at least zero; clean macro-differences are also reported.",
+      "rationale": "No evidence supplied here justifies permitting a numerical loss. Section guards prevent the clean average from concealing an adverse section.",
+      "limitation": "This is a strict criterion and may remain inconclusive. A failed bound does not itself demonstrate harm, and failure to detect harm is not proof of noninferiority.",
+      "adopted": false
+    },
+    "uncertainty_and_multiplicity": {
+      "recommendation": "DEFER_EXACT_METHOD_PENDING_DEPENDENCE_AND_STAGED_ACCESS_DISPOSITION",
+      "pairing_requirement": "Carry both-arm parent-recording score vectors, all fixed seeds and conditions together; windows and seeds are not independent datasets.",
+      "dependence_requirement": "Resolve recording/session grouping and reused environmental-noise-parent dependence. No recording-only bootstrap is endorsed while these dependencies are unresolved.",
+      "claim_family_requirement": "Specify the single conjunctive claim, both noisy endpoints, all adopted clean guards and any separate endpoint/section/condition/operating-point claims. Distinguish intersection-union testing from simultaneous interval coverage.",
+      "forbidden_shortcut": "Do not treat the fraction of uncentred bootstrap deltas below zero as a valid hypothesis-test p-value.",
+      "conditional_scope": "Any chosen fixed-model/realised-mixture procedure must disclose that it does not measure future seed or environment variability, and reused development evidence is not fresh validation.",
+      "adopted": false
+    },
+    "implementation_route": {
+      "recommendation": "FRESH_PROSPECTIVELY_IDENTIFIED_PAIRED_EXECUTION_AFTER_PREREQUISITES",
+      "reference_policy": "Each arm's own frozen encoder embeds the same clean training-normal windows; fit separate section-conditional Ledoit-Wolf references under the same policy.",
+      "retained_scoring_rule": "mean:none",
+      "carry_forward_recipe_reference": "docs/audits/d4_protocol_preparation_2026_11_09_v1/protocol_draft.md, sections 3-6",
+      "adopted": false
+    }
+  },
+  "remaining_research_choices": {
+    "estimand_and_weighting": null,
+    "benefit_margins": null,
+    "clean_harm_limits_and_guard_scope": null,
+    "operating_point_fpr_guard_disposition": null,
+    "dependence_grouping_and_stratification": null,
+    "uncertainty_target_method_coverage_replicates_and_rng": null,
+    "sparse_undefined_and_missing_cell_rule": null,
+    "complete_claim_family_and_multiplicity_rule": null,
+    "implementation_route_and_carry_forward_recipe": null
+  },
+  "remaining_authority_and_execution_bindings": {
+    "applicable_gate0_D1_D2_D3_D4_D5_dispositions": null,
+    "effective_noise_admission_authority": null,
+    "evaluation_noise_freeze_stage_and_permitted_metadata_preflight": null,
+    "query_definition_debit_rule_and_approved_future_allowance": null,
+    "permitted_stage_input_lineage_hash_closure": null,
+    "bounded_implementation_scope_and_synthetic_verification": null,
+    "prospective_experiment_code_configuration_environment_and_output_identity": null,
+    "separate_execution_authorisation": null
+  },
+  "safeguards": {
+    "is_execution_authorisation": false,
+    "institutional_approval_granted": false,
+    "gate0_passed": false,
+    "protocol_frozen": false,
+    "run_enabled": false,
+    "experiment_execution_authorised": false,
+    "authorised_data_query_budget": 0,
+    "historical_selection_query_count": null,
+    "approved_future_query_allowance": null,
+    "commit_authorised": false,
+    "numbered_day_advanced": false,
+    "retained_scoring_rule": "mean:none",
+    "protected_roles_excluded": [
+      "normal_validation_source",
+      "reserved_target_adaptation_normal",
+      "final_source_test",
+      "final_target_test"
+    ]
+  },
+  "validation_boundary": {
+    "mode": "Documentation and Git metadata only",
+    "dataset_manifest_split_waveform_cache_checkpoint_or_score_table_accessed": false,
+    "data_or_model_processing_performed": false,
+    "model_tests_run": false,
+    "gate_verification_or_committed_replay_performed": false,
+    "preservation_rule": "Add a new current disposition; preserve all predecessor templates, recommendations, source, configurations, historical artifacts and Git history."
+  },
+  "evidence_bindings": [
+    {"path": "AGENTS.md", "sha256": "231335f66ecf451170ca1630b5d7af81e3f2f6acc7aa914b9d380577adceab61"},
+    {"path": "docs/audits/d4_primary_claim_review_2026_11_09_v1/decision_worksheet.md", "sha256": "b9703b859651bb3316fba88bb6f44cd9c600b4c4e5d44ac23f513f3a111aca27"},
+    {"path": "docs/audits/d4_protocol_preparation_2026_11_09_v1/protocol_draft.md", "sha256": "d6117ec409a101909cb35fd418ec5c99aaeb4053555d8fa72f599365ac2b357e"},
+    {"path": "docs/audits/gate0_reconciliation_2026_11_07_v1/decision_request.md", "sha256": "becc584edf2138b2744de12ec6c9a65f6c3b0a8220226220d94b66e98116c62a"},
+    {"path": "docs/audits/gate0_reconciliation_2026_11_07_v1/decision_record.json", "sha256": "c5ede73816f89c693bfc637e11f06bff142654c6f5ff7d1ef35a98f5e8623d97"},
+    {"path": "docs/audits/gate0_ai_review_2026_11_09_v1/recommendation_record.json", "sha256": "27b29780f0b6a4a8e2c966e95ae9ab7ab495c0d37153c9e4a7acf24972712418"},
+    {"path": "docs/decisions/ADR-009-score-standardisation-fit-role.md", "sha256": "89a9756d21f02d519a784ca32b9d542ed2f8c9e923cc2f942487f4970108a241"},
+    {"path": "docs/decisions/ADR-004-solo-execution.md", "sha256": "b6538bf3c05dae7d79275a6e30eeb187473d18d95c81ffc32289924fabf8e956"}
+  ],
+  "next_action": "Record an attributable adoption, amendment or rejection of the remaining numerical/design recommendations, then resolve the exact uncertainty/dependence and authority/access prerequisites before separately scoped implementation."
+}

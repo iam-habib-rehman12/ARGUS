@@ -1,0 +1,11 @@
+# Python 3.12.10 development-test recovery stack.
+# Preserve the historical core/CNN locks and pin the previously installed
+# pytest stack separately. This file does not authorise experiment execution.
+-r requirements-lock.txt
+-r requirements-day22-cnn-lock.txt
+colorama==0.4.6
+iniconfig==2.3.1
+packaging==26.3
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==8.4.2

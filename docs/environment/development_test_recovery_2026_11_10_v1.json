@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "record_id": "development-test-environment-recovery-2026-11-10-v1",
+  "record_kind": "measured_environment_recovery_and_synthetic_test_receipt",
+  "base_python": ".runtime/python/cpython-3.12.10-windows-x86_64-none/python.exe",
+  "base_python_executable_sha256": "6461fe8dc13c642302f591c0c1c16b220629f7a336f74ce88aa2cdd31c43e62a",
+  "captured_utc": "2026-11-10T11:51:03.430680+00:00",
+  "cpu_torch_verified": true,
+  "environment": ".venv-recovery",
+  "installed_packages": {
+    "argus-fyp": "0.1.0",
+    "colorama": "0.4.6",
+    "filelock": "3.32.3",
+    "fsspec": "2026.7.0",
+    "iniconfig": "2.3.1",
+    "jinja2": "3.1.6",
+    "joblib": "1.5.3",
+    "markupsafe": "3.0.3",
+    "mpmath": "1.3.0",
+    "narwhals": "2.25.0",
+    "networkx": "3.6.1",
+    "numpy": "2.3.5",
+    "packaging": "26.3",
+    "pillow": "12.3.0",
+    "pluggy": "1.7.0",
+    "pygments": "2.21.0",
+    "pytest": "8.4.2",
+    "scikit-learn": "1.9.0",
+    "scipy": "1.18.1",
+    "setuptools": "78.1.0",
+    "sympy": "1.14.0",
+    "threadpoolctl": "3.6.0",
+    "torch": "2.7.1+cpu",
+    "typing-extensions": "4.16.0"
+  },
+  "junit_sha256": "edae88acaf9eed0a3f635bc5703a8bba02241262006bf71b7ef0508278011fb3",
+  "locked_packages_match": true,
+  "machine": "AMD64",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "preexisting_d4_document_sha256": {
+    "disposition_record.json": "43c6f1cc2072e41c10040dfb8d81178270e54976466adc5fbaf81cdbb5791953",
+    "review.md": "b6be4d4bda756ae502cb92e19d065464c96c3fb0b6f026cc6fc97ef62ad29e10"
+  },
+  "preserved_original_pyvenv_cfg_sha256": "dac510403522bb68380ffa14e68c15ac48c4043e95c669c46433c1ca3e323727",
+  "python": "3.12.10",
+  "scope": "Environment restoration and the two allowlisted synthetic repair test modules only; no gate verification, committed replay or experiment execution.",
+  "source_and_lock_bindings": [
+    {
+      "path": "requirements-lock.txt",
+      "sha256": "72d5394d31297d3be6c70510bf268c8e207a1273e6018952ffd2643248f95c93"
+    },
+    {
+      "path": "requirements-day22-cnn-lock.txt",
+      "sha256": "a57b0dd676bf753f7c3f3dabffe3a62baeeadf6c1815719bc0d668099482d768"
+    },
+    {
+      "path": "requirements-development-tests-lock.txt",
+      "sha256": "721defb11e10dd3f2fb21d7fe553fa7dab8846ea0dfcf68ac0e18df1bc84f7af"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "f9a2082d585a708188761a98dd7d43f03cf2d401d853bf894e637b8826c83003"
+    },
+    {
+      "path": "scripts/run_b5_scoring_ablation.py",
+      "sha256": "d90db42df57e4e7d0a75c249f83b967e4093a3d1bac52369e7b08afc3cfd8e05"
+    },
+    {
+      "path": "scripts/verify_b5_window_export.py",
+      "sha256": "54c75966fa579e954539e48b4b40441437c96bfb329522bc0ccbcb9010da2530"
+    },
+    {
+      "path": "tests/models/test_b5_window_export.py",
+      "sha256": "510b1e07f5d835d2dad6d164c813551a95cb92a22982cc8f398510797555eebd"
+    },
+    {
+      "path": "tests/experiments/test_b5_scoring_ablation_decision.py",
+      "sha256": "b503a6f4f70c781a000489a9896e5d90878f8194b604187031a55147d8adbdd9"
+    },
+    {
+      "path": "src/argus/models/compact_cnn.py",
+      "sha256": "bdf5b3bfac13f2e38a7f6b02a763c0362c06209a84d76bd8082d3b2b250e5e63"
+    },
+    {
+      "path": "src/argus/models/compact_cnn_development.py",
+      "sha256": "fb01df9f14182c40475242befc250aa185bac97980da6690858a97794b0de1b2"
+    },
+    {
+      "path": "src/argus/models/due_demand_b5.py",
+      "sha256": "6e1d241b35fee0c6debf5036b50986582847dc9e460bc23eb7923ca63b3719b2"
+    }
+  ],
+  "source_checkpoint_commit": "7a98b99cd38709357fca2011536c3a3b2d4031a5",
+  "synthetic_tests": {
+    "duration_seconds": 20.367,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 47,
+    "exit_code": 0,
+    "passed": 47,
+    "command": ".\\.venv-recovery\\Scripts\\python.exe -B -m pytest tests/models/test_b5_window_export.py tests/experiments/test_b5_scoring_ablation_decision.py -q -p no:cacheprovider --tb=short --junitxml=tmp/development-test-recovery/junit.xml"
+  },
+  "uv_executable_sha256": "c3f337907f233811954d96e0ecf2d46df094413250ebdcd10d40d9b5c48febd2",
+  "uv_version": "uv 0.11.8 (0e961dd9a 2026-04-27 x86_64-pc-windows-msvc)",
+  "working_tree_clean_at_test_start": false,
+  "preexisting_untracked_directory": "docs/audits/d4_research_disposition_2026_11_10_v1/",
+  "original_environment": ".venv",
+  "junit_path": "tmp/development-test-recovery/junit.xml",
+  "test_process_controls": {
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TEMP": "tmp/development-test-recovery/temp",
+    "TMP": "tmp/development-test-recovery/temp"
+  },
+  "dependency_check": {
+    "command": "uv pip check --python .venv-recovery/Scripts/python.exe --offline",
+    "exit_code": 0,
+    "checked_packages": 24,
+    "status": "ALL_INSTALLED_PACKAGES_COMPATIBLE"
+  },
+  "boundaries": {
+    "gate_verification_performed": false,
+    "committed_builder_replay_performed": false,
+    "full_suite_run": false,
+    "independent_reproduction_established": false,
+    "real_dataset_processing_performed": false,
+    "model_fitting_performed": false,
+    "experiment_execution_performed": false,
+    "protocol_frozen": false,
+    "gate0_passed": false,
+    "protected_recording_roles_used": false,
+    "protected_roles_excluded": [
+      "normal_validation_source",
+      "reserved_target_adaptation_normal",
+      "final_source_test",
+      "final_target_test"
+    ],
+    "data_query_allowance_granted_by_this_record": 0,
+    "commit_authorisation_granted_by_this_record": false
+  },
+  "hash_binding_scope": "The listed source/configuration/lock files and base Python/uv executables only; not a full transitive source closure, dataset lineage audit or archived-model reproduction."
+}

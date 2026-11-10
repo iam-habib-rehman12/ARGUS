@@ -1,0 +1,28 @@
+schema_version = 1
+contract_id = "b5-matched-reference-contract-v1"
+
+[scope]
+mode = "synthetic_contract_only"
+real_data_execution_enabled = false
+
+[sources]
+model_config_path = "configs/models/compact_cnn_v1.toml"
+model_config_sha256 = "db73d84fbc43590aa2748f4c33fbf5c8c3fc0210837cf2ee025ba6adbfb0b2ca"
+leakage_config_path = "configs/leakage/mimii_due_pump_primary_v1.toml"
+leakage_config_sha256 = "cc03c2f74c941984370523511c36c3042760a66789746701b333d474aa8b2c31"
+
+[policy]
+input_condition = "clean"
+reference_fit_role = "model_train_source_normal"
+reference_estimator = "section_conditional_ledoit_wolf"
+reference_fit_unit = "training_window_embedding"
+recording_windows = 5
+window_samples = 32000
+aggregation = "mean"
+score_standardization = "none"
+maximum_calibration_normal_fpr = 0.1
+
+[synthetic]
+data_seed = 20261110
+control_initialization_seed = 22082026
+treatment_initialization_seed = 22082027

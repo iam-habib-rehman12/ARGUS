@@ -317,6 +317,20 @@ complete-pipeline parity checks. The second verifies the existing cache by
 hash and memory-mapped read-back without decoding audio. Neither command fits
 normalization, augmentation, a model, a threshold or anomaly scores.
 
+Synthetic matched-reference B5 comparison:
+
+```powershell
+& .\.venv-recovery\Scripts\python.exe -B scripts/run_matched_reference_comparison_smoke.py
+```
+
+This command generates three separate fixture cohorts, rejects pairwise
+recording overlap before fitting, fits each untrained encoder's clean reference
+and normal-only threshold, then prints paired synthetic selection scores and
+window lineage as JSON. It reads source configuration only and accepts no
+dataset or checkpoint argument. See the
+[comparison smoke documentation](../docs/matched_reference_comparison_smoke.md)
+for the pinned environment, scope and observed verification.
+
 Repository acceptance remains:
 
 ```powershell

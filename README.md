@@ -115,6 +115,19 @@ remains reproducible. Pillow renders deterministic diagnostics; scikit-learn
 supplies classical models and covariance scoring; PyTorch supplies the compact
 CNN.
 
+For the restored workspace-local Python 3.12.10 environment, pinned test tooling
+and the verified synthetic repair command, see
+[development test environment](docs/development_test_environment.md).
+
+The [matched-reference B5 contract](docs/matched_reference_b5_contract.md)
+provides a separate synthetic-tested clean-reference and scoring component.
+Its configuration keeps real-data execution disabled.
+
+The [three-cohort comparison smoke](docs/matched_reference_comparison_smoke.md)
+adds pairwise training/calibration/selection isolation checks and a reproducible
+synthetic CLI. Its focused suite passed 88 tests; encoder training and real-data
+execution remain disabled.
+
 Run these steps inside the intended project virtual environment, not the
 system Python. Install the locked runtime and CPU CNN distributions, then
 register this `src/`-layout project in the same interpreter without allowing

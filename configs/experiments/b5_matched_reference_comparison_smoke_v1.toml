@@ -1,0 +1,18 @@
+schema_version = 1
+check_id = "b5-matched-reference-comparison-smoke-v1"
+
+[scope]
+mode = "synthetic_comparison_only"
+real_data_execution_enabled = false
+train_encoders = false
+
+[sources]
+contract_path = "configs/experiments/b5_matched_reference_contract_v1.toml"
+contract_sha256 = "e05c92eabaa79da0459eda747a8b14d5ea98f0f8ae0689e867e62aed5a4005c6"
+component_path = "src/argus/models/matched_reference_b5.py"
+component_sha256 = "a2d3ed38f5356bdd91c4d761a49363d360cf6a35ba7824b3a6170fc1cba08b3c"
+
+[fixture]
+random_seed = 20261110
+parents_per_section_and_class = 1
+selection_conditions = ["normal", "anomaly"]
