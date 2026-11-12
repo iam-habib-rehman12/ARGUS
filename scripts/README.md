@@ -331,6 +331,33 @@ dataset or checkpoint argument. See the
 [comparison smoke documentation](../docs/matched_reference_comparison_smoke.md)
 for the pinned environment, scope and observed verification.
 
+Synthetic B5 paired training parity:
+
+```powershell
+& .\.venv-recovery\Scripts\python.exe -B scripts/run_matched_reference_training_parity.py
+```
+
+This trains generated fixtures with each of the three existing paired seeds,
+comparing the clean-cache path with an identity epoch-feature hook. It requires
+identical trained models, loss curves, clean references, thresholds and paired
+selection scores and prints their provenance as JSON. Real-data access and
+augmentation remain disabled. See the
+[training parity documentation](../docs/matched_reference_training_parity.md)
+for scope, pinned dependencies and verification.
+
+Generated waveform B5 augmentation bridge:
+
+```powershell
+& .\.venv-recovery\Scripts\python.exe -B scripts/run_matched_reference_augmentation_smoke.py
+```
+
+This generates WAV fixtures in memory, verifies parent byte/sample lineage,
+trains paired clean/augmented arms with three fixed seeds, and fits each own
+reference on the same clean training windows. It prints synthetic receipts only;
+real-data and noisy-selection execution remain disabled. See the
+[bridge documentation](../docs/matched_reference_augmentation_bridge.md) for the
+test command, thread settings and interpretation limits.
+
 Repository acceptance remains:
 
 ```powershell

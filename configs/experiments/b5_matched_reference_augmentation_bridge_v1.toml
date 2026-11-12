@@ -1,0 +1,40 @@
+schema_version = 1
+check_id = "b5-matched-reference-augmentation-bridge-v1"
+
+[scope]
+mode = "generated_waveform_training_only"
+real_data_execution_enabled = false
+evaluate_noisy_selection = false
+scientific_acceptance_evaluated = false
+
+[recipe]
+paired_seeds = [22082026, 22082027, 22082028]
+fixed_epochs = 12
+augmentation_probability = 0.5
+snr_db = [-6.0, 0.0, 6.0, 12.0]
+
+[sources]
+bridge_component_path = "src/argus/models/matched_reference_augmentation.py"
+bridge_component_sha256 = "6e59ccd0dc7b1cb114fe2d191c7e4710f201ec4a851b2648f931f254c189d849"
+bridge_cli_path = "scripts/run_matched_reference_augmentation_smoke.py"
+bridge_cli_sha256 = "68962b07a7fd658ddc45def8fd4ca5d0d4eb0ad1a7190266ae39338c022b4333"
+comparison_config_path = "configs/experiments/b5_matched_reference_comparison_smoke_v1.toml"
+comparison_config_sha256 = "a622d81d64613b1e9e0ef6f81b7fcf4c6c30cc3e0b04733d8164ce6dccf83041"
+comparison_component_path = "src/argus/models/matched_reference_comparison.py"
+comparison_component_sha256 = "dab64f1595ceefad9da6d1bae49e748afce3bd08a3b5611abf8ddab7f0e6f5a9"
+training_parity_component_path = "src/argus/models/matched_reference_training.py"
+training_parity_component_sha256 = "1b162cab0bd5a0c53918aefad4e95d9a80d7264778699257d49f7b0add2eb421"
+trainer_path = "src/argus/models/compact_cnn_development.py"
+trainer_sha256 = "fb01df9f14182c40475242befc250aa185bac97980da6690858a97794b0de1b2"
+encoder_path = "src/argus/models/compact_cnn.py"
+encoder_sha256 = "bdf5b3bfac13f2e38a7f6b02a763c0362c06209a84d76bd8082d3b2b250e5e63"
+feature_config_path = "configs/preprocessing/mimii_due_pump_features_v1.toml"
+feature_config_sha256 = "2b764ffad795e7bb6447126243ed349613bf92435f33aa2cc8661e663832cc11"
+feature_component_path = "src/argus/features/logmel.py"
+feature_component_sha256 = "5b0530e74c191e633577723c5a008a91d725fde2488d8620907a7b22afc38c32"
+logmel_component_path = "src/argus/features/logmel_cache.py"
+logmel_component_sha256 = "dd854b6cc831aa6afeb33ab911731cc699f3924dce12195cd36ff85beb380597"
+mixer_path = "src/argus/audio/noise_augmentation.py"
+mixer_sha256 = "33d8d16411f20b5af931d98759f621b881d6b685ec7b8289e5f9839ec992c7ff"
+noise_lineage_path = "src/argus/audio/noise_lineage.py"
+noise_lineage_sha256 = "b94e4ac1b94169d052ce5ff565f6a2cae024fa3a0130df533fb649c45f765db0"

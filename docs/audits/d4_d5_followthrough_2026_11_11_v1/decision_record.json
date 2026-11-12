@@ -1,0 +1,178 @@
+{
+  "adopted": {
+    "benefit_margins": {
+      "roc_auc": 0.0,
+      "rule": "Each adopted noisy lower uncertainty bound must be strictly greater than zero.",
+      "standardized_pauc_max_fpr_0.1": 0.0
+    },
+    "clean_harm_guard": {
+      "maximum_decrease": {
+        "roc_auc": 0.0,
+        "standardized_pauc_max_fpr_0.1": 0.0
+      },
+      "rule": "Each adopted clean-section lower uncertainty bound must be at least zero.",
+      "scope": "each_section_and_endpoint_after_averaging_fixed_paired_seeds"
+    },
+    "co_primary_metrics": {
+      "joint_requirement": "both_endpoints",
+      "metrics": [
+        "roc_auc",
+        "standardized_pauc_max_fpr_0.1"
+      ],
+      "source": "Prior 2026-11-10 disposition"
+    },
+    "implementation_route": "fresh_prospectively_identified_paired_run",
+    "noisy_estimand": {
+      "formula": "D[m] = mean_seed(mean_noisy_condition(mean_section(metric_m(treatment)-metric_m(control))))",
+      "pool_section_scores": false,
+      "renormalize_incomplete_grid": false,
+      "required_reporting": "all_seed_condition_section_cells_both_arms_both_endpoints",
+      "weighting": "equal_fixed_weights"
+    },
+    "operating_point_fpr_disposition": {
+      "additional_experiment_pass_fail_guard": false,
+      "calibration_maximum_empirical_normal_fpr": 0.1,
+      "operational_fpr_guarantee_claimed": false,
+      "per_seed_condition_section_reporting_required": true,
+      "role": "reported_secondary_measure_for_this_comparison"
+    },
+    "recipe": {
+      "architecture_optimizer_and_feature_policy": "unchanged_bound_legacy_configurations",
+      "augmentation_probability": 0.5,
+      "evaluation_conditions": [
+        "clean",
+        "demand_snr_+12db",
+        "demand_snr_+6db",
+        "demand_snr_+0db",
+        "demand_snr_-6db"
+      ],
+      "fixed_epochs": 12,
+      "paired_seeds": [
+        22082026,
+        22082027,
+        22082028
+      ],
+      "reference_policy": "each_encoder_own_embeddings_of_same_clean_training_windows",
+      "retained_scoring_rule": "mean:none",
+      "training_snr_db": [
+        -6.0,
+        0.0,
+        6.0,
+        12.0
+      ]
+    },
+    "uncertainty_target": {
+      "exact_method_adopted": false,
+      "future_training_seed_or_environment_variability_claimed": false,
+      "recording_session_dependence_verification_still_required": true,
+      "target": "fixed_trained_models_and_realized_noise_mixtures"
+    }
+  },
+  "checkout_clean": false,
+  "checkpoint_commit": "86afbabf57fdb5a979b45e104944fe5137d5ca10",
+  "conversation_evidence": [
+    {
+      "exact_reply": "Retain this recipe for a fresh paired run (Recommended)",
+      "question": "For the future real-data comparison, should the experiment use a fresh paired run with the existing three seeds, 12 epochs, augmentation probability 0.5, and SNRs ?6/0/6/12 dB? I can build synthetic checks while this decision is pending."
+    },
+    {
+      "exact_reply": "Adopt these proposed criteria",
+      "question": "Should I record adoption of the existing D4 proposals: equal weighting across seeds/noisy conditions/sections, positive lower uncertainty bounds for both noisy endpoints, and zero tolerated clean decrease guarded per section? The exact uncertainty method will still need the dependence and access decisions."
+    },
+    {
+      "exact_reply": "start working on next step",
+      "interpretation": "Authorizes preparation and generated-only software development; numerical adoption comes only from the explicit answers."
+    },
+    {
+      "exact_reply": "These fixed models and realized mixtures (Recommended)",
+      "question": "What should the future uncertainty analysis describe? The first option limits the claim to the fixed trained models and realized noise mixtures; recording/session dependence will still need verification."
+    },
+    {
+      "exact_reply": "Report FPR as a secondary measure for this comparison (Recommended)",
+      "question": "For this first experiment, should false-positive rate remain a reported secondary measure, or should it also determine whether the experiment passes? A pass/fail guard would need its exact scope and tolerance defined before execution."
+    }
+  ],
+  "decision_namespace": "gate0-reconciliation-2026-11-07-v1/D4_D5",
+  "evidence_bindings": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "231335f66ecf451170ca1630b5d7af81e3f2f6acc7aa914b9d380577adceab61"
+    },
+    {
+      "path": "docs/audits/d4_research_disposition_2026_11_10_v1/disposition_record.json",
+      "sha256": "43c6f1cc2072e41c10040dfb8d81178270e54976466adc5fbaf81cdbb5791953"
+    },
+    {
+      "path": "docs/audits/d4_research_disposition_2026_11_10_v1/review.md",
+      "sha256": "b6be4d4bda756ae502cb92e19d065464c96c3fb0b6f026cc6fc97ef62ad29e10"
+    },
+    {
+      "path": "docs/audits/d4_protocol_preparation_2026_11_09_v1/protocol_draft.md",
+      "sha256": "d6117ec409a101909cb35fd418ec5c99aaeb4053555d8fa72f599365ac2b357e"
+    },
+    {
+      "path": "configs/experiments/due_demand_b5_augmentation_v1.toml",
+      "sha256": "070a9ef6426615fea36cd8ac1a668a44a42d3a706db763e10b6fd2bb49cc74aa"
+    },
+    {
+      "path": "configs/models/compact_cnn_v1.toml",
+      "sha256": "db73d84fbc43590aa2748f4c33fbf5c8c3fc0210837cf2ee025ba6adbfb0b2ca"
+    },
+    {
+      "path": "docs/decisions/ADR-009-score-standardisation-fit-role.md",
+      "sha256": "89a9756d21f02d519a784ca32b9d542ed2f8c9e923cc2f942487f4970108a241"
+    }
+  ],
+  "interpretation_limits": [
+    "Zero benefit margins do not define a practical industrial effect size.",
+    "A failed clean uncertainty bound does not by itself demonstrate harm.",
+    "Generated noise isolation does not establish real recording/session independence.",
+    "Adopted criteria cannot be evaluated until the uncertainty contract is resolved."
+  ],
+  "prepared_date": "2026-11-11",
+  "record_id": "d4-d5-followthrough-2026-11-11-v1",
+  "record_kind": "user_adopted_choices_and_bounded_synthetic_implementation",
+  "reviewer": {
+    "identity": "Codex (LLM)",
+    "implementation_involvement": true,
+    "independence": "DISCLOSED_SELF_REVIEW",
+    "institutional_authority_authenticated": false
+  },
+  "safeguards": {
+    "authorised_real_data_query_budget": 0,
+    "experiment_execution_authorised": false,
+    "gate0_passed": false,
+    "historical_selection_query_count": null,
+    "institutional_approval_granted": false,
+    "protected_roles_excluded": [
+      "normal_validation_source",
+      "reserved_target_adaptation_normal",
+      "final_source_test",
+      "final_target_test"
+    ],
+    "protocol_frozen": false
+  },
+  "schema_version": 1,
+  "status": "PARTIAL_ADOPTION_UNCERTAINTY_AND_EXECUTION_PENDING",
+  "synthetic_scope": {
+    "commit_performed": false,
+    "config_path": "configs/experiments/b5_matched_reference_augmentation_bridge_v1.toml",
+    "generated_waveforms_only": true,
+    "noisy_selection_evaluation": false,
+    "real_data_execution_enabled": false,
+    "reference_and_calibration_inputs": "clean_generated_source_cohorts",
+    "research_success_rule_implemented": false,
+    "two_arm_training": true
+  },
+  "unresolved": {
+    "complete_claim_family_and_multiplicity": null,
+    "gate0_dispositions_and_historical_acceptance": null,
+    "noise_authority_and_staged_metadata_content_access": null,
+    "permitted_stage_data_lineage_hash_closure": null,
+    "physical_session_and_reused_noise_parent_dependence": null,
+    "producing_commit_and_real_execution_authority": null,
+    "query_definition_debits_retries_allowance": null,
+    "resampling_replicates_rng_stratification_sparse_rule": null,
+    "uncertainty_method_coverage": null
+  }
+}

@@ -128,6 +128,18 @@ adds pairwise training/calibration/selection isolation checks and a reproducible
 synthetic CLI. Its focused suite passed 88 tests; encoder training and real-data
 execution remain disabled.
 
+The [paired training parity check](docs/matched_reference_training_parity.md)
+connects the B5 trainer to that controller using generated fixtures. It compares
+the clean-cache path with an identity epoch-feature hook under the same seeds
+and normalizer, with real-data execution still disabled.
+
+The [generated waveform augmentation bridge](docs/matched_reference_augmentation_bridge.md)
+adds verified in-memory WAV parents and full-parent noise mixing to paired B5
+training, retaining clean reference/calibration inputs. The
+[D4/D5 follow-through](docs/audits/d4_d5_followthrough_2026_11_11_v1/review.md)
+records the newly adopted recipe and criteria; uncertainty and real-data execution
+remain pending.
+
 Run these steps inside the intended project virtual environment, not the
 system Python. Install the locked runtime and CPU CNN distributions, then
 register this `src/`-layout project in the same interpreter without allowing
