@@ -1,0 +1,111 @@
+{
+  "adopted_descriptive_scope_path": "docs/audits/b5_selection_readiness_2026_11_18_v1/descriptive_amendment_decision.json",
+  "adopted_descriptive_scope_sha256": "8f6421133365ed6632d158f090c60b947d25844fb35ee432da58deb012246141",
+  "inputs": [
+    {
+      "byte_capacity": 67108864,
+      "canonical_lf_sha256": "80325ac404ba4989bb526a8e48ccd172e175f2a867cbca44566a95aa2db2bb8e",
+      "export_roles": [
+        "model_train_source_normal",
+        "threshold_calibration_source",
+        "model_selection_source"
+      ],
+      "normal_only_export_roles": [
+        "model_train_source_normal",
+        "threshold_calibration_source"
+      ],
+      "ordinal": 1,
+      "path": "data/splits/mimii_due_pump_primary_v1.csv",
+      "proposed_exception": "one_shared_split_metadata_read_including_four_protected_machine_roles_before_projection",
+      "protected_rows_values_or_role_summaries_exported": false
+    },
+    {
+      "archive_role_source": "configs/data/demand_archive_roles_v1.toml",
+      "archive_role_source_sha256": "6e1fb300d3eac5200963132aa53d312f5b5d1188c570a0ffe2da8cf00c9b7640",
+      "audio_channel_selection_or_listening": false,
+      "byte_capacity": 67108864,
+      "canonical_lf_sha256": "38254cec2d41e104ce2852b20630cc5b4514a44093576bae6b02f000dd349034",
+      "ordinal": 2,
+      "path": "data/manifests/demand_noise_audio_audit_v1.csv",
+      "proposed_exception": "one_training_and_reserved_evaluation_noise_metadata_read_before_batch_freeze"
+    }
+  ],
+  "limits": {
+    "audio_noise_waveform_or_score_access": false,
+    "existing_csv_loader_or_data_receipt_reads": false,
+    "gate0_passed": false,
+    "global_protocol_frozen": false,
+    "new_metadata_exception_approved": false,
+    "prior_spent_grants_renewed": false,
+    "protected_machine_audio_access": false,
+    "real_experiment_query_budget": 0,
+    "real_metadata_execution_enabled": false,
+    "real_metrics_or_inference": false,
+    "training_or_threshold_fitting": false
+  },
+  "original_project_root": "D:/FYP/Argus",
+  "output_directory": "outputs/b5_matched_reference_input_admission_v1",
+  "output_names": [
+    "machine_inputs.json",
+    "noise_inputs.json",
+    "b5-matched-reference-input-admission-01-v1.debit.json",
+    "b5-matched-reference-input-admission-01-v1.input_01.attempt.json",
+    "b5-matched-reference-input-admission-01-v1.input_01.complete.json",
+    "b5-matched-reference-input-admission-01-v1.input_02.attempt.json",
+    "b5-matched-reference-input-admission-01-v1.input_02.complete.json",
+    "b5-matched-reference-input-admission-01-v1.audit.json",
+    "b5-matched-reference-input-admission-01-v1.outcome.prepared.json",
+    "b5-matched-reference-input-admission-01-v1.outcome.json"
+  ],
+  "prepared_date": "2026-11-18",
+  "provenance_limits": {
+    "machine_sample_bounds_and_headers_present_in_split": false,
+    "noise_holdout_is_verified_unseen_environment": false,
+    "physical_recording_session_machine_id_inferred": false,
+    "pins_are_source_declarations_until_checked_from_authorized_buffers": true,
+    "protected_vs_exported_duplicate_isolation_verified_by_projection": false,
+    "underlying_audio_identity_or_independence_verified": false
+  },
+  "query_policy": {
+    "approved_batch_attempt_allowance": 0,
+    "durable_debit_before_any_input_open": true,
+    "durable_prepared_outcome_before_atomic_no_replace_success_publication": true,
+    "exclusive_output_directory_reservation": true,
+    "failure_before_durable_reservation": "stop_without_input_open_or_retry; no_human_attempt_refund",
+    "failures_spend_reserved_attempt": true,
+    "initial_report_delivery": "returned_in_memory_under_proposed_stage",
+    "input_hash_parse_and_projection_from_same_read_buffer": true,
+    "later_content_reinspection_or_reanalysis": "requires_separate_scope_and_accounting",
+    "maximum_input_content_open_attempts": 2,
+    "maximum_opens_per_input": 1,
+    "preliminary_input_hash_or_inventory_reads": false,
+    "proposed_batch_attempt_allowance": 1,
+    "refunds": false,
+    "retries": 0,
+    "sequential_stop_on_first_input_failure": true
+  },
+  "request_id": "b5-matched-reference-input-admission-01-v1",
+  "schema_version": 1,
+  "source_bindings": {
+    "AGENTS.md": "231335f66ecf451170ca1630b5d7af81e3f2f6acc7aa914b9d380577adceab61",
+    "configs/data/demand_archive_roles_v1.toml": "6e1fb300d3eac5200963132aa53d312f5b5d1188c570a0ffe2da8cf00c9b7640",
+    "configs/data/demand_noise_audio_audit_v1.toml": "0235e48168c816f8491c483d9196d6f00eee2e4afe0f9ac5dcfb184810332727",
+    "configs/experiments/due_demand_b5_augmentation_v1.toml": "070a9ef6426615fea36cd8ac1a668a44a42d3a706db763e10b6fd2bb49cc74aa",
+    "configs/splits/mimii_due_pump_primary_v1.toml": "28aaeb1a3cf7d2c49233a511383e55009fb54c652b8476a38876fc055ba8d37b",
+    "docs/audits/b5_selection_readiness_2026_11_18_v1/descriptive_amendment_decision.json": "8f6421133365ed6632d158f090c60b947d25844fb35ee432da58deb012246141",
+    "docs/audits/b5_selection_readiness_2026_11_18_v1/protocol_disposition_draft.md": "84c9c9e9254ce6abe97865790b1fdb27acf1ee7141ff5db7273e2555bc8104e4",
+    "docs/noise_source_registry.md": "7d1fe820f2d806549d390f24fd9cde0c95a888175da8de30958843d536d602c3",
+    "scripts/review_b5_input_admission.py": "d424e90ca57bd288861db46d33e4f4cc8cc3e5f780e2af40c4394acebbdd7a3d",
+    "src/argus/audio/due_demand_augmentation.py": "d2a713b2b2882650d4aec3e13bb4c48e56ea0a110f5805d4f1b0a4715cf958b4",
+    "src/argus/audio/mimii_demand_dataset.py": "d9baba929d01b548abb58fc62d5844df927b88cc3ddec65bfff8a5d74dd8a7d7",
+    "src/argus/data/audio_audit.py": "4472f63ca8ae5d2a2fd85c6b501ed37fc68d5af7578dcedf4b0f4c3be423e96a",
+    "src/argus/data/demand_noise_audio_audit.py": "07e23158a428dcc89033f7ae26c4a9b0c1a01b5313036e7d7b2eb8a2a9679bdf",
+    "src/argus/data/manifest.py": "77c226942cfb2376f63d644f66d77f2f525f28f7cfa2d79c376d62c96a267560",
+    "src/argus/data/split.py": "63950d24ac0d788bce7f1574f0ee9314af7e7f71139fe82b94102710e84c593e",
+    "src/argus/governance/b5_input_admission.py": "19270892c85e1fe20618d5aa51c76d6820305572717809a21c3dce5c6cd39479",
+    "src/argus/governance/matched_reference_input_projection.py": "a6b3ac00e83bb49e0fd4f689f49853a47f6375d6bc2a8dada951286ce3c259b1",
+    "src/argus/governance/matched_reference_input_read.py": "8f2ecfe0a49b44a68576effeb5313852849043dd0c749dd33b9f7b57fbcc0598",
+    "src/argus/governance/selection_metadata_read.py": "37d9efbf1503195c7509f43ad32faa032dc896d6428a88f06aa51b58770d1b08"
+  },
+  "status": "PREPARED_AWAITING_NEW_METADATA_EXCEPTION"
+}

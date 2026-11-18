@@ -1,5 +1,10 @@
 # Argus
 
+The [two-file B5 input-admission implementation](docs/b5_matched_reference_input_admission.md)
+is prepared for source/generated verification. It projects permitted machine
+and fixed-role noise declarations with one-attempt accounting. A new explicit
+metadata exception is pending; source review cannot activate real reads.
+
 The approved B5 metadata stage completed on 2026-11-18. Both the administrative
 export and selection-only read allowances are spent. The
 [readiness guide](docs/b5_selection_readiness.md) links the private findings and

@@ -20,6 +20,12 @@ All experimental choices that can affect a result belong in versioned
 configuration. Personal absolute paths, secrets, and machine-specific cache
 locations do not.
 
+The pending
+`evaluation/b5_matched_reference_input_admission_v1.json` fixes a proposed
+two-file administrative metadata stage, exact source pins, immutable outputs
+and no-retry accounting. Its approved allowance is zero and real execution is
+disabled. See [input admission](../docs/b5_matched_reference_input_admission.md).
+
 Directory roles:
 
 - `data/`: official source records and acquisition expectations;

@@ -463,6 +463,19 @@ Source inspection cannot establish remaining live attempts. The structural
 result and current accounting are in the already delivered private report;
 do not rerun the metadata reader to inspect them.
 
+B5 two-file administrative input request:
+
+```powershell
+& D:\FYP\Argus\.venv-recovery\Scripts\python.exe -B scripts/review_b5_input_admission.py
+```
+
+Run from the source checkpoint. This reviews the exact pending two-file request
+and source/environment bindings, without opening data or runtime ledgers.
+`--execute` stops before inspection. See the
+[input-admission plan](../docs/b5_matched_reference_input_admission.md) for the
+required shared protected-role metadata and reserved evaluation-noise metadata
+exceptions, durable accounting, declared-lineage limits and measured checks.
+
 Repository acceptance remains:
 
 ```powershell

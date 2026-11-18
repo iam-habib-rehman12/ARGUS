@@ -25,6 +25,14 @@ BOUND_CONFIGS = (
     "configs/experiments/b5_generated_noisy_selection_v1.toml",
     "configs/evaluation/b5_uncertainty_admission_contract_v1.json",
     "configs/evaluation/b5_selection_sidecar_export_v1.json",
+    "configs/evaluation/b5_matched_reference_input_admission_v1.json",
+    "configs/data/demand_archive_roles_v1.toml",
+    "configs/data/demand_noise_audio_audit_v1.toml",
+    "configs/splits/mimii_due_pump_primary_v1.toml",
+    "configs/experiments/due_demand_b5_augmentation_v1.toml",
+    "docs/noise_source_registry.md",
+    "docs/audits/b5_selection_readiness_2026_11_18_v1/descriptive_amendment_decision.json",
+    "docs/audits/b5_selection_readiness_2026_11_18_v1/protocol_disposition_draft.md",
     "docs/audits/d4_protocol_preparation_2026_11_09_v1/protocol_draft.md",
     "docs/audits/d4_d5_followthrough_2026_11_11_v1/decision_record.json",
     "docs/audits/b5_metadata_access_request_2026_11_15_v1/request_draft.json",
@@ -50,6 +58,7 @@ BOUND_SCRIPTS = (
     "scripts/review_selection_sidecar_export.py",
     "scripts/export_b5_selection_sidecar.py",
     "scripts/read_b5_selection_metadata.py",
+    "scripts/review_b5_input_admission.py",
 )
 
 
