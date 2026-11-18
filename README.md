@@ -3,8 +3,9 @@
 The approved B5 metadata stage completed on 2026-11-18. Both the administrative
 export and selection-only read allowances are spent. The
 [readiness guide](docs/b5_selection_readiness.md) links the private findings and
-the proposed research disposition. Independent-unit inference is not ready;
-the descriptive comparison proposal requires explicit researcher adoption.
+the research disposition. Independent-unit inference is not ready; Habib
+[adopted the descriptive comparison](docs/audits/b5_selection_readiness_2026_11_18_v1/descriptive_amendment_decision.md).
+Input admission and real execution remain pending.
 
 The [single-attempt B5 metadata reader](docs/b5_selection_metadata_reader.md)
 now has a fixed source admission binding, same-buffer hash verification and

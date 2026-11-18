@@ -1,0 +1,105 @@
+{
+  "accountable_researcher": "Habib (project owner)",
+  "adopted": true,
+  "authorization_limits": {
+    "audio_noise_access_authorised": false,
+    "future_two_file_admission_approved": false,
+    "gate0_passed": false,
+    "global_protocol_frozen": false,
+    "historical_or_institutional_acceptance_claimed": false,
+    "new_metadata_access_authorised": false,
+    "real_experiment_query_budget": 0,
+    "real_training_or_evaluation_authorised": false,
+    "spent_metadata_grants_renewed": false
+  },
+  "conversation_evidence": {
+    "exact_question": "Do you adopt the [prepared descriptive B5 comparison amendment](D:/FYP/Argus/tmp/b5-readiness-source-checkpoint/docs/audits/b5_selection_readiness_2026_11_18_v1/protocol_disposition_draft.md)? It keeps the paired recipe and reports observed metrics and differences on the fixed development panel, with formal confidence-bound success criteria unevaluated. The alternative is to defer that comparison until independent-group evidence supports inference. Neither choice authorizes new metadata access or real training. This research decision belongs to you under [AGENTS.md](D:/FYP/Argus/AGENTS.md): \u201cTreat Codex as an implementation assistant, not the researcher or decision-maker.\u201d",
+    "exact_reply": "Adopt descriptive comparison (Recommended)",
+    "source": "direct human answer in current chat"
+  },
+  "descriptive_reporting": [
+    "all prescribed seed/condition/section/arm endpoint cells",
+    "fixed equal-weight treatment-minus-control summaries",
+    "clean section endpoint deltas",
+    "observed FPR per seed/condition/section",
+    "all negative or inconclusive findings"
+  ],
+  "formal_inferential_criteria": {
+    "bootstrap_bounds": false,
+    "confidence_based_pass_fail": false,
+    "evaluation_status": "NOT_EVALUATED_FOR_DESCRIPTIVE_COMPARISON",
+    "future_inferential_analysis_requires_separate_supported_method_and_adoption": true,
+    "historical_benefit_and_clean_harm_margins_preserved": true,
+    "independent_unit_or_relationship_completeness_claims": false,
+    "p_values_or_significance_labels": false,
+    "point_estimate_pass_fail_substitution": false,
+    "population_or_unseen_target_generalization_claims": false
+  },
+  "initial_readiness_report_retained_as_pre_adoption_snapshot": true,
+  "pre_adoption_software_checkpoint": "ecfa79eabdd3bac6d8d44efc602ead73326b52d9",
+  "record_id": "b5-descriptive-comparison-amendment-2026-11-18-v1",
+  "record_kind": "direct_user_adopted_scientific_scope_amendment",
+  "recorded_utc": "2026-11-18T09:07:50.354839+00:00",
+  "recorder": "Codex (implementation assistant)",
+  "retained_endpoints": {
+    "joint_requirement": "both_endpoints",
+    "metrics": [
+      "roc_auc",
+      "standardized_pauc_max_fpr_0.1"
+    ],
+    "source": "Prior 2026-11-10 disposition"
+  },
+  "retained_estimand": {
+    "formula": "D[m] = mean_seed(mean_noisy_condition(mean_section(metric_m(treatment)-metric_m(control))))",
+    "pool_section_scores": false,
+    "renormalize_incomplete_grid": false,
+    "required_reporting": "all_seed_condition_section_cells_both_arms_both_endpoints",
+    "weighting": "equal_fixed_weights"
+  },
+  "retained_recipe": {
+    "architecture_optimizer_and_feature_policy": "unchanged_bound_legacy_configurations",
+    "augmentation_probability": 0.5,
+    "evaluation_conditions": [
+      "clean",
+      "demand_snr_+12db",
+      "demand_snr_+6db",
+      "demand_snr_+0db",
+      "demand_snr_-6db"
+    ],
+    "fixed_epochs": 12,
+    "paired_seeds": [
+      22082026,
+      22082027,
+      22082028
+    ],
+    "reference_policy": "each_encoder_own_embeddings_of_same_clean_training_windows",
+    "retained_scoring_rule": "mean:none",
+    "training_snr_db": [
+      -6.0,
+      0.0,
+      6.0,
+      12.0
+    ]
+  },
+  "retained_secondary_fpr_disposition": {
+    "additional_experiment_pass_fail_guard": false,
+    "calibration_maximum_empirical_normal_fpr": 0.1,
+    "operational_fpr_guarantee_claimed": false,
+    "per_seed_condition_section_reporting_required": true,
+    "role": "reported_secondary_measure_for_this_comparison"
+  },
+  "retained_uncertainty_target": {
+    "exact_method_adopted": false,
+    "future_training_seed_or_environment_variability_claimed": false,
+    "recording_session_dependence_verification_still_required": true,
+    "target": "fixed_trained_models_and_realized_noise_mixtures"
+  },
+  "schema_version": 1,
+  "scope_adopted": "descriptive first comparison on exact fixed source-development panel",
+  "scope_of_supersession": "Only first-comparison claim scope and evaluation of formal inference; November11 recipe/endpoints/FPR/target and historical zero margins remain preserved",
+  "source_bindings": {
+    "AGENTS.md": "231335f66ecf451170ca1630b5d7af81e3f2f6acc7aa914b9d380577adceab61",
+    "docs/audits/b5_selection_readiness_2026_11_18_v1/protocol_disposition_draft.md": "84c9c9e9254ce6abe97865790b1fdb27acf1ee7141ff5db7273e2555bc8104e4",
+    "docs/audits/d4_d5_followthrough_2026_11_11_v1/decision_record.json": "e25a52392df0cad6fd4fd684c98979de8a2cbfbe47ad570909b8cddff526759b"
+  }
+}

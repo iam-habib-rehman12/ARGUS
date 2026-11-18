@@ -12,14 +12,15 @@ checkpoint identity. This source guide contains no additional metadata results.
 The report is assembled from the initial returned result; it does not reopen
 the input, producer receipt, ledger, report or execution audit.
 
-The current independent-unit confidence-bound comparison is **NO-GO** because
-the supplied declarations do not establish independent units. The
-[protocol disposition draft](audits/b5_selection_readiness_2026_11_18_v1/protocol_disposition_draft.md)
-proposes a descriptive comparison on the fixed development panel, retaining
-the adopted paired recipe, endpoints, scoring and secondary FPR reporting.
-The formal inferential criteria remain unevaluated unless the researcher
-explicitly adopts an amendment. This recommendation neither changes the
-protocol nor admits new inputs or real experiments.
+Independent-unit inference remains **NO-GO** because the supplied declarations
+do not establish independent units. Habib has now
+[adopted the descriptive comparison amendment](audits/b5_selection_readiness_2026_11_18_v1/descriptive_amendment_decision.md)
+for the fixed development panel. It retains the adopted paired recipe,
+endpoints, scoring and secondary FPR reporting, with formal inferential
+criteria unevaluated. The [original proposal](audits/b5_selection_readiness_2026_11_18_v1/protocol_disposition_draft.md)
+and pre-adoption private report remain historical snapshots. The
+[private addendum](D:/FYP/Argus/outputs/b5_selection_metadata_stage_01_v1/research_decision_addendum.md)
+records the later decision. New input access and real execution remain pending.
 
 The isolated source checkpoint is a sparse linked checkout at
 `D:/FYP/Argus/tmp/b5-readiness-source-checkpoint`, on
