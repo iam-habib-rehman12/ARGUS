@@ -1,0 +1,139 @@
+{
+  "access_ready": false,
+  "accounting": {
+    "approved_attempts": 1,
+    "reserved_attempts": 0,
+    "spent_attempts": 0,
+    "status": "NOT_STARTED_INPUT_UNAVAILABLE",
+    "usable_attempts": 0
+  },
+  "adopted_query_policy": {
+    "additional_content_opens": 0,
+    "adopted": true,
+    "allowance": 1,
+    "failed_open_partial_read_parse_or_validation_failure": "spent_no_refund",
+    "hash_parse_and_report": "same_single_read_byte_buffer",
+    "historical_selection_exposure": null,
+    "initial_report_delivery_and_review": "included_in_one_attempt_scope_from_same_buffer",
+    "later_inspection_or_reanalysis": "additional_codex_inspection_or_reanalysis_requires_separate_accounting_and_scope",
+    "pre_access_scope_or_source_rejection": "no_content_open_no_debit",
+    "reserve_and_debit": "durably_before_content_open_attempt",
+    "retries": 0,
+    "unit": "one_attempted_open_of_the_exact_approved_metadata_sidecar"
+  },
+  "approved_scope": {
+    "accountable_researcher": "Habib (project technical lead and current human user)",
+    "allowed_parent_fields": [
+      "parent_id",
+      "role",
+      "domain",
+      "section",
+      "label",
+      "recording_id",
+      "session_id",
+      "machine_id",
+      "proposed_unit_id",
+      "evidence_refs",
+      "relations"
+    ],
+    "allowed_relation_fields": [
+      "other_parent_id",
+      "kind",
+      "evidence_ref"
+    ],
+    "allowed_relation_kinds": [
+      "alias",
+      "overlapping_excerpt",
+      "related_channel",
+      "temporal_dependence"
+    ],
+    "allowed_sidecar_fields": [
+      "schema_version",
+      "parents",
+      "provenance_refs"
+    ],
+    "audio_or_noise_access": false,
+    "authority_basis_and_evidence": "Explicit current-chat approval of the prepared one-attempt metadata scope",
+    "authority_identity": "Current human user approving as project owner",
+    "domain": "source",
+    "follow_evidence_references": false,
+    "input_path": null,
+    "input_producer": null,
+    "labels": [
+      "normal",
+      "anomaly"
+    ],
+    "metadata_stage_gate0_disposition": "Project-owner approval of this limited metadata stage while global Gate 0 remains pending",
+    "mixed_role_manifest_filtering": false,
+    "model_or_threshold_fitting": false,
+    "operator": "Codex under the accountable researcher's instruction",
+    "producer_provenance_evidence": null,
+    "protected_roles_excluded": [
+      "normal_validation_source",
+      "reserved_target_adaptation_normal",
+      "final_source_test",
+      "final_target_test"
+    ],
+    "purpose": "selection_source_structural_metadata_report_before_uncertainty_adoption",
+    "real_feasibility_or_inference": false,
+    "report_destination": "outputs/b5_selection_metadata_stage_01_v1/",
+    "report_destination_approved": true,
+    "role": "model_selection_source",
+    "scores_or_outcomes_access": false,
+    "sections": [
+      "00",
+      "01",
+      "02"
+    ]
+  },
+  "boundaries": {
+    "commit_authorised_by_this_record": false,
+    "gate0_passed": false,
+    "historical_acceptance_granted": false,
+    "institutional_authority_authenticated": false,
+    "mixed_role_manifest_filtering_authorised": false,
+    "protected_role_access_enabled": false,
+    "protocol_frozen": false,
+    "real_metadata_access_performed": false,
+    "real_sidecar_production_authorised": false,
+    "research_execution_authorised": false
+  },
+  "captured_utc": "2026-11-15T14:10:43.094010+00:00",
+  "conversation_evidence": [
+    {
+      "effect": "User reports no existing selection-only sidecar; no filesystem inventory inferred",
+      "exact_reply": "no",
+      "question": "Which existing metadata file contains only `model_selection_source` source records, and who produced it? Please give its exact path and producer/provenance, or say that no selection-only sidecar exists. I\u2019m preparing the access request; I have not opened real metadata."
+    },
+    {
+      "effect": "Adopts the proposed one-attempt scope and accounting, conditional on the required safe input/producer binding",
+      "exact_reply": "Approve one-attempt scope",
+      "question": "Do you approve the [prepared metadata-only request](D:/FYP/Argus/docs/b5_metadata_access_request.md) as project owner for this limited stage while Gate 0 remains pending? It proposes one selection-only sidecar read attempt, charged even on failure, includes initial report delivery, and allows no retries. The exact approved input and producer provenance are still required. This decision is needed because the current B5 contract keeps the real-data query budget at zero."
+    }
+  ],
+  "decision_id": "b5-selection-metadata-stage-01-scope-v1",
+  "input_bound": false,
+  "input_state": {
+    "exact_path": null,
+    "filesystem_inventory_verified": false,
+    "producer": null,
+    "producer_provenance": null,
+    "user_reports_existing_selection_only_sidecar": false
+  },
+  "next_input_dependency": "Responsible producer must supply selection-only metadata through an independently permitted source; existing mixed-role loaders cannot be used under this read grant",
+  "prepared_date": "2026-11-15",
+  "record_kind": "attributable_project_owner_metadata_scope_approval_input_unavailable",
+  "schema_version": 1,
+  "scope_authorised": true,
+  "software_scope": {
+    "actual_read_blocked_until_safe_input_bound": true,
+    "durable_accounting_implementation": true,
+    "generated_file_verification": true,
+    "single_buffer_reader_implementation": true
+  },
+  "sources": {
+    "docs/audits/b5_metadata_access_request_2026_11_15_v1/request_draft.json": "cdfef16b1634976056b91deda5728d2827fb1552211e1e646f6028aaa0601c8c",
+    "docs/b5_metadata_access_request.md": "fca1fdc1e799e42737e3b88283dc53c6bae975fe557b2d03f60783d25a6a6fd1"
+  },
+  "status": "APPROVED_SCOPE_NO_EXISTING_INPUT"
+}

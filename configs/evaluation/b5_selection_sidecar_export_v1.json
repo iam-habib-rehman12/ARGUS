@@ -1,0 +1,35 @@
+{
+  "administrative_attempt_allowance": 0,
+  "administrative_metadata_access_authorised": false,
+  "digest_status": "historical_source_declaration_not_currently_verified",
+  "exception_requested": "One-file one-attempt administrative metadata exception to the current protected-role read and mixed-role filtering restriction",
+  "expected_canonical_sha256": "80325ac404ba4989bb526a8e48ccd172e175f2a867cbca44566a95aa2db2bb8e",
+  "input_existence_checked_without_content_access": true,
+  "input_path": "data/splits/mimii_due_pump_primary_v1.csv",
+  "no_audio_noise_scores_fitting_or_inference": true,
+  "no_global_gate_pass_or_institutional_approval": true,
+  "no_protected_rows_values_or_role_summaries_in_outputs": true,
+  "output_directory": "outputs/b5_selection_sidecar_producer_v1",
+  "prepared_date": "2026-11-18",
+  "projection": "only_existing_model_selection_source_source_rows_no_role_reassignment",
+  "proposal_id": "b5-selection-sidecar-administrative-export-v1",
+  "proposed_administrative_attempts": 1,
+  "query_policy": {
+    "debit_before_content_open": true,
+    "existing_approved_sidecar_read_attempt": "retained_unused",
+    "failures_spend_attempt": true,
+    "other_input_reads": 0,
+    "retries": 0,
+    "same_buffer_hash_and_projection": true
+  },
+  "schema_version": 1,
+  "shared_input_scope": "whole_shared_split_metadata_including_protected_role_entries_before_selection_filtering",
+  "source_bindings": {
+    "AGENTS.md": "231335f66ecf451170ca1630b5d7af81e3f2f6acc7aa914b9d380577adceab61",
+    "configs/splits/mimii_due_pump_primary_v1.toml": "28aaeb1a3cf7d2c49233a511383e55009fb54c652b8476a38876fc055ba8d37b",
+    "docs/audits/b5_metadata_stage_01_2026_11_15_v1/scope_decision.json": "5c796ca7aa0ad33c50c52ad1549e1fb1f2450ad52cce979f64e0faf23b30cbac",
+    "docs/day6_review.md": "7c3945b787b5e073c29ff1f110ae7ecaacf8628c920aece8bb8018573211734a"
+  },
+  "status": "PROPOSED_EXCEPTION_NOT_AUTHORISED",
+  "unknown_recording_session_machine_unit_identity": "preserve_as_null_do_not_infer"
+}

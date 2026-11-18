@@ -21,7 +21,7 @@ from argus.models.compact_cnn import (
     _array_sha256, fit_spectral_standardizer,
 )
 from argus.models.compact_cnn_development import train_streaming_compact_cnn
-from argus.models.matched_reference_b5 import MatchedReferenceContract, _model_hash
+from argus.models.matched_reference_b5 import MatchedReferenceContract, _model_hash, authorize_batch_operation
 from argus.models.matched_reference_comparison import (
     ComparisonCohorts, ComparisonSmokeSpec, MatchedComparison,
     compare_matched_reference_cohorts, generate_comparison_fixtures,
@@ -112,6 +112,8 @@ def train_matched_reference_parity(
     if type(seed) is not int or seed not in PAIRED_SEEDS:
         raise ValueError("Training parity requires a declared paired seed")
     identities = validate_comparison_cohorts(contract, cohorts)
+    authorize_batch_operation(contract, cohorts.training, "model_fitting")
+    authorize_batch_operation(contract, cohorts.training, "normalization_fitting")
     spec = replace(contract.model, random_seed=seed)
     standardizer = fit_spectral_standardizer(cohorts.training.features, spec.time_frames, spec.mel_bins)
     standardizer.mean.setflags(write=False)

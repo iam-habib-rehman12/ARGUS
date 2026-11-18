@@ -15,15 +15,15 @@ snr_db = [-6.0, 0.0, 6.0, 12.0]
 
 [sources]
 bridge_component_path = "src/argus/models/matched_reference_augmentation.py"
-bridge_component_sha256 = "6e59ccd0dc7b1cb114fe2d191c7e4710f201ec4a851b2648f931f254c189d849"
+bridge_component_sha256 = "672d4066a5606994144e76f5e76a38e7cc1193215f6be423d9a9434a2e9ad32f"
 bridge_cli_path = "scripts/run_matched_reference_augmentation_smoke.py"
 bridge_cli_sha256 = "68962b07a7fd658ddc45def8fd4ca5d0d4eb0ad1a7190266ae39338c022b4333"
 comparison_config_path = "configs/experiments/b5_matched_reference_comparison_smoke_v1.toml"
-comparison_config_sha256 = "a622d81d64613b1e9e0ef6f81b7fcf4c6c30cc3e0b04733d8164ce6dccf83041"
+comparison_config_sha256 = "d590f64d4b51e399972263252b97934e20a895315342a57948e42156a8e3f86a"
 comparison_component_path = "src/argus/models/matched_reference_comparison.py"
 comparison_component_sha256 = "dab64f1595ceefad9da6d1bae49e748afce3bd08a3b5611abf8ddab7f0e6f5a9"
 training_parity_component_path = "src/argus/models/matched_reference_training.py"
-training_parity_component_sha256 = "1b162cab0bd5a0c53918aefad4e95d9a80d7264778699257d49f7b0add2eb421"
+training_parity_component_sha256 = "e2b4c7746d0db9d2e5460a25b18397b939b632d2201c23689517bc8ad78ca623"
 trainer_path = "src/argus/models/compact_cnn_development.py"
 trainer_sha256 = "fb01df9f14182c40475242befc250aa185bac97980da6690858a97794b0de1b2"
 encoder_path = "src/argus/models/compact_cnn.py"

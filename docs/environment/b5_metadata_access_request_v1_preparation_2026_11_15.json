@@ -1,0 +1,164 @@
+{
+  "artifact_hashes": {
+    "docs/audits/b5_metadata_access_request_2026_11_15_v1/request_draft.json": "cdfef16b1634976056b91deda5728d2827fb1552211e1e646f6028aaa0601c8c",
+    "docs/b5_metadata_access_request.md": "fca1fdc1e799e42737e3b88283dc53c6bae975fe557b2d03f60783d25a6a6fd1"
+  },
+  "boundaries": {
+    "authority_authenticated": false,
+    "current_data_query_allowance": 0,
+    "data_inputs_discovered_or_opened": false,
+    "data_queries_used": 0,
+    "gate0_passed": false,
+    "gate_verification_or_committed_replay_performed": false,
+    "historical_decisions_or_verification_receipts_modified": false,
+    "model_tests_rerun": false,
+    "proposed_query_policy_adopted": false,
+    "protocol_frozen": false,
+    "real_metadata_or_audio_accessed": false,
+    "real_scores_accessed": false,
+    "report_destination_created": false,
+    "research_decisions_adopted": false,
+    "research_execution_authorised": false,
+    "source_code_or_experiment_configuration_modified": false,
+    "workspace_commit_created": false
+  },
+  "captured_utc": "2026-11-15T13:35:48.323382+00:00",
+  "checks": {
+    "access_flags_and_query_proposal": "PASS",
+    "document_links": "PASS",
+    "metadata_stage_scope": "PASS",
+    "prior_source_test_documentation_and_receipt_preservation": "PASS",
+    "source_hashes": "PASS",
+    "strict_request_json": "PASS",
+    "whitespace": "PASS"
+  },
+  "current_contract_assessment": {
+    "adopted_choices_match_source": true,
+    "authority_authenticated": false,
+    "configuration_sha256": "6f2b1d309b7a062bcee4e6093802ee34b66d9dc5d0170416fd39e18d0091b34c",
+    "contract_id": "b5-d4-d5-uncertainty-admission-v1",
+    "gate0_passed": false,
+    "proposal_adopted": false,
+    "proposal_claim_count": 8,
+    "proposed_lower_tail_probability": 0.0062500000000000056,
+    "protected_roles_excluded": [
+      "final_source_test",
+      "final_target_test",
+      "normal_validation_source",
+      "reserved_target_adaptation_normal"
+    ],
+    "protocol_frozen": false,
+    "real_data_query_budget": 0,
+    "recording_or_noise_metadata_accessed": false,
+    "research_execution_authorised": false,
+    "schema_version": 1,
+    "source_bindings": {
+      "adoption": {
+        "path": "docs/audits/d4_d5_followthrough_2026_11_11_v1/decision_record.json",
+        "sha256": "e25a52392df0cad6fd4fd684c98979de8a2cbfbe47ad570909b8cddff526759b"
+      },
+      "instructions": {
+        "path": "AGENTS.md",
+        "sha256": "231335f66ecf451170ca1630b5d7af81e3f2f6acc7aa914b9d380577adceab61"
+      },
+      "staged_protocol": {
+        "path": "docs/audits/d4_protocol_preparation_2026_11_09_v1/protocol_draft.md",
+        "sha256": "d6117ec409a101909cb35fd418ec5c99aaeb4053555d8fa72f599365ac2b357e"
+      }
+    },
+    "stages": {
+      "content_binding": {
+        "access_authorised": false,
+        "blocking_decisions": [
+          "metadata_access_stages",
+          "noise_content_access_stage",
+          "query_budget_and_retry_rules",
+          "gate0_dispositions"
+        ],
+        "requires_previous_stages": [
+          "scientific_freeze"
+        ]
+      },
+      "metadata_preflight": {
+        "access_authorised": false,
+        "blocking_decisions": [
+          "metadata_access_stages",
+          "query_budget_and_retry_rules",
+          "gate0_dispositions"
+        ],
+        "requires_previous_stages": []
+      },
+      "research_execution": {
+        "access_authorised": false,
+        "blocking_decisions": [
+          "sampling_unit_and_dependence",
+          "uncertainty_method_coverage",
+          "resampling_replicates_rng_sparse_rule",
+          "claim_family_and_multiplicity",
+          "metadata_access_stages",
+          "noise_content_access_stage",
+          "mixture_pairing_and_realization_policy",
+          "query_budget_and_retry_rules",
+          "input_lineage_hash_closure",
+          "producing_commit_and_execution_authority",
+          "gate0_dispositions"
+        ],
+        "requires_previous_stages": [
+          "content_binding"
+        ]
+      },
+      "scientific_freeze": {
+        "access_authorised": false,
+        "blocking_decisions": [
+          "sampling_unit_and_dependence",
+          "uncertainty_method_coverage",
+          "resampling_replicates_rng_sparse_rule",
+          "claim_family_and_multiplicity",
+          "mixture_pairing_and_realization_policy"
+        ],
+        "requires_previous_stages": [
+          "metadata_preflight"
+        ]
+      }
+    },
+    "status": "VALID_DRAFT_BLOCKED",
+    "structurally_valid": true,
+    "unresolved_decisions": [
+      "sampling_unit_and_dependence",
+      "uncertainty_method_coverage",
+      "resampling_replicates_rng_sparse_rule",
+      "claim_family_and_multiplicity",
+      "metadata_access_stages",
+      "noise_content_access_stage",
+      "mixture_pairing_and_realization_policy",
+      "query_budget_and_retry_rules",
+      "input_lineage_hash_closure",
+      "producing_commit_and_execution_authority",
+      "gate0_dispositions"
+    ]
+  },
+  "local_date": "2026-11-15",
+  "preserved_prior_software_verification": {
+    "current_bound_source_input_count": 86,
+    "interpretation": "Historical generated software verification; no tests rerun for this documentation-only request",
+    "path": "docs/environment/b5_generated_metadata_v1_verification_2026_11_15.json",
+    "reported_tests": 484,
+    "sha256": "547d236326baa3d0f91f64cf0ffc615a0d6d69d4a7b2a21db13edc43b3385bf6"
+  },
+  "record_kind": "metadata_access_request_source_preparation_verification",
+  "request_id": "b5-selection-metadata-stage-01-request-v1",
+  "request_source_bindings": {
+    "AGENTS.md": "231335f66ecf451170ca1630b5d7af81e3f2f6acc7aa914b9d380577adceab61",
+    "configs/evaluation/b5_uncertainty_admission_contract_v1.json": "6f2b1d309b7a062bcee4e6093802ee34b66d9dc5d0170416fd39e18d0091b34c",
+    "docs/audits/d4_d5_followthrough_2026_11_11_v1/decision_record.json": "e25a52392df0cad6fd4fd684c98979de8a2cbfbe47ad570909b8cddff526759b",
+    "docs/audits/gate0_reconciliation_2026_11_07_v1/d3_repair_approval_2026_11_08.json": "f9377f70905182fe3bf69e3549987487a687f492e32b577111c14dcd12ad6469",
+    "docs/audits/gate0_reconciliation_2026_11_07_v1/decision_record.json": "c5ede73816f89c693bfc637e11f06bff142654c6f5ff7d1ef35a98f5e8623d97",
+    "docs/audits/gate0_reconciliation_2026_11_07_v1/decision_request.md": "becc584edf2138b2744de12ec6c9a65f6c3b0a8220226220d94b66e98116c62a",
+    "docs/b5_generated_metadata_boundary.md": "784884e0258ac695785a1841e9edd12835cc7406acf4ea0f4d8d32c3bd187809",
+    "docs/b5_metadata_and_resampling_review.md": "fee7bb091b43b2d6001a0d0e789b6ba62d1472d46848e8efd26e46be34d08f68",
+    "docs/decisions/ADR-004-solo-execution.md": "b6538bf3c05dae7d79275a6e30eeb187473d18d95c81ffc32289924fabf8e956",
+    "src/argus/governance/b5_contract.py": "64faafc3b32e535dfab1baeff35d7b1a4593fc7ff148fd9806292d49030f5b8f"
+  },
+  "schema_version": 1,
+  "status": "VALID_PROPOSAL_ACCESS_BLOCKED"
+}

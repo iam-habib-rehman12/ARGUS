@@ -1,5 +1,10 @@
 # B5 matched-clean-reference software contract
 
+The verification below is historical. On 2026-11-14 the prospective contract
+was rebound to the shared v2 development policy, with additional authorization
+checks at fitting boundaries. See [development access v2](development_access_policy_v2.md)
+for the current configuration bindings, source preflight and measured tests.
+
 The new [component](../src/argus/models/matched_reference_b5.py) implements the
 reference-fitting, clean scoring and normal-only calibration part of the D4
 proposal. It accepts generated in-memory fixtures under the separately scoped

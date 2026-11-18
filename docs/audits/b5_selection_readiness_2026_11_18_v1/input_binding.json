@@ -1,0 +1,53 @@
+{
+  "approved_attempt_allowance": 1,
+  "binding_id": "b5-selection-metadata-stage-01-input-v1",
+  "captured_utc": "2026-11-18T06:21:09.282348+00:00",
+  "decision_id": "b5-selection-metadata-stage-01-scope-v1",
+  "declared_input_byte_count": 61673,
+  "expected_input_sha256": "c1b1e11aa893c59471809965b7473c08c1963d4288e520f6d79ed7adc0daf9ba",
+  "grant_id": "b5-selection-metadata-stage-01-scope-v1",
+  "input_path": "outputs/b5_selection_sidecar_producer_v1/selection_metadata.json",
+  "new_attempt_allowance_created": false,
+  "output_directory": "outputs/b5_selection_metadata_stage_01_v1",
+  "prepared_date": "2026-11-18",
+  "producer_identity": "Argus fixed-source administrative selection-sidecar exporter v1",
+  "producer_provenance_ref": "b5-administrative-selection-sidecar-export-01:approval-sha256:96b97df79fb2fcb5db12d1352c50173f28913070962d9f09dd3516a7d6c83a2a",
+  "producer_result_evidence": "Trusted completed-export tool outcome in this conversation on 2026-11-18, documented in the byte-bound result report",
+  "query_policy": {
+    "additional_content_opens": 0,
+    "debit_before_content_open": true,
+    "expected_hash_checked_in_single_buffer_before_parse": true,
+    "failures_spend_attempt": true,
+    "initial_report_delivery_and_review": "same_buffer_included_in_approved_attempt",
+    "later_reinspection_or_reanalysis": "requires_separate_scope_and_accounting",
+    "refunds": false,
+    "retries": 0
+  },
+  "schema_version": 1,
+  "scope": {
+    "audio_noise_or_scores_access": false,
+    "domain": "source",
+    "follow_evidence_references": false,
+    "gate0_passed": false,
+    "groups_inferred": false,
+    "institutional_authority_authenticated": false,
+    "model_or_threshold_fitting": false,
+    "purpose": "selection_source_structural_metadata_report_before_uncertainty_adoption",
+    "real_feasibility_or_inference": false,
+    "role": "model_selection_source",
+    "shared_split_or_manifest_read": false
+  },
+  "source_bindings": {
+    "AGENTS.md": "231335f66ecf451170ca1630b5d7af81e3f2f6acc7aa914b9d380577adceab61",
+    "docs/audits/b5_metadata_access_request_2026_11_15_v1/request_draft.json": "cdfef16b1634976056b91deda5728d2827fb1552211e1e646f6028aaa0601c8c",
+    "docs/audits/b5_metadata_stage_01_2026_11_15_v1/scope_decision.json": "5c796ca7aa0ad33c50c52ad1549e1fb1f2450ad52cce979f64e0faf23b30cbac",
+    "docs/audits/b5_sidecar_export_2026_11_18_v1/approval.json": "96b97df79fb2fcb5db12d1352c50173f28913070962d9f09dd3516a7d6c83a2a",
+    "docs/b5_metadata_access_request.md": "fca1fdc1e799e42737e3b88283dc53c6bae975fe557b2d03f60783d25a6a6fd1",
+    "docs/b5_selection_sidecar_export_result.md": "b8e61fd1c15ae3b1851ddd7a4df6458a7e6e5ca7cd366f75a5892368f0848427",
+    "docs/environment/b5_selection_sidecar_activation_v1_verification_2026_11_18.json": "2669997f52ea8db405e80e022c4c7d897e9b52d29eb0de2ff01cc878238f6c9e",
+    "src/argus/governance/selection_metadata.py": "0fdd85ad91babc24da37af73f6450fc710f38ead471efcc7765f85e3c94eef89",
+    "src/argus/governance/selection_sidecar_export.py": "95616e43d18b2a9cf725b0b316e94c722f01a85d2d5bb89327b639e75e45a82d",
+    "src/argus/governance/selection_sidecar_production.py": "8e2909ee0114da4efc3968a63bac7faf9ad38bfbefc6ee57312b30f089f217f5"
+  },
+  "status": "BOUND_TO_EXISTING_ONE_ATTEMPT_METADATA_SCOPE"
+}

@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import re
 import tomllib
+from types import MappingProxyType
 from typing import Iterable, Mapping
 from uuid import uuid4
 
@@ -21,6 +22,10 @@ from argus.data.split import REQUIRED_ROLES, SPLIT_COLUMNS
 STRICT_DG = "source_only_domain_generalisation"
 TARGET_ASSISTED = "source_plus_target_fewshot"
 FINAL_ROLES = {"final_source_test", "final_target_test"}
+PROTECTED_DEVELOPMENT_ROLES = frozenset({
+    "normal_validation_source", "reserved_target_adaptation_normal", *FINAL_ROLES,
+})
+DEVELOPMENT_POLICY_ID = "argus-development-access-v2"
 HASH_PATTERN = re.compile(r"^[0-9a-f]{64}$")
 COMMIT_PATTERN = re.compile(r"^[0-9a-f]{40}$")
 
@@ -115,6 +120,47 @@ EXPECTED_OPERATIONS: Mapping[str, ExpectedOperation] = {
     ),
 }
 
+# V1 is retained solely to validate hash-pinned historical configuration files.
+# Loading that schema cannot restore permissions superseded by AGENTS.md.
+DEVELOPMENT_OPERATIONS: Mapping[str, ExpectedOperation] = MappingProxyType({
+    **{name: EXPECTED_OPERATIONS[name] for name in (
+        "model_fitting", "feature_transform_fitting", "normalization_fitting",
+        "training_augmentation_input", "hyperparameter_selection", "feature_selection",
+        "model_comparison", "normal_only_threshold_fitting",
+    )},
+    "reference_fitting": _expected_operation(["model_train_source_normal"], ["normal"]),
+    "training_diagnostics": _expected_operation(
+        ["model_train_source_normal", "model_selection_source"]
+    ),
+    "threshold_diagnostics": _expected_operation(["threshold_calibration_source"], ["normal"]),
+    "development_cache_write": _expected_operation([
+        "model_train_source_normal", "model_selection_source", "threshold_calibration_source",
+    ]),
+})
+
+
+def validate_development_identity(recording: RecordingIdentity, *, operation: str) -> None:
+    """Reject forbidden identities before any recording or feature content access.
+
+    This mandatory code boundary also applies to callers holding legacy specs.
+    It does not grant data-query or final-evaluation permission.
+    """
+    if recording.split_role in PROTECTED_DEVELOPMENT_ROLES:
+        raise ValueError(f"Role {recording.split_role} is forbidden during development")
+    if operation not in DEVELOPMENT_OPERATIONS:
+        raise ValueError(f"Operation {operation!r} is forbidden by {DEVELOPMENT_POLICY_ID}")
+    policy = DEVELOPMENT_OPERATIONS[operation]
+    if recording.domain != "source" or recording.split_role not in policy.roles:
+        raise ValueError(f"Role or domain is forbidden for {operation}: {recording.file_id}")
+    # Cache generation and diagnostics must never admit anomalous training inputs.
+    conditions = policy.conditions
+    if recording.split_role == "model_train_source_normal":
+        conditions = frozenset({"normal"})
+    if recording.condition_label not in {"normal", "anomaly"} or (
+        conditions and recording.condition_label not in conditions
+    ):
+        raise ValueError(f"Condition {recording.condition_label} is forbidden for {operation}")
+
 
 @dataclass(frozen=True)
 class OperationPolicy:
@@ -205,12 +251,15 @@ def load_leakage_spec(config_path: Path, repository_root: Path) -> LeakageSpec:
     """Load the operation matrix and reject attempts to weaken it."""
 
     payload = tomllib.loads(config_path.read_text(encoding="utf-8"))
-    if payload.get("schema_version") != 1:
+    schema = payload.get("schema_version")
+    if type(schema) is not int or schema not in {1, 2}:
         raise ValueError(
             f"Unsupported leakage schema: {payload.get('schema_version')!r}"
         )
-    if payload.get("guard_id") != "argus-leakage-guard-v1":
+    if payload.get("guard_id") != f"argus-leakage-guard-v{schema}":
         raise ValueError("Unreviewed leakage guard identity")
+    if schema == 2 and payload.get("development_policy_id") != DEVELOPMENT_POLICY_ID:
+        raise ValueError("Unreviewed development access policy")
     if payload.get("split_id") != "mimii-due-pump-primary-v1":
         raise ValueError("Leakage guard must bind to the frozen split ID")
 
@@ -269,10 +318,11 @@ def load_leakage_spec(config_path: Path, repository_root: Path) -> LeakageSpec:
             raise ValueError(f"Experiment provenance cannot disable {flag}")
 
     operation_payload = payload["operations"]
-    if set(operation_payload) != set(EXPECTED_OPERATIONS):
+    expected_operations = EXPECTED_OPERATIONS if schema == 1 else DEVELOPMENT_OPERATIONS
+    if set(operation_payload) != set(expected_operations):
         raise ValueError("Operation table differs from the reviewed safety matrix")
     operation_policies: dict[str, OperationPolicy] = {}
-    for operation, expected in EXPECTED_OPERATIONS.items():
+    for operation, expected in expected_operations.items():
         configured = operation_payload[operation]
         roles = frozenset(
             _unique_strings(
@@ -333,7 +383,10 @@ def load_leakage_spec(config_path: Path, repository_root: Path) -> LeakageSpec:
         ),
         unknown_lineage_values=unknown_values,
         section_policy=section_policy,
-        operation_policies=operation_policies,
+        operation_policies=MappingProxyType({
+            name: OperationPolicy(policy.roles, policy.conditions, policy.protocols, False)
+            for name, policy in DEVELOPMENT_OPERATIONS.items()
+        }),
         required_hash_fields=required_hash_fields,
     )
 
@@ -544,9 +597,12 @@ def authorize_operation(
 ) -> Mapping[str, object]:
     """Prove every operation input belongs to an authorized recording role."""
 
-    if operation not in spec.operation_policies:
-        raise ValueError(f"Unknown or unreviewed operation: {operation!r}")
+    if operation not in DEVELOPMENT_OPERATIONS or operation not in spec.operation_policies:
+        raise ValueError(f"Unknown or forbidden development operation: {operation!r}")
     policy = spec.operation_policies[operation]
+    expected = DEVELOPMENT_OPERATIONS[operation]
+    if policy != OperationPolicy(expected.roles, expected.conditions, expected.protocols, False):
+        raise ValueError("Unsafe in-memory development permission change")
     if protocol_family not in policy.allowed_protocols:
         raise ValueError(
             f"Operation {operation} is not permitted for {protocol_family}"
@@ -562,6 +618,9 @@ def authorize_operation(
         if file_id not in recordings:
             raise ValueError(f"Unknown operation input file ID: {file_id}")
         row = recordings[file_id]
+        if row.file_id != file_id:
+            raise ValueError("Operation index and recording identity differ")
+        validate_development_identity(row, operation=operation)
         if row.split_role not in policy.allowed_roles:
             raise ValueError(
                 f"Role {row.split_role} is forbidden for {operation}: {file_id}"
@@ -584,6 +643,7 @@ def authorize_operation(
             f"Final-access declaration differs from the reviewed {operation} policy"
         )
     return {
+        "development_policy_id": DEVELOPMENT_POLICY_ID,
         "operation": operation,
         "protocol_family": protocol_family,
         "input_file_count": len(selected),
@@ -888,6 +948,7 @@ def build_leakage_report(
             },
         ],
         "operation_policy": {
+            "development_policy_id": DEVELOPMENT_POLICY_ID,
             "operation_count": len(spec.operation_policies),
             "matrix_sha256": _operation_matrix_sha256(spec),
             "operations": sorted(spec.operation_policies),

@@ -419,6 +419,10 @@ def decode_verified_waveform(
 ) -> DecodedWaveform:
     """Hash-check, decode, scale, and validate one approved PCM recording."""
 
+    # Check identity before path resolution, byte hashing or WAV decoding.
+    from argus.data.leakage import validate_development_identity
+    validate_development_identity(recording, operation="development_cache_write")
+
     if audit_row.get("file_id") != recording.file_id:
         raise ValueError("Audit row and recording IDs differ")
     if audit_row.get("relative_path") != recording.relative_path:

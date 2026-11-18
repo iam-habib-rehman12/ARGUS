@@ -1,0 +1,117 @@
+schema_version = 2
+guard_id = "argus-leakage-guard-v2"
+development_policy_id = "argus-development-access-v2"
+split_id = "mimii-due-pump-primary-v1"
+
+[source]
+split_csv_path = "data/splits/mimii_due_pump_primary_v1.csv"
+split_metadata_path = "data/splits/mimii_due_pump_primary_v1.meta.json"
+
+[output]
+report_path = "data/splits/mimii_due_pump_development_v2.leakage.json"
+
+[identity]
+recording_key = "file_id"
+byte_identity_key = "file_sha256"
+known_lineage_key = "parent_recording_lineage"
+unknown_lineage_values = ["unknown", "not_provided", "none"]
+require_unique_recording_ids = true
+require_unique_byte_identities = true
+require_known_lineage_single_role = true
+section_policy = "stratification_and_reporting_only_not_verified_machine_identity"
+
+[experiment]
+required_hash_fields = [
+  "manifest_csv_sha256",
+  "audio_audit_csv_sha256",
+  "split_csv_sha256",
+  "preprocessing_config_sha256",
+  "experiment_config_sha256",
+]
+require_full_git_commit = true
+require_clean_worktree = true
+require_explicit_input_file_ids = true
+require_seed_list = true
+require_final_access_authorization = true
+
+[operations.model_fitting]
+allowed_roles = ["model_train_source_normal"]
+allowed_conditions = ["normal"]
+allowed_protocols = ["source_only_domain_generalisation"]
+permits_final_access = false
+
+[operations.feature_transform_fitting]
+allowed_roles = ["model_train_source_normal"]
+allowed_conditions = ["normal"]
+allowed_protocols = ["source_only_domain_generalisation"]
+permits_final_access = false
+
+[operations.normalization_fitting]
+allowed_roles = ["model_train_source_normal"]
+allowed_conditions = ["normal"]
+allowed_protocols = ["source_only_domain_generalisation"]
+permits_final_access = false
+
+[operations.training_augmentation_input]
+allowed_roles = ["model_train_source_normal"]
+allowed_conditions = ["normal"]
+allowed_protocols = ["source_only_domain_generalisation"]
+permits_final_access = false
+
+[operations.hyperparameter_selection]
+allowed_roles = ["model_selection_source"]
+allowed_conditions = []
+allowed_protocols = ["source_only_domain_generalisation"]
+permits_final_access = false
+
+[operations.feature_selection]
+allowed_roles = ["model_selection_source"]
+allowed_conditions = []
+allowed_protocols = ["source_only_domain_generalisation"]
+permits_final_access = false
+
+[operations.model_comparison]
+allowed_roles = ["model_selection_source"]
+allowed_conditions = []
+allowed_protocols = ["source_only_domain_generalisation"]
+permits_final_access = false
+
+[operations.normal_only_threshold_fitting]
+allowed_roles = ["threshold_calibration_source"]
+allowed_conditions = ["normal"]
+allowed_protocols = ["source_only_domain_generalisation"]
+permits_final_access = false
+
+[operations.reference_fitting]
+allowed_roles = ["model_train_source_normal"]
+allowed_conditions = ["normal"]
+allowed_protocols = ["source_only_domain_generalisation"]
+permits_final_access = false
+
+[operations.training_diagnostics]
+allowed_roles = ["model_selection_source", "model_train_source_normal"]
+allowed_conditions = []
+allowed_protocols = ["source_only_domain_generalisation"]
+permits_final_access = false
+
+[operations.threshold_diagnostics]
+allowed_roles = ["threshold_calibration_source"]
+allowed_conditions = ["normal"]
+allowed_protocols = ["source_only_domain_generalisation"]
+permits_final_access = false
+
+[operations.development_cache_write]
+allowed_roles = ["model_selection_source", "model_train_source_normal", "threshold_calibration_source"]
+allowed_conditions = []
+allowed_protocols = ["source_only_domain_generalisation"]
+permits_final_access = false
+
+[scope]
+window_audio = false
+extract_features = false
+fit_normalization = false
+perform_augmentation = false
+fit_threshold = false
+train_model = false
+calculate_model_scores = false
+access_final_test = false

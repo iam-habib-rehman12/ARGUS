@@ -187,13 +187,14 @@ class MatchedComparisonTest(unittest.TestCase):
 
     def test_smoke_config_rejects_execution_training_source_and_hash_changes(self):
         text = CONFIG.read_text(encoding="utf-8")
+        component_hash = hashlib.sha256((ROOT / comparison.SOURCE_PATHS["component"]).read_bytes()).hexdigest()
         edits = (
             ("real_data_execution_enabled = false", "real_data_execution_enabled = true"),
             ("real_data_execution_enabled = false", "real_data_execution_enabled = 0"),
             ("train_encoders = false", "train_encoders = true"),
             ("parents_per_section_and_class = 1", "parents_per_section_and_class = 2"),
             ('component_path = "src/argus/models/matched_reference_b5.py"', 'component_path = "data/raw/protected.fixture"'),
-            ('component_sha256 = "a2d3', 'component_sha256 = "b2d3'),
+            (f'component_sha256 = "{component_hash}"', 'component_sha256 = "' + '0' * 64 + '"'),
         )
         for old, new in edits:
             with self.subTest(edit=new), tempfile.TemporaryDirectory() as directory:

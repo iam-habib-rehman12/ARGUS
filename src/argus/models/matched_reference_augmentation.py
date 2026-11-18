@@ -26,7 +26,7 @@ from argus.models.compact_cnn import (
 )
 from argus.models.compact_cnn_development import train_streaming_compact_cnn
 from argus.models.matched_reference_b5 import (
-    _model_hash, clean_feature_sha256, validate_clean_window_batch,
+    _model_hash, authorize_batch_operation, clean_feature_sha256, validate_clean_window_batch,
 )
 from argus.models.matched_reference_comparison import (
     COHORT_ROLES, ComparisonCohorts, ComparisonSmokeSpec, compare_matched_reference_cohorts,
@@ -213,6 +213,13 @@ def prepare_waveform_cohorts(spec: AugmentationBridgeSpec, fixtures: WaveformFix
                     or not item.parent_recording_lineage.startswith("synthetic-session:")
                     or item.access_class != ("fit" if name == "training" else "development")):
                 raise ValueError("Forbidden role or invalid generated parent provenance")
+        # All machine cohorts pass the shared lineage guard before any WAV is decoded.
+        validate_derivative_records(
+            spec.comparison.contract.leakage,
+            {p.identity.file_id: p.identity for p in parents},
+            tuple(row for p in parents for row in _parent_rows(p.identity)),
+            operation="development_cache_write", protocol_family=STRICT_DG,
+        )
         identities.append(parents)
     for index, left in enumerate(identities):
         for right in identities[index + 1:]:
@@ -345,8 +352,11 @@ class GeneratedEpochProvider:
         return values
 
 
-def train_generated_pair(spec, cohorts, fixtures, waveforms, noise, seed):
+def train_generated_pair(spec, cohorts, fixtures, waveforms, noise, seed, *, return_comparison=False):
     provider = GeneratedEpochProvider(spec, cohorts, fixtures, waveforms, noise, seed)
+    authorize_batch_operation(spec.comparison.contract, cohorts.training, "model_fitting")
+    authorize_batch_operation(spec.comparison.contract, cohorts.training, "normalization_fitting")
+    authorize_batch_operation(spec.comparison.contract, cohorts.training, "training_augmentation_input")
     model_spec = replace(spec.comparison.contract.model, random_seed=seed)
     standardizer = fit_spectral_standardizer(cohorts.training.features, model_spec.time_frames, model_spec.mel_bins)
     standardizer.mean.setflags(write=False)
@@ -387,7 +397,7 @@ def train_generated_pair(spec, cohorts, fixtures, waveforms, noise, seed):
             if _normalizer_hashes(comparison.pair.standardizer) != normalizer_hashes:
                 raise ValueError("Training and clean-reference normalizer bytes differ")
             checkpoint()
-            return {"seed": seed, "initial_model_sha256": initial, "normalizer_hashes": normalizer_hashes,
+            receipt = {"seed": seed, "initial_model_sha256": initial, "normalizer_hashes": normalizer_hashes,
                     "reference_input_condition": "clean", "reference_training_features_sha256": cohorts.training.features_sha256,
                     "provider_epochs": provider.epochs,
                     "arms": [{"arm_id": reference.arm_id, "model_sha256": arm.model_fingerprint_sha256,
@@ -396,18 +406,22 @@ def train_generated_pair(spec, cohorts, fixtures, waveforms, noise, seed):
                               "calibration": dict(threshold), "selection_recording_scores": [dict(row) for row in scores]}
                              for arm, reference, threshold, scores in zip(trained, comparison.pair.arms,
                                  comparison.thresholds, comparison.selection_scores.rows_by_arm, strict=True)]}
+            return (receipt, comparison) if return_comparison else receipt
     finally:
         torch.set_num_threads(old_threads)
         torch.use_deterministic_algorithms(old_deterministic, warn_only=old_warn)
 
 
 def run_augmentation_bridge_smoke(spec: AugmentationBridgeSpec) -> dict[str, object]:
+    from argus.models.matched_reference_preflight import inspect_b5_software_preflight
+    preflight = inspect_b5_software_preflight(spec.comparison.contract.leakage.repository_root)
     fixtures = generate_waveform_fixtures()
     cohorts, waveforms, noise = prepare_waveform_cohorts(spec, fixtures)
     checks = [train_generated_pair(spec, cohorts, fixtures, waveforms, noise, seed) for seed in PAIRED_SEEDS]
     return {"schema_version": 1, "check_id": CHECK_ID, "status": "SYNTHETIC_AUGMENTATION_BRIDGE_COMPLETED",
             "evidence_kind": "generated_waveform_software_mechanics_only", "scope": SCOPE,
             "recipe": RECIPE, "configuration_sha256": spec.configuration_sha256,
+            "software_preflight": preflight,
             "source_hashes": {**dict(spec.comparison.source_hashes), **dict(spec.source_hashes)}, "gate0_passed": False,
             "real_data_query_count": 0, "reserved_generated_noise_scored": False,
             "cohorts": [{"name": name, "parent_count": len(fixtures.cohorts[name]),

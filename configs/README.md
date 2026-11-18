@@ -1,5 +1,21 @@
 # Configuration governance
 
+`evaluation/b5_uncertainty_admission_contract_v1.json` separates prior adoption
+from the selected simultaneous-bounds proposal and eleven pending research/
+admission decisions. It is review-only and grants no data-query allowance.
+See the [review contract](../docs/b5_uncertainty_admission_contract.md).
+
+`experiments/b5_generated_noisy_selection_v1.toml` binds the complete generated
+paired selection grid and the adopted D4/D5 recipe. It enables generated
+software checks only; uncertainty inference and real-data execution remain
+disabled. See [noisy-selection documentation](../docs/matched_reference_noisy_selection.md).
+
+`leakage/mimii_due_pump_development_v2.toml` defines the current development
+permissions. Historical v1 configurations load under the same mandatory
+protected-role boundary. `experiments/b5_development_preflight_v1.toml` binds
+the prospective B5 source/configuration/environment inventory. See
+[development access v2](../docs/development_access_policy_v2.md).
+
 All experimental choices that can affect a result belong in versioned
 configuration. Personal absolute paths, secrets, and machine-specific cache
 locations do not.

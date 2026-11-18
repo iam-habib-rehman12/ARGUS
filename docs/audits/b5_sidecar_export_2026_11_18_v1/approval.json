@@ -1,0 +1,43 @@
+{
+  "administrative_attempts_approved": 1,
+  "approval_id": "b5-administrative-selection-sidecar-export-01",
+  "authority": "Current human user approving as project owner (Habib)",
+  "captured_utc": "2026-11-18T05:53:34.718903+00:00",
+  "exact_reply": "Allow one metadata-only export (Recommended)",
+  "expected_canonical_sha256": "80325ac404ba4989bb526a8e48ccd172e175f2a867cbca44566a95aa2db2bb8e",
+  "gate0_passed": false,
+  "input_path": "data/splits/mimii_due_pump_primary_v1.csv",
+  "institutional_authority_authenticated": false,
+  "local_date": "2026-11-18",
+  "output_directory": "outputs/b5_selection_sidecar_producer_v1",
+  "projection_domain": "source",
+  "projection_role": "model_selection_source",
+  "protected_role_metadata_read_exception": [
+    "normal_validation_source",
+    "reserved_target_adaptation_normal",
+    "final_source_test",
+    "final_target_test"
+  ],
+  "query_policy": {
+    "debit_before_open": true,
+    "failures_spend_attempt": true,
+    "refunds": false
+  },
+  "question": "May I read the existing split table once to create the smaller selection-only metadata file? The table includes metadata for protected roles\u2014normal validation, target adaptation and final tests\u2014so this explicitly permits a one-file administrative exception to your current read/filter rules. I would export only selection records, open no audio, noise or scores, and keep your previous sidecar-read attempt unused. The [tested exporter plan](D:/FYP/Argus/docs/b5_selection_sidecar_export.md) defines the exact file and limits.",
+  "retries": 0,
+  "schema_version": 1,
+  "scope_limits": {
+    "audio_noise_or_scores_access": false,
+    "existing_sidecar_read_attempt_must_remain_unused": true,
+    "other_input_reads": 0,
+    "protected_rows_or_summaries_in_outputs": false,
+    "split_reassignment": false,
+    "training_calibration_or_inference": false
+  },
+  "source_bindings": {
+    "AGENTS.md": "231335f66ecf451170ca1630b5d7af81e3f2f6acc7aa914b9d380577adceab61",
+    "configs/evaluation/b5_selection_sidecar_export_v1.json": "ac2d9699be6226159844e42f7e4a7099a449a45d76f0784a3f243829d299da01",
+    "docs/b5_selection_sidecar_export.md": "d198f36dbe90e6c02d3ba8ad377535cbb234045fc65a28b91a43aea7a4736976"
+  },
+  "status": "APPROVED_ONE_ADMINISTRATIVE_METADATA_EXPORT"
+}

@@ -293,18 +293,13 @@ class LeakageGuardTest(unittest.TestCase):
                 protocol_family=STRICT_DG,
                 input_file_ids=[normal.file_id, anomaly.file_id],
             )
-        supervised = authorize_operation(
-            self.spec,
-            self.recordings,
-            operation="supervised_threshold_fitting",
-            protocol_family=STRICT_DG,
-            input_file_ids=[normal.file_id, anomaly.file_id],
-        )
-        self.assertEqual(
-            supervised["condition_counts"], {"anomaly": 1, "normal": 1}
-        )
+        with self.assertRaisesRegex(ValueError, "forbidden"):
+            authorize_operation(
+                self.spec, self.recordings, operation="supervised_threshold_fitting",
+                protocol_family=STRICT_DG, input_file_ids=[normal.file_id, anomaly.file_id],
+            )
 
-    def test_reserved_target_audio_requires_target_assisted_protocol(self) -> None:
+    def test_reserved_target_audio_is_protected_under_every_protocol(self) -> None:
         source = self._row("model_train_source_normal")
         target = self._row("reserved_target_adaptation_normal")
         with self.assertRaisesRegex(ValueError, "forbidden"):
@@ -315,14 +310,11 @@ class LeakageGuardTest(unittest.TestCase):
                 protocol_family=STRICT_DG,
                 input_file_ids=[source.file_id, target.file_id],
             )
-        authorized = authorize_operation(
-            self.spec,
-            self.recordings,
-            operation="target_assisted_model_fitting",
-            protocol_family=TARGET_ASSISTED,
-            input_file_ids=[source.file_id, target.file_id],
-        )
-        self.assertEqual(authorized["input_file_count"], 2)
+        with self.assertRaisesRegex(ValueError, "forbidden"):
+            authorize_operation(
+                self.spec, self.recordings, operation="target_assisted_model_fitting",
+                protocol_family=TARGET_ASSISTED, input_file_ids=[source.file_id, target.file_id],
+            )
 
     def _valid_experiment_record(self, temporary_root: Path, row, operation: str):
         preprocessing = temporary_root / "preprocessing.toml"
@@ -388,7 +380,7 @@ class LeakageGuardTest(unittest.TestCase):
                     self.spec, self.recordings, self.metadata, unclean
                 )
 
-    def test_final_reporting_requires_explicit_existing_authorization(self) -> None:
+    def test_final_reporting_is_disabled_during_development_even_with_authorization(self) -> None:
         row = self._row("final_target_test")
         with tempfile.TemporaryDirectory(dir=PROJECT_ROOT) as temporary:
             temporary_root = Path(temporary)
@@ -396,7 +388,7 @@ class LeakageGuardTest(unittest.TestCase):
                 temporary_root, row, "frozen_target_metric_reporting"
             )
             record["final_test_accessed"] = True
-            with self.assertRaisesRegex(ValueError, "requires an authorization"):
+            with self.assertRaisesRegex(ValueError, "forbidden"):
                 validate_experiment_record(
                     self.spec, self.recordings, self.metadata, record
                 )
@@ -406,12 +398,8 @@ class LeakageGuardTest(unittest.TestCase):
             record["final_access_authorization"] = authorization.relative_to(
                 PROJECT_ROOT
             ).as_posix()
-            result = validate_experiment_record(
-                self.spec, self.recordings, self.metadata, record
-            )
-            self.assertTrue(
-                result["operation_authorization"]["final_test_accessed"]
-            )
+            with self.assertRaisesRegex(ValueError, "forbidden"):
+                validate_experiment_record(self.spec, self.recordings, self.metadata, record)
 
     def test_canonical_report_is_deterministic_and_honest_about_unknowns(self) -> None:
         first = serialize_report(build_leakage_report(self.spec, CONFIG_PATH))

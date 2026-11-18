@@ -21,7 +21,7 @@ from torch import nn
 
 from argus.data.leakage import (
     HASH_PATTERN, STRICT_DG, LeakageSpec, RecordingIdentity,
-    load_leakage_spec, validate_derivative_records,
+    authorize_operation, load_leakage_spec, validate_derivative_records,
 )
 from argus.evaluation.metrics import ScoreRecord, fit_conservative_normal_threshold
 from argus.evaluation.temporal_aggregation import aggregate_windows_to_recordings
@@ -37,7 +37,7 @@ FIT_ROLE = "model_train_source_normal"
 SCORE_ROLES = frozenset(("threshold_calibration_source", "model_selection_source"))
 SOURCE_CONFIG_PATHS = {
     "model_config": "configs/models/compact_cnn_v1.toml",
-    "leakage_config": "configs/leakage/mimii_due_pump_primary_v1.toml",
+    "leakage_config": "configs/leakage/mimii_due_pump_development_v2.toml",
 }
 POLICY = {
     "input_condition": "clean", "reference_fit_role": FIT_ROLE,
@@ -225,6 +225,22 @@ def _check_batch(batch: CleanWindowBatch) -> None:
         raise ValueError("Window lineage snapshot changed")
 
 
+def authorize_batch_operation(contract: MatchedReferenceContract, batch: CleanWindowBatch,
+                              operation: str) -> Mapping[str, object]:
+    """Recheck the shared policy at each fitting boundary using frozen lineage."""
+    parents = {}
+    for row in batch.rows:
+        parent_id = row["parent_file_id"]
+        parents[parent_id] = RecordingIdentity(
+            parent_id, "synthetic.fixture", row["parent_file_sha256"],
+            row["section"], row["domain"], "synthetic", "synthetic",
+            row["condition_label"], row["parent_recording_lineage"], "none",
+            row["inherited_split_role"], row["inherited_access_class"],
+        )
+    return authorize_operation(contract.leakage, parents, operation=operation,
+                               protocol_family=STRICT_DG, input_file_ids=sorted(parents))
+
+
 def _model_hash(model: nn.Module, standardizer: SpectralStandardizer) -> str:
     if any(value.device.type != "cpu" or not torch.isfinite(value).all() for value in model.state_dict().values()):
         raise ValueError("Encoder state must be finite and CPU-only")
@@ -239,6 +255,7 @@ def _state_storage(model: nn.Module) -> set[int]:
 
 
 def _check_pair_state(pair: MatchedReferencePair) -> None:
+    authorize_batch_operation(pair.contract, pair.training, "reference_fitting")
     _check_batch(pair.training)
     if tuple(arm.arm_id for arm in pair.arms) != ("control", "treatment"):
         raise ValueError("Frozen pair requires distinct control and treatment arms")
@@ -272,9 +289,11 @@ def fit_matched_clean_references(
     control: nn.Module, treatment: nn.Module,
 ) -> MatchedReferencePair:
     """Embed one clean cohort through two own encoders and fit separate references."""
-    _check_batch(training)
     if {row["inherited_split_role"] for row in training.rows} != {FIT_ROLE} or any(row["label"] != 0 for row in training.rows):
         raise ValueError("References require model_train_source_normal only")
+    authorize_batch_operation(contract, training, "reference_fitting")
+    authorize_batch_operation(contract, training, "normalization_fitting")
+    _check_batch(training)
     if {row["section"] for row in training.rows} != set(SECTION_TO_CLASS):
         raise ValueError("References require all three known sections")
     if control is treatment or _state_storage(control).intersection(_state_storage(treatment)):
@@ -312,9 +331,10 @@ def fit_matched_clean_references(
 def score_matched_clean_windows(pair: MatchedReferencePair, batch: CleanWindowBatch) -> PairedRecordingScores:
     """Score the same clean development windows, then average five window distances."""
     _check_pair_state(pair)
-    _check_batch(batch)
     if not {row["inherited_split_role"] for row in batch.rows}.issubset(SCORE_ROLES):
         raise ValueError("Scoring requires calibration or selection development roles")
+    authorize_batch_operation(pair.contract, batch, "development_cache_write")
+    _check_batch(batch)
     if (pair.training.parent_ids & batch.parent_ids or pair.training.parent_hashes & batch.parent_hashes
             or pair.training.known_parent_lineages & batch.known_parent_lineages):
         raise ValueError("Training and scoring parent identities overlap")
@@ -350,9 +370,10 @@ def score_matched_clean_windows(pair: MatchedReferencePair, batch: CleanWindowBa
 def fit_matched_normal_thresholds(scores: PairedRecordingScores) -> tuple[Mapping[str, object], ...]:
     """Fit each arm's own scalar threshold from the same clean calibration normals."""
     _check_pair_state(scores.pair)
-    _check_batch(scores.batch)
     if {row["inherited_split_role"] for row in scores.batch.rows} != {"threshold_calibration_source"} or any(row["label"] != 0 for row in scores.batch.rows):
         raise ValueError("Threshold fitting requires clean calibration normals only")
+    authorize_batch_operation(scores.pair.contract, scores.batch, "normal_only_threshold_fitting")
+    _check_batch(scores.batch)
     if len(scores.records_by_arm) != 2:
         raise ValueError("Threshold fitting requires both arms")
     memberships = [tuple((row.record_id, row.domain, row.section, row.condition_label, row.label, row.data_role, row.fixture_partition) for row in records) for records in scores.records_by_arm]

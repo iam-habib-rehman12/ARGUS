@@ -8,8 +8,8 @@ real_data_execution_enabled = false
 [sources]
 model_config_path = "configs/models/compact_cnn_v1.toml"
 model_config_sha256 = "db73d84fbc43590aa2748f4c33fbf5c8c3fc0210837cf2ee025ba6adbfb0b2ca"
-leakage_config_path = "configs/leakage/mimii_due_pump_primary_v1.toml"
-leakage_config_sha256 = "cc03c2f74c941984370523511c36c3042760a66789746701b333d474aa8b2c31"
+leakage_config_path = "configs/leakage/mimii_due_pump_development_v2.toml"
+leakage_config_sha256 = "b0f836aed3bd883b0660f82f56fcd94e67c13386bc893a26e18b522de0bf5d84"
 
 [policy]
 input_condition = "clean"

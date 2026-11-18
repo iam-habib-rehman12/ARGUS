@@ -1,0 +1,184 @@
+{
+  "adopted": {
+    "benefit_margins": {
+      "roc_auc": 0.0,
+      "rule": "Each adopted noisy lower uncertainty bound must be strictly greater than zero.",
+      "standardized_pauc_max_fpr_0.1": 0.0
+    },
+    "clean_harm_guard": {
+      "maximum_decrease": {
+        "roc_auc": 0.0,
+        "standardized_pauc_max_fpr_0.1": 0.0
+      },
+      "rule": "Each adopted clean-section lower uncertainty bound must be at least zero.",
+      "scope": "each_section_and_endpoint_after_averaging_fixed_paired_seeds"
+    },
+    "co_primary_metrics": {
+      "joint_requirement": "both_endpoints",
+      "metrics": [
+        "roc_auc",
+        "standardized_pauc_max_fpr_0.1"
+      ],
+      "source": "Prior 2026-11-10 disposition"
+    },
+    "implementation_route": "fresh_prospectively_identified_paired_run",
+    "noisy_estimand": {
+      "formula": "D[m] = mean_seed(mean_noisy_condition(mean_section(metric_m(treatment)-metric_m(control))))",
+      "pool_section_scores": false,
+      "renormalize_incomplete_grid": false,
+      "required_reporting": "all_seed_condition_section_cells_both_arms_both_endpoints",
+      "weighting": "equal_fixed_weights"
+    },
+    "operating_point_fpr_disposition": {
+      "additional_experiment_pass_fail_guard": false,
+      "calibration_maximum_empirical_normal_fpr": 0.1,
+      "operational_fpr_guarantee_claimed": false,
+      "per_seed_condition_section_reporting_required": true,
+      "role": "reported_secondary_measure_for_this_comparison"
+    },
+    "recipe": {
+      "architecture_optimizer_and_feature_policy": "unchanged_bound_legacy_configurations",
+      "augmentation_probability": 0.5,
+      "evaluation_conditions": [
+        "clean",
+        "demand_snr_+12db",
+        "demand_snr_+6db",
+        "demand_snr_+0db",
+        "demand_snr_-6db"
+      ],
+      "fixed_epochs": 12,
+      "paired_seeds": [
+        22082026,
+        22082027,
+        22082028
+      ],
+      "reference_policy": "each_encoder_own_embeddings_of_same_clean_training_windows",
+      "retained_scoring_rule": "mean:none",
+      "training_snr_db": [
+        -6.0,
+        0.0,
+        6.0,
+        12.0
+      ]
+    },
+    "uncertainty_target": {
+      "exact_method_adopted": false,
+      "future_training_seed_or_environment_variability_claimed": false,
+      "recording_session_dependence_verification_still_required": true,
+      "target": "fixed_trained_models_and_realized_noise_mixtures"
+    }
+  },
+  "contract_id": "b5-d4-d5-uncertainty-admission-v1",
+  "decisions": {
+    "claim_family_and_multiplicity": {
+      "evidence_bindings": [],
+      "status": "pending",
+      "value": null
+    },
+    "gate0_dispositions": {
+      "evidence_bindings": [],
+      "status": "pending",
+      "value": null
+    },
+    "input_lineage_hash_closure": {
+      "evidence_bindings": [],
+      "status": "pending",
+      "value": null
+    },
+    "metadata_access_stages": {
+      "evidence_bindings": [],
+      "status": "pending",
+      "value": null
+    },
+    "mixture_pairing_and_realization_policy": {
+      "evidence_bindings": [],
+      "status": "pending",
+      "value": null
+    },
+    "noise_content_access_stage": {
+      "evidence_bindings": [],
+      "status": "pending",
+      "value": null
+    },
+    "producing_commit_and_execution_authority": {
+      "evidence_bindings": [],
+      "status": "pending",
+      "value": null
+    },
+    "query_budget_and_retry_rules": {
+      "evidence_bindings": [],
+      "status": "pending",
+      "value": null
+    },
+    "resampling_replicates_rng_sparse_rule": {
+      "evidence_bindings": [],
+      "status": "pending",
+      "value": null
+    },
+    "sampling_unit_and_dependence": {
+      "evidence_bindings": [],
+      "status": "pending",
+      "value": null
+    },
+    "uncertainty_method_coverage": {
+      "evidence_bindings": [],
+      "status": "pending",
+      "value": null
+    }
+  },
+  "proposal": {
+    "adopted": false,
+    "bound_sidedness": "one_sided_lower",
+    "family": [
+      "noisy:roc_auc",
+      "noisy:standardized_pauc_max_fpr_0.1",
+      "clean:00:roc_auc",
+      "clean:00:standardized_pauc_max_fpr_0.1",
+      "clean:01:roc_auc",
+      "clean:01:standardized_pauc_max_fpr_0.1",
+      "clean:02:roc_auc",
+      "clean:02:standardized_pauc_max_fpr_0.1"
+    ],
+    "fixed_models_and_realized_mixtures": true,
+    "fixed_score_vectors": "all_arms_seeds_conditions_for_each_parent",
+    "method": "paired_whole_unit_percentile_bootstrap",
+    "multiplicity": "bonferroni_eight_lower_bounds",
+    "nominal_family_coverage": 0.95,
+    "quantile_interpolation": "numpy_linear",
+    "replicates": 20000,
+    "resampling_unit": "verified_independent_unit",
+    "rng_seed": 20261114,
+    "sparse_rule": "abort_inference_on_any_undefined_required_cell",
+    "stratification": "none_preserve_whole_units_even_across_sections_and_classes",
+    "unknown_dependence_rule": "block_until_responsible_review_and_supporting_evidence"
+  },
+  "proposal_selection": {
+    "exact_user_reply": "Simultaneous bounds proposal (Recommended)",
+    "selected_proposal": "simultaneous_bounds",
+    "selection_effect": "proposal_direction_only_not_method_adoption_or_data_access"
+  },
+  "schema_version": 1,
+  "scope": {
+    "gate0_passed": false,
+    "mode": "review_only",
+    "protected_role_access_enabled": false,
+    "protocol_frozen": false,
+    "real_data_execution_enabled": false,
+    "real_data_query_budget": 0
+  },
+  "sources": {
+    "adoption": {
+      "path": "docs/audits/d4_d5_followthrough_2026_11_11_v1/decision_record.json",
+      "sha256": "e25a52392df0cad6fd4fd684c98979de8a2cbfbe47ad570909b8cddff526759b"
+    },
+    "instructions": {
+      "path": "AGENTS.md",
+      "sha256": "231335f66ecf451170ca1630b5d7af81e3f2f6acc7aa914b9d380577adceab61"
+    },
+    "staged_protocol": {
+      "path": "docs/audits/d4_protocol_preparation_2026_11_09_v1/protocol_draft.md",
+      "sha256": "d6117ec409a101909cb35fd418ec5c99aaeb4053555d8fa72f599365ac2b357e"
+    }
+  },
+  "status": "DRAFT_NOT_FROZEN"
+}

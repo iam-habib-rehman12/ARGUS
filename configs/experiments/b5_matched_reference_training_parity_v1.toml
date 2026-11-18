@@ -10,7 +10,7 @@ treatment_provider = "identity_clean_training_windows"
 
 [sources]
 comparison_config_path = "configs/experiments/b5_matched_reference_comparison_smoke_v1.toml"
-comparison_config_sha256 = "a622d81d64613b1e9e0ef6f81b7fcf4c6c30cc3e0b04733d8164ce6dccf83041"
+comparison_config_sha256 = "d590f64d4b51e399972263252b97934e20a895315342a57948e42156a8e3f86a"
 comparison_component_path = "src/argus/models/matched_reference_comparison.py"
 comparison_component_sha256 = "dab64f1595ceefad9da6d1bae49e748afce3bd08a3b5611abf8ddab7f0e6f5a9"
 trainer_path = "src/argus/models/compact_cnn_development.py"

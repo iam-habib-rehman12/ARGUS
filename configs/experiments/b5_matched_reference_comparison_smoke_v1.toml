@@ -8,9 +8,9 @@ train_encoders = false
 
 [sources]
 contract_path = "configs/experiments/b5_matched_reference_contract_v1.toml"
-contract_sha256 = "e05c92eabaa79da0459eda747a8b14d5ea98f0f8ae0689e867e62aed5a4005c6"
+contract_sha256 = "5c013b284f2710988726a7bad128f957cea75ecdc37fe9e38c3bbbe84c90f407"
 component_path = "src/argus/models/matched_reference_b5.py"
-component_sha256 = "a2d3ed38f5356bdd91c4d761a49363d360cf6a35ba7824b3a6170fc1cba08b3c"
+component_sha256 = "8f49d97d15c125500f6b1deb51d75fe2120cbc25eaf16f1e1c2d4b548383e215"
 
 [fixture]
 random_seed = 20261110

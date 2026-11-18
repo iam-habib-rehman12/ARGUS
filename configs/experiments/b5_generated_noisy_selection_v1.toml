@@ -1,0 +1,31 @@
+schema_version = 1
+check_id = "b5-generated-noisy-selection-v1"
+
+[scope]
+mode = "generated_noisy_selection_only"
+real_data_execution_enabled = false
+train_generated_encoders = true
+evaluate_generated_selection = true
+scientific_acceptance_evaluated = false
+
+[recipe]
+paired_seeds = [22082026, 22082027, 22082028]
+evaluation_conditions = ["clean", "demand_snr_+12db", "demand_snr_+6db", "demand_snr_+0db", "demand_snr_-6db"]
+aggregation = "mean"
+score_standardization = "none"
+refit_at_evaluation = false
+
+[fixture]
+mixture_seed = 20261114
+
+[sources]
+bridge_config_path = "configs/experiments/b5_matched_reference_augmentation_bridge_v1.toml"
+bridge_config_sha256 = "cc6e3c319a3cade89166e435e1d4c5ecc1623f84e244ad0b2a254997c5447025"
+decision_path = "docs/audits/d4_d5_followthrough_2026_11_11_v1/decision_record.json"
+decision_sha256 = "e25a52392df0cad6fd4fd684c98979de8a2cbfbe47ad570909b8cddff526759b"
+component_path = "src/argus/models/matched_reference_noisy_selection.py"
+component_sha256 = "d26344090316e641946c8955534d888bc803cf24b81169bf7c9d5365569ed96e"
+grid_component_path = "src/argus/evaluation/matched_reference_grid.py"
+grid_component_sha256 = "a647ee7140e3b99bfcbd85d7047c16731d9386594e1da3a08c02052a6684c8c8"
+cli_path = "scripts/run_matched_reference_noisy_selection_smoke.py"
+cli_sha256 = "6cdc1c361fdebf60f9a49e0a9bd5c9325399bd38d923d4aa67fb9c2d8648f983"

@@ -1,5 +1,42 @@
 # Argus
 
+The approved B5 metadata stage completed on 2026-11-18. Both the administrative
+export and selection-only read allowances are spent. The
+[readiness guide](docs/b5_selection_readiness.md) links the private findings and
+the proposed research disposition. Independent-unit inference is not ready;
+the descriptive comparison proposal requires explicit researcher adoption.
+
+The [single-attempt B5 metadata reader](docs/b5_selection_metadata_reader.md)
+now has a fixed source admission binding, same-buffer hash verification and
+durable failure/no-retry accounting. Its historical scope review cannot renew
+the allowance. Real B5 execution remains disabled.
+
+The [generated B5 metadata boundary](docs/b5_generated_metadata_boundary.md)
+validates declared selection lineage, reports unknowns and contradictory
+groups, and connects complete generated support to feasibility arithmetic.
+It accepts no real metadata and leaves research/access decisions pending.
+
+The [B5 metadata and resampling feasibility packet](docs/b5_metadata_and_resampling_review.md)
+defines the proposed metadata scope and checks missing-cell risk using generated
+group structures. The completed structural read does not establish independent
+units; later metadata access and experiment decisions remain pending.
+
+The [B5 uncertainty and data-admission review draft](docs/b5_uncertainty_admission_contract.md)
+preserves adopted criteria and proposes simultaneous bounds for research review.
+A validator lists unresolved stage decisions; generated-only group resampling
+checks preserve complete paired recording vectors. Real-data execution remains
+disabled.
+
+The [generated B5 noisy-selection evaluator](docs/matched_reference_noisy_selection.md)
+now verifies the complete paired condition/section grid with frozen clean
+references and thresholds. Research uncertainty and real-data execution remain
+pending.
+
+The shared development-data boundary and prospective B5 source/environment/
+commit preflight are documented in [development access policy v2](docs/development_access_policy_v2.md).
+Protected recording roles remain excluded and real-data B5 execution remains
+disabled.
+
 **Argus: Noise-Robust and Domain-Generalised Acoustic Anomaly Detection for Low-Cost Edge Machine Monitoring**
 
 Argus is the repository codename for a MUET Computer Systems Engineering Final

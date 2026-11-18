@@ -1,0 +1,309 @@
+{
+  "all_sources_match_baseline_commit": false,
+  "baseline_commit": "b8e32c7c71c65d6c408ce5397a14e2a85e5c94a0",
+  "boundaries": {
+    "commit_created": false,
+    "committed_builder_replay_performed": false,
+    "confidence_intervals_computed": false,
+    "full_suite_run": false,
+    "gate0_passed": false,
+    "gate_verification_performed": false,
+    "generated_fixture_model_training_performed": true,
+    "generated_resampling_mechanics_tested": true,
+    "historical_results_or_decisions_modified": false,
+    "independent_environment_claimed": false,
+    "proposal_adopted": false,
+    "protected_recording_content_accessed": false,
+    "protocol_frozen": false,
+    "real_data_query_count": 0,
+    "real_model_training_performed": false,
+    "real_noise_manifests_metadata_or_audio_accessed": false,
+    "real_recording_data_or_metadata_accessed": false,
+    "research_execution_authorised": false,
+    "scientific_acceptance_evaluated": false,
+    "uncertainty_inference_performed": false
+  },
+  "captured_utc": "2026-11-14T15:16:24.826004+00:00",
+  "command": ".\\.venv-recovery\\Scripts\\python.exe -B -m pytest tests/leakage/test_development_access.py tests/models/test_matched_reference_preflight.py tests/models/test_matched_reference_b5.py tests/models/test_matched_reference_comparison.py tests/models/test_matched_reference_training.py tests/models/test_matched_reference_augmentation.py tests/models/test_b5_window_export.py tests/experiments/test_b5_scoring_ablation_decision.py tests/evaluation/test_matched_reference_grid.py tests/models/test_matched_reference_noisy_selection.py tests/governance/test_b5_contract.py tests/evaluation/test_paired_recording_resampling.py -q -p no:cacheprovider --tb=short --junitxml=tmp/b5-contract-v1/junit-final.xml",
+  "junit_path": "tmp/b5-contract-v1/junit-final.xml",
+  "junit_sha256": "88b579047e566bb123c2b2a48a7bab2349693d1adaf929c93738880fb240889b",
+  "local_date": "2026-11-14",
+  "new_contract_and_resampling_test_count": 40,
+  "new_test_source_hashes": {
+    "tests/evaluation/test_paired_recording_resampling.py": "a790935898534a334eff5664d6a3541268ebdb950a91b9bbfae8a72c7a7efab8",
+    "tests/governance/test_b5_contract.py": "1f21af983f8b58fa4058c8ab9b7da3b60c1df7c40328a01ec96382df239d44d0"
+  },
+  "preserved_historical_receipt_hashes": {
+    "docs/environment/development_access_v2_verification_2026_11_14.json": "cfff74f33b34ac42cf20a5d5a0548834c0d9df9e4a0d3973c6b307cc9bf52a80",
+    "docs/environment/noisy_selection_v1_verification_2026_11_14.json": "5ad9f00987806bdc8757ffe5b3e1ff759efa42dd67b0a530d7614d3325bfa3c3"
+  },
+  "prior_regression_test_count": 338,
+  "process_controls": {
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "pytest_seconds": 214.883,
+  "record_kind": "measured_generated_b5_contract_software_verification",
+  "review_contract_assessment": {
+    "adopted_choices_match_source": true,
+    "authority_authenticated": false,
+    "configuration_sha256": "6f2b1d309b7a062bcee4e6093802ee34b66d9dc5d0170416fd39e18d0091b34c",
+    "contract_id": "b5-d4-d5-uncertainty-admission-v1",
+    "gate0_passed": false,
+    "proposal_adopted": false,
+    "proposal_claim_count": 8,
+    "proposed_lower_tail_probability": 0.0062500000000000056,
+    "protected_roles_excluded": [
+      "final_source_test",
+      "final_target_test",
+      "normal_validation_source",
+      "reserved_target_adaptation_normal"
+    ],
+    "protocol_frozen": false,
+    "real_data_query_budget": 0,
+    "recording_or_noise_metadata_accessed": false,
+    "research_execution_authorised": false,
+    "schema_version": 1,
+    "source_bindings": {
+      "adoption": {
+        "path": "docs/audits/d4_d5_followthrough_2026_11_11_v1/decision_record.json",
+        "sha256": "e25a52392df0cad6fd4fd684c98979de8a2cbfbe47ad570909b8cddff526759b"
+      },
+      "instructions": {
+        "path": "AGENTS.md",
+        "sha256": "231335f66ecf451170ca1630b5d7af81e3f2f6acc7aa914b9d380577adceab61"
+      },
+      "staged_protocol": {
+        "path": "docs/audits/d4_protocol_preparation_2026_11_09_v1/protocol_draft.md",
+        "sha256": "d6117ec409a101909cb35fd418ec5c99aaeb4053555d8fa72f599365ac2b357e"
+      }
+    },
+    "stages": {
+      "content_binding": {
+        "access_authorised": false,
+        "blocking_decisions": [
+          "metadata_access_stages",
+          "noise_content_access_stage",
+          "query_budget_and_retry_rules",
+          "gate0_dispositions"
+        ],
+        "requires_previous_stages": [
+          "scientific_freeze"
+        ]
+      },
+      "metadata_preflight": {
+        "access_authorised": false,
+        "blocking_decisions": [
+          "metadata_access_stages",
+          "query_budget_and_retry_rules",
+          "gate0_dispositions"
+        ],
+        "requires_previous_stages": []
+      },
+      "research_execution": {
+        "access_authorised": false,
+        "blocking_decisions": [
+          "sampling_unit_and_dependence",
+          "uncertainty_method_coverage",
+          "resampling_replicates_rng_sparse_rule",
+          "claim_family_and_multiplicity",
+          "metadata_access_stages",
+          "noise_content_access_stage",
+          "mixture_pairing_and_realization_policy",
+          "query_budget_and_retry_rules",
+          "input_lineage_hash_closure",
+          "producing_commit_and_execution_authority",
+          "gate0_dispositions"
+        ],
+        "requires_previous_stages": [
+          "content_binding"
+        ]
+      },
+      "scientific_freeze": {
+        "access_authorised": false,
+        "blocking_decisions": [
+          "sampling_unit_and_dependence",
+          "uncertainty_method_coverage",
+          "resampling_replicates_rng_sparse_rule",
+          "claim_family_and_multiplicity",
+          "mixture_pairing_and_realization_policy"
+        ],
+        "requires_previous_stages": [
+          "metadata_preflight"
+        ]
+      }
+    },
+    "status": "VALID_DRAFT_BLOCKED",
+    "structurally_valid": true,
+    "unresolved_decisions": [
+      "sampling_unit_and_dependence",
+      "uncertainty_method_coverage",
+      "resampling_replicates_rng_sparse_rule",
+      "claim_family_and_multiplicity",
+      "metadata_access_stages",
+      "noise_content_access_stage",
+      "mixture_pairing_and_realization_policy",
+      "query_budget_and_retry_rules",
+      "input_lineage_hash_closure",
+      "producing_commit_and_execution_authority",
+      "gate0_dispositions"
+    ]
+  },
+  "schema_version": 1,
+  "software_preflight": {
+    "all_sources_match_producing_commit": false,
+    "dataset_lineage_verified": false,
+    "development_policy_id": "argus-development-access-v2",
+    "gate0_passed": false,
+    "installed_packages": {
+      "colorama": "0.4.6",
+      "filelock": "3.32.3",
+      "fsspec": "2026.7.0",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "joblib": "1.5.3",
+      "markupsafe": "3.0.3",
+      "mpmath": "1.3.0",
+      "narwhals": "2.25.0",
+      "networkx": "3.6.1",
+      "numpy": "2.3.5",
+      "packaging": "26.3",
+      "pillow": "12.3.0",
+      "pluggy": "1.7.0",
+      "pygments": "2.21.0",
+      "pytest": "8.4.2",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "setuptools": "78.1.0",
+      "sympy": "1.14.0",
+      "threadpoolctl": "3.6.0",
+      "torch": "2.7.1+cpu",
+      "typing-extensions": "4.16.0"
+    },
+    "preflight_id": "b5-development-preflight-v1",
+    "producing_commit": "b8e32c7c71c65d6c408ce5397a14e2a85e5c94a0",
+    "python_version": "3.12.10",
+    "research_execution_authorised": false,
+    "schema_version": 1,
+    "scope": {
+      "mode": "software_preflight_only",
+      "real_data_execution_enabled": false,
+      "real_data_query_budget": 0
+    },
+    "source_hashes": {
+      "AGENTS.md": "231335f66ecf451170ca1630b5d7af81e3f2f6acc7aa914b9d380577adceab61",
+      "configs/evaluation/b5_uncertainty_admission_contract_v1.json": "6f2b1d309b7a062bcee4e6093802ee34b66d9dc5d0170416fd39e18d0091b34c",
+      "configs/experiments/b5_development_preflight_v1.toml": "597b4127899ca900d3738d981f67539aab288f71744cbc50c26bbc80fe1d0476",
+      "configs/experiments/b5_generated_noisy_selection_v1.toml": "b1f46c37293aac57396c460b293729056b573336d0c4edfdf6d3ee3a12f0c5e0",
+      "configs/experiments/b5_matched_reference_augmentation_bridge_v1.toml": "cc6e3c319a3cade89166e435e1d4c5ecc1623f84e244ad0b2a254997c5447025",
+      "configs/experiments/b5_matched_reference_comparison_smoke_v1.toml": "d590f64d4b51e399972263252b97934e20a895315342a57948e42156a8e3f86a",
+      "configs/experiments/b5_matched_reference_contract_v1.toml": "5c013b284f2710988726a7bad128f957cea75ecdc37fe9e38c3bbbe84c90f407",
+      "configs/experiments/b5_matched_reference_training_parity_v1.toml": "bf1ae9a8e79357c196d19e5297032aac09d44b617426afa9e19d76a80e3626b2",
+      "configs/leakage/mimii_due_pump_development_v2.toml": "b0f836aed3bd883b0660f82f56fcd94e67c13386bc893a26e18b522de0bf5d84",
+      "configs/models/compact_cnn_v1.toml": "db73d84fbc43590aa2748f4c33fbf5c8c3fc0210837cf2ee025ba6adbfb0b2ca",
+      "configs/preprocessing/mimii_due_pump_features_v1.toml": "2b764ffad795e7bb6447126243ed349613bf92435f33aa2cc8661e663832cc11",
+      "docs/audits/d4_d5_followthrough_2026_11_11_v1/decision_record.json": "e25a52392df0cad6fd4fd684c98979de8a2cbfbe47ad570909b8cddff526759b",
+      "docs/audits/d4_protocol_preparation_2026_11_09_v1/protocol_draft.md": "d6117ec409a101909cb35fd418ec5c99aaeb4053555d8fa72f599365ac2b357e",
+      "pyproject.toml": "f9a2082d585a708188761a98dd7d43f03cf2d401d853bf894e637b8826c83003",
+      "requirements-day22-cnn-lock.txt": "a57b0dd676bf753f7c3f3dabffe3a62baeeadf6c1815719bc0d668099482d768",
+      "requirements-development-tests-lock.txt": "721defb11e10dd3f2fb21d7fe553fa7dab8846ea0dfcf68ac0e18df1bc84f7af",
+      "requirements-lock.txt": "72d5394d31297d3be6c70510bf268c8e207a1273e6018952ffd2643248f95c93",
+      "scripts/preflight_matched_reference_b5.py": "35f4453b6c2095b8f2662414eecf2ff682dd8c8391fe5a160ec05807af770570",
+      "scripts/review_b5_uncertainty_contract.py": "d66665259c979acdf38ceba3e67456d23e8202549a498ebd48cb65f2d70090c3",
+      "scripts/run_matched_reference_augmentation_smoke.py": "68962b07a7fd658ddc45def8fd4ca5d0d4eb0ad1a7190266ae39338c022b4333",
+      "scripts/run_matched_reference_comparison_smoke.py": "be41a2fd499f81fcf533a0b1f6792965ef0c483998efc5a605b0b61992feb3f5",
+      "scripts/run_matched_reference_noisy_selection_smoke.py": "6cdc1c361fdebf60f9a49e0a9bd5c9325399bd38d923d4aa67fb9c2d8648f983",
+      "scripts/run_matched_reference_training_parity.py": "cdfcc4636f4ccccc5899e53dba2511b550f0c0093d819ab66424b6954dcf355c",
+      "src/argus/__init__.py": "4aeccca3a201d6650d3c6cd2cca019524bc3ff7ff50c8a984fb414b31619189c",
+      "src/argus/audio/augmentation_pipeline.py": "bc5ffee51de09acee5161b5b3a7babe40e1670c6906fcaff3570c28131b53265",
+      "src/argus/audio/augmented_b5_smoke.py": "bda12f8bf1c1738e5ed68896eba769aa5de12eacf4141034635e6c6b807b7598",
+      "src/argus/audio/due_demand_augmentation.py": "d2a713b2b2882650d4aec3e13bb4c48e56ea0a110f5805d4f1b0a4715cf958b4",
+      "src/argus/audio/mimii_demand_dataset.py": "d9baba929d01b548abb58fc62d5844df927b88cc3ddec65bfff8a5d74dd8a7d7",
+      "src/argus/audio/noise_augmentation.py": "33d8d16411f20b5af931d98759f621b881d6b685ec7b8289e5f9839ec992c7ff",
+      "src/argus/audio/noise_lineage.py": "b94e4ac1b94169d052ce5ff565f6a2cae024fa3a0130df533fb649c45f765db0",
+      "src/argus/audio/visualization.py": "6be477cc528afe63088dcfd9182cbde4221cc3fad98abbe067d44f5a79569d11",
+      "src/argus/audio/waveform.py": "f4060683965e2250ce1c0dc83d027b7ce89a49c3218f7055bf266d34658308e1",
+      "src/argus/data/__init__.py": "7d215197a1d5bfb1cf6bb262589f01f9c66d7d7ba2508fcfef0254ba40752d56",
+      "src/argus/data/acquisition.py": "7ca8ce0b065ff06d6f9825b7094590faa8e76b637de3f3d284b47e0ee447cc1a",
+      "src/argus/data/audio_audit.py": "4472f63ca8ae5d2a2fd85c6b501ed37fc68d5af7578dcedf4b0f4c3be423e96a",
+      "src/argus/data/demand_noise_audio_audit.py": "07e23158a428dcc89033f7ae26c4a9b0c1a01b5313036e7d7b2eb8a2a9679bdf",
+      "src/argus/data/leakage.py": "a2771e0aef4c51229b3785ee8230d746962bdbe9c5a220076ffe8504f7b62a03",
+      "src/argus/data/manifest.py": "77c226942cfb2376f63d644f66d77f2f525f28f7cfa2d79c376d62c96a267560",
+      "src/argus/data/mimii_dcase2020.py": "cfb041377f6b0faf78a624b3858246d83d6e4e01d4e483314d556f373fa8967f",
+      "src/argus/data/noise_acquisition.py": "fdf3c3b3793cf25c8a682f6349030f94f5a54141911fb6ca70f40a9ed158bd35",
+      "src/argus/data/noise_admission.py": "a9f70a2b14794f30d5721fefc3c7fe71466a87bc6a20c9704c359328bd042ad5",
+      "src/argus/data/noise_source.py": "ccb7787a92c23b04e80d025fc25cb44c15f59bb11bbb80dbb71ff761bc2d5b9f",
+      "src/argus/data/split.py": "63950d24ac0d788bce7f1574f0ee9314af7e7f71139fe82b94102710e84c593e",
+      "src/argus/edge/__init__.py": "140b555b8ce8f4a9923a3c77af4a99cb50ae365bca6c671675eb1084ef802615",
+      "src/argus/edge/profiling.py": "322ef8d5f64386910ca4eac225998383cfbfba80876181417e75eafa62236c91",
+      "src/argus/edge/quantization_parity.py": "2b053a005a02e258c627d742052335bb1b306d0eba4c9afb71e3129374af009d",
+      "src/argus/evaluation/__init__.py": "38cf92d55525eef3cb9d4688ff9102433d8a3e2fc51ccd5851d995a2613dd1e4",
+      "src/argus/evaluation/autoencoder_failure.py": "deb28f802f2030f4b273dcad7012745352938eb950936ec023022a1246b9a5b5",
+      "src/argus/evaluation/baseline_report.py": "7611395b9159fd73a81320d3b883803475580ec0e3c746227d22b38ddd313440",
+      "src/argus/evaluation/baseline_uncertainty.py": "3514338c5fa6be2e0fd16169822fd93f73ab481df9a84897dba5561ab9971e29",
+      "src/argus/evaluation/compact_cnn_uncertainty.py": "6e4eec88d133739a6f66ce82f8076ad111812732716a1ca559691990f565823d",
+      "src/argus/evaluation/confidence_intervals.py": "bd311ad36e39ed1463d80c70ac5dfddfb81f50e1d548f96301c3a092a7b36dbe",
+      "src/argus/evaluation/diagnostic_analysis.py": "9f98643f0f02ad4c2610f5a3d5309a1e6c7c27a6b64724da46f4e247491a9163",
+      "src/argus/evaluation/matched_reference_grid.py": "a647ee7140e3b99bfcbd85d7047c16731d9386594e1da3a08c02052a6684c8c8",
+      "src/argus/evaluation/metrics.py": "b1a83ff4bb23506d2fb22d3d883acab92b043cd91ca24ade2c7f5d7aeab96fba",
+      "src/argus/evaluation/paired_recording_resampling.py": "1ed1055f7f3dbd6b2b15898870feaa4c1b5ef17a476751da0e93b47b8d07597e",
+      "src/argus/evaluation/score_standardization.py": "399670f5131cff0693c0ad503f474d4ee06d41dcb49861ee8e8f963ead467ab2",
+      "src/argus/evaluation/temporal_aggregation.py": "066a36ff4990d20d1124d2253af39f14b00616f562c15f81183778cce7cb908c",
+      "src/argus/features/logmel.py": "5b0530e74c191e633577723c5a008a91d725fde2488d8620907a7b22afc38c32",
+      "src/argus/features/logmel_cache.py": "dd854b6cc831aa6afeb33ab911731cc699f3924dce12195cd36ff85beb380597",
+      "src/argus/governance/__init__.py": "4648d453294de3da5134bc72b53d7c960f4711258cfeed1f40068408e4a01ba2",
+      "src/argus/governance/b5_contract.py": "64faafc3b32e535dfab1baeff35d7b1a4593fc7ff148fd9806292d49030f5b8f",
+      "src/argus/governance/data_protection.py": "fcbffd8b466783f358222625b95d423c600ad14e1a87de722a29abb53438f415",
+      "src/argus/governance/repository.py": "24e13be9fd851cde8842e08c31b13f0949774277421c7d276001e20598a8d0c7",
+      "src/argus/governance/reproducibility.py": "9dbb53ca111a7cf19277f9bcce31990274e3f2aafe5958f79b94ea287f26f7b2",
+      "src/argus/models/autoencoder.py": "0e020fa90b41a748f963dd13a86e2f2d0fb0fcd29ee09201a518b9401e3640fa",
+      "src/argus/models/autoencoder_development.py": "72dfbe00ec356ef88bdbb40d15be323415303c7ab3c77a990278c603fa8eaa71",
+      "src/argus/models/compact_cnn.py": "bdf5b3bfac13f2e38a7f6b02a763c0362c06209a84d76bd8082d3b2b250e5e63",
+      "src/argus/models/compact_cnn_development.py": "fb01df9f14182c40475242befc250aa185bac97980da6690858a97794b0de1b2",
+      "src/argus/models/domain_generalization.py": "22fc4c4e6286d66af69273d57d9b57b86da2f00c6a24ad16cf3a116631b40a2e",
+      "src/argus/models/due_demand_b5.py": "6e1d241b35fee0c6debf5036b50986582847dc9e460bc23eb7923ca63b3719b2",
+      "src/argus/models/mahalanobis.py": "be4461a9c24d47f36833146e9888d3d47863bec4cf4b6d4a6fc5a91f0772bd28",
+      "src/argus/models/matched_reference_augmentation.py": "672d4066a5606994144e76f5e76a38e7cc1193215f6be423d9a9434a2e9ad32f",
+      "src/argus/models/matched_reference_b5.py": "8f49d97d15c125500f6b1deb51d75fe2120cbc25eaf16f1e1c2d4b548383e215",
+      "src/argus/models/matched_reference_comparison.py": "dab64f1595ceefad9da6d1bae49e748afce3bd08a3b5611abf8ddab7f0e6f5a9",
+      "src/argus/models/matched_reference_noisy_selection.py": "d26344090316e641946c8955534d888bc803cf24b81169bf7c9d5365569ed96e",
+      "src/argus/models/matched_reference_preflight.py": "1d5d292555b5ab5a3b755ac654042c7cb425393068bf8493faebfbeeaf6c5921",
+      "src/argus/models/matched_reference_training.py": "e2b4c7746d0db9d2e5460a25b18397b939b632d2201c23689517bc8ad78ca623",
+      "src/argus/models/ocsvm.py": "5b5417f6034a68d4cde9878c28370e90548d3c9b598a66ef9f0f51bf81a6853e",
+      "src/argus/models/pretrained_b4_development.py": "6c1f36a3bdec930945c3219305ad905bbaf0d4072cfaf1bb0a5f6ca26719c0ec",
+      "src/argus/models/pretrained_embeddings.py": "8629b3be489668a9532057114a037b072d1b5b844c998638d453226c3bb3bbe0",
+      "src/argus/models/statistical_sanity.py": "5f4904d9f1b3a93ecae3c4e79d4daa40b9cc343c717509d397d86edfd002784d"
+    },
+    "unmatched_commit_paths": [
+      "configs/evaluation/b5_uncertainty_admission_contract_v1.json",
+      "configs/experiments/b5_generated_noisy_selection_v1.toml",
+      "configs/experiments/b5_matched_reference_augmentation_bridge_v1.toml",
+      "configs/experiments/b5_matched_reference_comparison_smoke_v1.toml",
+      "configs/experiments/b5_matched_reference_contract_v1.toml",
+      "configs/experiments/b5_matched_reference_training_parity_v1.toml",
+      "configs/leakage/mimii_due_pump_development_v2.toml",
+      "scripts/preflight_matched_reference_b5.py",
+      "scripts/review_b5_uncertainty_contract.py",
+      "scripts/run_matched_reference_noisy_selection_smoke.py",
+      "src/argus/audio/waveform.py",
+      "src/argus/data/leakage.py",
+      "src/argus/evaluation/matched_reference_grid.py",
+      "src/argus/evaluation/paired_recording_resampling.py",
+      "src/argus/governance/b5_contract.py",
+      "src/argus/models/matched_reference_augmentation.py",
+      "src/argus/models/matched_reference_b5.py",
+      "src/argus/models/matched_reference_noisy_selection.py",
+      "src/argus/models/matched_reference_preflight.py",
+      "src/argus/models/matched_reference_training.py",
+      "configs/experiments/b5_development_preflight_v1.toml"
+    ],
+    "working_tree_clean": false
+  },
+  "software_preflight_source_binding_count": 82,
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 378
+  }
+}

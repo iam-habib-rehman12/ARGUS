@@ -1,5 +1,66 @@
 # Reproducible command-line entry points
 
+## Approved selection-sidecar export
+
+```powershell
+& .\.venv-recovery\Scripts\python.exe -B scripts/export_b5_selection_sidecar.py
+```
+
+This command verifies the fixed approval and source/environment bindings
+without opening data or spending an attempt. The explicit `--execute` option
+was used once on 2026-11-18 to export 120 source-selection parents; its sole
+administrative attempt is now spent. The exclusive debit blocks another
+export. No input, output or grant overrides are accepted. See the
+[completed export](../docs/b5_selection_sidecar_export_result.md).
+
+## Historical selection-sidecar export proposal
+
+```powershell
+& .\.venv-recovery\Scripts\python.exe -B scripts/review_selection_sidecar_export.py
+```
+
+This source-only command reviews the historical proposed one-file administrative
+metadata exception for creating a selection-only sidecar from the shared
+split table. It performs no table read or export. See the
+[export proposal](../docs/b5_selection_sidecar_export.md). Its proposal-time
+zero counters are historical, not current execution accounting.
+
+## Approved B5 metadata scope review
+
+```powershell
+& .\.venv-recovery\Scripts\python.exe -B scripts/review_b5_metadata_scope.py
+```
+
+This source-only command reports the historical adopted one-attempt scope
+record, which predates the completed sidecar export. It performs no metadata
+read or debit and accepts no input/execution
+options. See the [single-attempt reader](../docs/b5_selection_metadata_reader.md).
+
+## B5 generated metadata preview
+
+```powershell
+& .\.venv-recovery\Scripts\python.exe -B scripts/preview_b5_generated_metadata.py
+```
+
+This preview validates six hard-coded selection-metadata witnesses and reports
+section/class support, unknown lineage and contradictory proposed groups.
+Only complete generated declarations reach the existing feasibility arithmetic.
+There are no input or execution options. See the
+[generated metadata boundary](../docs/b5_generated_metadata_boundary.md).
+
+## B5 generated resampling feasibility preview
+
+```powershell
+& .\.venv-recovery\Scripts\python.exe -B scripts/preview_b5_resampling_feasibility.py
+```
+
+This source-only preview creates five hard-coded generated unit-support maps
+and reports the exact probability that one whole-unit draw loses a required
+section/class cell. It approximates batch-abort probabilities for the draft's
+proposed replicate count. No scores, dataset or manifest inputs are accepted;
+the draft stays blocked. See the [metadata review packet](../docs/b5_metadata_and_resampling_review.md)
+for the scope proposal and interpretation limits.
+
 Project scripts will be added only when their corresponding protocol is
 defined and tested:
 
@@ -357,6 +418,50 @@ reference on the same clean training windows. It prints synthetic receipts only;
 real-data and noisy-selection execution remain disabled. See the
 [bridge documentation](../docs/matched_reference_augmentation_bridge.md) for the
 test command, thread settings and interpretation limits.
+
+Prospective B5 development-access and source/environment/commit preflight:
+
+```powershell
+& .\.venv-recovery\Scripts\python.exe -B scripts/preflight_matched_reference_b5.py
+```
+
+The generated augmentation bridge performs this preflight before creating
+fixtures. Add `--require-committed` to the preflight command from a clean,
+committed checkout. See [development access v2](../docs/development_access_policy_v2.md)
+for the protected-role matrix, source binding scope and verification.
+
+Generated B5 complete noisy-selection grid:
+
+```powershell
+& .\.venv-recovery\Scripts\python.exe -B scripts/run_matched_reference_noisy_selection_smoke.py
+```
+
+This trains generated paired arms and scores the same five frozen views through
+each arm's own clean reference and unchanged calibration threshold. It reports
+the complete section metric grid and descriptive paired differences. See
+[noisy-selection documentation](../docs/matched_reference_noisy_selection.md)
+for lineage, uncertainty limits and verification.
+
+B5 uncertainty/data-admission review draft:
+
+```powershell
+& .\.venv-recovery\Scripts\python.exe -B scripts/review_b5_uncertainty_contract.py
+```
+
+The command validates the source-bound draft and lists decisions blocking each
+future stage. Its successful exit does not authorize execution. See the
+[contract review](../docs/b5_uncertainty_admission_contract.md) for the selected
+simultaneous-bounds proposal and generated-only resampling mechanics.
+
+B5 completed metadata stage and source admission:
+
+The [readiness guide](../docs/b5_selection_readiness.md) records the completed
+stage. `read_b5_selection_metadata.py` defaults to a source-only admission
+review; its `--execute` route is bound to the original project and the spent
+grant. Copied checkouts are review-only and cannot renew either allowance.
+Source inspection cannot establish remaining live attempts. The structural
+result and current accounting are in the already delivered private report;
+do not rerun the metadata reader to inspect them.
 
 Repository acceptance remains:
 
