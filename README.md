@@ -1,12 +1,18 @@
 # Argus
 
+The [B5 admission diagnostics v2](docs/b5_input_admission_diagnostics_v2.md)
+adds fixed typed rejection categories with generated verification. Accepted
+projection bytes preserve v1 behavior. The frozen reader and spent grant remain
+unchanged; no new real reader or metadata access is activated.
+
 The [two-file B5 metadata activation](docs/b5_matched_reference_input_activation.md)
 records Habib's November 19 approval of one administrative batch. That batch
 has been invoked and its allowance is spent. Execution is sealed in both source
 copies; the original preparation and approval snapshots remain unchanged.
-The next source milestone is generated verification of safe admission-failure
-diagnostics, followed by the restricted package and authorized-buffer adapter.
-Real metadata access, audio and model experiments require their own batch scope.
+Diagnostics v2 are verified with generated fixtures. The next source milestone
+is a reviewed reader that carries fixed codes into its retained failure outcome,
+followed by the restricted package and authorized-buffer adapter. Real metadata
+access, audio and model experiments require their own batch scope.
 
 The approved B5 metadata stage completed on 2026-11-18. Both the administrative
 export and selection-only read allowances are spent. The

@@ -26,6 +26,7 @@ BOUND_CONFIGS = (
     "configs/evaluation/b5_uncertainty_admission_contract_v1.json",
     "configs/evaluation/b5_selection_sidecar_export_v1.json",
     "configs/evaluation/b5_matched_reference_input_admission_v1.json",
+    "configs/evaluation/b5_input_admission_diagnostics_v2.json",
     "configs/data/demand_archive_roles_v1.toml",
     "configs/data/demand_noise_audio_audit_v1.toml",
     "configs/splits/mimii_due_pump_primary_v1.toml",

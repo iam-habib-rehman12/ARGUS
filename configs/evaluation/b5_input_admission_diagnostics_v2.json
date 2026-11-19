@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "contract_id": "b5-input-admission-diagnostics-v2",
+  "mode": "pure_codec_and_generated_verification_only",
+  "diagnostic_codes": {
+    "BUFFER_INVALID": "Supplied buffer type, emptiness or software capacity is invalid.",
+    "PIN_INVALID": "The expected canonical metadata digest is not a valid declared SHA-256.",
+    "PROVENANCE_INVALID": "The supplied provenance reference is invalid.",
+    "UTF8_INVALID": "The supplied buffer cannot be decoded as UTF-8.",
+    "DIGEST_MISMATCH": "The canonical LF digest differs from the expected source pin.",
+    "SCHEMA_MISMATCH": "The exact column layout or row width is invalid.",
+    "CSV_MALFORMED": "Strict CSV parsing rejects the supplied buffer.",
+    "ROUTING_INVALID": "A shared machine row has an unrecognized routing role.",
+    "SEMANTICS_INVALID": "A retained declaration violates the unchanged v1 validation rules.",
+    "IDENTITY_CONFLICT": "Retained identities, bytes, path aliases or declared groups conflict.",
+    "MISSING_REQUIRED_CELL": "Required retained machine cells or eligible noise role support is missing.",
+    "ARCHIVE_BINDING_INVALID": "The archive binding or its declared inventory is invalid.",
+    "CROSS_DATASET_CONFLICT": "Retained machine and noise byte declarations intersect.",
+    "INTERNAL_ERROR": "An unexpected implementation error has no trusted typed classification."
+  },
+  "classification": {
+    "typed_at_validation_site": true,
+    "exception_text_matching": false,
+    "unexpected_errors": "INTERNAL_ERROR",
+    "public_failure_fields": [
+      "schema_version",
+      "contract_id",
+      "status",
+      "diagnostic_code",
+      "source_values_or_exception_text_included",
+      "access_permission_granted"
+    ]
+  },
+  "validation": {
+    "acceptance_rules": "unchanged_frozen_v1",
+    "successful_projection_type": "existing_MatchedReferenceInputProjection",
+    "successful_package_and_receipt_bytes": "identical_to_v1_for_same_accepted_buffer_and_bindings",
+    "protected_machine_rows": "CSV_shape_and_routing_only_then_discarded",
+    "protected_values_or_role_counts_reported": false,
+    "validation_order": "unchanged_frozen_v1"
+  },
+  "verification": {
+    "fixtures": "generated_buffers_and_fresh_generated_temporary_files_only",
+    "simulated_batch_harness": "test_support_only_with_explicit_simulated_counters",
+    "kernel_integration": "in_memory_test_substitution_of_v2_codecs_into_unchanged_v1_kernel",
+    "kernel_accounting_and_sequential_stop_policy": "unchanged_frozen_v1",
+    "real_failure_cause_recovered_from_prior_attempt": false
+  },
+  "authority": {
+    "new_real_reader_or_activation": false,
+    "real_metadata_execution_enabled": false,
+    "real_metadata_query_budget": 0,
+    "prior_grants_renewed": false,
+    "real_packages_admitted_by_diagnostics": false,
+    "audio_features_scores_or_training_access": false,
+    "real_experiment_query_budget": 0,
+    "gate0_passed": false,
+    "later_real_access": "requires_separate_concrete_scope_and_direct_approval"
+  },
+  "frozen_source_sha256": {
+    "configs/evaluation/b5_matched_reference_input_admission_v1.json": "3a02e162723b5b9ee86f7e54c9f2cf3af740ee6a168e00b577d1fe7b868a4d3e",
+    "docs/audits/b5_input_admission_activation_2026_11_19_v1/approval.json": "2965c76eec7dd0b57eb4ac005181f8e358fafafede3a645f4991205288a68c89",
+    "docs/audits/b5_input_admission_activation_2026_11_19_v1/closure.json": "126315b214cdf466ae0ba91b1ff219064818eee1e081271ba781065f358dc78f",
+    "docs/b5_matched_reference_input_admission.md": "1f84acfcf8823cff0215e6aae3e1fe90ae7aba4910aea75d50c4ab7ba6d93d4f",
+    "src/argus/governance/b5_input_admission_activation.py": "de83ddfd8b98778fe91e0a2af363d2b77fa8f8bc9c6f9af1633a9950cc312ce9",
+    "src/argus/governance/matched_reference_input_projection.py": "a6b3ac00e83bb49e0fd4f689f49853a47f6375d6bc2a8dada951286ce3c259b1",
+    "src/argus/governance/matched_reference_input_read.py": "8f2ecfe0a49b44a68576effeb5313852849043dd0c749dd33b9f7b57fbcc0598",
+    "src/argus/governance/selection_metadata_read.py": "37d9efbf1503195c7509f43ad32faa032dc896d6428a88f06aa51b58770d1b08"
+  }
+}
