@@ -39,7 +39,7 @@ APPROVAL_SOURCE_PATHS = pending.SOURCE_PATHS | {
     pending.PROPOSAL_PATH, REQUEST_DOCUMENT_PATH, PREPARATION_VERIFICATION_PATH}
 # Sealed to True by the operator after the one approved invocation. Reopening
 # requires a new human grant and reviewed source, never a runtime flag.
-EXECUTION_CLOSED = False
+EXECUTION_CLOSED = True
 _INVOKED_ROOTS: set[str] = set()
 _INVOCATION_LOCK = Lock()
 

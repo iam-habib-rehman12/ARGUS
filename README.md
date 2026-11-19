@@ -1,9 +1,12 @@
 # Argus
 
 The [two-file B5 metadata activation](docs/b5_matched_reference_input_activation.md)
-records Habib's November 19 approval of one administrative batch. Its separately
-bound activation is being verified before the single invocation; the original
-preparation request remains unchanged. This grants no audio or model experiment.
+records Habib's November 19 approval of one administrative batch. That batch
+has been invoked and its allowance is spent. Execution is sealed in both source
+copies; the original preparation and approval snapshots remain unchanged.
+The next source milestone is generated verification of safe admission-failure
+diagnostics, followed by the restricted package and authorized-buffer adapter.
+Real metadata access, audio and model experiments require their own batch scope.
 
 The approved B5 metadata stage completed on 2026-11-18. Both the administrative
 export and selection-only read allowances are spent. The

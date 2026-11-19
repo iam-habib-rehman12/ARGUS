@@ -38,10 +38,18 @@ verify current audio bytes, sample bounds, physical/session independence,
 complete protected-vs-retained relationships or an unseen environment. The
 next implementation milestone is a restricted package and authorized-buffer
 adapter, with generated verification of lineage, channel/crop/RNG handling and
-the fixed paired recipe. Real access for that milestone requires its own
-concrete batch scope.
+the fixed paired recipe. If admission fails, the immediate source milestone
+is a generated-only diagnostic contract that distinguishes fixed rejection
+categories without disclosing protected values. The historical kernel and
+spent grant remain immutable; these diagnostics cannot authorize reinspection
+or a retry. Real access for either milestone requires its own concrete scope.
 
 No audio, features, scores, model/threshold fitting or benchmark metrics are
 authorized here. The adopted descriptive comparison remains in effect; formal
 confidence-bound criteria remain unevaluated. Gate 0, global protocol freeze
 and the real-experiment allowance remain pending or zero.
+
+The approved batch has now been invoked. Its allowance is spent and execution
+is sealed in both source copies. The [source closure addendum](audits/b5_input_admission_activation_2026_11_19_v1/closure.json)
+records authority state without metadata values. Initial delivery uses the
+invocation buffers; the source closure reopened no runtime inputs or outputs.
