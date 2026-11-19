@@ -42,6 +42,7 @@ BOUND_CONFIGS = (
     "docs/b5_selection_sidecar_export.md",
     "docs/audits/b5_selection_readiness_2026_11_18_v1/input_binding.json",
     "docs/b5_selection_sidecar_export_result.md",
+    "docs/audits/b5_input_admission_activation_2026_11_19_v1/approval.json",
     "requirements-lock.txt", "requirements-day22-cnn-lock.txt",
     "requirements-development-tests-lock.txt", "pyproject.toml", "AGENTS.md",
 )
@@ -59,6 +60,7 @@ BOUND_SCRIPTS = (
     "scripts/export_b5_selection_sidecar.py",
     "scripts/read_b5_selection_metadata.py",
     "scripts/review_b5_input_admission.py",
+    "scripts/read_b5_matched_reference_inputs.py",
 )
 
 
