@@ -1,5 +1,14 @@
 # B5 input-admission v2 execution package
 
+Habib approved this exact scope by replying **yes** on November 25, 2026.
+The [approval record](audits/b5_input_admission_v2_2026_11_25/approval.json)
+preserves the direct question/reply and prepared source bindings. The batch
+has been invoked. Its allowance is spent and execution is sealed in both
+source copies, as recorded in the
+[source closure](audits/b5_input_admission_v2_2026_11_25/closure.json).
+Initial delivery used returned buffers; closure reopened no metadata or runtime
+outputs. The preparation below remains a historical scope snapshot.
+
 Prepared on November 25, 2026 for Habib's review. The new metadata allowance
 is pending; this package performs no real metadata or runtime-output reads.
 The descriptive B5 comparison and fixed paired recipe remain adopted. The

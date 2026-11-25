@@ -1,9 +1,9 @@
 # Argus
 
 The [B5 v2 execution package](docs/b5_input_admission_v2_execution_package.md)
-prepares one new, exact two-file metadata scope with a fixed grant/destination,
-source-bound execution wrapper and generated producer integration. Its authority
-seal is pending; real execution refuses before input or output access.
+records the approved two-file metadata scope, source-bound wrapper and generated
+producer integration. The batch has been invoked; its allowance is spent and
+execution is sealed. Further real access requires a separate scope.
 
 The [B5 input reader v2](docs/b5_input_admission_reader_v2.md) carries fixed typed
 rejection codes into retained failure outcomes and preserves one-attempt debit,
