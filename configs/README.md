@@ -1,5 +1,14 @@
 # Configuration governance
 
+`evaluation/b5_matched_reference_input_admission_v2.json` is the prepared new
+two-file metadata scope. Its approved allowance is zero, its source bindings
+are fixed, and the prior grant stays sealed. See the
+[execution package](../docs/b5_input_admission_v2_execution_package.md).
+
+`evaluation/b5_input_admission_reader_v2.json` fixes the versioned kernel's
+typed failure schema, preserved debit/publication policy and zero real access
+allowance. See the [reader v2 guide](../docs/b5_input_admission_reader_v2.md).
+
 `evaluation/b5_uncertainty_admission_contract_v1.json` separates prior adoption
 from the selected simultaneous-bounds proposal and eleven pending research/
 admission decisions. It is review-only and grants no data-query allowance.

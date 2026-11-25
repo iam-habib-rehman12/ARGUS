@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "contract_id": "b5-input-admission-reader-v2",
+  "mode": "source_implementation_and_generated_verification_only",
+  "kernel": {
+    "binding_and_result_types": "unchanged_frozen_v1",
+    "source_path_and_archive_binding_validation": "unchanged_frozen_v1",
+    "projection_functions": "matched_reference_input_projection_v2",
+    "reservation_and_debit": "exclusive_directory_then_fsynced_batch_debit_before_content_open",
+    "input_open_policy": "sequential_at_most_one_bounded_open_per_named_input",
+    "first_input_failure": "stop_before_second_input",
+    "input_completion_journals": "never_admit_packages",
+    "successful_package_and_receipt_bytes": "identical_to_v1_for_same_accepted_buffers_and_bindings",
+    "success_publication": "fsynced_prepared_outcome_then_atomic_nonreplacing_hard_link",
+    "package_acceptance": "final_COMPLETED_outcome_with_matching_package_and_audit_hashes_only",
+    "retry_or_refund": false,
+    "input_or_runtime_output_rereads": false
+  },
+  "failure": {
+    "outcome_schema_version": 2,
+    "outcome_contract_id": "b5-input-admission-reader-v2",
+    "diagnostic_field": "diagnostic",
+    "diagnostic_contract_id": "b5-input-admission-diagnostics-v2",
+    "diagnostic_fields": [
+      "schema_version",
+      "contract_id",
+      "status",
+      "diagnostic_code",
+      "source_values_or_exception_text_included",
+      "access_permission_granted"
+    ],
+    "diagnostic_classification": "exact_InputAdmissionRejected_type_and_DiagnosticCode_only",
+    "unclassified_binding_filesystem_or_implementation_error": "INTERNAL_ERROR",
+    "capacity_rejection": "BUFFER_INVALID",
+    "outer_failure_fields": [
+      "schema_version", "contract_id", "record_kind", "grant_id", "status",
+      "batch_attempts_spent", "maximum_input_open_attempts", "input_open_attempts_debited",
+      "input_indices_attempted", "input_content_open_attempts", "input_indices_content_open_attempted",
+      "input_indices_read_completed", "input_indices_projected", "failure_stage", "diagnostic",
+      "artifacts_written_before_failure", "refund", "retry_permitted", "packages_admitted",
+      "authority_authenticated_by_kernel"
+    ],
+    "original_exception_cause_context_or_text_retained": false,
+    "source_rows_labels_paths_hashes_or_values_in_failure_outcome": false,
+    "pre_reservation_failure": "sanitized_rejection_without_durable_outcome_no_content_open",
+    "failure_outcome_write_failure": "deliver_initial_in_memory_outcome_preserve_partial_files_and_reservation"
+  },
+  "authority": {
+    "real_entry_point": "unconditionally_refuses_before_binding_inspection_or_io",
+    "new_real_activation_or_cli": false,
+    "real_metadata_execution_enabled": false,
+    "real_metadata_query_budget": 0,
+    "real_experiment_query_budget": 0,
+    "prior_grants_renewed": false,
+    "audio_features_scores_or_training_access": false,
+    "gate0_passed": false,
+    "prior_real_failure_cause_established": false,
+    "future_real_use": "requires_separate_concrete_scope_direct_approval_and_verified_execution_wrapper"
+  },
+  "verification": {
+    "inputs": "fresh_generated_temporary_files_and_source_documents_only",
+    "frozen_v1_kernel_modified_or_monkeypatched_for_v2_execution": false,
+    "all_diagnostic_codes_at_each_projection_boundary": true,
+    "fault_injection": "content_write_fsync_publication_and_concurrent_reservation_failures"
+  }
+}

@@ -1,18 +1,24 @@
 # Argus
 
-The [B5 admission diagnostics v2](docs/b5_input_admission_diagnostics_v2.md)
-adds fixed typed rejection categories with generated verification. Accepted
-projection bytes preserve v1 behavior. The frozen reader and spent grant remain
-unchanged; no new real reader or metadata access is activated.
+The [B5 v2 execution package](docs/b5_input_admission_v2_execution_package.md)
+prepares one new, exact two-file metadata scope with a fixed grant/destination,
+source-bound execution wrapper and generated producer integration. Its authority
+seal is pending; real execution refuses before input or output access.
+
+The [B5 input reader v2](docs/b5_input_admission_reader_v2.md) carries fixed typed
+rejection codes into retained failure outcomes and preserves one-attempt debit,
+sequential stop and atomic publication rules. Generated fixtures verify the
+kernel; real metadata execution remains disabled.
 
 The [two-file B5 metadata activation](docs/b5_matched_reference_input_activation.md)
 records Habib's November 19 approval of one administrative batch. That batch
 has been invoked and its allowance is spent. Execution is sealed in both source
 copies; the original preparation and approval snapshots remain unchanged.
-Diagnostics v2 are verified with generated fixtures. The next source milestone
-is a reviewed reader that carries fixed codes into its retained failure outcome,
-followed by the restricted package and authorized-buffer adapter. Real metadata
-access, audio and model experiments require their own batch scope.
+The [diagnostics v2](docs/b5_input_admission_diagnostics_v2.md) now have a versioned
+reader integration. The next empirical prerequisite is a separately reviewed
+metadata scope and execution wrapper; the restricted package and authorized-buffer
+adapter remains subsequent source work. Real metadata access, audio and model
+experiments require their own batch scope.
 
 The approved B5 metadata stage completed on 2026-11-18. Both the administrative
 export and selection-only read allowances are spent. The

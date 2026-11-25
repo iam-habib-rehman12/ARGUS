@@ -482,3 +482,11 @@ Repository acceptance remains:
 python scripts/check_repository.py
 python -m unittest discover -s tests -v
 ```
+
+## B5 metadata admission v2
+
+`read_b5_matched_reference_inputs_v2.py` reviews the prepared source scope by
+default. Its pending `--execute` entry point refuses before all source/input/
+output inspection. Only a later pinned direct approval and verified clean
+activation checkpoint can enable the fixed new grant; previous grants remain
+sealed. See [the execution package](../docs/b5_input_admission_v2_execution_package.md).

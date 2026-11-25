@@ -27,6 +27,8 @@ BOUND_CONFIGS = (
     "configs/evaluation/b5_selection_sidecar_export_v1.json",
     "configs/evaluation/b5_matched_reference_input_admission_v1.json",
     "configs/evaluation/b5_input_admission_diagnostics_v2.json",
+    "configs/evaluation/b5_input_admission_reader_v2.json",
+    "configs/evaluation/b5_matched_reference_input_admission_v2.json",
     "configs/data/demand_archive_roles_v1.toml",
     "configs/data/demand_noise_audio_audit_v1.toml",
     "configs/splits/mimii_due_pump_primary_v1.toml",
@@ -63,6 +65,7 @@ BOUND_SCRIPTS = (
     "scripts/read_b5_selection_metadata.py",
     "scripts/review_b5_input_admission.py",
     "scripts/read_b5_matched_reference_inputs.py",
+    "scripts/read_b5_matched_reference_inputs_v2.py",
 )
 
 
