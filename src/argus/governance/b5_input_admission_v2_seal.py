@@ -6,5 +6,5 @@ After any authorized invocation, the operator seals both source copies and
 records source closure without reopening runtime evidence.
 """
 
-APPROVAL_SHA256 = None
+APPROVAL_SHA256 = '893fc032464789198cdcf7efbe6c97b0f14ada179fa0c39cd91d4265c39d459c'
 EXECUTION_CLOSED = False

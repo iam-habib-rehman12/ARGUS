@@ -123,7 +123,8 @@ def test_request_flags_cannot_activate_or_expand_authority(sources, parent, fiel
 
 @pytest.mark.parametrize('root', [Path('D:/FYP/Argus'), Path('D:/generated-copy')])
 @pytest.mark.parametrize('execute', [False, True, 1, 'true'])
-def test_pending_real_execution_refuses_before_all_io(root, execute):
+def test_pending_real_execution_refuses_before_all_io(root, execute, monkeypatch):
+    monkeypatch.setattr(seal, 'APPROVAL_SHA256', None)
     assert seal.APPROVAL_SHA256 is None
     with ExitStack() as stack:
         spies = [stack.enter_context(patch.object(Path, method, side_effect=AssertionError('I/O before approval')))
@@ -136,7 +137,8 @@ def test_pending_real_execution_refuses_before_all_io(root, execute):
             spy.assert_not_called()
 
 
-def test_pending_approval_inspection_refuses_before_source_io():
+def test_pending_approval_inspection_refuses_before_source_io(monkeypatch):
+    monkeypatch.setattr(seal, 'APPROVAL_SHA256', None)
     with patch.object(request, 'source_bytes', side_effect=AssertionError('Source read')) as read, \
             pytest.raises(PermissionError):
         wrapper.inspect_approval(ROOT)
@@ -306,7 +308,8 @@ def test_wrapper_runs_actual_v2_kernel_on_fresh_generated_producer_metadata(invo
 
 
 @pytest.mark.parametrize('execute', [False, True])
-def test_cli_reviews_sources_or_refuses_pending_execution_without_metadata_access(capsys, execute):
+def test_cli_reviews_sources_or_refuses_pending_execution_without_metadata_access(capsys, execute, monkeypatch):
+    monkeypatch.setattr(seal, 'APPROVAL_SHA256', None)
     import runpy
     cli = runpy.run_path(str(ROOT / 'scripts/read_b5_matched_reference_inputs_v2.py'))
     with patch.object(wrapper, 'read_bound_matched_reference_inputs_once', side_effect=AssertionError('Real kernel invoked')) as kernel:
@@ -453,4 +456,19 @@ def test_actual_producer_assignment_and_serialization_are_accepted_by_v2_without
 def test_source_request_pins_match_checked_in_preparation():
     report = request.inspect_request(ROOT)
     assert report['request_id'] == request.REQUEST_ID
-    assert seal.APPROVAL_SHA256 is None and seal.EXECUTION_CLOSED is False
+    assert seal.APPROVAL_SHA256 is None or (type(seal.APPROVAL_SHA256) is str and len(seal.APPROVAL_SHA256) == 64)
+    assert type(seal.EXECUTION_CLOSED) is bool
+
+
+def test_current_approval_inspection_reads_only_source_and_never_invokes_kernel():
+    with patch.object(wrapper, 'read_bound_matched_reference_inputs_once',
+                      side_effect=AssertionError('Source inspection invoked metadata kernel')) as kernel:
+        if seal.APPROVAL_SHA256 is None:
+            with pytest.raises(PermissionError):
+                wrapper.inspect_approval(ROOT)
+        else:
+            report = wrapper.inspect_approval(ROOT)
+            assert report['approval_sha256'] == seal.APPROVAL_SHA256
+            assert report['real_metadata_or_runtime_outputs_inspected'] is False
+            assert report['new_attempt_created'] is False
+    kernel.assert_not_called()
