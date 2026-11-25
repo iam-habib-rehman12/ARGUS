@@ -1,5 +1,10 @@
 # Configuration governance
 
+`evaluation/b5_machine_path_contract_v3.json` binds the producer's path basis,
+raw-root source configurations and generated-only v3 projection/kernel.
+Original paths and hashes are preserved; it grants no new metadata access.
+See [the source fix](../docs/b5_machine_path_fix_v3.md).
+
 `evaluation/b5_matched_reference_input_admission_v2.json` is the prepared new
 two-file metadata scope. Its approved allowance is zero, its source bindings
 are fixed, and the prior grant stays sealed. See the

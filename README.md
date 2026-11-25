@@ -1,5 +1,10 @@
 # Argus
 
+The [producer path fix v3](docs/b5_machine_path_fix_v3.md) preserves raw-folder
+relative paths and adds explicitly bound project paths. The full generated
+manifest-to-reader chain now covers this interface. Real access remains disabled
+and the previous metadata allowances stay spent and sealed.
+
 The [B5 v2 execution package](docs/b5_input_admission_v2_execution_package.md)
 records the approved two-file metadata scope, source-bound wrapper and generated
 producer integration. The batch has been invoked; its allowance is spent and

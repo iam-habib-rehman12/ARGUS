@@ -1,0 +1,34 @@
+{
+  "authority": {
+    "audio_features_scores_or_training_access": false,
+    "prior_grants_renewed": false,
+    "real_metadata_execution_enabled": false,
+    "real_metadata_query_budget": 0
+  },
+  "contract_id": "b5-machine-path-projection-v3",
+  "frozen_source_sha256": {
+    "configs/data/mimii_due_pump_audio_audit.toml": "ebaca670f6a98e88a5bcf69072537c5a94aebd95d46e8feb337fa88c3007d66e",
+    "configs/data/mimii_due_pump_manifest.toml": "521d154e5b0a9ac518344b066a862cbcb4e2a99fe08a0357264a535763e1e26b",
+    "docs/audits/b5_input_admission_v2_2026_11_25/approval.json": "893fc032464789198cdcf7efbe6c97b0f14ada179fa0c39cd91d4265c39d459c",
+    "docs/audits/b5_input_admission_v2_2026_11_25/closure.json": "885ac851674aace668c35ea1483838df5b7f318384460056b5216f9bd4883963",
+    "src/argus/data/manifest.py": "77c226942cfb2376f63d644f66d77f2f525f28f7cfa2d79c376d62c96a267560",
+    "src/argus/data/split.py": "63950d24ac0d788bce7f1574f0ee9314af7e7f71139fe82b94102710e84c593e",
+    "src/argus/governance/matched_reference_input_projection_v2.py": "2aa44d7a9d9ba2f2d2197e5c6d630f31e129c6c20e0232f9505d92eb6cd0f481",
+    "src/argus/governance/matched_reference_input_read_v2.py": "470fee78c6f2b2f68fd3c9eea764aafa29c72479b6c80be0588e39335c3c20cd"
+  },
+  "machine_package_kind": "matched_reference_machine_input_declarations_v3",
+  "machine_package_schema_version": 3,
+  "mapped_relative_path_field": "repository_relative_path",
+  "noise_projection": "unchanged_v2",
+  "original_relative_path_preserved": true,
+  "raw_root_relative_path": "data/raw/mimii_due/pump",
+  "reader_contract_id": "b5-input-admission-reader-v3",
+  "schema_version": 3,
+  "source_configs": [
+    "configs/data/mimii_due_pump_manifest.toml",
+    "configs/data/mimii_due_pump_audio_audit.toml"
+  ],
+  "source_relative_path_basis": "producer_raw_root_relative",
+  "validation": "v2_retained_role_label_identity_hash_lineage_and_cell_rules_plus_explicit_producer_path_binding",
+  "verification": "full_generated_manifest_to_split_to_projection_to_reader_chain; no real metadata or spent runtime artifacts"
+}
