@@ -3,8 +3,10 @@
 The [B5 v3 metadata batch](docs/audits/b5_input_admission_v3_2026_11_27/closure.json)
 completed on November 27, 2026. It admitted the machine and noise metadata
 packages with one content open per input. The single allowance is spent and
-the execution seal is closed. The next B5 dependency is a restricted
-package consumer and scoped verification of waveform hashes and sample bounds.
+the execution seal is closed. The [restricted package consumer](docs/b5_admitted_package_consumer.md)
+binds supplied metadata to the closure and checks supplied machine waveform
+hashes and sample bounds. The real artifact and audio loader still needs scoped
+execution.
 The [producer path fix](docs/b5_machine_path_fix_v3.md) documents the generated
 manifest-to-reader verification behind this batch.
 
