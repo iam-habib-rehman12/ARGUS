@@ -5,8 +5,8 @@ completed on November 27, 2026. It admitted the machine and noise metadata
 packages with one content open per input. The single allowance is spent and
 the execution seal is closed. The [restricted package consumer](docs/b5_admitted_package_consumer.md)
 binds supplied metadata to the closure and checks supplied machine waveform
-hashes and sample bounds. The real artifact and audio loader still needs scoped
-execution.
+hashes and sample bounds. The [waveform verification scope](docs/b5_machine_waveform_verification_scope.md)
+pins the four admission artifacts and the admitted machine cohorts for review.
 The [producer path fix](docs/b5_machine_path_fix_v3.md) documents the generated
 manifest-to-reader verification behind this batch.
 

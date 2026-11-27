@@ -1,0 +1,60 @@
+{
+  "admission_closure_sha256": "a2ef848bd3b37b65b42abaf4909cc55dffb9a2b16139b5b8f44c2465aea93106",
+  "admission_grant_id": "b5-matched-reference-input-admission-03-v3",
+  "artifacts_in_read_order": [
+    {
+      "buffer_key": "outcome_bytes",
+      "maximum_bytes": 1048576,
+      "relative_path": "outputs/b5_matched_reference_input_admission_v3/b5-matched-reference-input-admission-03-v3.outcome.json",
+      "sha256": "117743eac7a06db09bacac42914b61d1454d7e8e6a6142557ff766047f1d3774"
+    },
+    {
+      "buffer_key": "audit_bytes",
+      "maximum_bytes": 1048576,
+      "relative_path": "outputs/b5_matched_reference_input_admission_v3/b5-matched-reference-input-admission-03-v3.audit.json",
+      "sha256": "cc4049795ead748bbc804621ee4982de905f5cdabd7b31b1ad8edba7192f4076"
+    },
+    {
+      "buffer_key": "machine_bytes",
+      "maximum_bytes": 134217728,
+      "relative_path": "outputs/b5_matched_reference_input_admission_v3/machine_inputs.json",
+      "sha256": "375d65fd1fcf5e2d4b0caa180ddd0c38f6ea5faf127ae9f1b9767e8128b4eee4"
+    },
+    {
+      "buffer_key": "noise_bytes",
+      "maximum_bytes": 134217728,
+      "relative_path": "outputs/b5_matched_reference_input_admission_v3/noise_inputs.json",
+      "sha256": "17c9bc50aa28e54ca24e44485d47175de247a1263257ec09388c8aea44d91e74"
+    }
+  ],
+  "destination": "outputs/b5_machine_waveform_verification_v1",
+  "experiment_query_budget": 0,
+  "machine_role_checks": {
+    "model_selection_source": "model_comparison",
+    "model_train_source_normal": "model_fitting",
+    "threshold_calibration_source": "normal_only_threshold_fitting"
+  },
+  "machine_wav": {
+    "channels": 1,
+    "maximum_bytes_per_parent": 4194304,
+    "sample_rate_hz": 16000,
+    "sample_width_bytes": 2,
+    "samples": 160000,
+    "window_samples": 32000,
+    "windows": 5
+  },
+  "maximum_attempts": 1,
+  "maximum_content_opens_per_artifact_or_parent": 1,
+  "noise_audio_open_budget": 0,
+  "schema_version": 1,
+  "scope_id": "b5-machine-waveform-verification-v1",
+  "source_sha256": {
+    "docs/b5_machine_waveform_verification_scope.md": "1e4c00ee3693d0517f7c943475880667fccc1959f5f86cf1598463a0fa204b84",
+    "scripts/review_b5_machine_waveform_verification.py": "e0bfb42f20cf25fc46e8aecf09250c27a8b64e6c132b51dd0aa74d8124b9e47d",
+    "src/argus/audio/matched_reference_waveform_buffers.py": "74b7034e19cd27f435637e8b50a80fb86e77a8165f76f44c95995c860d740691",
+    "src/argus/governance/b5_waveform_verification.py": "ff1f65f3399bf2a74e2e0b5ca826d67eb5032c4f3572bbc07e91fe5cc652f2aa",
+    "src/argus/governance/matched_reference_admitted_packages.py": "b2ca235a7f45f2c2923c14e986b9120801f96a177534de8471481f63aa41898b",
+    "tests/governance/test_b5_waveform_verification.py": "7677bff4f9e0764638f5400024d6d8588cbb9c9a7b267a76b65900448b6d1cf8"
+  },
+  "stop_on_first_failure": true
+}
