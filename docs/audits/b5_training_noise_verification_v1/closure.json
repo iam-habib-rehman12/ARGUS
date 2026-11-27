@@ -1,0 +1,39 @@
+{
+  "activation_commit": "819ba82aaf1a67524619f619838e8256f60be58b",
+  "activation_verification": {
+    "generated_tests_passed": 27,
+    "working_tree_clean": true
+  },
+  "approval_sha256": "26159d8ab109d6b77a573deea66a71cef49c89360f6dad2f0f848dbb17bf9236",
+  "approved_attempts": 1,
+  "decision_date": "2026-11-27",
+  "gate0_passed": false,
+  "initial_outcome": {
+    "attempts_spent": 1,
+    "opened": {
+      "artifacts": 4,
+      "machine_audio": 0,
+      "reserved_noise": 0,
+      "training_noise": 160
+    },
+    "producing_commit": "819ba82aaf1a67524619f619838e8256f60be58b",
+    "reserved_pool_check": "declared_ids_archives_and_byte_hashes_only",
+    "result_sha256": "7faa329d487b5a149289324702fd79400de6abe0df3ffe4d99dd3ae57d6a7176",
+    "scope_id": "b5-training-noise-verification-v1",
+    "scope_sha256": "2395923c9f734d3934cfba594dceaa2394ca6810c429127f7a101f6a9a84d8d4",
+    "status": "COMPLETED",
+    "verified_training_archives": 10,
+    "verified_training_noise_parents": 160
+  },
+  "real_experiment_query_budget": 0,
+  "remaining_attempts": 0,
+  "result_path": "outputs/b5_training_noise_verification_v1/result.json",
+  "reviewed_commit": "e94a8ddc1642d549a061018f10fd1aeaab597ef7",
+  "runtime_artifacts_reopened_for_closure": false,
+  "schema_version": 1,
+  "scope_id": "b5-training-noise-verification-v1",
+  "scope_sha256": "2395923c9f734d3934cfba594dceaa2394ca6810c429127f7a101f6a9a84d8d4",
+  "source_execution_closed": true,
+  "status": "COMPLETED_ALLOWANCE_SPENT_SOURCE_EXECUTION_CLOSED",
+  "trained_batch_frozen": false
+}
