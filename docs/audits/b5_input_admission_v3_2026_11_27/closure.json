@@ -1,0 +1,59 @@
+{
+  "activation_commit": "98cfdc18c6399f62543534c0977d189ce75d985a",
+  "activation_verification": {
+    "generated_tests_passed": 161,
+    "pending_approval_tests_deselected_during_activation": 2,
+    "request_source_bindings_verified": 37,
+    "working_tree_clean": true
+  },
+  "approval_sha256": "c465a791e4fdc898775635d73b99261a295b968fbef80e0cbdc4c432beb2a7e8",
+  "approved_batch_attempt_allowance": 1,
+  "audio_access_or_experiment_authorized_by_metadata_batch": false,
+  "decision_date": "2026-11-27",
+  "gate0_passed": false,
+  "grant_id": "b5-matched-reference-input-admission-03-v3",
+  "initial_outcome": {
+    "audit_sha256": "cc4049795ead748bbc804621ee4982de905f5cdabd7b31b1ad8edba7192f4076",
+    "authority_authenticated_by_kernel": false,
+    "batch_attempts_spent": 1,
+    "contract_id": "b5-input-admission-reader-v3",
+    "grant_id": "b5-matched-reference-input-admission-03-v3",
+    "input_content_open_attempts": 2,
+    "input_indices_attempted": [
+      1,
+      2
+    ],
+    "input_indices_content_open_attempted": [
+      1,
+      2
+    ],
+    "input_indices_projected": [
+      1,
+      2
+    ],
+    "input_indices_read_completed": [
+      1,
+      2
+    ],
+    "input_open_attempts_debited": 2,
+    "machine_package_sha256": "375d65fd1fcf5e2d4b0caa180ddd0c38f6ea5faf127ae9f1b9767e8128b4eee4",
+    "maximum_input_open_attempts": 2,
+    "noise_package_sha256": "17c9bc50aa28e54ca24e44485d47175de247a1263257ec09388c8aea44d91e74",
+    "packages_admitted": true,
+    "record_kind": "matched_reference_metadata_batch_outcome",
+    "refund": false,
+    "retry_permitted": false,
+    "schema_version": 3,
+    "status": "COMPLETED"
+  },
+  "initial_outcome_from_returned_buffer": true,
+  "prior_grants_renewed": false,
+  "real_experiment_query_budget": 0,
+  "remaining_batch_attempts": 0,
+  "request_sha256": "ab790d4404e48c53cf1618279c99f6176b318ba7231f65a24949512b9d0ebcd5",
+  "reviewed_commit": "0a1a8734a36b37ec072c415957e6153ad2a51fc5",
+  "runtime_inputs_or_outputs_reopened_for_closure": false,
+  "schema_version": 3,
+  "source_execution_closed": true,
+  "status": "COMPLETED_ALLOWANCE_SPENT_SOURCE_EXECUTION_CLOSED"
+}
