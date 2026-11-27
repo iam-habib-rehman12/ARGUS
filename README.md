@@ -1,5 +1,9 @@
 # Argus
 
+The [paired B5 fit runner](docs/b5_paired_fit_runner.md) fits and freezes the
+six encoder, reference and threshold states before the reserved evaluation
+stage. The current verification uses generated inputs.
+
 The approved [training-noise verification batch](docs/audits/b5_training_noise_verification_v1/closure.json)
 verified 160 DEMAND training parents across 10 archives on November 27, 2026.
 Its allowance is spent and the execution seal is closed. The
