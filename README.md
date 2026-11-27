@@ -1,5 +1,10 @@
 # Argus
 
+The [training-noise verification and paired comparison plan](docs/b5_training_noise_and_paired_comparison.md)
+binds the closed machine evidence, DEMAND training scope and adopted B5
+recipe. Reserved evaluation-noise audio remains behind the trained batch
+freeze.
+
 The [B5 v3 metadata batch](docs/audits/b5_input_admission_v3_2026_11_27/closure.json)
 completed on November 27, 2026. It admitted the machine and noise metadata
 packages with one content open per input. The single allowance is spent and

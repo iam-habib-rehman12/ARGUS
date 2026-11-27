@@ -1,0 +1,130 @@
+{
+  "artifact_read_order": [
+    {
+      "buffer_key": "outcome_bytes",
+      "maximum_bytes": 1048576,
+      "relative_path": "outputs/b5_matched_reference_input_admission_v3/b5-matched-reference-input-admission-03-v3.outcome.json",
+      "sha256": "117743eac7a06db09bacac42914b61d1454d7e8e6a6142557ff766047f1d3774"
+    },
+    {
+      "buffer_key": "audit_bytes",
+      "maximum_bytes": 1048576,
+      "relative_path": "outputs/b5_matched_reference_input_admission_v3/b5-matched-reference-input-admission-03-v3.audit.json",
+      "sha256": "cc4049795ead748bbc804621ee4982de905f5cdabd7b31b1ad8edba7192f4076"
+    },
+    {
+      "buffer_key": "machine_bytes",
+      "maximum_bytes": 134217728,
+      "relative_path": "outputs/b5_matched_reference_input_admission_v3/machine_inputs.json",
+      "sha256": "375d65fd1fcf5e2d4b0caa180ddd0c38f6ea5faf127ae9f1b9767e8128b4eee4"
+    },
+    {
+      "buffer_key": "noise_bytes",
+      "maximum_bytes": 134217728,
+      "relative_path": "outputs/b5_matched_reference_input_admission_v3/noise_inputs.json",
+      "sha256": "17c9bc50aa28e54ca24e44485d47175de247a1263257ec09388c8aea44d91e74"
+    }
+  ],
+  "destination": "outputs/b5_training_noise_verification_v1",
+  "experiment_query_budget": 0,
+  "machine_audio_open_budget": 0,
+  "maximum_attempts": 1,
+  "maximum_opens_per_artifact_or_parent": 1,
+  "noise_audio_open_budgets": {
+    "reserved": 0,
+    "training": "one_per_admitted_eligible_training_parent"
+  },
+  "paired_comparison_plan": {
+    "arms": [
+      "clean",
+      "noise_augmented"
+    ],
+    "calibration": "own_threshold_clean_source_normals_max_empirical_fpr_0.1",
+    "co_primary_metrics": [
+      "roc_auc",
+      "standardized_pauc_max_fpr_0.1"
+    ],
+    "evaluation_crop_key": "legacy_seed_noise_condition_index_plus_100_machine_id_view_0",
+    "evaluation_pairing": "one_crop_per_seed_condition_machine_parent_reused_by_both_arms",
+    "mix": {
+      "full_parent_before_windowing": true,
+      "peak_limit": 0.99,
+      "remove_noise_mean": true,
+      "training_maximum_snr_error_db": 0.0001
+    },
+    "noise_order": "ascending_repository_relative_path_matching_audit_serializer",
+    "recipe": {
+      "architecture_optimizer_and_feature_policy": "unchanged_bound_legacy_configurations",
+      "augmentation_probability": 0.5,
+      "evaluation_conditions": [
+        "clean",
+        "demand_snr_+12db",
+        "demand_snr_+6db",
+        "demand_snr_+0db",
+        "demand_snr_-6db"
+      ],
+      "fixed_epochs": 12,
+      "paired_seeds": [
+        22082026,
+        22082027,
+        22082028
+      ],
+      "reference_policy": "each_encoder_own_embeddings_of_same_clean_training_windows",
+      "retained_scoring_rule": "mean:none",
+      "training_snr_db": [
+        -6.0,
+        0.0,
+        6.0,
+        12.0
+      ]
+    },
+    "report": [
+      "complete_arm_seed_condition_section_grid",
+      "equal_weight_paired_deltas",
+      "clean_section_deltas",
+      "observed_false_positive_rate"
+    ],
+    "reserved_audio_precondition": "all_six_encoder_reference_threshold_states_and_exact_runner_frozen",
+    "scope": "fixed_source_development_panel_descriptive",
+    "sections": [
+      "00",
+      "01",
+      "02"
+    ],
+    "train_draw_order": "legacy_seed_epoch_machine_id_view_0_probability_parent_crop_snr",
+    "trained_batch_frozen": false
+  },
+  "schema_version": 1,
+  "scope_id": "b5-training-noise-verification-v1",
+  "source_machine_verification": {
+    "closure": "docs/audits/b5_machine_waveform_verification_v1/closure.json",
+    "sha256": "0ac641fef1b16b0b1e85585320b0d7e9c09c12578ab5ccdde9bb227df07b3f0b",
+    "verified_lineage_sha256": "5f8ecd011d1139cf3e231cbd7e18b7e3e993edf2191fc2508f9ab72e4c3d2c15"
+  },
+  "source_sha256": {
+    "configs/data/demand_archive_roles_v1.toml": "6e1fb300d3eac5200963132aa53d312f5b5d1188c570a0ffe2da8cf00c9b7640",
+    "configs/data/demand_noise_audio_audit_v1.toml": "0235e48168c816f8491c483d9196d6f00eee2e4afe0f9ac5dcfb184810332727",
+    "configs/models/compact_cnn_v1.toml": "db73d84fbc43590aa2748f4c33fbf5c8c3fc0210837cf2ee025ba6adbfb0b2ca",
+    "configs/preprocessing/mimii_due_pump_features_v1.toml": "2b764ffad795e7bb6447126243ed349613bf92435f33aa2cc8661e663832cc11",
+    "docs/audits/b5_selection_readiness_2026_11_18_v1/descriptive_amendment_decision.json": "8f6421133365ed6632d158f090c60b947d25844fb35ee432da58deb012246141",
+    "docs/audits/d4_d5_followthrough_2026_11_11_v1/decision_record.json": "e25a52392df0cad6fd4fd684c98979de8a2cbfbe47ad570909b8cddff526759b",
+    "docs/b5_training_noise_and_paired_comparison.md": "e1d00c7ad397eb4aa31cdcd2e08863939f83bc6d5311ca9e21a186371c63aec0",
+    "docs/noise_source_registry.md": "7d1fe820f2d806549d390f24fd9cde0c95a888175da8de30958843d536d602c3",
+    "scripts/review_b5_training_noise_verification.py": "9091147812c43f143bb0d903577c675b75cfd6e19e5b2fb24c6a97471f1318bf",
+    "src/argus/audio/due_demand_augmentation.py": "d2a713b2b2882650d4aec3e13bb4c48e56ea0a110f5805d4f1b0a4715cf958b4",
+    "src/argus/audio/noise_augmentation.py": "33d8d16411f20b5af931d98759f621b881d6b685ec7b8289e5f9839ec992c7ff",
+    "src/argus/audio/noise_lineage.py": "b94e4ac1b94169d052ce5ff565f6a2cae024fa3a0130df533fb649c45f765db0",
+    "src/argus/data/demand_noise_audio_audit.py": "07e23158a428dcc89033f7ae26c4a9b0c1a01b5313036e7d7b2eb8a2a9679bdf",
+    "src/argus/governance/b5_training_noise_verification.py": "585e8ad0355914a27458f2898d3f2bf645231a843e7a72b21839bca5d359a0a4",
+    "src/argus/governance/b5_waveform_verification.py": "ff1f65f3399bf2a74e2e0b5ca826d67eb5032c4f3572bbc07e91fe5cc652f2aa",
+    "src/argus/governance/matched_reference_admitted_packages.py": "b2ca235a7f45f2c2923c14e986b9120801f96a177534de8471481f63aa41898b",
+    "tests/governance/test_b5_training_noise_verification.py": "25b38a493009bc31193e8501d01a9bbc6d81f07ac48478d7b8081afe1f49e20b"
+  },
+  "training_audio": {
+    "eligibility": "all_pinned_training_archive_members_eligible_under_carried_forward_rule",
+    "maximum_bytes_per_parent": 16777216,
+    "minimum_parent_frames": 160000,
+    "role": "augmentation_noise_train_only",
+    "root": "data/raw/noise/demand/extracted"
+  }
+}
