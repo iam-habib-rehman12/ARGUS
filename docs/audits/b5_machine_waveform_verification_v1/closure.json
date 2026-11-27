@@ -1,0 +1,41 @@
+{
+  "activation_commit": "455be98b43a5d8527dca930a702cdc6c943a15c8",
+  "activation_verification": {
+    "generated_tests_passed": 70,
+    "working_tree_clean": true
+  },
+  "approval_sha256": "a1abbc537ec5f0f82caa16447c294866effeed1c009eb7d1bba7a0b8dc24c932",
+  "approved_attempts": 1,
+  "decision_date": "2026-11-27",
+  "gate0_passed": false,
+  "initial_outcome": {
+    "attempts_spent": 1,
+    "opened": {
+      "admitted_artifacts": 4,
+      "machine_waveforms": 2880
+    },
+    "producing_commit": "455be98b43a5d8527dca930a702cdc6c943a15c8",
+    "result_sha256": "5f8ecd011d1139cf3e231cbd7e18b7e3e993edf2191fc2508f9ab72e4c3d2c15",
+    "scope_id": "b5-machine-waveform-verification-v1",
+    "scope_sha256": "344d0c7550e7d0e0e70d84aa4c010a94facd5150d85810c7e952271ce77bae6a",
+    "status": "COMPLETED",
+    "verified_machine_parents_by_role": {
+      "model_selection_source": 120,
+      "model_train_source_normal": 2700,
+      "threshold_calibration_source": 60
+    },
+    "verified_windows": 14400
+  },
+  "noise_audio_content_opens": 0,
+  "protected_machine_waveform_content_opens": 0,
+  "real_experiment_query_budget": 0,
+  "remaining_attempts": 0,
+  "result_path": "outputs/b5_machine_waveform_verification_v1/result.json",
+  "reviewed_commit": "616ad74c3b0e9efbb0de28ed6186e3d2f3f16c6e",
+  "runtime_artifacts_reopened_for_closure": false,
+  "schema_version": 1,
+  "scope_id": "b5-machine-waveform-verification-v1",
+  "scope_sha256": "344d0c7550e7d0e0e70d84aa4c010a94facd5150d85810c7e952271ce77bae6a",
+  "source_execution_closed": true,
+  "status": "COMPLETED_ALLOWANCE_SPENT_SOURCE_EXECUTION_CLOSED"
+}
