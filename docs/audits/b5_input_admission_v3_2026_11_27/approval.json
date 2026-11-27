@@ -1,0 +1,10 @@
+{
+  "decision_date": "2026-11-27",
+  "exact_decision": "everything is approve, do the next step",
+  "request_id": "b5-matched-reference-input-admission-03-v3",
+  "request_sha256": "ab790d4404e48c53cf1618279c99f6176b318ba7231f65a24949512b9d0ebcd5",
+  "reviewed_commit": "0a1a8734a36b37ec072c415957e6153ad2a51fc5",
+  "reviewer": "Habib",
+  "schema_version": 3,
+  "scope_approved": true
+}
