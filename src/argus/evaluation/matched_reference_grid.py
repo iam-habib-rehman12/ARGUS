@@ -17,11 +17,25 @@ ENDPOINTS = ("roc_auc", "standardized_pauc_max_fpr_0.1")
 
 
 def summarize_generated_selection_grid(rows: Sequence[Mapping[str, object]]) -> dict[str, object]:
+    return _summarize(rows, expected_parent_ids=None)
+
+
+def summarize_bound_selection_grid(
+    rows: Sequence[Mapping[str, object]], *, expected_parent_ids: frozenset[str],
+) -> dict[str, object]:
+    """Require the admitted panel and match noisy views within each fixed seed."""
+    if not expected_parent_ids:
+        raise ValueError("Bound selection grid requires an admitted parent set")
+    return _summarize(rows, expected_parent_ids=expected_parent_ids)
+
+
+def _summarize(rows, *, expected_parent_ids):
     """Validate paired identities before any metric, then use fixed equal weights.
 
     A missing class/cell stops the summary. Windows, seeds and reused mixtures
     are not counted as independent samples. Uncertainty remains pending.
     """
+    generated = expected_parent_ids is None
     cells = defaultdict(dict)
     parents, frozen_arms, frozen_views = {}, {}, {}
     for row in rows:
@@ -29,14 +43,16 @@ def summarize_generated_selection_grid(rows: Sequence[Mapping[str, object]]) -> 
             ("model_seed", "arm_id", "evaluation_condition", "section", "parent_file_id"))
         if (type(seed) is not int or seed not in SEEDS or arm not in ARMS
                 or condition not in CONDITIONS or section not in SECTIONS
-                or not isinstance(parent, str) or not parent.startswith("synthetic:")
+                or not isinstance(parent, str)
+                or (generated and not parent.startswith("synthetic:"))
+                or (not generated and parent not in expected_parent_ids)
                 or row["inherited_split_role"] != "model_selection_source" or row["domain"] != "source"
                 or type(row["label"]) is not int or row["label"] not in (0, 1)
                 or row["condition_label"] != ("normal" if row["label"] == 0 else "anomaly")
                 or not math.isfinite(row["score"]) or not math.isfinite(row["threshold"])
                 or row["window_count"] != 5 or row["aggregation"] != "mean"
                 or row["score_standardization"] != "none"):
-            raise ValueError("Invalid generated selection-grid identity or value")
+            raise ValueError("Invalid selection-grid identity or value")
         for key in ("parent_file_sha256", "model_sha256", "reference_sha256", "threshold_sha256",
                     "view_features_sha256", "view_lineage_sha256", "calibration_membership_sha256"):
             if not isinstance(row[key], str) or not HASH_PATTERN.fullmatch(row[key]):
@@ -52,9 +68,10 @@ def summarize_generated_selection_grid(rows: Sequence[Mapping[str, object]]) -> 
             raise ValueError("Model/reference/threshold state changed across evaluation conditions")
         frozen_arms[seed, arm] = arm_state
         view_state = tuple(row[key] for key in ("view_features_sha256", "view_lineage_sha256"))
-        if condition in frozen_views and frozen_views[condition] != view_state:
-            raise ValueError("Evaluation inputs differ across arms or fixed seeds")
-        frozen_views[condition] = view_state
+        view_key = condition if generated or condition == "clean" else (seed, condition)
+        if view_key in frozen_views and frozen_views[view_key] != view_state:
+            raise ValueError("Evaluation inputs differ within a matched view")
+        frozen_views[view_key] = view_state
         cell = cells[seed, arm, condition, section]
         if parent in cell:
             raise ValueError("Duplicate recording in selection-grid cell")
@@ -63,6 +80,8 @@ def summarize_generated_selection_grid(rows: Sequence[Mapping[str, object]]) -> 
                 for condition in CONDITIONS for section in SECTIONS}
     if set(cells) != expected:
         raise ValueError("Selection grid is incomplete; no cell dropping or renormalization")
+    if not generated and parents.keys() != expected_parent_ids:
+        raise ValueError("Selection grid is missing admitted parents")
     for section in SECTIONS:
         membership = set(cells[SEEDS[0], ARMS[0], CONDITIONS[0], section])
         for seed in SEEDS:
@@ -98,6 +117,6 @@ def summarize_generated_selection_grid(rows: Sequence[Mapping[str, object]]) -> 
     return {"metric_cells": results, "paired_difference_cells": differences,
             "noisy_equal_weight_delta": noisy, "clean_section_seed_mean_delta": clean,
             "unique_selection_parent_count": len(parents), "pooled_section_scores": False,
-            "uncertainty": {"status": "PENDING_RESEARCH_CONTRACT", "exact_method_adopted": False,
+            "uncertainty": {"status": "PENDING_RESEARCH_CONTRACT" if generated else "DESCRIPTIVE_ONLY", "exact_method_adopted": False,
                             "target": "fixed_trained_models_and_realized_noise_mixtures"},
             "scientific_acceptance_evaluated": False}

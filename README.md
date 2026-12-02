@@ -2,7 +2,9 @@
 
 The [paired B5 fit runner](docs/b5_paired_fit_runner.md) fits and freezes the
 six encoder, reference and threshold states before the reserved evaluation
-stage. The current verification uses generated inputs.
+stage. The fit launcher prints the exact scope for approval, and generated
+tests exercise scoring from its verified freeze with noise paired within
+each seed.
 
 The approved [training-noise verification batch](docs/audits/b5_training_noise_verification_v1/closure.json)
 verified 160 DEMAND training parents across 10 archives on November 27, 2026.
