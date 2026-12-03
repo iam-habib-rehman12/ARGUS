@@ -1,0 +1,43 @@
+analysis_id = "day41-source-baseline-comparison-v1"
+section_ids = ["00", "01", "02"]
+expected_per_section_label = 20
+windows_per_recording = 5
+max_fpr = 0.1
+calibration_normal_count = 60
+calibration_record_ids_sha256 = "ce2c4898fcb6abb0f8f324774bc64576cb6a6e1036eae6a3ffe9e17b1f3f5dfd"
+
+[historical.b0]
+scores = ["results/baselines/day15_statistical_sanity_v1/development_scores.csv", "7e3074fd8074c04e355b29ba45cc7a6cf1420033d1f231ea9986c3396fe7ae9d"]
+report = ["results/baselines/day15_statistical_sanity_v1/report.json", "6cdac94b5f0534decd7ab67b9cc0ed669e8f8f8f22b6aba223123260df11ec50"]
+methods = { energy_abs_robust_z = "B0 energy deviation", transparent_stats_diagonal_rms_z = "B0 six-feature distance" }
+threshold_path = ["threshold_fits", "{method}"]
+has_parent_hashes = true
+
+[historical.b1]
+scores = ["results/baselines/day12_ocsvm_development_v1/development_scores.csv", "4ebb1675db626ea872d3bd410286bfbcd50d98780b6066a90885b94b97a340e0"]
+report = ["results/baselines/day12_ocsvm_development_v1/report.json", "e2044cc300e756567b1a1cee6e18a803dac2c38580ea7ebb7421e2bfa1f23f71"]
+methods = { handcrafted_ocsvm = "B1 handcrafted OCSVM" }
+threshold_path = ["development_results", "threshold_calibration", "threshold_fit_normal_only"]
+has_method_column = false
+has_parent_hashes = false
+
+[historical.b2]
+scores = ["results/baselines/day16_mahalanobis_development_v1/development_scores.csv", "210c70a649bb744e167c588d3a98f299b1ffa302c473de65f2e7033e530c987d"]
+report = ["results/baselines/day16_mahalanobis_development_v1/report.json", "2259e560bd8f75c6ec2b1dba4cd1f9b6f1f0ebca4589ac32c9f477165da8a115"]
+methods = { all_features_ledoit_wolf_mahalanobis_sq = "B2 shrinkage Mahalanobis" }
+threshold_path = ["threshold_fit"]
+has_parent_hashes = true
+
+[historical.b3]
+scores = ["results/baselines/day19_autoencoder_development_v1/development_scores.csv", "8fd4033b2992ac63a1f9a1da116de475c290722524ddb5ecc9111d33c44519c8"]
+report = ["results/baselines/day19_autoencoder_development_v1/report.json", "e66aec3726ff911670e88669a8f6c1740310f07991d8b68eba373bca05bc3eec"]
+methods = { dense_feature_autoencoder_reconstruction_mse = "B3 dense autoencoder" }
+threshold_path = ["threshold_fit"]
+has_parent_hashes = true
+
+[b5]
+receipt = ["outputs/b5_paired_evaluation_v1/receipt.json", "fce327c3c0b92d44381f369cc81ceaea3a71c1e147c0b55bfc0aa48a08bbe0f7"]
+report = ["outputs/b5_paired_evaluation_v1/report.json", "eb155608aeaf05b839f32fedb8ec8a78940861c5131935a09b01238bc2f81394"]
+freeze = ["outputs/b5_paired_fit_launch_v1/frozen/freeze.json", "d71c7efcc93166632dee7dd62b95e7798fcbb6817ebd3c6847aa130aca28a1e0"]
+seeds = [22082026, 22082027, 22082028]
+methods = { control = "B5 clean-trained", treatment = "B5 noise-trained" }
