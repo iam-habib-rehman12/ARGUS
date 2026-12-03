@@ -1130,6 +1130,26 @@
         "docs/day38_review.md",
         "docs/requirements_traceability_matrix.md"
       ]
+    },
+    {
+      "id": "ARGUS-044",
+      "title": "Reconcile the source baseline panel and review the first target-test sequence",
+      "scope": "research",
+      "status": "active",
+      "owner": "Habib",
+      "acceptance": [
+        "Match recording membership, section and condition across the frozen clean source-development methods",
+        "Reproduce the source-only aggregate report from the committed builder and pinned scores",
+        "Record the supervisor's Gate 2 and Gate 6 sequencing decision with the protected split intact"
+      ],
+      "evidence": [
+        "configs/evaluation/day41_source_baseline_comparison_v1.toml",
+        "scripts/compare_day41_source_baselines.py",
+        "tests/evaluation/test_day41_source_baseline_comparison.py",
+        "results/experiments/day41_source_baseline_comparison_v1/report.json",
+        "docs/day41_review.md",
+        "docs/audits/day41_baseline_and_target_sequence_v1/decision_request.md"
+      ]
     }
   ]
 }

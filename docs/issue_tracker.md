@@ -191,6 +191,15 @@ Every issue has exactly one scope label. Status is independent of scope.
   unchanged B5/log-mel trainer; real manifest/split/cache orchestration,
   paired-run driver, and frozen source-only evaluation are still pending. No
   real-data augmentation result exists; see `docs/day36_review.md`.
+- December 3 update to `ARGUS-042`. The controlled B5 fit and fixed-panel
+  descriptive evaluation are complete. The remaining noise ladder and
+  separate source/target evaluation are active. See
+  [paired B5 fit and evaluation](b5_paired_fit_runner.md).
+- `ARGUS-044`: Day 41 common baseline and Gate 2 sequence — active. The
+  clean source-development table reproduces from the committed builder.
+  The supervisor's Gate 2/6 sequencing decision is pending. See the
+  [Day 41 review](day41_review.md) and
+  [supervisor brief](audits/day41_baseline_and_target_sequence_v1/decision_request.md).
 
 ## Team ownership and execution contingency
 
