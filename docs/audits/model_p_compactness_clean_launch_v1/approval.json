@@ -1,0 +1,9 @@
+{
+  "approved_by": "Habib",
+  "decision_date": "2026-12-03",
+  "exact_decision": "yes",
+  "recipe_and_advancement_rule_accepted": true,
+  "reviewed_commit": "d27e8320ec97fbf11dce56c7759c1521e70c9c7d",
+  "scope_id": "model-p-compactness-clean-launch-v1",
+  "scope_sha256": "90cd512dedcd9a0470cf6a6e84e546659f1cc2a457fae2ea42db60cd71f93ce5"
+}
