@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "decision_id": "day41-source-only-model-p-sequencing-v1",
+  "status": "SUPERVISOR_APPROVAL_REPORTED_BY_PROJECT_OWNER",
+  "reported_by": "Habib",
+  "reported_on": "2026-12-03",
+  "timezone": "Asia/Karachi",
+  "question": "Has your supervisor approved running one source-only Model P ablation before the first target evaluation at Gate 6?",
+  "reported_reply": "yes, he approved it, ",
+  "supervisor_name": null,
+  "supervisor_decision_date": null,
+  "direct_supervisor_record": null,
+  "additional_conditions_reported": null,
+  "decision_request": {
+    "path": "docs/audits/day41_baseline_and_target_sequence_v1/decision_request.md",
+    "sha256": "30ac709c3515cc9527d1c44b419ca21795e7e96c41192fe8486d5e730512370a"
+  },
+  "approved_sequence_as_reported": {
+    "source_only_model_p_ablations_before_gate6": 1,
+    "first_target_evaluation_stage": "PSD-G6",
+    "protected_split_policy": "retain_existing_assignments"
+  },
+  "separate_pending_decisions": {
+    "model_p_recipe_and_development_selection_rule": true,
+    "exact_real_data_and_execution_scope": true,
+    "gate6_final_test_authorization": true,
+    "remaining_noise_ladder_and_b4_scope": true
+  }
+}

@@ -195,11 +195,16 @@ Every issue has exactly one scope label. Status is independent of scope.
   descriptive evaluation are complete. The remaining noise ladder and
   separate source/target evaluation are active. See
   [paired B5 fit and evaluation](b5_paired_fit_runner.md).
-- `ARGUS-044`: Day 41 common baseline and Gate 2 sequence — active. The
+- `ARGUS-044`: Day 41 common baseline and Gate 2 sequence — recorded. The
   clean source-development table reproduces from the committed builder.
-  The supervisor's Gate 2/6 sequencing decision is pending. See the
+  Habib reported supervisor approval for one source-only Model P ablation
+  before the first target evaluation at Gate 6. See the
   [Day 41 review](day41_review.md) and
-  [supervisor brief](audits/day41_baseline_and_target_sequence_v1/decision_request.md).
+  [reported decision](audits/day41_baseline_and_target_sequence_v1/decision_record.json).
+- `ARGUS-045`: Source-only Model P compactness ablation — active. The
+  [protocol draft](model_p_compactness_source_v1.md) proposes one change to
+  the clean B5 training objective. Recipe review, generated integration and
+  exact real execution authorization remain pending.
 
 ## Team ownership and execution contingency
 

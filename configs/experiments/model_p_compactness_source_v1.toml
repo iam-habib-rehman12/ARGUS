@@ -1,0 +1,60 @@
+schema_version = 1
+experiment_id = "model-p-compactness-source-v1"
+protocol_family = "source_only_domain_generalisation"
+status = "proposed_recipe_and_selection_rule"
+
+[scope]
+data_execution_enabled = false
+maximum_real_attempts_authorized = 0
+fit_role = "model_train_source_normal"
+calibration_role = "threshold_calibration_source"
+selection_role = "model_selection_source"
+protected_roles = ["normal_validation_source", "reserved_target_adaptation_normal", "final_source_test", "final_target_test"]
+first_target_evaluation = "PSD-G6"
+
+[comparison]
+control = "B5 clean-trained section classifier"
+treatment = "B5 clean-trained section classifier with section-center compactness"
+single_changed_factor = "section_center_compactness_weight"
+control_weight = 0.0
+treatment_weight = 0.05
+normalize_embeddings_for_center_loss = true
+center_initialization_seed = "paired_model_seed_in_separate_cpu_generator"
+training_augmentation = "none"
+sampler = "ordinary_seeded_shuffle"
+seeds = [22082026, 22082027, 22082028]
+epochs = 12
+control_reuse_requires = ["verified_freeze", "identical_training_and_calibration_membership", "identical_clean_features_and_preprocessing", "identical_control_training_and_scoring"]
+
+[evaluation]
+condition = "clean"
+sections = ["00", "01", "02"]
+recording_windows = 5
+reference_fit_input = "each_encoder_embeddings_from_same_clean_training_normals"
+calibration_input = "same_clean_source_calibration_normals_per_arm"
+calibration_normal_fpr_cap = 0.10
+aggregation = "mean"
+score_standardization = "none"
+co_primary = ["roc_auc", "standardized_pauc_max_fpr_0.1"]
+weighting = "equally_weighted_seed_and_section_cells"
+interpretation = "descriptive_fixed_clean_source_development_panel"
+
+[proposed_selection_rule]
+status = "pending_project_review"
+maximum_treatment_macro_fpr = 0.10
+minimum_paired_macro_recall_delta_exclusive = 0.0
+minimum_paired_macro_roc_auc_delta_inclusive = 0.0
+minimum_paired_macro_pauc_delta_exclusive = 0.0
+minimum_paired_pauc_delta_each_section_inclusive = 0.0
+
+[bindings]
+sequencing_decision = ["docs/audits/day41_baseline_and_target_sequence_v1/decision_record.json", "ffaa2796ca3fe320f894ad0e1e899b8c9aee3746652a75b9c1eaca9cfd15de4b"]
+closed_machine_lineage = ["docs/audits/b5_machine_waveform_verification_v1/closure.json", "0ac641fef1b16b0b1e85585320b0d7e9c09c12578ab5ccdde9bb227df07b3f0b"]
+model = ["configs/models/compact_cnn_v1.toml", "db73d84fbc43590aa2748f4c33fbf5c8c3fc0210837cf2ee025ba6adbfb0b2ca"]
+features = ["configs/preprocessing/mimii_due_pump_features_v1.toml", "2b764ffad795e7bb6447126243ed349613bf92435f33aa2cc8661e663832cc11"]
+reference_contract = ["configs/experiments/b5_matched_reference_contract_v1.toml", "5c013b284f2710988726a7bad128f957cea75ecdc37fe9e38c3bbbe84c90f407"]
+development_policy = ["configs/leakage/mimii_due_pump_development_v2.toml", "b0f836aed3bd883b0660f82f56fcd94e67c13386bc893a26e18b522de0bf5d84"]
+compactness_implementation = ["src/argus/models/domain_generalization.py", "22fc4c4e6286d66af69273d57d9b57b86da2f00c6a24ad16cf3a116631b40a2e"]
+baseline_comparison = ["results/experiments/day41_source_baseline_comparison_v1/report.json", "c53fd7acde16e4a65b06368da61229608245fb7f2a1d03ad40b95940df83ca3c"]
+control_freeze = ["outputs/b5_paired_fit_launch_v1/frozen/freeze.json", "d71c7efcc93166632dee7dd62b95e7798fcbb6817ebd3c6847aa130aca28a1e0"]
+control_scores = ["outputs/b5_paired_evaluation_v1/report.json", "eb155608aeaf05b839f32fedb8ec8a78940861c5131935a09b01238bc2f81394"]

@@ -1,7 +1,7 @@
 # Day 41 review — Common source-development baseline comparison
 
 - Date: 2026-12-03 (Asia/Karachi)
-- Gate: comparison reproduced from committed code; PSD Gate 2 sequencing decision pending
+- Gate: comparison reproduced from committed code; supervisor sequencing approval subsequently reported by Habib
 - Issue: `ARGUS-044`
 - Analysis: `day41-source-baseline-comparison-v1`
 
@@ -52,7 +52,7 @@ remain unopened by this analysis.
 - [x] Repository layout, Git candidate paths and configuration checks passed in the clean checkout.
 - [x] The 39 focused tests passed in the clean checkout.
 - [ ] Full repository suite and independent model reproduction remain pending.
-- [ ] Supervisor disposition of the PSD Gate 2 and Gate 6 sequence remains pending.
+- [x] The reported supervisor sequencing decision is recorded separately.
 
 ## Final committed-run artifact identities
 
@@ -85,9 +85,12 @@ its weights and local runtime have yet to be verified. [Google model release](ht
 
 The [supervisor decision brief](audits/day41_baseline_and_target_sequence_v1/decision_request.md)
 proposes a bounded source-only ablation and a written disposition for the
-first target measurement. PSD Gate 2 remains pending that decision. The
-Day 41 table supplies baseline evidence and grants no authority for a new
-experiment.
+first target measurement. At the close of the baseline calculation, that
+decision was pending. Habib subsequently reported that the supervisor
+approved one source-only Model P ablation before the first target
+measurement at Gate 6. The [reported decision](audits/day41_baseline_and_target_sequence_v1/decision_record.json)
+and [prospective Model P protocol](model_p_compactness_source_v1.md) record
+the sequence and the remaining research and execution decisions.
 
 To regenerate the JSON from the repository root with the locked development
 environment and the pinned B5 outputs available, run the following command.

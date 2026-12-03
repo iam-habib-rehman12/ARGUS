@@ -1135,12 +1135,12 @@
       "id": "ARGUS-044",
       "title": "Reconcile the source baseline panel and review the first target-test sequence",
       "scope": "research",
-      "status": "active",
+      "status": "done",
       "owner": "Habib",
       "acceptance": [
         "Match recording membership, section and condition across the frozen clean source-development methods",
         "Reproduce the source-only aggregate report from the committed builder and pinned scores",
-        "Record the supervisor's Gate 2 and Gate 6 sequencing decision with the protected split intact"
+        "Record the supervisor's Gate 2 and Gate 6 sequencing decision as reported by the project owner"
       ],
       "evidence": [
         "configs/evaluation/day41_source_baseline_comparison_v1.toml",
@@ -1148,7 +1148,25 @@
         "tests/evaluation/test_day41_source_baseline_comparison.py",
         "results/experiments/day41_source_baseline_comparison_v1/report.json",
         "docs/day41_review.md",
-        "docs/audits/day41_baseline_and_target_sequence_v1/decision_request.md"
+        "docs/audits/day41_baseline_and_target_sequence_v1/decision_request.md",
+        "docs/audits/day41_baseline_and_target_sequence_v1/decision_record.json"
+      ]
+    },
+    {
+      "id": "ARGUS-045",
+      "title": "Prepare one source-only Model P compactness ablation",
+      "scope": "research",
+      "status": "active",
+      "owner": "Habib",
+      "acceptance": [
+        "Record one fixed compactness weight, the matched B5 control, and the development advancement rule before the real run",
+        "Verify generated control parity and define the exact real fit and evaluation bindings",
+        "Report all three seeds on the common clean source-development panel under a separately approved execution scope"
+      ],
+      "evidence": [
+        "docs/audits/day41_baseline_and_target_sequence_v1/decision_record.json",
+        "configs/experiments/model_p_compactness_source_v1.toml",
+        "docs/model_p_compactness_source_v1.md"
       ]
     }
   ]
