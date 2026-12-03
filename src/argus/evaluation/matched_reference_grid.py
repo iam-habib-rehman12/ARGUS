@@ -29,7 +29,14 @@ def summarize_bound_selection_grid(
     return _summarize(rows, expected_parent_ids=expected_parent_ids)
 
 
-def _summarize(rows, *, expected_parent_ids):
+def summarize_bound_clean_selection_grid(rows, *, expected_parent_ids):
+    """Require only the complete clean seed, arm and section grid."""
+    if not expected_parent_ids:
+        raise ValueError("Bound clean selection grid requires an admitted parent set")
+    return _summarize(rows, expected_parent_ids=expected_parent_ids, conditions=("clean",))
+
+
+def _summarize(rows, *, expected_parent_ids, conditions=CONDITIONS):
     """Validate paired identities before any metric, then use fixed equal weights.
 
     A missing class/cell stops the summary. Windows, seeds and reused mixtures
@@ -42,7 +49,7 @@ def _summarize(rows, *, expected_parent_ids):
         seed, arm, condition, section, parent = (row[key] for key in
             ("model_seed", "arm_id", "evaluation_condition", "section", "parent_file_id"))
         if (type(seed) is not int or seed not in SEEDS or arm not in ARMS
-                or condition not in CONDITIONS or section not in SECTIONS
+                or condition not in conditions or section not in SECTIONS
                 or not isinstance(parent, str)
                 or (generated and not parent.startswith("synthetic:"))
                 or (not generated and parent not in expected_parent_ids)
@@ -77,7 +84,7 @@ def _summarize(rows, *, expected_parent_ids):
             raise ValueError("Duplicate recording in selection-grid cell")
         cell[parent] = row
     expected = {(seed, arm, condition, section) for seed in SEEDS for arm in ARMS
-                for condition in CONDITIONS for section in SECTIONS}
+                for condition in conditions for section in SECTIONS}
     if set(cells) != expected:
         raise ValueError("Selection grid is incomplete; no cell dropping or renormalization")
     if not generated and parents.keys() != expected_parent_ids:
@@ -88,7 +95,7 @@ def _summarize(rows, *, expected_parent_ids):
             if frozen_arms[seed, "control"][-1] != frozen_arms[seed, "treatment"][-1]:
                 raise ValueError("Arms used different calibration parent memberships")
             for arm in ARMS:
-                for condition in CONDITIONS:
+                for condition in conditions:
                     cell = cells[seed, arm, condition, section]
                     if set(cell) != membership:
                         raise ValueError("Selection recording membership differs across paired cells")
@@ -108,9 +115,10 @@ def _summarize(rows, *, expected_parent_ids):
     differences = [{"model_seed": seed, "evaluation_condition": condition, "section": section,
                     **{endpoint: metrics[seed, "treatment", condition, section][endpoint]
                        - metrics[seed, "control", condition, section][endpoint] for endpoint in ENDPOINTS}}
-                   for seed in SEEDS for condition in CONDITIONS for section in SECTIONS]
-    noisy = {endpoint: float(np.mean([row[endpoint] for row in differences if row["evaluation_condition"] != "clean"]))
-             for endpoint in ENDPOINTS}
+                   for seed in SEEDS for condition in conditions for section in SECTIONS]
+    noisy_differences = [row for row in differences if row["evaluation_condition"] != "clean"]
+    noisy = {endpoint: float(np.mean([row[endpoint] for row in noisy_differences]))
+             for endpoint in ENDPOINTS} if noisy_differences else None
     clean = {section: {endpoint: float(np.mean([row[endpoint] for row in differences
                 if row["evaluation_condition"] == "clean" and row["section"] == section])) for endpoint in ENDPOINTS}
              for section in SECTIONS}

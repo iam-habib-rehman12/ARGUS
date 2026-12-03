@@ -1169,7 +1169,10 @@
         "docs/model_p_compactness_source_v1.md",
         "scripts/run_model_p_compactness_smoke.py",
         "tests/models/test_model_p_compactness_smoke.py",
-        "results/checkpoints/model_p_compactness_generated_v1/report.json"
+        "results/checkpoints/model_p_compactness_generated_v1/report.json",
+        "scripts/launch_model_p_compactness.py",
+        "src/argus/governance/model_p_compactness_launch.py",
+        "src/argus/models/model_p_compactness_run.py"
       ]
     }
   ]

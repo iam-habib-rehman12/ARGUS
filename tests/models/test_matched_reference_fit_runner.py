@@ -6,15 +6,18 @@ import json
 from pathlib import Path
 import shutil
 from types import SimpleNamespace
+import tomllib
 
 import pytest
 
 from argus.governance import b5_paired_evaluation as evaluation, b5_paired_fit_launch as launch
+from argus.governance import model_p_compactness_launch as model_p
 from argus.governance.b5_input_admission import _canonical
 from argus.governance.matched_reference_admitted_packages import AdmittedPackages, MachineParent, NoiseParent
 from argus.governance.matched_reference_input_projection import EVAL_NOISE_ROLE, TRAIN_NOISE_ROLE
 from argus.models import matched_reference_augmentation as bridge
 from argus.models import matched_reference_fit_runner as runner
+from argus.models import model_p_compactness_run as treatment
 from argus.models.matched_reference_frozen_selection import catalog_sha256, logmel_policy_sha256, score_frozen_selection
 
 
@@ -336,6 +339,92 @@ def test_fit_launch_rejects_missing_approval_before_preflight_or_artifacts(tmp_p
     with pytest.raises(PermissionError, match="committed approval"):
         launch.execute_approved(root)
     assert not (root / launch.DESTINATION).exists()
+
+
+def test_model_p_launch_reuses_generated_controls_and_freezes_before_selection(frozen_batch, fixture_panel,
+                                                                           tmp_path, monkeypatch):
+    contract, control_dir, old_fit, _, binding = frozen_batch
+    _, features, packages, machine, noise = fixture_panel
+    frozen = json.loads((control_dir / runner.FREEZE_NAME).read_bytes())
+    controls = {state["seed"]: treatment.read_control_state(contract, control_dir, state, state["seed"])
+                for state in frozen["states"] if state["arm"] == "control"}
+    archived = score_frozen_selection(contract, features, packages, freeze_directory=control_dir,
+        freeze_sha256=old_fit["freeze_sha256"], expected_binding=binding,
+        read_selection=lambda parent: machine[parent.identity.file_id], read_reserved_noise=lambda parent: noise[parent.file_id])
+    root = tmp_path.resolve()
+    (root / "outputs").mkdir()
+    artifacts = []
+    for key in ("outcome_bytes", "audit_bytes", "machine_bytes", "noise_bytes"):
+        path = root / "outputs" / (key + ".json")
+        raw = key.encode()
+        path.write_bytes(raw)
+        artifacts.append({"buffer_key": key, "relative_path": path.relative_to(root).as_posix(),
+                          "sha256": hashlib.sha256(raw).hexdigest(), "maximum_bytes": 128})
+    for parent in packages.machine_parents:
+        path = root / parent.repository_relative_path
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(machine[parent.identity.file_id])
+    budget = {runner.TRAIN_ROLE: 3, runner.CALIBRATION_ROLE: 3, runner.SELECTION_ROLE: 6,
+              TRAIN_NOISE_ROLE: 0, EVAL_NOISE_ROLE: 0}
+    plan = tomllib.loads((ROOT / model_p.PROPOSAL).read_text(encoding="utf-8"))
+    review = {"scope_sha256": "a" * 64, "producing_commit": "b" * 40, "scope": {
+        "destination": model_p.DESTINATION, "admitted_artifacts": artifacts, "audio_open_budget": budget,
+        "comparison": plan["comparison"], "advancement_rule_to_approve": plan["proposed_selection_rule"],
+        "freeze": {"sha256": old_fit["freeze_sha256"]}, "metric_cells": 18, "recording_scores": 36,
+    }}
+    monkeypatch.setattr(model_p, "load_admitted_packages", lambda _admission, **buffers: packages)
+    admission = SimpleNamespace(machine_paths=SimpleNamespace(raw_root_relative_path="data/raw/generated"))
+    destination = root / model_p.DESTINATION
+    reads = []
+    original = model_p._read_once
+
+    def observe(path, limit, account):
+        assert (destination / "attempt.json").is_file()
+        if path.name in {f"{index}.wav" for index, parent in enumerate(packages.machine_parents, 1)
+                         if parent.identity.split_role == runner.SELECTION_ROLE}:
+            assert (destination / "freeze.json").is_file()
+            assert len(list(destination.glob("*-treatment.npz"))) == 3
+        reads.append(path)
+        return original(path, limit, account)
+
+    monkeypatch.setattr(model_p, "_read_once", observe)
+    receipt = model_p._run_once(root, review, admission, contract, features, (frozen, controls, archived))
+    assert receipt["opened"] == {"admitted_artifacts": 4, **budget}
+    assert receipt["metric_cells"] == 18 and receipt["recording_scores"] == 36
+    assert len(reads) == len(set(reads)) == 16
+    raw = (destination / "report.json").read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == receipt["report_sha256"]
+    result = json.loads(raw)
+    assert result["summary"]["uncertainty"]["status"] == "DESCRIPTIVE_ONLY"
+    assert len(result["advancement_screen"]["checks"]) == 5
+    with pytest.raises(FileExistsError):
+        model_p._run_once(root, review, admission, contract, features, (frozen, controls, archived))
+
+    def forbid_optimizer(*args, **kwargs):
+        pytest.fail("A feature mismatch reached the treatment trainer")
+
+    def before_fit(parent):
+        assert parent.identity.split_role in runner.FIT_OPERATIONS
+        return machine[parent.identity.file_id]
+
+    monkeypatch.setattr(treatment, "train_streaming_compact_cnn", forbid_optimizer)
+    mismatch = {**frozen, "training_features_sha256": "f" * 64}
+    with pytest.raises(ValueError, match="calibration differs from frozen control"):
+        treatment.run_compactness_ablation(contract, features, packages, control_freeze=mismatch, controls=controls,
+            control_report=archived, read_machine=before_fit, destination=destination, weight=0.05, rule=None, binding={})
+
+
+def test_model_p_denies_unapproved_execution_before_preflight_or_inputs(tmp_path, monkeypatch):
+    root = tmp_path.resolve()
+    monkeypatch.setattr(model_p, "PROJECT_ROOT", root)
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("Unapproved Model P advanced past the authorization check")
+
+    monkeypatch.setattr(model_p, "inspect_launch", forbidden)
+    monkeypatch.setattr(model_p, "_read_once", forbidden)
+    with pytest.raises(PermissionError, match="scope, recipe and advancement rule"):
+        model_p.execute_approved(root)
 
 
 def test_protected_machine_or_overlapping_noise_rejects_before_any_read(fixture_panel):

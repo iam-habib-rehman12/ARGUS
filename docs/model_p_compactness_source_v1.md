@@ -93,3 +93,33 @@ and leaves the proposed advancement rule unevaluated.
 
 PSD Gate 6 remains the first target evaluation stage. A Gate 6 decision and
 the frozen final-test configuration are required before that evaluation.
+
+## Exact launch for review
+
+The [Model P launcher](../scripts/launch_model_p_compactness.py) prints the
+proposed run scope from source and committed receipts. The scope covers one
+attempt, one open for each of four admitted artifacts, 2,700 training normals,
+60 clean calibration normals, and 120 clean selection parents. The budgets
+for both DEMAND audio pools and the four protected roles are zero.
+
+The launcher checks the B5 fit and score receipts and restores the three
+archived clean control bundles. The attempt verifies the rebuilt training and
+calibration features, lineage, normalizer, and initial encoder against the
+old fit. It trains three compactness encoders and checks the retained B5
+references and thresholds. The selection reader is used after publication
+and verified restoration of all three treatment states. Control scores
+recomputed from the clean selection panel must match the published B5 rows.
+The report contains 18 seed × arm × section cells, 720 scores, and the
+descriptive advancement screen. Outputs belong under
+`outputs/model_p_compactness_clean_v1/`.
+
+Execution requires a committed approval at
+`docs/audits/model_p_compactness_clean_launch_v1/approval.json` linking the
+exact scope digest and reviewed commit. The approval includes explicit
+acceptance of the fixed treatment weight and the advancement criteria. The
+original checkout must pass strict preflight. A failed attempt retains its
+debit and stops before any later stage.
+
+```powershell
+.\.venv-recovery\Scripts\python.exe -B scripts/launch_model_p_compactness.py --require-committed
+```

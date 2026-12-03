@@ -26,6 +26,6 @@ decision_sha256 = "e25a52392df0cad6fd4fd684c98979de8a2cbfbe47ad570909b8cddff5267
 component_path = "src/argus/models/matched_reference_noisy_selection.py"
 component_sha256 = "d26344090316e641946c8955534d888bc803cf24b81169bf7c9d5365569ed96e"
 grid_component_path = "src/argus/evaluation/matched_reference_grid.py"
-grid_component_sha256 = "06650438c3d9c28aebdf52c3217964b98bce26c2009819d9463f68fb0f1aa297"
+grid_component_sha256 = "f7d358a417090ec68062df952a7b2953767b2219c838787daa7cc4a36b680a0e"
 cli_path = "scripts/run_matched_reference_noisy_selection_smoke.py"
 cli_sha256 = "6cdc1c361fdebf60f9a49e0a9bd5c9325399bd38d923d4aa67fb9c2d8648f983"

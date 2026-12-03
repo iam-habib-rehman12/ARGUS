@@ -137,6 +137,36 @@ def _features_for_parent(samples: np.ndarray, features: FeatureSpec, kernel, des
         destination[index] = extract_logmel_matrix(samples[start:start + WINDOW_SAMPLES], features, kernel)
 
 
+def _prepare_machine_batch(contract, feature_spec, kernel, packages, members, operation, read_machine,
+                           *, retain_pcm=False):
+    index = {parent.identity.file_id: parent.identity for parent in members}
+    rows = tuple(row for parent in members for row in _parent_rows(parent.identity))
+    validate_derivative_records(contract.leakage, index, rows, operation="development_cache_write",
+                                protocol_family=STRICT_DG)
+    matrix = np.empty((len(rows), contract.model.time_frames, contract.model.mel_bins), dtype=np.float32)
+    counts, pcm = {}, []
+    for position, parent in enumerate(members):
+        raw = read_machine(parent)
+        checked = verify_machine_waveform_buffer(packages, file_id=parent.identity.file_id,
+                                                 operation=operation, wav_bytes=raw)
+        samples = _pcm(raw)
+        counts[parent.identity.file_id] = checked.sample_count
+        start = position * RECORDING_WINDOWS
+        _features_for_parent(samples.astype(np.float32) / 32768, feature_spec, kernel,
+                             matrix[start:start + RECORDING_WINDOWS])
+        if retain_pcm:
+            pcm.append(samples)
+    matrix.setflags(write=False)
+    immutable = tuple(MappingProxyType({**row, "parent_sample_count": counts[row["parent_file_id"]]}) for row in rows)
+    batch = CleanWindowBatch(
+        matrix, immutable, clean_feature_sha256(matrix), _lineage_sha256(immutable), frozenset(index),
+        frozenset(item.file_sha256 for item in index.values()),
+        frozenset(item.parent_recording_lineage for item in index.values()) - contract.leakage.unknown_lineage_values,
+    )
+    _check_batch(batch)
+    return batch, tuple(pcm)
+
+
 def prepare_fit_inputs(
     contract: MatchedReferenceContract, feature_spec: FeatureSpec, packages: AdmittedPackages,
     *, read_machine: Callable[[MachineParent], bytes], read_training_noise: Callable[[NoiseParent], bytes],
@@ -145,44 +175,18 @@ def prepare_fit_inputs(
     cohorts, train_noise = _validate_panel(contract, packages)
     kernel = make_logmel_kernel(feature_spec)
     batches = {}
-    train_pcm = []
+    train_pcm = ()
     for role, operation in FIT_OPERATIONS.items():
-        members = cohorts[role]
-        index = {parent.identity.file_id: parent.identity for parent in members}
-        rows = tuple(row for parent in members for row in _parent_rows(parent.identity))
-        validate_derivative_records(
-            contract.leakage, index, rows, operation="development_cache_write", protocol_family=STRICT_DG,
-        )
-        matrix = np.empty((len(rows), contract.model.time_frames, contract.model.mel_bins), dtype=np.float32)
-        counts = {}
-        for position, parent in enumerate(members):
-            raw = read_machine(parent)
-            checked = verify_machine_waveform_buffer(packages, file_id=parent.identity.file_id,
-                                                     operation=operation, wav_bytes=raw)
-            samples = _pcm(raw)
-            counts[parent.identity.file_id] = checked.sample_count
-            start = position * RECORDING_WINDOWS
-            _features_for_parent(samples.astype(np.float32) / 32768, feature_spec, kernel,
-                                 matrix[start:start + RECORDING_WINDOWS])
-            if role == TRAIN_ROLE:
-                train_pcm.append(samples)
-        matrix.setflags(write=False)
-        immutable = tuple(MappingProxyType({**row, "parent_sample_count": counts[row["parent_file_id"]]})
-                          for row in rows)
-        batch = CleanWindowBatch(
-            matrix, immutable, clean_feature_sha256(matrix), _lineage_sha256(immutable), frozenset(index),
-            frozenset(item.file_sha256 for item in index.values()),
-            frozenset(item.parent_recording_lineage for item in index.values())
-            - contract.leakage.unknown_lineage_values,
-        )
-        _check_batch(batch)
-        batches[role] = batch
+        batches[role], pcm = _prepare_machine_batch(contract, feature_spec, kernel, packages, cohorts[role],
+                                                    operation, read_machine, retain_pcm=role == TRAIN_ROLE)
+        if role == TRAIN_ROLE:
+            train_pcm = pcm
     noise_samples = {}
     for parent in train_noise:
         raw = read_training_noise(parent)
         verify_training_noise_buffer(parent, raw)
         noise_samples[parent.file_id] = _pcm(raw)
-    return FitInputs(batches[TRAIN_ROLE], batches[CALIBRATION_ROLE], tuple(train_pcm),
+    return FitInputs(batches[TRAIN_ROLE], batches[CALIBRATION_ROLE], train_pcm,
                      train_noise, MappingProxyType(noise_samples), packages.grant_id)
 
 
