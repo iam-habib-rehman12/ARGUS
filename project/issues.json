@@ -1166,7 +1166,10 @@
       "evidence": [
         "docs/audits/day41_baseline_and_target_sequence_v1/decision_record.json",
         "configs/experiments/model_p_compactness_source_v1.toml",
-        "docs/model_p_compactness_source_v1.md"
+        "docs/model_p_compactness_source_v1.md",
+        "scripts/run_model_p_compactness_smoke.py",
+        "tests/models/test_model_p_compactness_smoke.py",
+        "results/checkpoints/model_p_compactness_generated_v1/report.json"
       ]
     }
   ]

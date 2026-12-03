@@ -203,8 +203,9 @@ Every issue has exactly one scope label. Status is independent of scope.
   [reported decision](audits/day41_baseline_and_target_sequence_v1/decision_record.json).
 - `ARGUS-045`: Source-only Model P compactness ablation — active. The
   [protocol draft](model_p_compactness_source_v1.md) proposes one change to
-  the clean B5 training objective. Recipe review, generated integration and
-  exact real execution authorization remain pending.
+  the clean B5 training objective. The generated integration reproduced
+  the existing B5 control for all three seeds. Recipe review and exact
+  real execution authorization remain pending.
 
 ## Team ownership and execution contingency
 

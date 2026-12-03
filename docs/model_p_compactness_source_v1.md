@@ -48,14 +48,44 @@ all seeds and sections descriptively for this fixed panel. Physical/session
 grouping remains unverified, so the current draft uses no formal population
 confidence bound.
 
+## Generated integration evidence
+
+The committed software check at `05b61736b11754db68ced14793b6978e46bc2d25`
+trained both arms for all three seeds for 12 epochs using generated clean
+features. A separate instrumented check compared the initial encoder state,
+the ordered minibatch inputs and section targets, including partial batches.
+They were identical between arms. The treatment's centers and encoder
+fingerprint changed. Both arms used the existing reference and threshold
+builder, producing 36 generated recording scores.
+
+For each seed, the generated control matched the pre-change clean-checkout
+replay at `023441f412de3cdfd2a9c0103f0334eadc980c2f` in its initial model,
+normalizer, fitted model, loss curve, clean reference, threshold and
+recording-score hashes. The clean replay reproduced the generated report
+byte for byte. Report SHA-256 is
+`1b70b43aff7e62499fa5d1143545837374da07a393b772f0ca7bf7820f653ae0`.
+Strict source/environment preflight and 84 focused tests passed in the clean
+checkout.
+[Generated report](../results/checkpoints/model_p_compactness_generated_v1/report.json)
+
+A separate check of the existing B5 reports matched all three real clean
+control states to 360 saved clean selection scores, with identical parent
+membership across seeds. The real control reuse check still depends on
+matching the new run's approved training and calibration features and
+lineage to the saved freeze. The generated check records software evidence
+and leaves the proposed advancement rule unevaluated.
+
+```powershell
+.\.venv-recovery\Scripts\python.exe -B scripts/run_model_p_compactness_smoke.py
+```
+
 ## Before a real fit
 
 1. Review the fixed weight and advancement rule.
-2. Verify generated control parity and the objective-only treatment path.
-   Reuse the three existing clean B5 controls and their saved clean scores
+2. Reuse the three existing clean B5 controls and their saved clean scores
    only if the freeze, training and calibration membership, clean feature
    identity, trainer, scorer and selection membership match. If a binding
-   differs, stop and review the comparison design before opening inputs.
+   differs, stop and review the comparison design before fitting.
 3. Prepare the exact fit and evaluation input bindings, clean producing
    commit, attempt accounting and output paths for review. Use a generated
    full-panel shape check for resource planning. Record the separate real
