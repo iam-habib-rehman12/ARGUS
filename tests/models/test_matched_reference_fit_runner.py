@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from argus.governance import b5_paired_fit_launch as launch
+from argus.governance import b5_paired_evaluation as evaluation, b5_paired_fit_launch as launch
 from argus.governance.b5_input_admission import _canonical
 from argus.governance.matched_reference_admitted_packages import AdmittedPackages, MachineParent, NoiseParent
 from argus.governance.matched_reference_input_projection import EVAL_NOISE_ROLE, TRAIN_NOISE_ROLE
@@ -38,7 +38,7 @@ def fixture_panel():
     noise_buffers = {}
     for source in (generated.training_noise, generated.reserved_noise):
         parent = source.identity
-        noise.append(NoiseParent(parent.noise_id, f"data/raw/generated/noise-{len(noise)}.wav",
+        noise.append(NoiseParent(parent.noise_id, f"{launch.noise.NOISE_ROOT}/generated-{len(noise)}.wav",
                                  parent.file_sha256, hashlib.sha256(parent.archive_group_id.encode()).hexdigest(),
                                  parent.assigned_role, True, parent.total_samples, len(source.wav_bytes)))
         noise_buffers[parent.noise_id] = source.wav_bytes
@@ -178,13 +178,91 @@ def test_frozen_selection_rejects_before_audio(frozen_batch, fixture_panel, fail
             read_selection=forbidden, read_reserved_noise=forbidden)
 
 
+@pytest.mark.parametrize("tampered", [False, True])
+def test_evaluation_launcher_consumes_freeze_and_scopes_audio_reads(tmp_path, fixture_panel, frozen_batch,
+                                                            monkeypatch, tampered):
+    contract, freeze, fit_report, _, binding = frozen_batch
+    _, features, packages, machine, noise = fixture_panel
+    root = tmp_path.resolve()
+    (root / "outputs").mkdir()
+    shutil.copytree(freeze, root / "outputs/generated-freeze")
+    if tampered:
+        (root / "outputs/generated-freeze/freeze.json").write_bytes(b"tampered")
+    artifacts = []
+    for key in ("outcome_bytes", "audit_bytes", "machine_bytes", "noise_bytes"):
+        relative = f"outputs/{key}.json"
+        data = key.encode()
+        (root / relative).write_bytes(data)
+        artifacts.append({"buffer_key": key, "relative_path": relative,
+                          "sha256": hashlib.sha256(data).hexdigest(), "maximum_bytes": 128})
+    machine_expected = [parent for parent in packages.machine_parents if parent.identity.split_role == runner.SELECTION_ROLE]
+    noise_expected = [parent for parent in packages.noise_parents if parent.pool_role == EVAL_NOISE_ROLE]
+    audio = {parent.repository_relative_path: machine[parent.identity.file_id] for parent in machine_expected}
+    audio.update({parent.repository_relative_path: noise[parent.file_id] for parent in noise_expected})
+    for relative, raw in audio.items():
+        path = root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+    admission = SimpleNamespace(machine_paths=SimpleNamespace(raw_root_relative_path="data/raw/generated"),
+        archive_roles=SimpleNamespace(evaluation_archive_sha256s=[parent.archive_sha256 for parent in noise_expected]))
+    monkeypatch.setattr(evaluation, "load_admitted_packages", lambda _admission, **buffers: packages)
+    review = {"scope_sha256": "a" * 64, "producing_commit": "b" * 40, "scope": {
+        "admitted_artifacts": artifacts, "reserved_archive_groups": 1, "metric_cells": 90,
+        "freeze": {"directory": "outputs/generated-freeze"}, "audio_open_budget": {
+            runner.SELECTION_ROLE: 6, EVAL_NOISE_ROLE: 1, TRAIN_NOISE_ROLE: 0,
+            runner.TRAIN_ROLE: 0, runner.CALIBRATION_ROLE: 0,
+        },
+    }}
+    archived_fit = {**fit_report, "binding": binding}
+    destination = root / evaluation.DESTINATION
+    reads = []
+    original = evaluation._read_once
+
+    def record_read(path, limit, account):
+        assert (destination / "attempt.json").is_file()
+        reads.append(path.relative_to(root).as_posix())
+        return original(path, limit, account)
+
+    monkeypatch.setattr(evaluation, "_read_once", record_read)
+    if tampered:
+        with pytest.raises(evaluation.EvaluationFailed) as failure:
+            evaluation._score_once(root, review, archived_fit, admission, contract, features)
+        assert failure.value.receipt["failure_stage"] == "verify_freeze_and_score"
+        assert len(reads) == 4
+        assert not (destination / "report.json").exists()
+    else:
+        receipt = evaluation._score_once(root, review, archived_fit, admission, contract, features)
+        assert receipt["metric_cells"] == 90
+        assert receipt["recording_scores"] == 180
+        assert receipt["opened"][EVAL_NOISE_ROLE] == 1
+        assert receipt["opened"][TRAIN_NOISE_ROLE] == 0
+        assert set(reads[4:]) == audio.keys()
+        raw = (destination / "report.json").read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == receipt["report_sha256"]
+        assert json.loads(raw)["summary"]["uncertainty"]["status"] == "DESCRIPTIVE_ONLY"
+        assert json.loads((destination / "receipt.json").read_bytes()) == receipt
+    with pytest.raises(FileExistsError):
+        evaluation._score_once(root, review, archived_fit, admission, contract, features)
+    assert len(reads) == len(set(reads))
+
+
+def test_unapproved_evaluation_stops_before_reading_fit_or_artifacts(tmp_path, monkeypatch):
+    root = tmp_path.resolve()
+    monkeypatch.setattr(evaluation, "PROJECT_ROOT", root)
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("Evaluation proceeded without a committed approval")
+
+    monkeypatch.setattr(evaluation, "inspect_launch", forbidden)
+    monkeypatch.setattr(evaluation, "_read_once", forbidden)
+    with pytest.raises(PermissionError, match="committed approval"):
+        evaluation.execute_approved(root)
+
+
 def test_fit_launcher_opens_only_fixed_roles_and_debits_before_reads(tmp_path, fixture_panel, monkeypatch):
     contract, features, packages, machine, noise = fixture_panel
     root = tmp_path.resolve()
     (root / "outputs").mkdir()
-    packages = replace(packages, noise_parents=tuple(replace(parent,
-        repository_relative_path=f"{launch.noise.NOISE_ROOT}/generated-{i}.wav")
-        for i, parent in enumerate(packages.noise_parents)))
     artifacts = []
     for key in ("outcome_bytes", "audit_bytes", "machine_bytes", "noise_bytes"):
         relative = f"outputs/{key}.json"
