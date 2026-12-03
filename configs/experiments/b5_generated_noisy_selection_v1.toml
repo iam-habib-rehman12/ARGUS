@@ -20,7 +20,7 @@ mixture_seed = 20261114
 
 [sources]
 bridge_config_path = "configs/experiments/b5_matched_reference_augmentation_bridge_v1.toml"
-bridge_config_sha256 = "cc6e3c319a3cade89166e435e1d4c5ecc1623f84e244ad0b2a254997c5447025"
+bridge_config_sha256 = "24b3e393e31fc9300f075067f9bc9034575faf53d17fdcce3f396c36f5444d0b"
 decision_path = "docs/audits/d4_d5_followthrough_2026_11_11_v1/decision_record.json"
 decision_sha256 = "e25a52392df0cad6fd4fd684c98979de8a2cbfbe47ad570909b8cddff526759b"
 component_path = "src/argus/models/matched_reference_noisy_selection.py"

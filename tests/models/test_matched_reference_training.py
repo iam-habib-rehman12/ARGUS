@@ -210,6 +210,8 @@ class MatchedTrainingTest(unittest.TestCase):
 
     def test_config_rejects_augmentation_scope_pairing_and_source_drift(self):
         text = CONFIG.read_text(encoding="utf-8")
+        trainer_binding = next(line for line in text.splitlines() if line.startswith("trainer_sha256 = "))
+        invalid_digest = f'trainer_sha256 = "{"0" * 64}"'
         for old, new in (
             ("real_data_execution_enabled = false", "real_data_execution_enabled = true"),
             ("apply_augmentation = false", "apply_augmentation = true"),
@@ -217,7 +219,7 @@ class MatchedTrainingTest(unittest.TestCase):
             ("22082028", "22082029"),
             ("override_recipe = false", "override_recipe = true"),
             ('trainer_path = "src/argus/models/compact_cnn_development.py"', 'trainer_path = "data/raw/protected.toml"'),
-            ('trainer_sha256 = "fb01', 'trainer_sha256 = "ab01'),
+            (trainer_binding, invalid_digest),
         ):
             with self.subTest(edit=new), tempfile.TemporaryDirectory() as directory:
                 config = Path(directory) / "invalid.toml"

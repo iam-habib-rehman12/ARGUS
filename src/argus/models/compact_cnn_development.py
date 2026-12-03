@@ -13,7 +13,7 @@ from pathlib import Path
 import platform
 import subprocess
 import tomllib
-from typing import Callable, Mapping, Sequence
+from typing import TYPE_CHECKING, Callable, Mapping, Sequence
 from uuid import uuid4
 
 import numpy as np
@@ -44,6 +44,10 @@ from argus.models.compact_cnn import (
     load_compact_cnn_spec,
     score_known_sections,
 )
+
+
+if TYPE_CHECKING:
+    from argus.models.domain_generalization import SectionCenterCompactnessLoss
 
 
 METHOD_ID = "compact_cnn_section_encoder_ledoit_wolf_mahalanobis_sq"
@@ -626,6 +630,7 @@ def train_streaming_compact_cnn(
     *,
     progress: Callable[[int, float], None] | None = None,
     epoch_training_features: Callable[[int], np.ndarray] | None = None,
+    compactness_objective: SectionCenterCompactnessLoss | None = None,
 ) -> TrainedCompactCnn:
     """Train B5 from the frozen cache or one role-checked feature matrix per epoch.
 
@@ -633,8 +638,13 @@ def train_streaming_compact_cnn(
     such as DUE/DEMAND augmentation. It must return only the clean cache's
     ``training_indices`` in the same order. The clean cache remains the source
     for normalization and post-training diagnostics.
+
+    The clean Model P ablation may supply a fresh compactness objective whose
+    learnable centers are optimized alongside the encoder during fitting.
     """
 
+    if compactness_objective is not None and epoch_training_features is not None:
+        raise ValueError("The clean compactness ablation cannot use an epoch feature provider")
     _exact_runtime()
     indices = np.asarray(training_indices, dtype=np.int64)
     labels = np.asarray(training_labels, dtype=np.int64)
@@ -647,8 +657,11 @@ def train_streaming_compact_cnn(
         torch.use_deterministic_algorithms(True)
         torch.manual_seed(spec.random_seed)
         model = CompactSectionEncoder(spec)
+        parameters = tuple(model.parameters())
+        if compactness_objective is not None:
+            parameters += tuple(compactness_objective.parameters())
         optimizer = torch.optim.AdamW(
-            model.parameters(),
+            parameters,
             lr=spec.learning_rate,
             weight_decay=spec.weight_decay,
             betas=spec.betas,
@@ -686,12 +699,15 @@ def train_streaming_compact_cnn(
                 inputs = torch.from_numpy(batch_values)
                 targets = torch.from_numpy(labels[local])
                 optimizer.zero_grad(set_to_none=True)
-                logits, _ = model(inputs)
-                loss = criterion(logits, targets)
+                logits, embeddings = model(inputs)
+                if compactness_objective is None:
+                    loss = criterion(logits, targets)
+                else:
+                    loss, _ = compactness_objective(logits, embeddings, targets)
                 if not torch.isfinite(loss):
                     raise ValueError("Day 23 training loss became non-finite")
                 loss.backward()
-                for parameter in model.parameters():
+                for parameter in parameters:
                     if parameter.grad is not None and not torch.all(
                         torch.isfinite(parameter.grad)
                     ):
@@ -699,7 +715,7 @@ def train_streaming_compact_cnn(
                 if not finite_gradients:
                     raise ValueError("Day 23 training gradient became non-finite")
                 optimizer.step()
-                if any(not torch.all(torch.isfinite(value)) for value in model.parameters()):
+                if any(not torch.all(torch.isfinite(value)) for value in parameters):
                     raise ValueError("Day 23 model parameter became non-finite")
                 total_loss += float(loss.detach()) * len(local)
             epoch_loss = total_loss / indices.size

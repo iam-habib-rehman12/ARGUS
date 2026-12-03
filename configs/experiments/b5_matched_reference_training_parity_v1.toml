@@ -14,7 +14,7 @@ comparison_config_sha256 = "d590f64d4b51e399972263252b97934e20a895315342a57948e4
 comparison_component_path = "src/argus/models/matched_reference_comparison.py"
 comparison_component_sha256 = "dab64f1595ceefad9da6d1bae49e748afce3bd08a3b5611abf8ddab7f0e6f5a9"
 trainer_path = "src/argus/models/compact_cnn_development.py"
-trainer_sha256 = "fb01df9f14182c40475242befc250aa185bac97980da6690858a97794b0de1b2"
+trainer_sha256 = "fc6bbb87e47a7ae4cbe9a0f95416951fe9e8b5f163d541e20c4c01534078ce22"
 encoder_path = "src/argus/models/compact_cnn.py"
 encoder_sha256 = "bdf5b3bfac13f2e38a7f6b02a763c0362c06209a84d76bd8082d3b2b250e5e63"
 
