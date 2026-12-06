@@ -1,0 +1,12 @@
+experiment_id = "panns-source-comparison-v1"
+encoder_config_sha256 = "62ded50a07a68572f5a657212fc83295a2b562536984f5fd7b3ffe584c616e60"
+day41_config_sha256 = "717b75e7882507e7c4c0ba88cf4bc7bc81d43c24e0772dde1d32b523505b272d"
+day41_report_sha256 = "c53fd7acde16e4a65b06368da61229608245fb7f2a1d03ad40b95940df83ca3c"
+random_control_seed = 22082026
+projection_dimension = 64
+training_parent_count = 2700
+calibration_per_section = 20
+selection_per_section_label = 20
+maximum_normal_false_positive_rate = 0.10
+windows_per_recording = 5
+aggregation = "mean"

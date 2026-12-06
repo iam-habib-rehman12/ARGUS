@@ -1,0 +1,495 @@
+{
+  "admission_grant_id": "b5-matched-reference-input-admission-03-v3",
+  "advancement_screen": {
+    "advance": true,
+    "checks": {
+      "higher_macro_pauc": true,
+      "macro_roc_auc_at_least_control": true,
+      "observed_macro_fpr_within_cap": true,
+      "recall_above_b1": true,
+      "section_pauc_loss_within_limit": true
+    },
+    "cosine_5nn_macro": {
+      "false_positive_rate": 0.09444444444444444,
+      "recall": 0.35555555555555557,
+      "roc_auc": 0.6977777777777778,
+      "standardized_pauc_at_0_1": 0.6447368421052632
+    },
+    "mahalanobis_macro": {
+      "false_positive_rate": 0.15555555555555556,
+      "recall": 0.3611111111111111,
+      "roc_auc": 0.6475,
+      "standardized_pauc_at_0_1": 0.5818713450292398
+    },
+    "section_pauc_delta": {
+      "00": -0.004385964912280678,
+      "01": 0.15350877192982454,
+      "02": 0.03947368421052633
+    }
+  },
+  "approval_sha256": "d5321f810969cd65fb94ea34a34a367e0eae90a336526454333ff54b50a64946",
+  "archive_control_parity": true,
+  "authorized_parent_counts": {
+    "model_selection_source": 120,
+    "model_train_source_normal": 2700,
+    "threshold_calibration_source": 60
+  },
+  "configuration_sha256": "408ce27d53bb7ff40a69b4d7434479c98417a9078571d5724c7980c615e8fd59",
+  "elapsed_seconds": 117.77978359999543,
+  "encoder_threads": 1,
+  "experiment_id": "b5-cosine-5nn-v1",
+  "frozen_input_sha256": {
+    "freeze": "d71c7efcc93166632dee7dd62b95e7798fcbb6817ebd3c6847aa130aca28a1e0",
+    "receipt": "fce327c3c0b92d44381f369cc81ceaea3a71c1e147c0b55bfc0aa48a08bbe0f7",
+    "report": "eb155608aeaf05b839f32fedb8ec8a78940861c5131935a09b01238bc2f81394"
+  },
+  "machine_catalog_package_sha256": "375d65fd1fcf5e2d4b0caa180ddd0c38f6ea5faf127ae9f1b9767e8128b4eee4",
+  "opened": {
+    "model_selection_source": 120,
+    "model_train_source_normal": 2700,
+    "threshold_calibration_source": 60
+  },
+  "original_calibration_lineage_sha256": "80a59ab2d379011c67fd79ca5b8608c74f8eed608c66e35dfb1f3aedcbe94ea4",
+  "original_training_lineage_sha256": "8f27818228fb5fc76e8fa3d325d84b4c71bbbf6f432936b184cc8fc2afc11856",
+  "peak_process_working_set_bytes": 700837888,
+  "python_version": "3.12.10",
+  "report_sha256": "326e6f7a1c68d27428ea7d40a44dd6daec035a1ec590b82b1f692275dc95ba9d",
+  "runs": [
+    {
+      "normal_bank_bytes": 6912000,
+      "paired": {
+        "cosine_5nn": {
+          "section_macro": {
+            "false_positive_rate": 0.11666666666666667,
+            "recall": 0.3666666666666667,
+            "roc_auc": 0.7308333333333333,
+            "standardized_pauc_at_0_1": 0.6359649122807017
+          },
+          "sections": {
+            "00": {
+              "confusion_matrix": {
+                "false_negative": 12,
+                "false_positive": 4,
+                "true_negative": 16,
+                "true_positive": 8
+              },
+              "false_positive_rate": 0.2,
+              "recall": 0.4,
+              "roc_auc": 0.6975,
+              "standardized_pauc_at_0_1": 0.618421052631579
+            },
+            "01": {
+              "confusion_matrix": {
+                "false_negative": 12,
+                "false_positive": 0,
+                "true_negative": 20,
+                "true_positive": 8
+              },
+              "false_positive_rate": 0.0,
+              "recall": 0.4,
+              "roc_auc": 0.8225,
+              "standardized_pauc_at_0_1": 0.763157894736842
+            },
+            "02": {
+              "confusion_matrix": {
+                "false_negative": 14,
+                "false_positive": 3,
+                "true_negative": 17,
+                "true_positive": 6
+              },
+              "false_positive_rate": 0.15,
+              "recall": 0.3,
+              "roc_auc": 0.6725000000000001,
+              "standardized_pauc_at_0_1": 0.5263157894736842
+            }
+          },
+          "threshold": {
+            "allowed_false_positive_count": 6,
+            "calibration_record_count": 60,
+            "comparison": "score_greater_than_or_equal",
+            "final_test_accessed": false,
+            "input_condition_counts": {
+              "normal": 60
+            },
+            "input_domain_counts": {
+              "source": 60
+            },
+            "input_record_ids_sha256": "ce2c4898fcb6abb0f8f324774bc64576cb6a6e1036eae6a3ffe9e17b1f3f5dfd",
+            "input_role_counts": {
+              "threshold_calibration_source": 60
+            },
+            "maximum_normal_false_positive_rate": 0.1,
+            "method": "conservative_empirical_normal_fpr",
+            "observed_false_positive_count": 6,
+            "observed_false_positive_rate": 0.1,
+            "threshold": 0.010351722240447999
+          }
+        },
+        "mahalanobis": {
+          "section_macro": {
+            "false_positive_rate": 0.15,
+            "recall": 0.35,
+            "roc_auc": 0.6241666666666666,
+            "standardized_pauc_at_0_1": 0.5745614035087719
+          },
+          "sections": {
+            "00": {
+              "confusion_matrix": {
+                "false_negative": 10,
+                "false_positive": 5,
+                "true_negative": 15,
+                "true_positive": 10
+              },
+              "false_positive_rate": 0.25,
+              "recall": 0.5,
+              "roc_auc": 0.6575,
+              "standardized_pauc_at_0_1": 0.6842105263157895
+            },
+            "01": {
+              "confusion_matrix": {
+                "false_negative": 14,
+                "false_positive": 2,
+                "true_negative": 18,
+                "true_positive": 6
+              },
+              "false_positive_rate": 0.1,
+              "recall": 0.3,
+              "roc_auc": 0.6825,
+              "standardized_pauc_at_0_1": 0.4868421052631579
+            },
+            "02": {
+              "confusion_matrix": {
+                "false_negative": 15,
+                "false_positive": 2,
+                "true_negative": 18,
+                "true_positive": 5
+              },
+              "false_positive_rate": 0.1,
+              "recall": 0.25,
+              "roc_auc": 0.5325,
+              "standardized_pauc_at_0_1": 0.5526315789473684
+            }
+          },
+          "threshold": {
+            "allowed_false_positive_count": 6,
+            "arm_id": "control",
+            "calibration_record_count": 60,
+            "comparison": "score_greater_than_or_equal",
+            "final_test_accessed": false,
+            "input_condition": "clean",
+            "input_condition_counts": {
+              "normal": 60
+            },
+            "input_domain_counts": {
+              "source": 60
+            },
+            "input_record_ids_sha256": "ce2c4898fcb6abb0f8f324774bc64576cb6a6e1036eae6a3ffe9e17b1f3f5dfd",
+            "input_role_counts": {
+              "threshold_calibration_source": 60
+            },
+            "maximum_normal_false_positive_rate": 0.1,
+            "method": "conservative_empirical_normal_fpr",
+            "observed_false_positive_count": 6,
+            "observed_false_positive_rate": 0.1,
+            "reference_sha256": "c6342cf36a480f63f411b571c04b48fc9581d493f6ef4679313f44afa98b75d2",
+            "threshold": 105.73768704617915
+          }
+        }
+      },
+      "seed": 22082026
+    },
+    {
+      "normal_bank_bytes": 6912000,
+      "paired": {
+        "cosine_5nn": {
+          "section_macro": {
+            "false_positive_rate": 0.1,
+            "recall": 0.3333333333333333,
+            "roc_auc": 0.6558333333333334,
+            "standardized_pauc_at_0_1": 0.6535087719298246
+          },
+          "sections": {
+            "00": {
+              "confusion_matrix": {
+                "false_negative": 12,
+                "false_positive": 2,
+                "true_negative": 18,
+                "true_positive": 8
+              },
+              "false_positive_rate": 0.1,
+              "recall": 0.4,
+              "roc_auc": 0.6725000000000001,
+              "standardized_pauc_at_0_1": 0.6578947368421053
+            },
+            "01": {
+              "confusion_matrix": {
+                "false_negative": 14,
+                "false_positive": 0,
+                "true_negative": 20,
+                "true_positive": 6
+              },
+              "false_positive_rate": 0.0,
+              "recall": 0.3,
+              "roc_auc": 0.7224999999999999,
+              "standardized_pauc_at_0_1": 0.7236842105263157
+            },
+            "02": {
+              "confusion_matrix": {
+                "false_negative": 14,
+                "false_positive": 4,
+                "true_negative": 16,
+                "true_positive": 6
+              },
+              "false_positive_rate": 0.2,
+              "recall": 0.3,
+              "roc_auc": 0.5725,
+              "standardized_pauc_at_0_1": 0.5789473684210527
+            }
+          },
+          "threshold": {
+            "allowed_false_positive_count": 6,
+            "calibration_record_count": 60,
+            "comparison": "score_greater_than_or_equal",
+            "final_test_accessed": false,
+            "input_condition_counts": {
+              "normal": 60
+            },
+            "input_domain_counts": {
+              "source": 60
+            },
+            "input_record_ids_sha256": "ce2c4898fcb6abb0f8f324774bc64576cb6a6e1036eae6a3ffe9e17b1f3f5dfd",
+            "input_role_counts": {
+              "threshold_calibration_source": 60
+            },
+            "maximum_normal_false_positive_rate": 0.1,
+            "method": "conservative_empirical_normal_fpr",
+            "observed_false_positive_count": 6,
+            "observed_false_positive_rate": 0.1,
+            "threshold": 0.009658489227294922
+          }
+        },
+        "mahalanobis": {
+          "section_macro": {
+            "false_positive_rate": 0.2,
+            "recall": 0.3833333333333333,
+            "roc_auc": 0.6383333333333333,
+            "standardized_pauc_at_0_1": 0.5745614035087719
+          },
+          "sections": {
+            "00": {
+              "confusion_matrix": {
+                "false_negative": 10,
+                "false_positive": 4,
+                "true_negative": 16,
+                "true_positive": 10
+              },
+              "false_positive_rate": 0.2,
+              "recall": 0.5,
+              "roc_auc": 0.6575,
+              "standardized_pauc_at_0_1": 0.618421052631579
+            },
+            "01": {
+              "confusion_matrix": {
+                "false_negative": 14,
+                "false_positive": 4,
+                "true_negative": 16,
+                "true_positive": 6
+              },
+              "false_positive_rate": 0.2,
+              "recall": 0.3,
+              "roc_auc": 0.6725,
+              "standardized_pauc_at_0_1": 0.5921052631578947
+            },
+            "02": {
+              "confusion_matrix": {
+                "false_negative": 13,
+                "false_positive": 4,
+                "true_negative": 16,
+                "true_positive": 7
+              },
+              "false_positive_rate": 0.2,
+              "recall": 0.35,
+              "roc_auc": 0.585,
+              "standardized_pauc_at_0_1": 0.5131578947368421
+            }
+          },
+          "threshold": {
+            "allowed_false_positive_count": 6,
+            "arm_id": "control",
+            "calibration_record_count": 60,
+            "comparison": "score_greater_than_or_equal",
+            "final_test_accessed": false,
+            "input_condition": "clean",
+            "input_condition_counts": {
+              "normal": 60
+            },
+            "input_domain_counts": {
+              "source": 60
+            },
+            "input_record_ids_sha256": "ce2c4898fcb6abb0f8f324774bc64576cb6a6e1036eae6a3ffe9e17b1f3f5dfd",
+            "input_role_counts": {
+              "threshold_calibration_source": 60
+            },
+            "maximum_normal_false_positive_rate": 0.1,
+            "method": "conservative_empirical_normal_fpr",
+            "observed_false_positive_count": 6,
+            "observed_false_positive_rate": 0.1,
+            "reference_sha256": "3d517f1f6ad3dab28cc4ef2ea7732af1f66d775dbe044b12f8d3fb8bb0eb2f98",
+            "threshold": 98.2166089804124
+          }
+        }
+      },
+      "seed": 22082027
+    },
+    {
+      "normal_bank_bytes": 6912000,
+      "paired": {
+        "cosine_5nn": {
+          "section_macro": {
+            "false_positive_rate": 0.06666666666666667,
+            "recall": 0.36666666666666664,
+            "roc_auc": 0.7066666666666667,
+            "standardized_pauc_at_0_1": 0.6447368421052632
+          },
+          "sections": {
+            "00": {
+              "confusion_matrix": {
+                "false_negative": 13,
+                "false_positive": 1,
+                "true_negative": 19,
+                "true_positive": 7
+              },
+              "false_positive_rate": 0.05,
+              "recall": 0.35,
+              "roc_auc": 0.675,
+              "standardized_pauc_at_0_1": 0.6447368421052632
+            },
+            "01": {
+              "confusion_matrix": {
+                "false_negative": 12,
+                "false_positive": 0,
+                "true_negative": 20,
+                "true_positive": 8
+              },
+              "false_positive_rate": 0.0,
+              "recall": 0.4,
+              "roc_auc": 0.7675000000000001,
+              "standardized_pauc_at_0_1": 0.7105263157894737
+            },
+            "02": {
+              "confusion_matrix": {
+                "false_negative": 13,
+                "false_positive": 3,
+                "true_negative": 17,
+                "true_positive": 7
+              },
+              "false_positive_rate": 0.15,
+              "recall": 0.35,
+              "roc_auc": 0.6775,
+              "standardized_pauc_at_0_1": 0.5789473684210527
+            }
+          },
+          "threshold": {
+            "allowed_false_positive_count": 6,
+            "calibration_record_count": 60,
+            "comparison": "score_greater_than_or_equal",
+            "final_test_accessed": false,
+            "input_condition_counts": {
+              "normal": 60
+            },
+            "input_domain_counts": {
+              "source": 60
+            },
+            "input_record_ids_sha256": "ce2c4898fcb6abb0f8f324774bc64576cb6a6e1036eae6a3ffe9e17b1f3f5dfd",
+            "input_role_counts": {
+              "threshold_calibration_source": 60
+            },
+            "maximum_normal_false_positive_rate": 0.1,
+            "method": "conservative_empirical_normal_fpr",
+            "observed_false_positive_count": 6,
+            "observed_false_positive_rate": 0.1,
+            "threshold": 0.010765647888183594
+          }
+        },
+        "mahalanobis": {
+          "section_macro": {
+            "false_positive_rate": 0.11666666666666667,
+            "recall": 0.35,
+            "roc_auc": 0.68,
+            "standardized_pauc_at_0_1": 0.5964912280701754
+          },
+          "sections": {
+            "00": {
+              "confusion_matrix": {
+                "false_negative": 8,
+                "false_positive": 4,
+                "true_negative": 16,
+                "true_positive": 12
+              },
+              "false_positive_rate": 0.2,
+              "recall": 0.6,
+              "roc_auc": 0.6775,
+              "standardized_pauc_at_0_1": 0.631578947368421
+            },
+            "01": {
+              "confusion_matrix": {
+                "false_negative": 14,
+                "false_positive": 0,
+                "true_negative": 20,
+                "true_positive": 6
+              },
+              "false_positive_rate": 0.0,
+              "recall": 0.3,
+              "roc_auc": 0.76,
+              "standardized_pauc_at_0_1": 0.6578947368421052
+            },
+            "02": {
+              "confusion_matrix": {
+                "false_negative": 17,
+                "false_positive": 3,
+                "true_negative": 17,
+                "true_positive": 3
+              },
+              "false_positive_rate": 0.15,
+              "recall": 0.15,
+              "roc_auc": 0.6025,
+              "standardized_pauc_at_0_1": 0.5
+            }
+          },
+          "threshold": {
+            "allowed_false_positive_count": 6,
+            "arm_id": "control",
+            "calibration_record_count": 60,
+            "comparison": "score_greater_than_or_equal",
+            "final_test_accessed": false,
+            "input_condition": "clean",
+            "input_condition_counts": {
+              "normal": 60
+            },
+            "input_domain_counts": {
+              "source": 60
+            },
+            "input_record_ids_sha256": "ce2c4898fcb6abb0f8f324774bc64576cb6a6e1036eae6a3ffe9e17b1f3f5dfd",
+            "input_role_counts": {
+              "threshold_calibration_source": 60
+            },
+            "maximum_normal_false_positive_rate": 0.1,
+            "method": "conservative_empirical_normal_fpr",
+            "observed_false_positive_count": 6,
+            "observed_false_positive_rate": 0.1,
+            "reference_sha256": "550cb3ffe415c56ee5cf1efe01b204c622109df198149337be3b566fec5f9163",
+            "threshold": 109.84355508956551
+          }
+        }
+      },
+      "seed": 22082028
+    }
+  ],
+  "source_sha256": {
+    "scripts/prepare_b5_cosine_5nn.py": "0054c208cc91ba1db145cd3295106dd319cc722157e656c96a8a99baa55baa81",
+    "scripts/run_b5_cosine_5nn.py": "c9bd6e33a1ee404da4ce8e89fbef6a9db399d82f7437f071aae46e055594788a",
+    "src/argus/models/b5_cosine_knn.py": "04d343576b08f14de40a191ac4c8d7a8354e774af0cf4e422597c28cb63263d4"
+  },
+  "status": "completed",
+  "torch_version": "2.7.1+cpu"
+}

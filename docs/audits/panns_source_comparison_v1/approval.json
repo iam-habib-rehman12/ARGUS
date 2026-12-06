@@ -1,0 +1,18 @@
+{
+  "scope_id": "panns-source-comparison-v1",
+  "status": "SUPERVISOR_APPROVAL_REPORTED_BY_PROJECT_OWNER",
+  "reported_by": "Habib",
+  "reported_on": "2026-12-03",
+  "timezone": "Asia/Karachi",
+  "reported_reply": "yes my supervisor approved it, start working on next step",
+  "configuration_sha256": "435e2258f0cb060c08a451e2cd4a7e845b3e06c046f4afbf0dc80f36e8ff6b8a",
+  "scope_preflight_sha256": "1e4afd490dcc9fec2367cfa93cf7fd3ac2837f6867d96f750a1790bf4664d42b",
+  "authorized_machine_parents": {
+    "model_train_source_normal": 2700,
+    "threshold_calibration_source": 60,
+    "model_selection_source": 120
+  },
+  "source_only_machine_catalog_reuse": true,
+  "noise_audio_authorized": false,
+  "protected_roles_authorized": false
+}

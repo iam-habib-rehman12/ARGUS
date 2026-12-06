@@ -1,0 +1,74 @@
+{
+  "scope": {
+    "analysis_scope": "fixed_source_development_descriptive",
+    "arms": [
+      "control",
+      "treatment"
+    ],
+    "audio_open_budget": {
+      "augmentation_noise_eval_only": 108,
+      "augmentation_noise_train_only": 0,
+      "final_source_test": 0,
+      "final_target_test": 0,
+      "model_selection_source": 120,
+      "model_train_source_normal": 2700,
+      "normal_validation_source": 0,
+      "reserved_target_adaptation_normal": 0,
+      "threshold_calibration_source": 60
+    },
+    "bindings": {
+      "clean_cosine": [
+        "outputs/b5_cosine_5nn_v1/report.json",
+        "326e6f7a1c68d27428ea7d40a44dd6daec035a1ec590b82b1f692275dc95ba9d"
+      ],
+      "contract": [
+        "configs/experiments/b5_matched_reference_contract_v1.toml",
+        "5c013b284f2710988726a7bad128f957cea75ecdc37fe9e38c3bbbe84c90f407"
+      ],
+      "features": [
+        "configs/preprocessing/mimii_due_pump_features_v1.toml",
+        "2b764ffad795e7bb6447126243ed349613bf92435f33aa2cc8661e663832cc11"
+      ],
+      "fit_receipt": [
+        "outputs/b5_paired_fit_launch_v1/receipt.json",
+        "6660ceb7c4e392bddbb827ba3afa3c81f2687daebc760308b7c71564064e4221"
+      ],
+      "freeze": [
+        "outputs/b5_paired_fit_launch_v1/frozen/freeze.json",
+        "d71c7efcc93166632dee7dd62b95e7798fcbb6817ebd3c6847aa130aca28a1e0"
+      ],
+      "mahalanobis": [
+        "outputs/b5_paired_evaluation_v1/report.json",
+        "eb155608aeaf05b839f32fedb8ec8a78940861c5131935a09b01238bc2f81394"
+      ]
+    },
+    "conditions": [
+      "clean",
+      "demand_snr_+12db",
+      "demand_snr_+6db",
+      "demand_snr_+0db",
+      "demand_snr_-6db"
+    ],
+    "configuration_sha256": "497db2021e60401738f83b65163e4961c277c98c4f0fcaf4175d7742a3e4691f",
+    "destination": "outputs/b5_knn_noise_v1",
+    "encoder_retraining": false,
+    "maximum_attempts": 1,
+    "maximum_opens_per_waveform": 1,
+    "reserved_noise_id_list_sha256": "bb93fb51cf6e954369d1ddb72d9ed50f15a1a2115218498de77699fa34c31eee",
+    "runtime": {
+      "blas_threads": 1,
+      "numpy": "2.3.5",
+      "python": "3.12.10",
+      "torch": "2.7.1+cpu",
+      "torch_threads": 1
+    },
+    "scope_id": "b5-cosine-5nn-noise-v1",
+    "seeds": [
+      22082026,
+      22082027,
+      22082028
+    ],
+    "source_tree_sha256": "40ce5b0b0d880fdc6912444c3044f866d5a2920d5d19a23294fb3583158935c9"
+  },
+  "scope_sha256": "5d55f8a175454531a358615b1076c3e8c6394df13233405549f54e501c0f3bb3"
+}

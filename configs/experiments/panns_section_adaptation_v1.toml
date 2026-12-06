@@ -1,0 +1,15 @@
+schema_version = 1
+experiment_id = "panns-section-adaptation-v1"
+encoder_config_sha256 = "62ded50a07a68572f5a657212fc83295a2b562536984f5fd7b3ffe584c616e60"
+source_comparison_sha256 = "f796ea9e047f666241f1f410435d5b08a70157dcbeb57ff27b533bcba00d62d1"
+fixture_config = "configs/experiments/panns_projection_smoke_v1.toml"
+fixture_config_sha256 = "59bc43293a9112f25acc85dd9113e231a3c0fc2bd74c5e528410cb336b95759f"
+maximum_normal_false_positive_rate = 0.10
+
+[training]
+seed = 22082026
+epochs = 5
+batch_size = 128
+learning_rate = 0.0001
+logit_scale = 10.0
+anchor_weight = 1.0

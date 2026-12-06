@@ -1,0 +1,145 @@
+{
+  "advance": false,
+  "approval_sha256": "8f9b6488669c13a6630381360090adefd3d70458441af81ea4192fec85585b74",
+  "authorized_parent_counts": {
+    "model_selection_source": 120,
+    "model_train_source_normal": 2700,
+    "threshold_calibration_source": 60
+  },
+  "baseline_summary_sha256": "f796ea9e047f666241f1f410435d5b08a70157dcbeb57ff27b533bcba00d62d1",
+  "catalog_sha256": "375d65fd1fcf5e2d4b0caa180ddd0c38f6ea5faf127ae9f1b9767e8128b4eee4",
+  "checkpoint_sha256": "5f1d094310e439620b63d377e89e69bc663b782f1c242c0695ceb5db6db4271f",
+  "checks": {
+    "higher_pauc": false,
+    "higher_roc_auc": false,
+    "observed_fpr_within_cap": true
+  },
+  "comparators": {
+    "B1 handcrafted OCSVM": {
+      "false_positive_rate": 0.03333333333333333,
+      "recall": 0.23333333333333334,
+      "roc_auc": 0.5925,
+      "standardized_pauc_at_0_1": 0.5833333333333333
+    },
+    "B5 clean-trained": {
+      "false_positive_rate": 0.15555555555555556,
+      "recall": 0.3611111111111111,
+      "roc_auc": 0.6475,
+      "standardized_pauc_at_0_1": 0.5818713450292398
+    },
+    "Frozen pretrained PANNs": {
+      "false_positive_rate": 0.08333333333333333,
+      "recall": 0.18333333333333335,
+      "roc_auc": 0.6108333333333333,
+      "standardized_pauc_at_0_1": 0.5745614035087719
+    }
+  },
+  "configuration_sha256": "60c10f51ccd1ab1f656f4f1d5b673ee0e582476a1e3e0b2139e3750a071ee0b5",
+  "delta_vs_frozen": {
+    "false_positive_rate": 0.0,
+    "recall": -0.01666666666666669,
+    "roc_auc": -0.0008333333333333526,
+    "standardized_pauc_at_0_1": 0.0
+  },
+  "elapsed_seconds": 191.0284527999902,
+  "experiment_id": "panns-section-adaptation-v1",
+  "fit": {
+    "adapted_layer_sha256": "0e779a1ce010ced08028c688489a62954c802e49a3d7de25b0b60857d752ded6",
+    "authorization": {
+      "condition_counts": {
+        "normal": 2700
+      },
+      "development_policy_id": "argus-development-access-v2",
+      "final_test_accessed": false,
+      "input_file_count": 2700,
+      "input_file_ids_sha256": "4f9abb4573320bd4f76b7a09fcd5e978dafa285fdf9a7df3c4209a7b1a55fb77",
+      "operation": "model_fitting",
+      "protocol_family": "source_only_domain_generalisation",
+      "role_counts": {
+        "model_train_source_normal": 2700
+      }
+    },
+    "initial_layer_sha256": "77a4de09644b47c94ade757e5e5a367507c96b2939584ba791f3d7901f696dad",
+    "objective_by_epoch": [
+      1.0788209280791106,
+      1.0745862271697433,
+      1.0717323911808154,
+      1.069562540407534,
+      1.067811706331041,
+      1.0663738561206393
+    ],
+    "updated_parameter_count": 1049600,
+    "windows_fit": 13500
+  },
+  "frozen_state_sha256": "d91c600db6550a62c31c4fa1b1b8b17cab6f6d7e26cd6ea9ed76fc2943a83ba1",
+  "opened": {
+    "model_selection_source": 120,
+    "model_train_source_normal": 2700,
+    "threshold_calibration_source": 60
+  },
+  "original_encoder_sha256": "4907114b8cc349533a8e35caa0cde96874732f7d55d1547358ee4354de2e4d0d",
+  "original_encoder_unchanged": true,
+  "peak_process_working_set_bytes": 952836096,
+  "report_sha256": "6f9b827c067a1b499c658a3b985fc33b8e3d4ebd455c84375d23fc9ab014bcf5",
+  "section_macro": {
+    "false_positive_rate": 0.08333333333333333,
+    "recall": 0.16666666666666666,
+    "roc_auc": 0.61,
+    "standardized_pauc_at_0_1": 0.5745614035087719
+  },
+  "sections": {
+    "00": {
+      "false_positive_rate": 0.15,
+      "recall": 0.3,
+      "roc_auc": 0.6174999999999999,
+      "standardized_pauc_at_0_1": 0.618421052631579
+    },
+    "01": {
+      "false_positive_rate": 0.05,
+      "recall": 0.05,
+      "roc_auc": 0.5650000000000001,
+      "standardized_pauc_at_0_1": 0.5
+    },
+    "02": {
+      "false_positive_rate": 0.05,
+      "recall": 0.15,
+      "roc_auc": 0.6475,
+      "standardized_pauc_at_0_1": 0.6052631578947368
+    }
+  },
+  "source_sha256": {
+    "configs/leakage/mimii_due_pump_development_v2.toml": "b0f836aed3bd883b0660f82f56fcd94e67c13386bc893a26e18b522de0bf5d84",
+    "requirements-panns-mobilenetv1-smoke-lock.txt": "9838aa08896a5c7d209a7dc5778b670c9d3c23afb4b4f195cc059ff4e4675ef7",
+    "scripts/prepare_panns_source_comparison.py": "94d35195be82687df4a9322f7ef717c5b7a9b6215972dc9045dba29b6d83b9e1",
+    "scripts/run_panns_mobilenetv1_smoke.py": "4fdbeaebd3d366e0d416b2067db2facba6430d2f889497b9973f68eaabdbc095",
+    "scripts/run_panns_section_adaptation.py": "b823e710dd34be4db0d53dfd2a0b0cd902eb489ef6fe53d41a28a5962f41ce7c",
+    "scripts/run_panns_source_comparison.py": "e88270834bf1d5b13c2dbd712074ef025bc722483d6c65cd1bc5f5245662eefb",
+    "src/argus/models/panns_section_adaptation.py": "35050bebe0ee685f070f81d50bd225365c86ef251bd3ec8ee8dcaa42aa9aa320",
+    "src/argus/models/panns_section_adaptation_run.py": "7386a20db28c3c75fb1fae23e07533bc12beb8bdb6bb1d7928e15323afe9376d",
+    "src/argus/models/panns_source_comparison.py": "1fd1aee4c148b4987ab4c75a7bfcb3b503a5885bc4de6268b53c4b1504a42e18"
+  },
+  "status": "completed",
+  "threshold": {
+    "allowed_false_positive_count": 6,
+    "calibration_record_count": 60,
+    "comparison": "score_greater_than_or_equal",
+    "final_test_accessed": false,
+    "input_condition_counts": {
+      "normal": 60
+    },
+    "input_domain_counts": {
+      "source": 60
+    },
+    "input_record_ids_sha256": "ce2c4898fcb6abb0f8f324774bc64576cb6a6e1036eae6a3ffe9e17b1f3f5dfd",
+    "input_role_counts": {
+      "threshold_calibration_source": 60
+    },
+    "maximum_normal_false_positive_rate": 0.1,
+    "method": "conservative_empirical_normal_fpr",
+    "observed_false_positive_count": 6,
+    "observed_false_positive_rate": 0.1,
+    "threshold": 1789.682146912953
+  },
+  "torch_threads": 6,
+  "torch_version": "2.7.1+cpu"
+}

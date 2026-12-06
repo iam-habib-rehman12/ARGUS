@@ -1,0 +1,27 @@
+{
+  "calibration_membership_sha256": "ce2c4898fcb6abb0f8f324774bc64576cb6a6e1036eae6a3ffe9e17b1f3f5dfd",
+  "calibration_normals": 60,
+  "clean_state_sha256": {
+    "22082026": "02a7be65041479c10f73392bec5b3a28d58ca5b525bba6dfbf6c2636b956dc4c",
+    "22082027": "940d87cb5c2fdfbbc5f9c1856f3d2862c96332136515e7cc0ee754bf243b4b45",
+    "22082028": "290d5cdd5b3c8a2f3192e4282cd396b91c0db6aa3c75ff4d40f1142eee38c26d"
+  },
+  "configuration_sha256": "408ce27d53bb7ff40a69b4d7434479c98417a9078571d5724c7980c615e8fd59",
+  "experiment_id": "b5-cosine-5nn-v1",
+  "fit_catalog_sha256": "72d1fd745472de6a3bc41342f9b514bf79a6878212a1daf75f20240d1f62edea",
+  "frozen_input_sha256": {
+    "freeze": "d71c7efcc93166632dee7dd62b95e7798fcbb6817ebd3c6847aa130aca28a1e0",
+    "receipt": "fce327c3c0b92d44381f369cc81ceaea3a71c1e147c0b55bfc0aa48a08bbe0f7",
+    "report": "eb155608aeaf05b839f32fedb8ec8a78940861c5131935a09b01238bc2f81394"
+  },
+  "planned_training_normals": 2700,
+  "raw_audio_opened": false,
+  "real_data_run_pending_review": true,
+  "selection_membership_sha256": "6056e847c8093de61f03df3400edc11ab6e545ae436a710cc847cb9a4e590093",
+  "selection_recordings": 120,
+  "source_sha256": {
+    "scripts/prepare_b5_cosine_5nn.py": "0054c208cc91ba1db145cd3295106dd319cc722157e656c96a8a99baa55baa81",
+    "src/argus/models/b5_cosine_knn.py": "04d343576b08f14de40a191ac4c8d7a8354e774af0cf4e422597c28cb63263d4"
+  },
+  "status": "archived_clean_controls_verified"
+}

@@ -1,0 +1,14 @@
+schema_version = 1
+experiment_id = "panns-mobilenetv1-projection-smoke-v1"
+encoder_config_sha256 = "62ded50a07a68572f5a657212fc83295a2b562536984f5fd7b3ffe584c616e60"
+
+[projection]
+dimension = 64
+maximum_normal_false_positive_rate = 0.10
+
+[fixture]
+seed = 32026
+train_per_section = 24
+calibration_per_section = 6
+selection_per_section = 4
+section_fundamentals_hz = [160, 280, 440]

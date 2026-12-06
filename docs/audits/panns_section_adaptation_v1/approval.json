@@ -1,0 +1,19 @@
+{
+  "scope_id": "panns-section-adaptation-v1",
+  "status": "SUPERVISOR_APPROVAL_REPORTED_BY_PROJECT_OWNER",
+  "reported_by": "Habib",
+  "reported_on": "2026-12-03",
+  "timezone": "Asia/Karachi",
+  "reported_reply": "yes, supervsior approved, start working on next step",
+  "recipe_sha256": "60c10f51ccd1ab1f656f4f1d5b673ee0e582476a1e3e0b2139e3750a071ee0b5",
+  "source_panel_config_sha256": "435e2258f0cb060c08a451e2cd4a7e845b3e06c046f4afbf0dc80f36e8ff6b8a",
+  "generated_report_sha256": "dbfaaca5db012c95238afff40b7cb02add5fb1f8448b7648b3e23079c9237ecf",
+  "authorized_machine_parents": {
+    "model_train_source_normal": 2700,
+    "threshold_calibration_source": 60,
+    "model_selection_source": 120
+  },
+  "source_only_machine_catalog_reuse": true,
+  "noise_audio_authorized": false,
+  "protected_roles_authorized": false
+}

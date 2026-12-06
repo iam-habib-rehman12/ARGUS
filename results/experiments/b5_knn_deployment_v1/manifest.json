@@ -1,0 +1,119 @@
+{
+  "candidate_id": "b5-cosine-5nn-deployment-v1",
+  "comparison_summary_sha256": "4ae1471f3479ad926ed35c5455f3355d0ade25135226db72ebf4637d074dc83c",
+  "configuration_sha256": "0bf9fab5e2505fbe6562492d7072e258f147e36701d640f49d48cec6d4ca31a5",
+  "elapsed_seconds": 107.79540829999314,
+  "machine_catalog_package_sha256": "375d65fd1fcf5e2d4b0caa180ddd0c38f6ea5faf127ae9f1b9767e8128b4eee4",
+  "opened": {
+    "model_train_source_normal": 2700
+  },
+  "profile_seed": 22082026,
+  "request": "yes, start working on next step",
+  "states": [
+    {
+      "bank_embedding_bytes": 6912000,
+      "bank_file": "22082026-normal-bank.npz",
+      "bank_sha256": "51050f494577348106cbee75d4467cd812356ad5ef4e408ce1998a4aeb74fc94",
+      "encoder_and_normalizer_sha256": "00da2a2bfce3b42b21a0d5ba71bdf7e300bd9b4645297261c3c6d07804398f19",
+      "seed": 22082026,
+      "threshold": {
+        "allowed_false_positive_count": 6,
+        "calibration_record_count": 60,
+        "comparison": "score_greater_than_or_equal",
+        "final_test_accessed": false,
+        "input_condition_counts": {
+          "normal": 60
+        },
+        "input_domain_counts": {
+          "source": 60
+        },
+        "input_record_ids_sha256": "ce2c4898fcb6abb0f8f324774bc64576cb6a6e1036eae6a3ffe9e17b1f3f5dfd",
+        "input_role_counts": {
+          "threshold_calibration_source": 60
+        },
+        "maximum_normal_false_positive_rate": 0.1,
+        "method": "conservative_empirical_normal_fpr",
+        "observed_false_positive_count": 6,
+        "observed_false_positive_rate": 0.1,
+        "threshold": 0.010351722240447999
+      }
+    },
+    {
+      "bank_embedding_bytes": 6912000,
+      "bank_file": "22082027-normal-bank.npz",
+      "bank_sha256": "b39d5991b9d10234c2daaef56f175129974ce852698ade048ebb3ec34872a913",
+      "encoder_and_normalizer_sha256": "5639003506f4037f9296f44729b37d993b167145a6fc62b57fc02a6275dcb618",
+      "seed": 22082027,
+      "threshold": {
+        "allowed_false_positive_count": 6,
+        "calibration_record_count": 60,
+        "comparison": "score_greater_than_or_equal",
+        "final_test_accessed": false,
+        "input_condition_counts": {
+          "normal": 60
+        },
+        "input_domain_counts": {
+          "source": 60
+        },
+        "input_record_ids_sha256": "ce2c4898fcb6abb0f8f324774bc64576cb6a6e1036eae6a3ffe9e17b1f3f5dfd",
+        "input_role_counts": {
+          "threshold_calibration_source": 60
+        },
+        "maximum_normal_false_positive_rate": 0.1,
+        "method": "conservative_empirical_normal_fpr",
+        "observed_false_positive_count": 6,
+        "observed_false_positive_rate": 0.1,
+        "threshold": 0.009658489227294922
+      }
+    },
+    {
+      "bank_embedding_bytes": 6912000,
+      "bank_file": "22082028-normal-bank.npz",
+      "bank_sha256": "f3d3570f8b8305f5bc396713c6f8067d7be4b2ee056c1b8cda15f5157ef460cf",
+      "encoder_and_normalizer_sha256": "a05b9593165c457d011b7ea3111d2e16494fb4e4736edce98fe79952b41d41f6",
+      "seed": 22082028,
+      "threshold": {
+        "allowed_false_positive_count": 6,
+        "calibration_record_count": 60,
+        "comparison": "score_greater_than_or_equal",
+        "final_test_accessed": false,
+        "input_condition_counts": {
+          "normal": 60
+        },
+        "input_domain_counts": {
+          "source": 60
+        },
+        "input_record_ids_sha256": "ce2c4898fcb6abb0f8f324774bc64576cb6a6e1036eae6a3ffe9e17b1f3f5dfd",
+        "input_role_counts": {
+          "threshold_calibration_source": 60
+        },
+        "maximum_normal_false_positive_rate": 0.1,
+        "method": "conservative_empirical_normal_fpr",
+        "observed_false_positive_count": 6,
+        "observed_false_positive_rate": 0.1,
+        "threshold": 0.010765647888183594
+      }
+    }
+  ],
+  "status": "frozen_candidate",
+  "training_authorization": {
+    "condition_counts": {
+      "normal": 2700
+    },
+    "development_policy_id": "argus-development-access-v2",
+    "final_test_accessed": false,
+    "input_file_count": 2700,
+    "input_file_ids_sha256": "4f9abb4573320bd4f76b7a09fcd5e978dafa285fdf9a7df3c4209a7b1a55fb77",
+    "operation": "reference_fitting",
+    "protocol_family": "source_only_domain_generalisation",
+    "role_counts": {
+      "model_train_source_normal": 2700
+    }
+  },
+  "training_lineage_sha256": "8f27818228fb5fc76e8fa3d325d84b4c71bbbf6f432936b184cc8fc2afc11856",
+  "training_parents_per_section": {
+    "00": 900,
+    "01": 900,
+    "02": 900
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "checkpoint_sha256": "5f1d094310e439620b63d377e89e69bc663b782f1c242c0695ceb5db6db4271f",
+  "configuration_sha256": "435e2258f0cb060c08a451e2cd4a7e845b3e06c046f4afbf0dc80f36e8ff6b8a",
+  "evidence_type": "generated_wav_integration_only",
+  "experiment_id": "panns-source-comparison-v1",
+  "parent_reads": {
+    "model_selection_source": 6,
+    "model_train_source_normal": 15,
+    "threshold_calibration_source": 6
+  },
+  "projection_sha256": "2a650ac778acc2b42eadf44f9ad82948fda0861b715953916bb4fd8c41583967",
+  "recordings_scored_by_arm": {
+    "pretrained": 6,
+    "pretrained_pca": 6,
+    "random": 6
+  },
+  "source_sha256": {
+    "scripts/prepare_panns_source_comparison.py": "94d35195be82687df4a9322f7ef717c5b7a9b6215972dc9045dba29b6d83b9e1",
+    "scripts/run_panns_mobilenetv1_smoke.py": "4fdbeaebd3d366e0d416b2067db2facba6430d2f889497b9973f68eaabdbc095",
+    "src/argus/models/panns_projection.py": "2aefbcfb50703d61d386cc0a33054f50d10bfcbb44479181ad96e4fac9ef2147",
+    "src/argus/models/panns_source_comparison.py": "1fd1aee4c148b4987ab4c75a7bfcb3b503a5885bc4de6268b53c4b1504a42e18"
+  },
+  "status": "pass",
+  "windows_verified": 135
+}

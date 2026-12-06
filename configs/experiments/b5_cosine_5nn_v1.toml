@@ -1,0 +1,29 @@
+experiment_id = "b5-cosine-5nn-v1"
+schema_version = 1
+seed_order = [22082026, 22082027, 22082028]
+condition = "clean"
+maximum_calibration_fpr = 0.10
+windows_per_recording = 5
+aggregation = "mean"
+
+[scorer]
+distance = "cosine"
+neighbors = 5
+reference_unit = "distinct_training_recording"
+within_parent = "closest_window"
+
+[scope]
+training_parent_count = 2700
+calibration_per_section = 20
+selection_per_section_label = 20
+
+[advancement]
+maximum_observed_macro_fpr = 0.10
+minimum_recall_exclusive = 0.23333333333333334
+maximum_section_pauc_drop = 0.02
+
+[bindings]
+day41_config = ["configs/evaluation/day41_source_baseline_comparison_v1.toml", "717b75e7882507e7c4c0ba88cf4bc7bc81d43c24e0772dde1d32b523505b272d"]
+day41_report = ["results/experiments/day41_source_baseline_comparison_v1/report.json", "c53fd7acde16e4a65b06368da61229608245fb7f2a1d03ad40b95940df83ca3c"]
+contract = ["configs/experiments/b5_matched_reference_contract_v1.toml", "5c013b284f2710988726a7bad128f957cea75ecdc37fe9e38c3bbbe84c90f407"]
+features = ["configs/preprocessing/mimii_due_pump_features_v1.toml", "2b764ffad795e7bb6447126243ed349613bf92435f33aa2cc8661e663832cc11"]

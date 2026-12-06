@@ -1,0 +1,1253 @@
+{
+  "arms": {
+    "adapted_fc1": {
+      "reference_training_counts": {
+        "00": 24,
+        "01": 24,
+        "02": 24
+      },
+      "selection_alarm_count": 0,
+      "selection_score_count": 12,
+      "selection_scores_sha256": "014440143bbf91276beb84d3346790fd32fba0ef3f458b44a07f7c4f79a1f6b8",
+      "threshold": {
+        "allowed_false_positive_count": 1,
+        "calibration_record_count": 18,
+        "comparison": "score_greater_than_or_equal",
+        "final_test_accessed": false,
+        "input_condition_counts": {
+          "normal": 18
+        },
+        "input_domain_counts": {
+          "source": 18
+        },
+        "input_record_ids_sha256": "e31b19245d1d0adda4b6808e8e2341738df10ca55371304ce11b1e6808509aad",
+        "input_role_counts": {
+          "threshold_calibration_source": 18
+        },
+        "maximum_normal_false_positive_rate": 0.1,
+        "method": "conservative_empirical_normal_fpr",
+        "observed_false_positive_count": 1,
+        "observed_false_positive_rate": 0.05555555555555555,
+        "threshold": 5460.104461126113
+      },
+      "width": 1024
+    },
+    "frozen": {
+      "reference_training_counts": {
+        "00": 24,
+        "01": 24,
+        "02": 24
+      },
+      "selection_alarm_count": 0,
+      "selection_score_count": 12,
+      "selection_scores_sha256": "fcd07d4aa75759eda6942ca2686b3636f24176504215290818d324b96ba696d3",
+      "threshold": {
+        "allowed_false_positive_count": 1,
+        "calibration_record_count": 18,
+        "comparison": "score_greater_than_or_equal",
+        "final_test_accessed": false,
+        "input_condition_counts": {
+          "normal": 18
+        },
+        "input_domain_counts": {
+          "source": 18
+        },
+        "input_record_ids_sha256": "e31b19245d1d0adda4b6808e8e2341738df10ca55371304ce11b1e6808509aad",
+        "input_role_counts": {
+          "threshold_calibration_source": 18
+        },
+        "maximum_normal_false_positive_rate": 0.1,
+        "method": "conservative_empirical_normal_fpr",
+        "observed_false_positive_count": 1,
+        "observed_false_positive_rate": 0.05555555555555555,
+        "threshold": 5463.118443054603
+      },
+      "width": 1024
+    }
+  },
+  "checkpoint_sha256": "5f1d094310e439620b63d377e89e69bc663b782f1c242c0695ceb5db6db4271f",
+  "configuration_sha256": "60c10f51ccd1ab1f656f4f1d5b673ee0e582476a1e3e0b2139e3750a071ee0b5",
+  "evidence_type": "generated_audio_only",
+  "experiment_id": "panns-section-adaptation-v1",
+  "fit": {
+    "adapted_layer_sha256": "2b687c50e228c19f995c42cff8a05eda1889b2a078feecafcbded664792aa18b",
+    "authorization": {
+      "condition_counts": {
+        "normal": 72
+      },
+      "development_policy_id": "argus-development-access-v2",
+      "final_test_accessed": false,
+      "input_file_count": 72,
+      "input_file_ids_sha256": "d13570baa8faad4a198678d1743bc791de4ea6bad9ae00133230d7d041251700",
+      "operation": "model_fitting",
+      "protocol_family": "source_only_domain_generalisation",
+      "role_counts": {
+        "model_train_source_normal": 72
+      }
+    },
+    "initial_layer_sha256": "77a4de09644b47c94ade757e5e5a367507c96b2939584ba791f3d7901f696dad",
+    "objective_by_epoch": [
+      0.9823698401451111,
+      0.9818419814109802,
+      0.9813198447227478,
+      0.9808024168014526,
+      0.9802902936935425,
+      0.979783296585083
+    ],
+    "updated_parameter_count": 1049600,
+    "windows_fit": 72
+  },
+  "lineage": {
+    "artifact_kind_counts": {
+      "window": 102
+    },
+    "derivative_row_count": 102,
+    "operation_authorization": {
+      "condition_counts": {
+        "anomaly": 6,
+        "normal": 96
+      },
+      "development_policy_id": "argus-development-access-v2",
+      "final_test_accessed": false,
+      "input_file_count": 102,
+      "input_file_ids_sha256": "de750ca33667ff1441c1cc1f6bdc53d5d4ca1b8b9d2354a781d3cc8798af343d",
+      "operation": "development_cache_write",
+      "protocol_family": "source_only_domain_generalisation",
+      "role_counts": {
+        "model_selection_source": 12,
+        "model_train_source_normal": 72,
+        "threshold_calibration_source": 18
+      }
+    },
+    "unique_parent_recording_count": 102
+  },
+  "module_sha256": "35050bebe0ee685f070f81d50bd225365c86ef251bd3ec8ee8dcaa42aa9aa320",
+  "original_encoder_sha256": "4907114b8cc349533a8e35caa0cde96874732f7d55d1547358ee4354de2e4d0d",
+  "original_encoder_unchanged": true,
+  "runner_sha256": "235785ec7a9c5367c366d999e5335ce8741ae7d762b8060f193b254ffa3f3e31",
+  "status": "pass",
+  "windows": [
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:00:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:00",
+      "parent_file_sha256": "23180bd4218d343f92a7daecd6c6079a3c38c61b913cc43de16468467dcb9cba",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:00",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:01:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:01",
+      "parent_file_sha256": "7455f139d9cccef162b3d8a210d699be91dac6482fb304dbac0e498f9aa86450",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:01",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:02:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:02",
+      "parent_file_sha256": "bbbac3629ca81d75cf65b9d75b5df61e36cd4ba0f3f2b850c8c27e8a7a7d7dcb",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:02",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:03:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:03",
+      "parent_file_sha256": "bae94a787e33722cd3ea6bb4acafcb02b79651a778f70ac20ee4a3d248418ce9",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:03",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:04:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:04",
+      "parent_file_sha256": "9ab7b08e651f484f6cdfb486732f9372d0ec22598b9dd7691b62c1098ab7cef1",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:04",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:05:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:05",
+      "parent_file_sha256": "7b66dbd50d24f77dfe03b0e59d4b5c0eae0e76fa4192a36135153293bde78921",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:05",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:06:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:06",
+      "parent_file_sha256": "5b32bceade4994b5247d5f30b665d7bb22760ac64dbc977cebd7479171d34660",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:06",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:07:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:07",
+      "parent_file_sha256": "f4c55ca7d9bc78c86dae27f60bd7de2489d3087d3d2724af37f1a159c3900f55",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:07",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:08:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:08",
+      "parent_file_sha256": "3a192275a81e155c7ad2a8fa6c4d2ba4dce134d0fa7c8880750a835816047324",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:08",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:09:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:09",
+      "parent_file_sha256": "9569670bfa20a025d9b03cc3be7f40c133211368ce2acca582ec5420ddc618db",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:09",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:10:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:10",
+      "parent_file_sha256": "b16536cfc4a9c161414f8b4fed584651f65ecfb6ac10f33d51cafd27858121ee",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:10",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:11:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:11",
+      "parent_file_sha256": "e7ead4bcc694618af3a8fde4d030498b153196aaf1e07afccb6b84fa89a71970",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:11",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:12:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:12",
+      "parent_file_sha256": "ace0498af0cbbe076e0b015fd9fefc4b3dd2c601d1a3e4ba86df3b73275b0e9e",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:12",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:13:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:13",
+      "parent_file_sha256": "a819b3d768a16f8afb30828093fcb7349a1ef87bc2366cafffb15db9075128ae",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:13",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:14:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:14",
+      "parent_file_sha256": "18a368aba2e8ea4799837917b7b834b972580a98a122a3080dab5d23d3afc435",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:14",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:15:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:15",
+      "parent_file_sha256": "6c9ec6e81bc520d43e59a6a56389bd1e3d6bde5fe3052a2044f6884647f1fc85",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:15",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:16:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:16",
+      "parent_file_sha256": "c42ea27049bb921eb48c079b34eb48c03bd892c979667ce5ea163782c3ef7266",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:16",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:17:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:17",
+      "parent_file_sha256": "b7eaa69e969386d7b577bfa78b25f16a133f2f5db50c72dd86e3ffc02e503d62",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:17",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:18:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:18",
+      "parent_file_sha256": "522f769f46e59c61b43864fb651c7231fddd540b973945326b81ea35c7ed12ed",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:18",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:19:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:19",
+      "parent_file_sha256": "89e2b30e0813ebdb6b22063f82d9a9c8ac2e0dda7990d2295eb1d77fb4238927",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:19",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:20:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:20",
+      "parent_file_sha256": "2902b36873a7a6e97369b8271f47ed5c471560bb92547c4b37e2b1a02ea9a88c",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:20",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:21:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:21",
+      "parent_file_sha256": "4eeafde5c613573d37a97908badacd80304c82a870aa121379936228e1266aa7",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:21",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:22:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:22",
+      "parent_file_sha256": "2c646ca642de1e3b92e04ba4b3e1701be704f2491f41d8d55269d15a55fbbff9",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:22",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:00:23:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:00:23",
+      "parent_file_sha256": "c5d5d8a6df30a5ccc4a371d4bb138473a79b45bc162b8c10f907bc21c68ce9fd",
+      "parent_recording_lineage": "synthetic:panns-projection:train:00:23",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:00:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:00",
+      "parent_file_sha256": "b6c0db73df93a9a597d21988a21d6eeb911ea6314f9dc68e2bf721208445810f",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:00",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:01:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:01",
+      "parent_file_sha256": "e69d14f5116482c8686c0c022f24cab142d5fb4a64153d170f35b8a071c435ab",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:01",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:02:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:02",
+      "parent_file_sha256": "186c48eeb6f43b8b9e196c32e4d70c15bad87734e8daae53f8ce2d2cfa5f2b3e",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:02",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:03:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:03",
+      "parent_file_sha256": "d814f7b2e8ee5ccdcbf792acc805fc0d7fca43aebca136a42ad337fa6fc0b383",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:03",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:04:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:04",
+      "parent_file_sha256": "43ea5c9fe4173eb94280f4840ad88aee785cf7dbf7e06db1d6b86bce92541254",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:04",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:05:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:05",
+      "parent_file_sha256": "08aec82a7ac1a7499c21f64a3bb5eeb9d89e2f7c2c277d309c535a7b3aa069a8",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:05",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:06:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:06",
+      "parent_file_sha256": "c60222fa5017206fa28747ae1bf6f8370031d4504d567cd594a333d51634b6c5",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:06",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:07:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:07",
+      "parent_file_sha256": "6f67bffa8bfaa74c3d35b5adb029d2b033cf64570b9ec79f7ccc0a4118d95296",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:07",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:08:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:08",
+      "parent_file_sha256": "2a6776ad6c5d4435ffceec6c4e1ed14d0026f7c546be80f342ba7bffbbab2064",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:08",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:09:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:09",
+      "parent_file_sha256": "e79e4eee1185dacf43065194c07f3b2e70d56e7658c051ef20be347035955981",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:09",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:10:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:10",
+      "parent_file_sha256": "43b3de0249ea307169f95f6b9e2c70dee9de0d05322c654c1db36ca2c805b76d",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:10",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:11:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:11",
+      "parent_file_sha256": "0710c012c32cf694e32e8c761364decbea03aa8f97b9f97262664be3100435a0",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:11",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:12:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:12",
+      "parent_file_sha256": "5b053ea25937854649cc3e6bb8c857c5e19efd8107d49ef568cdca565058ed3b",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:12",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:13:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:13",
+      "parent_file_sha256": "46ad0f3a584d555aa9e8ff9ed55632d173cd35d641dae895ad33c357db10a73f",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:13",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:14:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:14",
+      "parent_file_sha256": "841cd8ace1f4548d88c01150326f9ff2f91de1a74cc358078e155ea4b8bd717a",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:14",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:15:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:15",
+      "parent_file_sha256": "b6f45aacc4a696c55fd6968602c661833de2b57aabc19cb3864485012cd0306c",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:15",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:16:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:16",
+      "parent_file_sha256": "2bc29464b0e530e0c076ae1d03b6b5f4b94c9ca58b16571fe9dda86fc65568ef",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:16",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:17:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:17",
+      "parent_file_sha256": "1bbd66ea958f9ce4acf2039c617daf43584269cd0e62aa87f190a6ab7d410644",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:17",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:18:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:18",
+      "parent_file_sha256": "58c7f5e7cc7d9412a4fece9eb2fe0ed77dd6d3100b5bb47a80b33dd89ed30d66",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:18",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:19:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:19",
+      "parent_file_sha256": "cb0430412149a84a927fe1c75db601d8236da61396ab16c229aa47d90be537c3",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:19",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:20:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:20",
+      "parent_file_sha256": "a9edf660577216041a0c1b8d3193fcf6303cd70ab46483e2edef08ed3d9a0847",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:20",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:21:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:21",
+      "parent_file_sha256": "134daa9227ad4314261cf3c0c4971507760193996afb1f77e2fc772e3aa6647c",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:21",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:22:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:22",
+      "parent_file_sha256": "0603dfb8979fb0b31867211997f1bf79c64e30383808d33103c643e9b91864a3",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:22",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:01:23:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:01:23",
+      "parent_file_sha256": "0c53f79c4114b4197e44f85f31f67855a9cdbe619ed5f15978df9cc3bcaa532d",
+      "parent_recording_lineage": "synthetic:panns-projection:train:01:23",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:00:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:00",
+      "parent_file_sha256": "abe85378a7a0b299f167b3875d507b5e567a3650c0811bedef3f2703422379eb",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:00",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:01:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:01",
+      "parent_file_sha256": "50a5a30701d9fade640aad97a79156e09b6fb2fb00fba42e5cc4cd398e1a72f7",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:01",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:02:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:02",
+      "parent_file_sha256": "5d721d18c1db6df8f0ff9870e2ff1c01a847169fdce170e91475fd47d7f231c4",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:02",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:03:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:03",
+      "parent_file_sha256": "7a73ba69ff65b6da174e26a826689f9f5f756d3d70c49bbb115316e4c4f353ae",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:03",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:04:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:04",
+      "parent_file_sha256": "7ca2dc9560a34164e0783ac3f62055422646e9013bfc6a5692697c133a076d70",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:04",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:05:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:05",
+      "parent_file_sha256": "3275203c743c29d414e23b9f9da0e67a5545e877ebff2c33268d1d14b6ca697c",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:05",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:06:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:06",
+      "parent_file_sha256": "bae1c47a929b88cbd2473e4e553ddf58bdcc011dce065475b6d8b47a1eca9e67",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:06",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:07:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:07",
+      "parent_file_sha256": "da732ac826838ebad54e18b8c4a2385b04cb6e209379601a0636ac4ea188cf42",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:07",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:08:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:08",
+      "parent_file_sha256": "470b7b63f41efb129df0039f35418a92644cece48e0137c1bb1a216a2ab9c305",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:08",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:09:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:09",
+      "parent_file_sha256": "e6a3a7aaa0001dfc3b73db872ad31611fcf7bcec0cc160b20a77a3abdb59d1fd",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:09",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:10:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:10",
+      "parent_file_sha256": "0db7fe83a769942d14edfd8ecf1ae35bb9fd23311659433134be67a32a5cca6c",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:10",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:11:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:11",
+      "parent_file_sha256": "50066eeedf92ea7df779d06767a1e51178f61305ab804a0c75b5629f2d289c86",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:11",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:12:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:12",
+      "parent_file_sha256": "588d262ec10944c57168abe03aa2641b506162bb8049031a5bbfefb309c9e1d3",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:12",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:13:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:13",
+      "parent_file_sha256": "d138740735889a7e9cc0a1683a80675d7321cd875f31f443b32f514260a54b5a",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:13",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:14:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:14",
+      "parent_file_sha256": "7b6a1f6aa6cb6256aed2c7eceb0714704aeba3b5e7f83321aa260a2af87069d1",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:14",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:15:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:15",
+      "parent_file_sha256": "71478f70439d0f70af9e05da6ebd5c9da9ea8f68682c0567f6e7c3295fbda5bd",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:15",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:16:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:16",
+      "parent_file_sha256": "19245ec1ab2480a212f12f8a79c0992dae1d81e30e559149a53f147a56bd48a9",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:16",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:17:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:17",
+      "parent_file_sha256": "d98fcf1ea6987fb0e0b3921c626adedcfdd44db77e7d0bad79384a3aaa1e2a26",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:17",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:18:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:18",
+      "parent_file_sha256": "a2be65069a53611c4a185659d7c920368ad96b905b575f18296480d2084da79a",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:18",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:19:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:19",
+      "parent_file_sha256": "8bd2987dd704340fd93e0082f5b70db162e5615f35766b6a7f6a1a73be4a607d",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:19",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:20:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:20",
+      "parent_file_sha256": "315062c3cee8ad20516b67e9a8487cd4c24c1ee7ae8e1d9fc2899e447937a5a0",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:20",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:21:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:21",
+      "parent_file_sha256": "4f72f5f6577cbc700022b2c099beda4ba7d47ab974e2ac2961d37c54f23e6e50",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:21",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:22:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:22",
+      "parent_file_sha256": "75081a5f52ddbacd0d3a2acbcd1ffa836a262632391f26b36477f7bff25326c8",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:22",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:train:02:23:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "fit",
+      "inherited_split_role": "model_train_source_normal",
+      "parent_file_id": "synthetic:panns-projection:train:02:23",
+      "parent_file_sha256": "813b36ee9428619c5c25bdc4a1d7d5d9e1105493eb25deba6c176bf5b132cd05",
+      "parent_recording_lineage": "synthetic:panns-projection:train:02:23",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:calibration:00:00:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "threshold_calibration_source",
+      "parent_file_id": "synthetic:panns-projection:calibration:00:00",
+      "parent_file_sha256": "108adc939bc699790e71f52f9d99e1f5a34b5fd3444c9027f6e956d3c3695776",
+      "parent_recording_lineage": "synthetic:panns-projection:calibration:00:00",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:calibration:00:01:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "threshold_calibration_source",
+      "parent_file_id": "synthetic:panns-projection:calibration:00:01",
+      "parent_file_sha256": "deb8cc11f930411513d9895df60dc492cd1793a6e54ac36d8b64bdc169f17ecf",
+      "parent_recording_lineage": "synthetic:panns-projection:calibration:00:01",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:calibration:00:02:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "threshold_calibration_source",
+      "parent_file_id": "synthetic:panns-projection:calibration:00:02",
+      "parent_file_sha256": "43ccb55c68aa21c008d2a145832dc10261bfb0c0f715706bd79f79e8eb96e36a",
+      "parent_recording_lineage": "synthetic:panns-projection:calibration:00:02",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:calibration:00:03:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "threshold_calibration_source",
+      "parent_file_id": "synthetic:panns-projection:calibration:00:03",
+      "parent_file_sha256": "5cc5408edb857dda2b854535093a5a19f2bc97c3d4a9757412e7e412d3671dbb",
+      "parent_recording_lineage": "synthetic:panns-projection:calibration:00:03",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:calibration:00:04:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "threshold_calibration_source",
+      "parent_file_id": "synthetic:panns-projection:calibration:00:04",
+      "parent_file_sha256": "34ac4e226c0ed73ce2bb93de237df970ba49b5826bebcce2bb267fd0a21f008e",
+      "parent_recording_lineage": "synthetic:panns-projection:calibration:00:04",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:calibration:00:05:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "threshold_calibration_source",
+      "parent_file_id": "synthetic:panns-projection:calibration:00:05",
+      "parent_file_sha256": "8b37d29ee7073b45f267063b22a3ce0290a72697d73dc3291b8953893fd90ffa",
+      "parent_recording_lineage": "synthetic:panns-projection:calibration:00:05",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:calibration:01:00:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "threshold_calibration_source",
+      "parent_file_id": "synthetic:panns-projection:calibration:01:00",
+      "parent_file_sha256": "a410e170c58e62698f3ad58205e965f1258b14c3c4bad6fc1851f00d1822211b",
+      "parent_recording_lineage": "synthetic:panns-projection:calibration:01:00",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:calibration:01:01:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "threshold_calibration_source",
+      "parent_file_id": "synthetic:panns-projection:calibration:01:01",
+      "parent_file_sha256": "ff16688331961498c23f313f2a28c0ebd0cab818289d5272913707eda3af14d4",
+      "parent_recording_lineage": "synthetic:panns-projection:calibration:01:01",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:calibration:01:02:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "threshold_calibration_source",
+      "parent_file_id": "synthetic:panns-projection:calibration:01:02",
+      "parent_file_sha256": "2560a5cc4481dbae07e4870b6f683d1e96bf34beab15cac788928a2bbcff8fff",
+      "parent_recording_lineage": "synthetic:panns-projection:calibration:01:02",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:calibration:01:03:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "threshold_calibration_source",
+      "parent_file_id": "synthetic:panns-projection:calibration:01:03",
+      "parent_file_sha256": "e673f6c53062f4d47788ba0efd184eeb355655ba25a5ffaf1c79ce228d69d802",
+      "parent_recording_lineage": "synthetic:panns-projection:calibration:01:03",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:calibration:01:04:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "threshold_calibration_source",
+      "parent_file_id": "synthetic:panns-projection:calibration:01:04",
+      "parent_file_sha256": "6e8dae18601cd590fe2d2f3a52b7540618e4c7895802e7861c057db9ebb83e98",
+      "parent_recording_lineage": "synthetic:panns-projection:calibration:01:04",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:calibration:01:05:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "threshold_calibration_source",
+      "parent_file_id": "synthetic:panns-projection:calibration:01:05",
+      "parent_file_sha256": "355b7a49ea4b7fd36bdd2f8290990a600255c587cf43a16b3fe3a6d3da0c0953",
+      "parent_recording_lineage": "synthetic:panns-projection:calibration:01:05",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:calibration:02:00:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "threshold_calibration_source",
+      "parent_file_id": "synthetic:panns-projection:calibration:02:00",
+      "parent_file_sha256": "fa5fb24c862b734d01718b85dfb42635a470fad21ac1c9b729bb28a0ddcb388e",
+      "parent_recording_lineage": "synthetic:panns-projection:calibration:02:00",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:calibration:02:01:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "threshold_calibration_source",
+      "parent_file_id": "synthetic:panns-projection:calibration:02:01",
+      "parent_file_sha256": "64373c32902b66868162110a37f96755e0f0f321be21bfac4c5ac689155f7128",
+      "parent_recording_lineage": "synthetic:panns-projection:calibration:02:01",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:calibration:02:02:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "threshold_calibration_source",
+      "parent_file_id": "synthetic:panns-projection:calibration:02:02",
+      "parent_file_sha256": "e0bb1585fc309d226454698c38fbe9b1d11042fba1fd347a19b5ef8154d2af52",
+      "parent_recording_lineage": "synthetic:panns-projection:calibration:02:02",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:calibration:02:03:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "threshold_calibration_source",
+      "parent_file_id": "synthetic:panns-projection:calibration:02:03",
+      "parent_file_sha256": "cff2c7d322e7f2244f1e4d3cdfc140f727bb4dfdb14d1e4b82ad7400835d470a",
+      "parent_recording_lineage": "synthetic:panns-projection:calibration:02:03",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:calibration:02:04:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "threshold_calibration_source",
+      "parent_file_id": "synthetic:panns-projection:calibration:02:04",
+      "parent_file_sha256": "4debc1573ba8160dd3e5fa11206eb244feafdc96d1090ae44e90ee97465ec448",
+      "parent_recording_lineage": "synthetic:panns-projection:calibration:02:04",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:calibration:02:05:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "threshold_calibration_source",
+      "parent_file_id": "synthetic:panns-projection:calibration:02:05",
+      "parent_file_sha256": "56fd2d59f081fdcdd9f9a816632fe046909182f056c5930fe47dbae330bdee40",
+      "parent_recording_lineage": "synthetic:panns-projection:calibration:02:05",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:selection:00:00:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "model_selection_source",
+      "parent_file_id": "synthetic:panns-projection:selection:00:00",
+      "parent_file_sha256": "9f84493a69f3cf42af2694a4660ab27e99e228a0a2197c3ef0570f396b828ce4",
+      "parent_recording_lineage": "synthetic:panns-projection:selection:00:00",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:selection:00:01:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "model_selection_source",
+      "parent_file_id": "synthetic:panns-projection:selection:00:01",
+      "parent_file_sha256": "031a188f1e1ca0492561f3d38f0d921d5271da956cdd2103e10eea1acb905be5",
+      "parent_recording_lineage": "synthetic:panns-projection:selection:00:01",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:selection:00:02:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "model_selection_source",
+      "parent_file_id": "synthetic:panns-projection:selection:00:02",
+      "parent_file_sha256": "2e7a81d1abfe39a2a82b7c36b8d25bf236aff10eb913b5e177f05e9fcd1e88f5",
+      "parent_recording_lineage": "synthetic:panns-projection:selection:00:02",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:selection:00:03:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "model_selection_source",
+      "parent_file_id": "synthetic:panns-projection:selection:00:03",
+      "parent_file_sha256": "75df9eab5aea353f5f75d30147409ace07561fecd0b015d870510feecbf5b057",
+      "parent_recording_lineage": "synthetic:panns-projection:selection:00:03",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:selection:01:00:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "model_selection_source",
+      "parent_file_id": "synthetic:panns-projection:selection:01:00",
+      "parent_file_sha256": "f7f90f771155f7cd084736277b9462dc068e54e9b643846febd5452d3affc5fd",
+      "parent_recording_lineage": "synthetic:panns-projection:selection:01:00",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:selection:01:01:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "model_selection_source",
+      "parent_file_id": "synthetic:panns-projection:selection:01:01",
+      "parent_file_sha256": "e8a42ce352259932a1c38aafec3005ed672b2c2b10f693027588617314386539",
+      "parent_recording_lineage": "synthetic:panns-projection:selection:01:01",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:selection:01:02:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "model_selection_source",
+      "parent_file_id": "synthetic:panns-projection:selection:01:02",
+      "parent_file_sha256": "b5a052e3e1541909824d7457542516ef528eb3621fc1035f27721f38dc052e06",
+      "parent_recording_lineage": "synthetic:panns-projection:selection:01:02",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:selection:01:03:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "model_selection_source",
+      "parent_file_id": "synthetic:panns-projection:selection:01:03",
+      "parent_file_sha256": "e868d6b7991b447fd722f9394e47d05e8890fbd6ec230aed16a8e1e5fe510ae5",
+      "parent_recording_lineage": "synthetic:panns-projection:selection:01:03",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:selection:02:00:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "model_selection_source",
+      "parent_file_id": "synthetic:panns-projection:selection:02:00",
+      "parent_file_sha256": "26f7b7bec1d2410ced9cd0b036ca28d4514dbe04b01da9d7d6328f1777a5b4fe",
+      "parent_recording_lineage": "synthetic:panns-projection:selection:02:00",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:selection:02:01:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "model_selection_source",
+      "parent_file_id": "synthetic:panns-projection:selection:02:01",
+      "parent_file_sha256": "53358dd3b5315e014008366de277f900825de14588d3583a231fd09b25932aff",
+      "parent_recording_lineage": "synthetic:panns-projection:selection:02:01",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:selection:02:02:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "model_selection_source",
+      "parent_file_id": "synthetic:panns-projection:selection:02:02",
+      "parent_file_sha256": "bb1d5d0572538e53d5c00910f30616ad44e8626d2510b455321219e9fc382ff6",
+      "parent_recording_lineage": "synthetic:panns-projection:selection:02:02",
+      "start_sample": 0
+    },
+    {
+      "artifact_id": "synthetic:panns-projection:selection:02:03:window:0",
+      "artifact_kind": "window",
+      "end_sample": 32000,
+      "inherited_access_class": "development",
+      "inherited_split_role": "model_selection_source",
+      "parent_file_id": "synthetic:panns-projection:selection:02:03",
+      "parent_file_sha256": "eaaf0eed89d2d7a25b25862d93375b2803449e1384bca6a1f21a106a45558819",
+      "parent_recording_lineage": "synthetic:panns-projection:selection:02:03",
+      "start_sample": 0
+    }
+  ]
+}

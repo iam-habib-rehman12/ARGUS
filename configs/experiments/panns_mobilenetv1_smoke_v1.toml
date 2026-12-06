@@ -1,0 +1,35 @@
+schema_version = 1
+experiment_id = "panns-mobilenetv1-generated-audio-smoke-v1"
+leakage_config = "configs/leakage/mimii_due_pump_development_v2.toml"
+upstream_revision = "d2f4b8c18eab44737fcc0de1248ae21eb43f6aa4"
+upstream_code_license = "MIT"
+
+[checkpoint]
+name = "MobileNetV1_mAP=0.389.pth"
+record = "https://zenodo.org/records/3987831"
+published_md5 = "a419303e1c88aa1b9d2ac3811563d371"
+sha256 = "5f1d094310e439620b63d377e89e69bc663b782f1c242c0695ceb5db6db4271f"
+license = "CC-BY-4.0"
+
+[upstream_sha256]
+"models.py" = "7f9af440395ace5160bbb51d654a0dc35fb887fbf5edecb12da61ff6efb306d9"
+"pytorch_utils.py" = "1464fcfbfc0fe4c55f690f6b39e1c80eeed5de1e7fd1b7fd30334d304de7dbe9"
+"LICENSE.MIT" = "7e540655d851d9737fafaa9f0cbd064c3a29bdfe5e937ee07a09360f85161975"
+
+[frontend]
+sample_rate = 32000
+window_size = 1024
+hop_size = 320
+mel_bins = 64
+fmin = 50
+fmax = 14000
+classes_num = 527
+
+[smoke]
+input_rate_hz = 16000
+window_samples = 32000
+embedding_dimension = 1024
+torch_threads = 1
+warmup_runs = 5
+measured_runs = 30
+fixture_frequencies_hz = [[330, 780], [550, 1200]]

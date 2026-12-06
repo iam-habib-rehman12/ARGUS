@@ -13,3 +13,11 @@
 
 # Binary governance and source documents must never be text-normalized.
 *.pdf binary
+
+# Preserve the original bytes of experiment receipts recorded with CRLF.
+docs/audits/b5_knn_noise_v1/approval.json -text !eol
+docs/audits/b5_knn_noise_v1/scope.json -text !eol
+results/experiments/b5_cosine_5nn_v1/generated_integration.json -text !eol
+results/experiments/b5_cosine_5nn_v1/scope_preflight.json -text !eol
+results/experiments/panns_projection_smoke_v1/report.json -text !eol
+results/experiments/panns_section_adaptation_v1/generated_report.json -text !eol

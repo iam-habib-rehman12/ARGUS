@@ -1,0 +1,25 @@
+experiment_id = "b5-cosine-5nn-noise-v1"
+seed_order = [22082026, 22082027, 22082028]
+arms = ["control", "treatment"]
+conditions = ["clean", "demand_snr_+12db", "demand_snr_+6db", "demand_snr_+0db", "demand_snr_-6db"]
+maximum_calibration_fpr = 0.10
+neighbors = 5
+
+[audio_open_budget]
+model_train_source_normal = 2700
+threshold_calibration_source = 60
+model_selection_source = 120
+augmentation_noise_eval_only = 108
+augmentation_noise_train_only = 0
+normal_validation_source = 0
+reserved_target_adaptation_normal = 0
+final_source_test = 0
+final_target_test = 0
+
+[bindings]
+contract = ["configs/experiments/b5_matched_reference_contract_v1.toml", "5c013b284f2710988726a7bad128f957cea75ecdc37fe9e38c3bbbe84c90f407"]
+features = ["configs/preprocessing/mimii_due_pump_features_v1.toml", "2b764ffad795e7bb6447126243ed349613bf92435f33aa2cc8661e663832cc11"]
+fit_receipt = ["outputs/b5_paired_fit_launch_v1/receipt.json", "6660ceb7c4e392bddbb827ba3afa3c81f2687daebc760308b7c71564064e4221"]
+freeze = ["outputs/b5_paired_fit_launch_v1/frozen/freeze.json", "d71c7efcc93166632dee7dd62b95e7798fcbb6817ebd3c6847aa130aca28a1e0"]
+mahalanobis = ["outputs/b5_paired_evaluation_v1/report.json", "eb155608aeaf05b839f32fedb8ec8a78940861c5131935a09b01238bc2f81394"]
+clean_cosine = ["outputs/b5_cosine_5nn_v1/report.json", "326e6f7a1c68d27428ea7d40a44dd6daec035a1ec590b82b1f692275dc95ba9d"]

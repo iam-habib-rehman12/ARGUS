@@ -1,0 +1,16 @@
+candidate_id = "b5-cosine-5nn-deployment-v1"
+schema_version = 1
+seed_order = [22082026, 22082027, 22082028]
+profile_seed = 22082026
+training_parents_per_section = 900
+windows_per_recording = 5
+benchmark_fixture_seed = 22082026
+warmup_recordings = 8
+timed_recordings = 60
+
+[bindings]
+comparison_config = ["configs/experiments/b5_cosine_5nn_v1.toml", "408ce27d53bb7ff40a69b4d7434479c98417a9078571d5724c7980c615e8fd59"]
+comparison_preflight = ["results/experiments/b5_cosine_5nn_v1/scope_preflight.json", "2d267b4d314cfc9b15e42e029a6c308d6b8c03da616e0509b80815a9e1d58143"]
+comparison_summary = ["results/experiments/b5_cosine_5nn_v1/source_summary.json", "4ae1471f3479ad926ed35c5455f3355d0ade25135226db72ebf4637d074dc83c"]
+comparison_report = ["outputs/b5_cosine_5nn_v1/report.json", "326e6f7a1c68d27428ea7d40a44dd6daec035a1ec590b82b1f692275dc95ba9d"]
+encoder_profile_limits = ["configs/models/synthetic_edge_profile_gate_v1.toml", "e46055272b46b4d0393861f7c793cec8e857b2231939092b2383ad109583c5ea"]

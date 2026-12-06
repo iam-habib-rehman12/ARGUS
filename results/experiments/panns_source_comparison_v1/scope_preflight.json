@@ -1,0 +1,33 @@
+{
+  "configuration_sha256": "435e2258f0cb060c08a451e2cd4a7e845b3e06c046f4afbf0dc80f36e8ff6b8a",
+  "experiment_id": "panns-source-comparison-v1",
+  "real_audio_opened": false,
+  "saved_baselines": {
+    "B1 handcrafted OCSVM": {
+      "false_positive_rate": 0.03333333333333333,
+      "recall": 0.23333333333333334,
+      "roc_auc": 0.5925,
+      "standardized_pauc_at_0_1": 0.5833333333333333
+    },
+    "B5 clean-trained": {
+      "false_positive_rate": 0.15555555555555556,
+      "recall": 0.3611111111111111,
+      "roc_auc": 0.6475,
+      "standardized_pauc_at_0_1": 0.5818713450292398
+    }
+  },
+  "source_input_scope": {
+    "calibration_membership_sha256": "ce2c4898fcb6abb0f8f324774bc64576cb6a6e1036eae6a3ffe9e17b1f3f5dfd",
+    "calibration_normals": 60,
+    "selection_members_and_parent_bytes_sha256": "6056e847c8093de61f03df3400edc11ab6e545ae436a710cc847cb9a4e590093",
+    "selection_recordings": 120,
+    "training_normals": 2700
+  },
+  "source_sha256": {
+    "scripts/prepare_panns_source_comparison.py": "94d35195be82687df4a9322f7ef717c5b7a9b6215972dc9045dba29b6d83b9e1",
+    "scripts/run_panns_mobilenetv1_smoke.py": "4fdbeaebd3d366e0d416b2067db2facba6430d2f889497b9973f68eaabdbc095",
+    "src/argus/models/panns_projection.py": "2aefbcfb50703d61d386cc0a33054f50d10bfcbb44479181ad96e4fac9ef2147",
+    "src/argus/models/panns_source_comparison.py": "1fd1aee4c148b4987ab4c75a7bfcb3b503a5885bc4de6268b53c4b1504a42e18"
+  },
+  "status": "archived_panel_verified"
+}

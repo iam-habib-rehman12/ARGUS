@@ -1,0 +1,19 @@
+{
+  "scope_id": "b5-cosine-5nn-v1",
+  "status": "SUPERVISOR_APPROVAL_REPORTED_BY_PROJECT_OWNER",
+  "reported_by": "Habib",
+  "reported_on": "2026-12-03",
+  "timezone": "Asia/Karachi",
+  "reported_reply": "yes, supervisor has accepted, start working on next step",
+  "configuration_sha256": "408ce27d53bb7ff40a69b4d7434479c98417a9078571d5724c7980c615e8fd59",
+  "scope_preflight_sha256": "2d267b4d314cfc9b15e42e029a6c308d6b8c03da616e0509b80815a9e1d58143",
+  "generated_integration_sha256": "afdf3697983eee1a72f0641ca22bafbf837d3929a47aaa217487209a0e74b46e",
+  "authorized_machine_parents": {
+    "model_train_source_normal": 2700,
+    "threshold_calibration_source": 60,
+    "model_selection_source": 120
+  },
+  "source_only_machine_catalog_reuse": true,
+  "noise_audio_authorized": false,
+  "protected_roles_authorized": false
+}

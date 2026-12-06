@@ -1,0 +1,162 @@
+{
+  "admission_grant_id": "b5-matched-reference-input-admission-03-v3",
+  "approval_sha256": "1140e68d51ef328d1293fb8e7c9e2cb9a75e970c0d0e0ef98dfb9d1cb5a7de9e",
+  "arms": {
+    "pretrained": {
+      "section_macro": {
+        "false_positive_rate": 0.08333333333333333,
+        "recall": 0.18333333333333335,
+        "roc_auc": 0.6108333333333333,
+        "standardized_pauc_at_0_1": 0.5745614035087719
+      },
+      "sections": {
+        "00": {
+          "false_positive_rate": 0.15,
+          "recall": 0.3,
+          "roc_auc": 0.6174999999999999,
+          "standardized_pauc_at_0_1": 0.618421052631579
+        },
+        "01": {
+          "false_positive_rate": 0.05,
+          "recall": 0.05,
+          "roc_auc": 0.5675,
+          "standardized_pauc_at_0_1": 0.5
+        },
+        "02": {
+          "false_positive_rate": 0.05,
+          "recall": 0.2,
+          "roc_auc": 0.6475,
+          "standardized_pauc_at_0_1": 0.6052631578947368
+        }
+      },
+      "threshold": 1806.1147800093008
+    },
+    "pretrained_pca": {
+      "section_macro": {
+        "false_positive_rate": 0.11666666666666667,
+        "recall": 0.23333333333333334,
+        "roc_auc": 0.6033333333333334,
+        "standardized_pauc_at_0_1": 0.5789473684210527
+      },
+      "sections": {
+        "00": {
+          "false_positive_rate": 0.2,
+          "recall": 0.35,
+          "roc_auc": 0.615,
+          "standardized_pauc_at_0_1": 0.631578947368421
+        },
+        "01": {
+          "false_positive_rate": 0.1,
+          "recall": 0.1,
+          "roc_auc": 0.5475000000000001,
+          "standardized_pauc_at_0_1": 0.5
+        },
+        "02": {
+          "false_positive_rate": 0.05,
+          "recall": 0.25,
+          "roc_auc": 0.6475,
+          "standardized_pauc_at_0_1": 0.6052631578947368
+        }
+      },
+      "threshold": 111.211971545403
+    },
+    "random": {
+      "section_macro": {
+        "false_positive_rate": 0.11666666666666667,
+        "recall": 0.2833333333333333,
+        "roc_auc": 0.6475,
+        "standardized_pauc_at_0_1": 0.5789473684210527
+      },
+      "sections": {
+        "00": {
+          "false_positive_rate": 0.05,
+          "recall": 0.35,
+          "roc_auc": 0.615,
+          "standardized_pauc_at_0_1": 0.6842105263157895
+        },
+        "01": {
+          "false_positive_rate": 0.15,
+          "recall": 0.15,
+          "roc_auc": 0.6799999999999999,
+          "standardized_pauc_at_0_1": 0.5131578947368421
+        },
+        "02": {
+          "false_positive_rate": 0.15,
+          "recall": 0.35,
+          "roc_auc": 0.6475,
+          "standardized_pauc_at_0_1": 0.5394736842105263
+        }
+      },
+      "threshold": 1057.5339305585007
+    }
+  },
+  "authorized_parent_counts": {
+    "model_selection_source": 120,
+    "model_train_source_normal": 2700,
+    "threshold_calibration_source": 60
+  },
+  "catalog_sha256": "375d65fd1fcf5e2d4b0caa180ddd0c38f6ea5faf127ae9f1b9767e8128b4eee4",
+  "checkpoint_sha256": "5f1d094310e439620b63d377e89e69bc663b782f1c242c0695ceb5db6db4271f",
+  "comparators": {
+    "B1 handcrafted OCSVM": {
+      "false_positive_rate": 0.03333333333333333,
+      "recall": 0.23333333333333334,
+      "roc_auc": 0.5925,
+      "standardized_pauc_at_0_1": 0.5833333333333333
+    },
+    "B5 clean-trained": {
+      "false_positive_rate": 0.15555555555555556,
+      "recall": 0.3611111111111111,
+      "roc_auc": 0.6475,
+      "standardized_pauc_at_0_1": 0.5818713450292398
+    }
+  },
+  "configuration_sha256": "435e2258f0cb060c08a451e2cd4a7e845b3e06c046f4afbf0dc80f36e8ff6b8a",
+  "elapsed_seconds": 289.6997857999959,
+  "experiment_id": "panns-source-comparison-v1",
+  "opened": {
+    "model_selection_source": 120,
+    "model_train_source_normal": 2700,
+    "threshold_calibration_source": 60
+  },
+  "pca_minus_pretrained_macro": {
+    "false_positive_rate": 0.03333333333333334,
+    "recall": 0.04999999999999999,
+    "roc_auc": -0.007499999999999951,
+    "standardized_pauc_at_0_1": 0.004385964912280715
+  },
+  "pca_minus_pretrained_section_pauc": {
+    "00": 0.013157894736842035,
+    "01": 0.0,
+    "02": 0.0
+  },
+  "peak_process_working_set_bytes": 944807936,
+  "pretrained_minus_random_macro": {
+    "false_positive_rate": -0.03333333333333334,
+    "recall": -0.09999999999999998,
+    "roc_auc": -0.036666666666666625,
+    "standardized_pauc_at_0_1": -0.004385964912280715
+  },
+  "proposed_pca_advancement_screen": {
+    "checks": {
+      "higher_macro_pauc": true,
+      "no_section_loses_more_than_two_pauc_points": true,
+      "observed_macro_fpr_within_cap": false,
+      "recall_at_least_frozen_pretrained": true
+    },
+    "passed": false
+  },
+  "python_version": "3.12.10",
+  "report_sha256": "48a26f0629f6e7b56219d85c0ef2cb71f3fcf158cc684562334065849d48ce9a",
+  "source_sha256": {
+    "configs/leakage/mimii_due_pump_development_v2.toml": "b0f836aed3bd883b0660f82f56fcd94e67c13386bc893a26e18b522de0bf5d84",
+    "scripts/prepare_panns_source_comparison.py": "94d35195be82687df4a9322f7ef717c5b7a9b6215972dc9045dba29b6d83b9e1",
+    "scripts/run_panns_mobilenetv1_smoke.py": "4fdbeaebd3d366e0d416b2067db2facba6430d2f889497b9973f68eaabdbc095",
+    "scripts/run_panns_source_comparison.py": "e88270834bf1d5b13c2dbd712074ef025bc722483d6c65cd1bc5f5245662eefb",
+    "src/argus/models/panns_projection.py": "2aefbcfb50703d61d386cc0a33054f50d10bfcbb44479181ad96e4fac9ef2147",
+    "src/argus/models/panns_source_comparison.py": "1fd1aee4c148b4987ab4c75a7bfcb3b503a5885bc4de6268b53c4b1504a42e18"
+  },
+  "status": "completed",
+  "torch_threads": 6,
+  "torch_version": "2.7.1+cpu"
+}

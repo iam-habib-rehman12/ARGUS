@@ -1,0 +1,133 @@
+{
+  "experiment_id": "panns-mobilenetv1-generated-audio-smoke-v1",
+  "evidence_type": "synthetic_cpu_compatibility_only",
+  "status": "pass",
+  "schema_version": 1,
+  "config_sha256": "62ded50a07a68572f5a657212fc83295a2b562536984f5fd7b3ffe584c616e60",
+  "script_sha256": "4fdbeaebd3d366e0d416b2067db2facba6430d2f889497b9973f68eaabdbc095",
+  "dependency_lock_sha256": "9838aa08896a5c7d209a7dc5778b670c9d3c23afb4b4f195cc059ff4e4675ef7",
+  "upstream_revision": "d2f4b8c18eab44737fcc0de1248ae21eb43f6aa4",
+  "checkpoint_sha256": "5f1d094310e439620b63d377e89e69bc663b782f1c242c0695ceb5db6db4271f",
+  "checkpoint_bytes": 23639473,
+  "parameters": 5879759,
+  "frontend": {
+    "sample_rate": 32000,
+    "window_size": 1024,
+    "hop_size": 320,
+    "mel_bins": 64,
+    "fmin": 50,
+    "fmax": 14000,
+    "classes_num": 527
+  },
+  "fixtures": [
+    {
+      "artifact_id": "synthetic:panns-smoke:0:window:0",
+      "artifact_kind": "window",
+      "parent_file_id": "synthetic:panns-smoke:0",
+      "parent_file_sha256": "9b4ec4ad7aa28251d59ababbb7221cfa7f7751408985badc2204b66f3c2aab7c",
+      "inherited_split_role": "model_train_source_normal",
+      "inherited_access_class": "fit",
+      "parent_recording_lineage": "synthetic:panns-smoke:0",
+      "start_sample": 0,
+      "end_sample": 32000
+    },
+    {
+      "artifact_id": "synthetic:panns-smoke:1:window:0",
+      "artifact_kind": "window",
+      "parent_file_id": "synthetic:panns-smoke:1",
+      "parent_file_sha256": "eaa75ec8da21716924c2ab91eed540ad265f2d8ba473c35767a7186f87b0e752",
+      "inherited_split_role": "model_train_source_normal",
+      "inherited_access_class": "fit",
+      "parent_recording_lineage": "synthetic:panns-smoke:1",
+      "start_sample": 0,
+      "end_sample": 32000
+    }
+  ],
+  "lineage": {
+    "derivative_row_count": 2,
+    "unique_parent_recording_count": 2,
+    "artifact_kind_counts": {
+      "window": 2
+    },
+    "operation_authorization": {
+      "development_policy_id": "argus-development-access-v2",
+      "operation": "development_cache_write",
+      "protocol_family": "source_only_domain_generalisation",
+      "input_file_count": 2,
+      "input_file_ids_sha256": "0c8f01aa54aff929fa795b844a11c8182e29dc0f3ae4ad955b593e212bf7e5f1",
+      "role_counts": {
+        "model_train_source_normal": 2
+      },
+      "condition_counts": {
+        "normal": 2
+      },
+      "final_test_accessed": false
+    }
+  },
+  "input_sample_rate_hz": 16000,
+  "embedding_shape": [
+    1,
+    1024
+  ],
+  "embedding_sha256": [
+    "3e9bec215d3a183a35d36ebb1e7a076c952d6e62efbeec95743fe0c38ad26696",
+    "c42d4f59a06700d1db6d6d29253aed077ff8bc01a76eaa3f10ea7f94235b789d"
+  ],
+  "distinct_fixtures_produce_distinct_embeddings": true,
+  "bitwise_repeatable_in_process": true,
+  "cpu_profile": {
+    "batch_size": 1,
+    "torch_threads": 1,
+    "load_ms": 58129.64090000605,
+    "cold_first_window_ms": 279.59599999303464,
+    "warm_p50_ms": 45.65195000031963,
+    "warm_p95_ms": 54.82455000092158,
+    "warm_samples_ms": [
+      51.79070000303909,
+      45.22920001181774,
+      42.05720000027213,
+      41.38950000924524,
+      40.725500002736226,
+      41.311399996629916,
+      43.09050001029391,
+      47.28150001028553,
+      54.08479999459814,
+      56.52589999954216,
+      47.674500005086884,
+      47.292899995227344,
+      44.18860000441782,
+      45.37880000134464,
+      44.5155000052182,
+      44.310200013569556,
+      44.492700006230734,
+      51.412500004516914,
+      53.073199989739805,
+      50.65930000273511,
+      45.66389998944942,
+      46.721100006834604,
+      45.64000001118984,
+      42.260000001988374,
+      46.61649999616202,
+      42.34250000445172,
+      44.180500000948086,
+      55.42980000609532,
+      48.69840000174008,
+      49.45239999506157
+    ],
+    "preload_process_rss_bytes": 259985408,
+    "peak_process_working_set_bytes": 526725120
+  },
+  "runtime": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "python": "3.12.10",
+    "packages": {
+      "torch": "2.7.1+cpu",
+      "torchlibrosa": "0.1.0",
+      "librosa": "0.11.0",
+      "numpy": "2.3.5",
+      "scipy": "1.18.1",
+      "psutil": "7.2.2"
+    }
+  }
+}

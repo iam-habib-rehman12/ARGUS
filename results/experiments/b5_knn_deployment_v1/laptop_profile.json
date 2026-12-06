@@ -1,0 +1,83 @@
+{
+  "bank_sha256": "51050f494577348106cbee75d4467cd812356ad5ef4e408ce1998a4aeb74fc94",
+  "cold_first_recording_ms": {
+    "encoder_ms": 8.8598,
+    "end_to_end_ms": 19.9162,
+    "preprocessing_ms": 9.0582,
+    "scorer_ms": 1.9982
+  },
+  "configuration_sha256": "0bf9fab5e2505fbe6562492d7072e258f147e36701d640f49d48cec6d4ca31a5",
+  "deployment_manifest_sha256": "9e4a7d42f8f24faf5476050abd7802ab6128bc0953eb62f8d0ffcb936fee7079",
+  "embedding_bank_bytes": 6912000,
+  "encoder_architecture": {
+    "encoder_onnx_exported": true,
+    "estimated_macs_per_window": 7825408,
+    "estimated_peak_int8_activation_pair_bytes": 152064,
+    "export_engine": "onnx",
+    "parameters": 45131,
+    "unlisted_leaf_operators": []
+  },
+  "evidence_type": "laptop_cpu_generated_wav_timing",
+  "generated_lineage": {
+    "artifact_kind_counts": {
+      "window": 15
+    },
+    "derivative_row_count": 15,
+    "operation_authorization": {
+      "condition_counts": {
+        "normal": 3
+      },
+      "development_policy_id": "argus-development-access-v2",
+      "final_test_accessed": false,
+      "input_file_count": 3,
+      "input_file_ids_sha256": "2e774f6680cdc976242ea75d6585e9b0078db2373205a101fab014939bf54a94",
+      "operation": "development_cache_write",
+      "protocol_family": "source_only_domain_generalisation",
+      "role_counts": {
+        "model_selection_source": 3
+      }
+    },
+    "unique_parent_recording_count": 3
+  },
+  "peak_process_working_set_before_export_bytes": 323055616,
+  "profile_seed": 22082026,
+  "resident_process_working_set_before_export_bytes": 321433600,
+  "runtime": {
+    "cpu_threads": 1,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "torch": "2.7.1+cpu"
+  },
+  "seed_choice": "first_in_frozen_seed_order",
+  "setup_ms": 150.7509,
+  "source_sha256": {
+    "scripts/freeze_b5_knn_deployment.py": "643c06777e703ab8c9088b085e5eddf8e3ec52a32ed35f631a0deb1f1162ac80",
+    "scripts/profile_b5_knn_deployment.py": "be7f998f31c56035afc929955a276b1f662283a9ef8b6f542e3eb0ac8aa8e1d2",
+    "src/argus/edge/b5_knn_runtime.py": "978014b6c0ee753c7ab363df7abd1962448de5297ec5fb8e148917eb1f371024"
+  },
+  "status": "completed",
+  "timed_recordings": 60,
+  "warm_phase_ms": {
+    "encoder_ms": {
+      "max": 5.3166,
+      "p50": 4.7219,
+      "p95": 4.99206
+    },
+    "end_to_end_ms": {
+      "max": 15.6862,
+      "p50": 13.826450000000001,
+      "p95": 14.348545
+    },
+    "preprocessing_ms": {
+      "max": 9.3212,
+      "p50": 8.00545,
+      "p95": 8.337255
+    },
+    "scorer_ms": {
+      "max": 1.8207,
+      "p50": 1.0832000000000002,
+      "p95": 1.187245
+    }
+  },
+  "warmup_recordings": 8
+}
