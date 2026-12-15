@@ -1,0 +1,47 @@
+# Final-evaluation access policy — declares the two protected reporting
+# operations that the development policy (v2) deliberately withholds.
+#
+# This file is NOT the development policy. It does not relax the v2 matrix,
+# does not unseal any role for development, and is not consulted by
+# `load_leakage_spec`. It exists so that a single-shot final evaluation has a
+# reviewed, versioned permission declaration to bind against at PSD-G6.
+#
+# Loading this file grants nothing. The runtime gate in
+# `src/argus/governance/final_evaluation_gate.py` independently requires a
+# written authorization record, a matching protocol digest, a clean tree, a
+# matching producing commit, and a passing v2 leakage report.
+
+schema_version = 1
+policy_id = "argus-final-evaluation-access-v1"
+split_id = "mimii-due-pump-primary-v1"
+status = "PROSPECTIVE_DECLARATION_NOT_ACTIVE"
+
+[scope]
+mode = "single_shot_final_evaluation_only"
+requires_gate6_authorization = true
+requires_clean_worktree = true
+requires_matching_producing_commit = true
+requires_matching_protocol_digest = true
+development_policy_id = "argus-development-access-v2"
+real_data_execution_enabled = false
+authorised_data_query_budget = 0
+
+[operations.frozen_source_metric_reporting]
+allowed_roles = ["final_source_test"]
+allowed_conditions = []
+allowed_protocols = ["source_only_domain_generalisation"]
+permits_final_access = true
+maximum_executions = 1
+
+[operations.frozen_target_metric_reporting]
+allowed_roles = ["final_target_test"]
+allowed_conditions = []
+allowed_protocols = ["source_only_domain_generalisation"]
+permits_final_access = true
+maximum_executions = 1
+
+[forbidden_roles]
+roles = [
+  "normal_validation_source",
+  "reserved_target_adaptation_normal",
+]
