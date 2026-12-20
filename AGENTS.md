@@ -3,18 +3,18 @@
 ## Project
 
 **Argus: Noise-Robust and Domain-Generalised Acoustic Anomaly Detection for Low-Cost Edge Machine Monitoring**
-Undergraduate Final Year Project at MUET Jamshoro.
+Undergraduate Final Year Project at MUET Jamshoro (`DGNR-AAD-PSD-001` v3.0, `ADR-009`).
 
-Argus learns normal machine acoustic patterns, detects acoustically unusual behavior, evaluates robustness to ambient noise and generalization to unseen domains, and runs compact models on low-cost edge hardware backed by a lightweight FastAPI monitoring service.
+Argus is an applied **plug-and-play Raspberry Pi live industrial acoustic anomaly monitor** backed by frozen offline model-selection evidence (`B0`–`B5`, `PANNs`, `Cosine 5-NN`, `DEMAND` noise comparison). Offline ML experimentation is **frozen** as of `2026-12-19`: do not propose or run new offline training sweeps, dataset expansions, or ablation studies. All active engineering focuses on the 4-month edge completion plan (`docs/roadmap_4month_edge_completion.md`): live `16 kHz` microphone capture, 2-second sliding anomaly scoring, 30–60s on-device "Learn Normal" calibration, PyTorch-free ONNX Runtime INT8 execution on Raspberry Pi, offline-resilient SQLite outbox sync, a live auto-updating operator dashboard, and safe real-machine validation.
 
 ## Highest-Priority Principles
 
-1. **Evaluation validity comes before feature count.**
-2. Prevent data leakage: machine-ID, recording, temporal, environmental, and split contamination.
-3. Never fabricate datasets, samples, labels, metrics, experiments, hardware measurements, or claims.
-4. Keep all experiments reproducible, hash-pinned, and configuration-driven.
-5. Prefer a smaller, verified implementation over speculative complexity.
-6. Treat Codex as an implementation assistant, not the researcher or decision-maker.
+1. **Real-time edge reliability and honest measurement come before speculative features.**
+2. Preserve all frozen data-governance invariants: never contaminate splits or touch sealed MIMII DUE test roles.
+3. Never fabricate datasets, samples, labels, metrics, experiments, hardware measurements, or real-machine claims.
+4. Keep the deployed pipeline deterministic, configuration-driven, and reproducible on both laptop and Raspberry Pi.
+5. Prefer a smaller, verified, demo-ready implementation over speculative complexity.
+6. Offline ML research is frozen (`ADR-009`) — keep existing recorded benchmarks intact as model-selection justification and focus on live Pi deployment.
 
 ## Permanent Project Invariants
 

@@ -6,33 +6,34 @@
 |---|---|
 | Document | Project Specification Document (PSD) |
 | Document ID | `DGNR-AAD-PSD-001` |
-| Version | 2.1 |
-| Effective date | 2026-08-20 |
-| Planning horizon | August 2026 through May 2027 |
+| Version | 3.0 |
+| Effective date | 2026-12-19 |
+| Planning horizon | August 2026 through April 2027 (4-month edge completion phase: 20 Dec 2026 – 19 Apr 2027) |
 | Current controlled title (department-submitted proposal) | **Argus: Noise-Robust and Domain-Generalised Acoustic Anomaly Detection for Low-Cost Edge Machine Monitoring** |
 | Repository/package identifier | `Argus` / `argus` |
-| Project type | Undergraduate Computer Systems Engineering Final Year Project |
+| Project type | Undergraduate Computer Systems Engineering Final Year Project (Applied Edge Monitoring System) |
 | Registered delivery model | Three-student team with explicit ownership and cross-review |
-| Core research/MVP freeze target | March 2027 |
-| Deployment validation, thesis hardening and defence | April-May 2027 |
+| Offline model-selection freeze | **Frozen as of 2026-12-19 (`ADR-009`)** — no further offline ML experiments |
+| Active execution focus | Plug-and-play Raspberry Pi live acoustic anomaly monitor, on-device "Learn Normal" calibration, live dashboard, and real-machine field validation |
 | Official seminar, viva and submission dates/rubrics | **TBC from department-issued evidence; not inferred here** |
 | Maximum total budget | PKR 50,000 |
 | Recommended working budget | Approximately PKR 25,000-35,000 |
-| Status of results | **No experimental result or achieved performance is asserted in this document** |
+| Authoritative 4-month plan | `docs/roadmap_4month_edge_completion.md` (`ARGUS-RMP-EDGE-2026-12-V3`) |
 
-This PSD is the authoritative prospective contract for research scope,
-engineering scope, evaluation, implementation order, project management and
-completion from August 2026 through May 2027. Historical charters, decisions,
-reviews and receipts remain evidence of what was previously decided or done,
-but a conflicting legacy title, schedule or ownership statement does not
-override this PSD. Dataset-specific facts remain controlled by official source
-records, `docs/source_registry.md`, acquisition receipts and versioned
-manifests. Executable experiment protocols MUST comply with this PSD and MUST
-be versioned before use.
+This PSD is the authoritative prospective contract for Argus through April 2027.
+Version 3.0 (`ADR-009`, `D-094`) preserves the official department-submitted
+title, non-diagnostic safety boundary, zero-leakage data-governance invariants,
+and all completed offline model-selection evidence (`B0`–`B5`, `PANNs`,
+`Model P`, `Cosine 5-NN`, and matched `DEMAND` noise comparisons). It freezes
+all offline research experimentation as complete for model selection and
+redirects 100% of remaining project execution to building, deploying,
+benchmarking, and validating a **real-time Raspberry Pi live industrial
+machine acoustic anomaly monitor**.
 
-Version 2.1 aligns the title with the completed proposal proforma reported as
-submitted to the department on 2026-08-20. It does not change the research
-scope, evidence gates, team model or schedule established by version 2.0.
+Historical charters, decisions, reviews and receipts remain preserved evidence
+of what was previously decided or done. Dataset-specific facts remain controlled
+by official source records, `docs/source_registry.md`, acquisition receipts and
+versioned manifests.
 
 ### Normative language
 
@@ -44,14 +45,16 @@ scope, evidence gates, team model or schedule established by version 2.0.
 - **TBC/VERIFY** means evidence is not yet governed. It MUST NOT be replaced by
   a guess.
 
-### Evidence baseline at renewal
+### Evidence baseline at v3.0 pivot (2026-12-19)
 
-Repository evidence inspected for this revision indicates that governance,
-official MIMII DUE pump source registration, archive acquisition and a
-per-file manifest exist. The decoded waveform audit, immutable experimental
-split, leakage suite, preprocessing pipeline and all model experiments are not
-treated as complete by this PSD until their own acceptance evidence passes.
-This status statement is an evidence pointer, not an experimental result.
+Completed and frozen offline model-selection evidence in the repository
+includes zero-leakage governance (`MIMII DUE Pump` + `DEMAND`), classical and
+deep baselines (`B0`–`B5`, `PANNs`), negative ablations, and the selected
+compact architecture (**`B5` depthwise-separable CNN [45,131 params] +
+parent-distinct Cosine 5-NN + matched DEMAND noise training**), alongside
+initial ONNX/INT8 quantization, streaming buffer, SQLite outbox, and monitoring
+API modules. Protected MIMII DUE test roles remain sealed. No further offline
+ML experiments are required or scheduled under PSD v3.0.
 
 ---
 
@@ -66,15 +69,19 @@ model architecture, a Raspberry Pi model or a two-microphone system. Pump data
 may be the first controlled benchmark without changing the broader project
 identity.
 
-The project is a controlled empirical investigation of:
+The project is an applied Computer Systems Engineering FYP delivering a
+**plug-and-play low-cost Raspberry Pi acoustic anomaly monitor** backed by
+completed, frozen offline model-selection evidence:
 
-> **normal-only acoustic anomaly detection + noise robustness + domain
-> generalization + anomaly-score calibration + model compression + low-cost
-> edge deployment.**
+> **frozen compact noise-robust encoder (`B5`) + on-device "Learn Normal"
+> calibration + live 2-second streaming anomaly scoring + ONNX INT8 edge
+> execution + offline-resilient telemetry + live operator dashboard.**
 
-It is not primarily a dashboard, IoT application, competition submission,
-autoencoder reproduction or fault-classification system. The software
-prototype exists to operationalise and measure the research pipeline.
+The completed offline benchmark ladder (`B0`–`B5`, `PANNs`, `Cosine 5-NN`,
+`DEMAND` noise comparison) provides the quantitative engineering justification
+for the deployed model. All active work from December 2026 onward focuses on
+the live Raspberry Pi monitoring system and real-machine validation rather than
+additional offline research experiments.
 
 ### 1.1 Constraints
 
@@ -216,22 +223,45 @@ approved, evidence-backed unsuccessful outcome.
 | ER-13 | Laptop-versus-edge measurement and safe local normal-condition evaluation across changing environments, sessions and microphone positions. |
 | ER-14 | Configuration-driven runs with saved commit, environment, seed, manifest/split/config/model hashes, scores, metrics and thesis-ready generated tables/figures. |
 
-### 7.2 Essential engineering scope
+### 7.2 Essential engineering scope (Primary Active Focus under PSD v3.0)
 
-The project MUST implement, after its prerequisite gates:
+The project MUST deliver a working, measurable Raspberry Pi live machine
+monitoring appliance implementing:
 
-- audio capture and fixed-duration/sliding-window inference;
-- training-to-edge preprocessing parity;
-- model export using ONNX or another justified portable format;
-- quantised edge inference and local anomaly-score calculation;
-- a frozen threshold, temporal event logic and local event persistence;
-- bounded local buffering and safe resynchronisation when the backend is
-  unavailable;
-- a FastAPI backend, database, device registration, score/event ingestion,
-  health endpoint and model-version reporting;
-- a simple monitoring dashboard;
-- reproducible deployment instructions; and
-- automated tests for preprocessing parity, scoring and API/event contracts.
+- live `16 kHz` mono USB microphone capture (`sounddevice` / ALSA) with
+  sequence-gap invalidation and clipping/silence quality checks;
+- real-time **2-second sliding-window** anomaly score updates for any rotating
+  machine profile (not restricted to MIMII section IDs);
+- **on-device "Learn Normal" calibration (30–60 s)** that records a target
+  machine running normally, builds a local quantized normal reference bank, and
+  sets a conservative normal-only threshold automatically;
+- training-to-edge log-mel preprocessing parity;
+- **PyTorch-free edge inference** via **ONNX Runtime + NumPy** (`FP32` and
+  `INT8` encoder + quantized normal bank);
+- temporal `k`-of-`n` episode debouncing (`false_alarms_per_hour`) and
+  non-diagnostic inspection advisories;
+- bounded local SQLite WAL outbox buffering and idempotent resynchronisation
+  during network or server outages;
+- a lightweight HTTP / FastAPI monitoring backend with SQLite persistence,
+  device/model registration, score/event/health ingestion, and CSV export;
+- a **live auto-updating operator web dashboard** (real-time score readout,
+  Normal/Inspect status banner, rolling score timeline, alerts, and Pi system
+  health);
+- reproducible Raspberry Pi deployment packaging (`requirements-pi.txt`, setup
+  script, `systemd` services) and physical hardware latency/RAM/CPU/thermal
+  benchmarks;
+- safe real-machine normal-operation stability and live disturbance-response
+  validation; and
+- automated unit and integration tests for preprocessing parity, calibration,
+  ONNX inference parity, debouncing, outbox resync, and API contracts.
+
+> **Note on §7.1 & §8–§25 (Offline Research Scope):** Under `ADR-009`, offline
+> model selection is **frozen** using the completed source-development evidence
+> already recorded in the repository (`B0`–`B5`, `PANNs`, `Model P`, `Cosine
+> 5-NN`, `DEMAND` noise robustness). Unstarted offline matrix items (such as
+> cross-machine `MIMII DG`, `DCASE 2026` two-channel stretch experiments, and
+> further ablation sweeps) are **cancelled/out-of-scope** for PSD v3.0. All
+> completed governance and leakage invariants remain enforced.
 
 ## 8. Research scope
 
@@ -825,110 +855,33 @@ If these targets are not met, the team MUST report the measured result,
 confidence/uncertainty, failure analysis and bounded conclusion. Targets MUST
 NOT be weakened after seeing final-test results.
 
-## 31. Timeline: August 2026-May 2027
+## 31. Timeline: 4-Month Edge Completion Plan (Dec 2026 – Apr 2027)
 
-These are internal planning months. Official seminar, final-presentation,
-viva, thesis-submission dates, rubrics and portal rules remain TBC until
-department-issued evidence is received and governed.
+Under PSD v3.0 (`ADR-009`), the August–December 2026 data-governance and
+offline model-selection phases are complete and frozen. The active 4-month
+execution schedule (**20 December 2026 – 19 April 2027**) is controlled by
+`docs/roadmap_4month_edge_completion.md`:
 
-The normal workload MUST remain realistic around university obligations.
-Stretch work is removed before validity or thesis work is delayed.
+- **Month 1 (20 Dec 2026 – 17 Jan 2027) — Live Mic, 2s Sliding Scoring & On-Device Calibration:**
+  Machine-agnostic 2-second streaming pipeline, 30–60s "Learn Normal" local
+  calibration module, live `16 kHz` microphone capture, and end-to-end live
+  verification on laptop mic (**Gate E1**).
+- **Month 2 (18 Jan 2027 – 14 Feb 2027) — Pure ONNX Runtime & Live Dashboard:**
+  PyTorch-free `onnxruntime` + `numpy` edge engine with numerical parity checks,
+  auto-updating live web dashboard (1–2s polling, Normal/Inspect banner,
+  rolling chart, Pi health card), HTTP outbox sync worker, and Pi hardware
+  readiness (**Gate E2**).
+- **Month 3 (15 Feb 2027 – 14 Mar 2027) — Raspberry Pi Deployment & Hardware Benchmarks:**
+  Raspberry Pi OS + USB mic bring-up, `systemd` auto-start appliance packaging,
+  measured laptop-vs-Pi latency/RAM/CPU/thermal benchmarking, and 2–4 hour
+  unattended endurance + Wi-Fi outage soak test (**Gate E3**).
+- **Month 4 (15 Mar 2027 – 19 Apr 2027) — Real-Machine Validation, Thesis & Defense:**
+  Safe real-machine normal-operation false-alarm rate and live disturbance
+  response tests, thesis drafting from saved receipts, backup demo video, viva
+  slides, and live Pi defense rehearsal (**Gates E4 & E5**).
 
-### August 2026 - specification and research foundation
-
-**Goals:** freeze title/problem interpretation; renew this PSD; verify candidate
-sources/licences; create literature and experiment matrices; define RQ,
-hypotheses, metrics, manifest schema, split policy and leakage policy.
-
-**Exit:** the team can explain what is built, why every principal experiment
-exists, which data each stage may use and what makes evaluation valid.
-
-### September 2026 - data governance and audio pipeline
-
-**Goals:** approved dataset acquisition; checksums; metadata manifest;
-waveform/duplicate audit; immutable splits; executable leakage tests;
-sample-rate handling; log-mel extraction; caching; sanity plots and unit tests.
-
-**Exit:** every sample is traceable, all windows inherit a parent split and
-preprocessing is deterministic. No serious model proceeds before this exit.
-
-### October 2026 - classical and statistical baselines
-
-**Goals:** B0, handcrafted features, B1 OCSVM, B2 Gaussian/Mahalanobis,
-reusable evaluator, first source/target table and reproducible commands.
-
-**Exit:** the first scientifically valid benchmark table and score files can
-be regenerated from configuration.
-
-### November 2026 - autoencoder and pretrained baselines
-
-**Goals:** B3 normal-only AE; B4 frozen embedding baseline subject to licence
-and resources; scoring comparisons; normal-only threshold calibration;
-comparison with B1/B2.
-
-**Exit:** evidence shows whether deeper/frozen representations add value over
-simpler baselines.
-
-### December 2026 - compact CNN core model
-
-**Goals:** B5 compact encoder; normal-only objective; embedding extraction;
-selected normal-reference scoring; fair B1-B4 comparison; preliminary
-parameter/size analysis.
-
-**Exit:** the compact no-robustness control reliably trains and evaluates from
-configuration and the robustness experiment plan is frozen.
-
-### January 2027 - noise robustness
-
-**Goals:** clean versus incremental augmentation; controlled SNR and
-environmental-noise tests; gain/microphone variation if justified; at least
-three paired seeds for principal comparisons; source-target loss analysis.
-
-**Exit:** H1 has positive, negative or inconclusive reproducible evidence.
-
-### February 2027 - DG, scoring and ablations
-
-**Goals:** domain-balanced training; selected consistency/compactness
-ablation; anomaly-score and temporal-aggregation ablations; confidence
-intervals; final compact candidate; cross-machine validation where feasible.
-
-**Exit:** the contribution is isolated from the base architecture and the
-final candidate/scoring/aggregation are selected without protected-test use.
-
-### March 2027 - core research freeze and software MVP
-
-**Goals:** freeze model family, preprocessing, augmentation, scoring,
-aggregation and threshold logic; reproduce principal experiments; final
-leakage audit; ONNX/export and initial quantisation; prerecorded inference;
-FastAPI ingestion; database; minimal dashboard; initial model card.
-
-**Exit:** a complete research and software MVP exists, no essential research
-question depends on an unfinished feature and Gate 6 authorises one protected
-final evaluation. Central research experiments MUST NOT be postponed beyond
-March without a documented supervisor-reviewed reason.
-
-### April 2027 - edge deployment and local validation
-
-**Goals:** purchase or borrow gated hardware; microphone capture; buffering;
-portable/INT8 inference; latency/RAM/CPU measurement; safe local normal
-recordings; false-alarm analysis; laptop-edge comparison; integration and
-endurance tests. A two-microphone pilot is optional only if core work is
-healthy.
-
-**Exit:** the actual low-cost edge system is measured under a documented
-protocol, not merely demonstrated.
-
-### May 2027 - thesis freeze, reproducibility and defence
-
-**Goals:** regenerate final tables; final confidence intervals and error
-taxonomy; freeze hashes/configs/models/environment; complete thesis,
-limitations and negative results; audit clean reproduction; prepare demo,
-slides, viva and supervisor corrections; prepare a paper/preprint only if
-evidence justifies it.
-
-**Exit:** a clean checkout plus governed data instructions can reproduce the
-principal results, all essential outcomes are evidenced or documented as
-unsuccessful, and the thesis/defence match the frozen evidence.
+Official university seminar, viva, and submission dates remain TBC until
+department-issued evidence is received.
 
 ## 32. Team responsibilities
 
@@ -966,19 +919,22 @@ If participation changes, work MUST NOT be silently relabelled. The team MUST
 record the resourcing risk, reassign ownership with supervisor awareness and
 retain the independent cross-review requirement.
 
-## 33. Scope-control gates
+## 33. Scope-control gates (PSD v3.0 Active Engineering Gates)
+
+Historical research gates (`Gates 1–3`) are satisfied by the frozen
+source-development evidence (`B0`–`B5`, `PANNs`, `Cosine 5-NN`, `DEMAND` noise).
+Remaining execution is governed by five engineering and validation gates:
 
 | Gate | Required evidence | Work prohibited before passage |
 |---|---|---|
-| Gate 1 - Dataset | Official source/licence/version, governed manifest, decoded audit, approved split design and executable leakage checks. | Model development beyond trivial pipeline checks. |
-| Gate 2 - Baseline | B1 OCSVM, B2 statistical model, B3 AE and first separate source/target evaluation. | Advanced DG work. |
-| Gate 3 - Research | Reproducible B5 compact no-robustness model compared with baselines. | Complex robustness techniques and architecture expansion. |
-| Gate 4 - Hardware purchase | Laptop research MVP, exported model and approximate measured compute/memory requirements; current quotations. | Major hardware purchase. |
-| Gate 5 - Stretch | Essential experiment matrix substantially complete and thesis-critical work on schedule. | Two-channel models, distillation, explainability, mobile, continual/federated learning and other stretch scope. |
-| Gate 6 - Final test | Model family, preprocessing, augmentation, scoring, aggregation, threshold logic and all relevant hyperparameters frozen; final configuration signed off. | Opening/evaluating the protected final partition. |
+| **Gate E1 — Live Audio & Calibration** | 2-second sliding score updates, 30–60s on-device "Learn Normal" calibration, and live mic test on laptop. | Claiming live real-time operation. |
+| **Gate E2 — Pure ONNX & Live UI** | PyTorch-free `onnxruntime` + `numpy` edge engine passing parity tests, auto-updating live web dashboard, and offline-resync integration test. | Packaging for Raspberry Pi production service. |
+| **Gate E3 — Raspberry Pi Deployment & Soak** | Running Pi + USB mic `systemd` appliance, measured laptop-vs-Pi latency/RAM/CPU/thermal receipts, and 2–4h unattended soak + network-outage test. | Claiming physical edge readiness. |
+| **Gate E4 — Real-Machine Validation** | Documented normal-operation false-alarm rate and safe disturbance-response traces on 1–2 real running machines. | Claiming field stability on real machinery. |
+| **Gate E5 — Defense & Reproducibility** | Clean repo policy/test pass, finalized thesis matching saved receipts, live Pi demo rehearsal, and backup demo video. | Final submission sign-off. |
 
 Gate failures block dependent claims. A gate may be passed only by referenced
-artifacts and acceptance output, never by “mostly done”.
+artifacts and acceptance output, never by "mostly done".
 
 ## 34. Risk register and fallbacks
 
@@ -1065,42 +1021,28 @@ Contribution claims MUST be classified:
 
 Publication-quality novelty MUST NOT be claimed in advance.
 
-## 38. Definition of Done
+## 38. Definition of Done (PSD v3.0)
 
-The FYP is complete only when every essential requirement is either completed
-with evidence or explicitly documented as unsuccessful through a valid
-experiment and analysis.
+Under PSD v3.0 (`ADR-009`), the FYP is complete when the frozen model-selection
+evidence and the live Raspberry Pi monitoring system are verified end-to-end:
 
-Minimum completion evidence:
-
-- verified dataset pipeline and immutable manifests;
-- frozen, leakage-free evaluation with no unresolved leakage finding;
-- sanity, classical OCSVM, statistical and normal-only AE baselines;
-- frozen pretrained embedding baseline where feasible, or documented
-  supervisor-accepted infeasibility;
-- compact CNN control and proposed robustness/DG experiment;
-- clean/noise and source/target comparisons;
-- calibrated anomaly scoring, temporal aggregation, ROC-AUC and pAUC;
-- frozen-threshold metrics and false-alarm analysis;
-- one protected final-test evaluation after Gate 6;
-- FP32/exported/quantised comparison;
-- working edge inference and microphone capture;
-- FastAPI backend, database, buffering and minimal dashboard;
-- edge latency, RAM, CPU/model-size report where measurable;
-- safe local normal-condition evaluation;
-- multiple-seed principal results and confidence intervals where practical;
-- error analysis, limitations and preserved negative results;
-- reproducible final configurations, hashes, score files, figures and tables;
-- thesis and defence artifacts consistent with the frozen evidence.
-
-For any experiment to count as done, it MUST identify the question, permitted
-data roles, manifest/split/config/code/model identities, seed, per-recording
-scores, metrics, final-test status and failure notes. At least one non-author
-team member MUST reproduce each principal final result. A software demo,
-single seed, manually typed table or unexplained high score cannot satisfy the
-Definition of Done.
-
-The immediate post-specification implementation task is **Dataset Governance Foundation**:
-finalise the manifest schema, checksum support, deterministic
-split configuration, leakage tests and waveform validation. It MUST produce
-no model training or experimental performance result.
+- **Frozen model-selection evidence (complete):** zero-leakage governance,
+  immutable splits, and recorded source-development benchmarks (`B0`–`B5`,
+  `PANNs`, `Model P`, `Cosine 5-NN`, `DEMAND` noise comparison) with negative
+  results preserved honestly;
+- **Live edge pipeline:** working `16 kHz` USB microphone capture, 2-second
+  sliding-window scoring, and 30–60s on-device "Learn Normal" calibration;
+- **Portable edge runtime:** PyTorch-free `onnxruntime` + `numpy` INT8
+  inference passing numerical parity checks;
+- **Resilient backend & live dashboard:** HTTP/FastAPI service, SQLite WAL
+  outbox + backend persistence, offline-recovery tests, and auto-updating live
+  operator web dashboard displaying the non-diagnostic inspection advisory;
+- **Physical Raspberry Pi benchmarks:** measured latency (preprocessing,
+  inference, end-to-end), model/bank size, peak RAM, CPU, temperature, and
+  unattended endurance soak receipts;
+- **Real-machine validation:** safe normal-operation false-alarm analysis and
+  live acoustic disturbance-response traces on real running machinery without
+  fabricating physical fault-diagnosis claims;
+- **Clean repository & defense readiness:** passing `check_repository.py` and
+  automated test suite, thesis chapters matching saved receipts, live Pi demo,
+  and uncut backup video.

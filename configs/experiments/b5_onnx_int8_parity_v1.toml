@@ -1,0 +1,35 @@
+experiment_id = "b5-onnx-int8-compression-parity-v1"
+schema_version = 1
+seed_order = [22082026, 22082027, 22082028]
+windows_per_recording = 5
+maximum_calibration_fpr = 0.10
+static_calibration_parents_per_section = 32
+static_calibration_percentile = 99.99
+
+[limits]
+min_bn_fold_cosine_similarity = 0.99999
+max_bn_fold_abs_error = 0.0001
+min_int8_cosine_similarity = 0.995
+max_roc_auc_drift = 0.02
+max_pauc_drift = 0.02
+min_compression_ratio = 3.0
+
+[scope]
+mode = "generated_verification_by_default"
+real_data_requires_explicit_flag = true
+static_calibration_role = "model_train_source_normal"
+threshold_calibration_role = "threshold_calibration_source"
+evaluation_role = "model_selection_source"
+protected_roles = [
+  "normal_validation_source",
+  "reserved_target_adaptation_normal",
+  "final_source_test",
+  "final_target_test",
+]
+
+[bindings]
+deployment_config = ["configs/experiments/b5_knn_deployment_v1.toml", "0bf9fab5e2505fbe6562492d7072e258f147e36701d640f49d48cec6d4ca31a5"]
+deployment_manifest = ["results/experiments/b5_knn_deployment_v1/manifest.json", "9e4a7d42f8f24faf5476050abd7802ab6128bc0953eb62f8d0ffcb936fee7079"]
+model_config = ["configs/models/compact_cnn_v1.toml", "db73d84fbc43590aa2748f4c33fbf5c8c3fc0210837cf2ee025ba6adbfb0b2ca"]
+features_config = ["configs/preprocessing/mimii_due_pump_features_v1.toml", "2b764ffad795e7bb6447126243ed349613bf92435f33aa2cc8661e663832cc11"]
+development_policy = ["configs/leakage/mimii_due_pump_development_v2.toml", "b0f836aed3bd883b0660f82f56fcd94e67c13386bc893a26e18b522de0bf5d84"]

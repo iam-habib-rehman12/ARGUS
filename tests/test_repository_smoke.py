@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import csv
 import json
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -16,19 +17,29 @@ if str(SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(SRC_ROOT))
 
 import argus  # noqa: E402  (src path is established above)
+from argus.data.leakage import (  # noqa: E402
+    build_leakage_report,
+    load_leakage_spec,
+    serialize_report,
+)
 from argus.data.manifest import sha256_text_lf  # noqa: E402
 
 
 CHARTER_SHA256 = "dc9dd2af39497f4e5351d68f696afbaee8a1c75915b2b63fc0f356caceee437f"
 DAY7_REPORT_SHA256 = "a96547812ccf4d35dbabed3a05643bc6352234f32c54d8f78c7db48a6677d0e5"
+DAY7_PRODUCING_COMMIT = "9bf8ba592282da682cee970e99aff6ea0a7bc527"
+DAY7_V2_REPORT_SHA256 = "903d1da1634bc6da8a689fe26984c928af7f83910d1766d0d7365c320eae7907"
 DAY8_WINDOW_SHA256 = "d0c2f8eba52d6d5b3affc2734f1558f81ccb09f5d3dfe2781a76b7639a69c716"
 DAY8_METADATA_SHA256 = "a16bcf5bed617c2b38f6cd96bad0b171c752fdcd2338a57c03a46d15cea00072"
+DAY8_PRODUCING_COMMIT = "9d06514965c4734dc1d3ccc189703f94ba33fea0"
+DAY8_CURRENT_WAVEFORM_MODULE_SHA256 = "f4060683965e2250ce1c0dc83d027b7ce89a49c3218f7055bf266d34658308e1"
 DAY9_FEATURE_SHA256 = "2f97fba99681a53ed6429e772b7d65219300ee338bd9a373ca2dabfd2762b163"
 DAY9_METADATA_SHA256 = "654f2e9a75843cef62558ebc38bf0255a54775eb95c637ef01c74cd874f0386a"
 DAY10_METADATA_SHA256 = "1d2996c6fe725bf6f887519ae9cb0f19ebbeb17d30db8eed19379af133088599"
 DAY11_REPORT_SHA256 = "70575d5cb2269f6469a6d1c62f90f036a5dc2567ab7b9d2ffe2c44c3f04eef7c"
 DAY12_REPORT_SHA256 = "e2044cc300e756567b1a1cee6e18a803dac2c38580ea7ebb7421e2bfa1f23f71"
 DAY12_SCORE_SHA256 = "4ebb1675db626ea872d3bd410286bfbcd50d98780b6066a90885b94b97a340e0"
+DAY12_CURRENT_OCSVM_MODULE_SHA256 = "5b5417f6034a68d4cde9878c28370e90548d3c9b598a66ef9f0f51bf81a6853e"
 DAY13_REPORT_SHA256 = "2c31976c28387fe8344f20c78f85db21c0c5d50ff1160161b3ecc31573d318f8"
 DAY14_REPORT_SHA256 = "c25fb5c54a702ea67d66d00e2250c8c331fd6879a9facca8e2e7785c7ddad484"
 DAY15_REPORT_SHA256 = "6cdac94b5f0534decd7ab67b9cc0ed669e8f8f8f22b6aba223123260df11ec50"
@@ -67,6 +78,18 @@ DAY27_REPORT_SHA256 = "3265757c0d1c88cadaf737d1ec9d529a4516103cd762b5b241ce12f0e
 
 class RepositorySmokeTest(unittest.TestCase):
     """Verify that completed daily gates retain their evidence contracts."""
+
+    @staticmethod
+    def _git_blob_sha256_lf(commit: str, relative_path: str) -> str:
+        raw = subprocess.run(
+            ["git", "show", f"{commit}:{relative_path}"],
+            cwd=PROJECT_ROOT,
+            check=True,
+            capture_output=True,
+        ).stdout
+        lf, cr = bytes([10]), bytes([13])
+        normalized = raw.replace(cr + lf, lf).replace(cr, lf)
+        return hashlib.sha256(normalized).hexdigest()
 
     def test_package_imports(self) -> None:
         self.assertEqual(argus.__version__, "0.1.0")
@@ -1014,8 +1037,27 @@ class RepositorySmokeTest(unittest.TestCase):
             report["builder"]["config_sha256"],
         )
         self.assertEqual(
-            sha256_text_lf(PROJECT_ROOT / report["builder"]["module_path"]),
+            self._git_blob_sha256_lf(
+                DAY7_PRODUCING_COMMIT, report["builder"]["module_path"]
+            ),
             report["builder"]["module_sha256"],
+        )
+        v2_config_path = (
+            PROJECT_ROOT / "configs/leakage/mimii_due_pump_development_v2.toml"
+        )
+        v2_report_path = (
+            PROJECT_ROOT / "data/splits/mimii_due_pump_development_v2.leakage.json"
+        )
+        self.assertTrue(v2_report_path.is_file())
+        self.assertEqual(
+            sha256_text_lf(v2_report_path),
+            DAY7_V2_REPORT_SHA256,
+        )
+        v2_spec = load_leakage_spec(v2_config_path, PROJECT_ROOT)
+        rebuilt_v2 = serialize_report(build_leakage_report(v2_spec, v2_config_path))
+        self.assertEqual(
+            hashlib.sha256(rebuilt_v2.encode("utf-8")).hexdigest(),
+            DAY7_V2_REPORT_SHA256,
         )
         split_path = PROJECT_ROOT / report["source"]["split_csv_path"]
         self.assertEqual(
@@ -1097,8 +1139,14 @@ class RepositorySmokeTest(unittest.TestCase):
             metadata["builder"]["config_sha256"],
         )
         self.assertEqual(
-            sha256_text_lf(PROJECT_ROOT / metadata["builder"]["module_path"]),
+            self._git_blob_sha256_lf(
+                DAY8_PRODUCING_COMMIT, metadata["builder"]["module_path"]
+            ),
             metadata["builder"]["module_sha256"],
+        )
+        self.assertEqual(
+            sha256_text_lf(PROJECT_ROOT / metadata["builder"]["module_path"]),
+            DAY8_CURRENT_WAVEFORM_MODULE_SHA256,
         )
         self.assertEqual(
             metadata["builder"]["third_party_runtime_dependencies"], []
@@ -1407,8 +1455,14 @@ class RepositorySmokeTest(unittest.TestCase):
             "b70546b151264cb933da93cd817724ff1f6e8e11",
         )
         self.assertEqual(
-            sha256_text_lf(PROJECT_ROOT / report["builder"]["module_path"]),
+            self._git_blob_sha256_lf(
+                report["builder"]["git_commit"], report["builder"]["module_path"]
+            ),
             report["builder"]["module_sha256"],
+        )
+        self.assertEqual(
+            sha256_text_lf(PROJECT_ROOT / report["builder"]["module_path"]),
+            DAY12_CURRENT_OCSVM_MODULE_SHA256,
         )
         self.assertEqual(
             sha256_text_lf(
@@ -2331,6 +2385,22 @@ class RepositorySmokeTest(unittest.TestCase):
         self.assertIn("Technical lead and current primary implementer: Habib", definition)
         self.assertIn("Self-review must never be labelled independent", definition)
         self.assertIn("Every principal final result requires reproduction", definition)
+
+    def test_provenance_disposition_and_final_policy_separation_are_recorded(self) -> None:
+        disposition_path = (
+            PROJECT_ROOT
+            / "docs/audits/provenance_day7_day8_day12_builder_drift_2026_12_14_v1/disposition.md"
+        )
+        final_policy_path = (
+            PROJECT_ROOT / "configs/leakage/mimii_due_pump_final_v1.toml"
+        )
+        self.assertTrue(disposition_path.is_file())
+        self.assertTrue(final_policy_path.is_file())
+        disposition_text = disposition_path.read_text(encoding="utf-8")
+        self.assertIn("provenance-day7-day8-day12-disposition-2026-12-16-v1", disposition_text)
+        self.assertIn(DAY7_V2_REPORT_SHA256, disposition_text)
+        self.assertNotIn("C:\\Users\\", disposition_text)
+        self.assertNotIn("C:/Users/", disposition_text)
 
     def test_experiment_template_records_protected_data_roles(self) -> None:
         template = (PROJECT_ROOT / "docs/experiment_template.md").read_text(

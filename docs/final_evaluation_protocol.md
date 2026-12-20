@@ -6,7 +6,8 @@
 - Gate implementation: `src/argus/governance/final_evaluation_gate.py`
 - Driver: `scripts/run_final_evaluation.py`
 - Frozen state batch: `outputs/b5_paired_fit_launch_v1/frozen/freeze.json`
-- Prepared: 2026-12-14
+- Frozen cosine 5-NN deployment banks: `results/experiments/b5_knn_deployment_v1/manifest.json` (`outputs/b5_knn_deployment_v1/`) and `results/experiments/b5_knn_noise_v1/summary.json`
+- Prepared: 2026-12-16 (revised before any Gate 6 authorization existed)
 
 This document is the **reviewed plan** that a Gate 6 authorization must bind to
 by SHA-256. Editing this file changes the digest and invalidates any existing
@@ -14,30 +15,50 @@ authorization. That is intentional.
 
 ## 1. What this evaluation does
 
-Scores the protected final partition exactly once with the six frozen B5 states
-(three paired seeds × clean-trained control and DEMAND-augmented treatment),
-using the thresholds fitted during development. It produces:
+Scores the protected final partition (`final_source_test`, n = 360;
+`final_target_test`, n = 600) **exactly once** in a single simultaneous pass
+across the pre-frozen 3-seed paired B5 states (`22082026`, `22082027`,
+`22082028`), using the references, normal banks, and thresholds fitted strictly
+on clean source development data before Gate 6:
+
+1. **Primary Deployment Candidate Family (`cosine_5nn`, FP32 & Static INT8):**
+   - Clean-trained B5 + parent-distinct Cosine 5-NN (`b5_knn_deployment_v1`
+     banks and clean thresholds), evaluated in both native/exported FP32 and
+     static calibrated INT8 (`QuantizedNormalNeighborBank` + static INT8 encoder);
+   - DEMAND noise-trained B5 + parent-distinct Cosine 5-NN (`b5_knn_noise_v1`
+     clean-fitted banks and clean thresholds), evaluated in FP32 and static INT8.
+2. **Matched Parametric Reference Control (`mahalanobis`, FP32):**
+   - Clean-trained and DEMAND noise-trained B5 + section-conditional Ledoit–Wolf
+     shrinkage Mahalanobis (`freeze.json` centers, precisions, and clean
+     thresholds).
+
+It produces:
 
 - source-domain (`final_source_test`, n = 360) and target-domain
-  (`final_target_test`, n = 600) metrics per arm and seed;
+  (`final_target_test`, n = 600) metrics per pre-frozen arm, scorer, precision,
+  and seed;
 - the source-minus-target **domain gap** (Δ_domain) for both co-primary
-  endpoints;
-- per-section breakdowns, including sections that perform weakly.
+  endpoints (`roc_auc` and `standardized_pauc_max_fpr_0.1`);
+- FP32-versus-INT8 target-domain metric drift (PSD §25 / `H5`);
+- per-section breakdowns (`00`, `01`, `02`), including sections that perform
+  weakly.
 
 It does **not** retrain, refit references, recalibrate thresholds, select a
-model, tune an SNR, or compare candidate scorers. It is a measurement, not a
-search.
+winning model post-hoc, tune an SNR, or sweep neighbor counts. Every pre-frozen
+cell is reported unconditionally. It is a measurement, not a search.
 
 ## 2. Frozen inputs
 
 | Element | Binding |
 |---|---|
-| Encoder states | `freeze.json` → 6 `.npz` files, each SHA-256 pinned in the freeze |
+| Encoder states | `freeze.json` → 6 `.npz` files (3 seeds × clean control / DEMAND treatment), each SHA-256 pinned |
 | Input normaliser | per-mel mean/scale inside each `.npz`; shared across arms per seed |
-| Section references | per-section center + precision inside each `.npz` |
-| Thresholds | fitted from 60 clean calibration normals; stored per arm/seed |
-| Scoring rule | `mean:none` — arithmetic mean of five window scores, no standardisation |
-| Rejected alternatives | cosine 5-NN (source-development only), Model P (failed its screen) |
+| Cosine 5-NN normal banks (primary) | parent-distinct 900-parent/section clean training banks (`b5_knn_deployment_v1` & `b5_knn_noise_v1`) + deterministic `QuantizedNormalNeighborBank` (`int8`) |
+| Mahalanobis references (control) | per-section center + Ledoit–Wolf precision inside each `.npz` |
+| Static INT8 activation scales | percentile scales calibrated strictly on `model_train_source_normal` (`b5_onnx_int8_parity_v1.toml`) |
+| Thresholds | fitted strictly from the 60 clean `threshold_calibration_source` normals (`0.10` FPR cap); frozen prior to Gate 6 |
+| Scoring & aggregation rule | `mean:none` — arithmetic mean of five 2-second window scores, no score standardisation |
+| Rejected development alternatives | Model P center-compactness (`RETAIN_CLEAN_B5_CONTROL`), non-mean window pooling, PANNs fine-tuning/PCA |
 
 The freeze is verified by `verify_paired_freeze`, which re-derives every
 fingerprint and refuses any digest mismatch before scoring begins.
@@ -112,12 +133,16 @@ cell blocks the affected aggregate.
 
 - Physical recording/session/machine lineage is incompletely established for
   both partitions.
-- The Day 7/8/12 builder-module drift remains an open provenance finding; this
-  evaluation does not depend on those three receipts.
-- Three frozen-receipt smoke checks remain failing by design pending that
-  finding's disposition.
-- Real INT8 integer-runtime parity and physical edge measurements are outside
-  this protocol.
+- The Day 7/8/12 builder-module evolution is formally disposed in
+  `docs/audits/provenance_day7_day8_day12_builder_drift_2026_12_14_v1/disposition.md`
+  with preserved historical bytes and an active `argus-leakage-guard-v2` report
+  at `data/splits/mimii_due_pump_development_v2.leakage.json`.
+- Separate few-shot target-normal bank adaptation (`ADR-003`, using the 9
+  recordings in `reserved_target_adaptation_normal`) remains excluded from this
+  strict zero-shot `strict_source_only_dg` evaluation and may only be run as a
+  separately labelled post-Gate-6 secondary protocol if authorized.
+- Physical edge hardware latency and local normal-operation false-alarm
+  measurements are reported separately under `EXP-10`.
 
 ## 10. Why this exists
 

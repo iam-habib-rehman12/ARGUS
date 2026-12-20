@@ -13,10 +13,15 @@ import numpy as np
 import pytest
 import torch
 
+from argus.edge.onnx_int8_deployment import (
+    QuantizedNormalNeighborBank,
+    calibrate_and_quantize_encoder_static_int8,
+)
 from argus.evaluation.final_evaluation_kernel import (
     EvaluationWindow,
     require_matched_arms,
     score_arm,
+    score_arm_cosine_knn,
 )
 from argus.evaluation.final_evaluation_metrics import (
     domain_gap,
@@ -24,6 +29,7 @@ from argus.evaluation.final_evaluation_metrics import (
     evaluate_cell,
     paired_delta,
 )
+from argus.models.b5_cosine_knn import NormalNeighborBank
 from argus.models.compact_cnn import (
     CompactSectionEncoder,
     CompactCnnSpec,
@@ -207,6 +213,93 @@ class TestKernel:
                 features=features,
                 aggregation="max",
             )
+
+    def test_cosine_knn_fp32_and_static_int8_score_matched_cohorts(self, spec):
+        windows = build_windows(2)
+        features = build_features(len(windows), spec, seed=19)
+        model, standardizer, _ = build_state(spec, seed=11)
+
+        rng = np.random.default_rng(29)
+        blocks = []
+        for _ in SECTIONS:
+            block = rng.normal(size=(6, 5, spec.embedding_dimension)).astype(np.float32)
+            block /= np.linalg.norm(block, axis=2, keepdims=True)
+            blocks.append(block)
+        fp32_bank = NormalNeighborBank(tuple(blocks))
+        int8_bank = QuantizedNormalNeighborBank.from_fp32_bank(fp32_bank)
+
+        cal_std = standardizer.transform(
+            build_features(10, spec, seed=31), spec.time_frames, spec.mel_bins
+        )
+        int8_encoder, _, _ = calibrate_and_quantize_encoder_static_int8(
+            model,
+            cal_std,
+            calibration_split_roles=["model_train_source_normal"] * 10,
+        )
+
+        fp32_summary = score_arm_cosine_knn(
+            model=model,
+            standardizer=standardizer,
+            neighbor_bank=fp32_bank,
+            spec=spec,
+            windows=windows,
+            features=features,
+        )
+        int8_summary = score_arm_cosine_knn(
+            model=int8_encoder,
+            standardizer=standardizer,
+            neighbor_bank=int8_bank,
+            spec=spec,
+            windows=windows,
+            features=features,
+        )
+
+        require_matched_arms(fp32_summary, int8_summary)
+        assert np.all(np.isfinite(fp32_summary.scores))
+        assert np.all(np.isfinite(int8_summary.scores))
+        assert np.all((fp32_summary.scores >= 0.0) & (fp32_summary.scores <= 2.0))
+        assert np.max(np.abs(fp32_summary.scores - int8_summary.scores)) < 0.05
+
+    def test_cosine_knn_supports_external_embed_fn_and_rejects_ambiguous_encoder(self, spec):
+        windows = build_windows(1)
+        features = build_features(len(windows), spec)
+        model, standardizer, _ = build_state(spec)
+        rng = np.random.default_rng(41)
+        block = rng.normal(size=(5, 5, spec.embedding_dimension)).astype(np.float32)
+        block /= np.linalg.norm(block, axis=2, keepdims=True)
+        bank = NormalNeighborBank((block, block, block))
+
+        with pytest.raises(ValueError, match="exactly one"):
+            score_arm_cosine_knn(
+                standardizer=standardizer,
+                neighbor_bank=bank,
+                spec=spec,
+                windows=windows,
+                features=features,
+            )
+
+        def external_embed(standardized: np.ndarray, batch_size: int) -> np.ndarray:
+            with torch.no_grad():
+                _, emb = model(torch.from_numpy(standardized))
+                return emb.numpy().astype(np.float64)
+
+        via_fn = score_arm_cosine_knn(
+            embed_fn=external_embed,
+            standardizer=standardizer,
+            neighbor_bank=bank,
+            spec=spec,
+            windows=windows,
+            features=features,
+        )
+        via_model = score_arm_cosine_knn(
+            model=model,
+            standardizer=standardizer,
+            neighbor_bank=bank,
+            spec=spec,
+            windows=windows,
+            features=features,
+        )
+        np.testing.assert_allclose(via_fn.scores, via_model.scores, rtol=1e-12, atol=1e-12)
 
 
 class TestMetricLayer:

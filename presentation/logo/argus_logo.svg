@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="900" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">Argus logo</title>
+  <desc id="desc">Argus wordmark beside an eye mark whose pupil is an audio waveform.</desc>
+
+  <!-- Mark -->
+  <g transform="translate(30 30) scale(0.39)">
+    <path d="M76 256 Q256 96 436 256 Q256 416 76 256 Z"
+          fill="none" stroke="#0F2A4A" stroke-width="18"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="256" cy="256" r="70"
+            fill="none" stroke="#0F2A4A" stroke-width="14"/>
+    <g fill="#00A6C7">
+      <rect x="202" y="244" width="13" height="24" rx="6.5"/>
+      <rect x="226" y="228" width="13" height="56" rx="6.5"/>
+      <rect x="250" y="214" width="13" height="84" rx="6.5"/>
+      <rect x="274" y="228" width="13" height="56" rx="6.5"/>
+      <rect x="298" y="244" width="13" height="24" rx="6.5"/>
+    </g>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="290" y="150"
+        font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+        font-size="104" font-weight="700" letter-spacing="6"
+        fill="#0F2A4A">ARGUS</text>
+
+  <!-- Tagline -->
+  <text x="294" y="196"
+        font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+        font-size="27" font-weight="400" letter-spacing="2.2"
+        fill="#4A6278">ACOUSTIC ANOMALY DETECTION</text>
+</svg>

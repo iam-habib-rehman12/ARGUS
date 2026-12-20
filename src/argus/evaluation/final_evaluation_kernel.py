@@ -13,7 +13,7 @@ protected artifact.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Mapping, Sequence
+from typing import Callable, Mapping, Protocol, Sequence
 
 import numpy as np
 import torch
@@ -23,6 +23,14 @@ from argus.models.compact_cnn import score_known_sections, SpectralStandardizer
 
 WINDOWS_PER_RECORDING = 5
 SUPPORTED_AGGREGATIONS = ("mean",)
+
+
+class SectionNeighborScorer(Protocol):
+    """Protocol satisfied by `NormalNeighborBank` and `QuantizedNormalNeighborBank`."""
+
+    def scores(
+        self, embeddings: np.ndarray, labels: Sequence[int] | np.ndarray
+    ) -> np.ndarray: ...
 
 
 @dataclass(frozen=True)
@@ -88,53 +96,12 @@ def _group_records(
     return order, {record_id: tuple(by_record[record_id]) for record_id in order}
 
 
-def score_arm(
-    *,
-    model: torch.nn.Module,
-    standardizer: SpectralStandardizer,
-    references: Sequence[SectionReference],
-    spec: CompactCnnSpec,
+def _aggregate_recording_scores(
     windows: Sequence[EvaluationWindow],
-    features: np.ndarray,
-    aggregation: str = "mean",
+    record_order: tuple[str, ...],
+    grouped: Mapping[str, tuple[EvaluationWindow, ...]],
+    window_scores: np.ndarray,
 ) -> ArmScoreSummary:
-    """Score one frozen arm and average its five window distances per recording."""
-
-    if aggregation not in SUPPORTED_AGGREGATIONS:
-        raise ValueError(f"Unsupported aggregation: {aggregation!r}")
-    matrix = _validate_windows(windows, features, spec)
-    record_order, grouped = _group_records(windows)
-
-    sections = np.asarray([SECTION_TO_CLASS[window.section] for window in windows], dtype=np.int64)
-    standardized = standardizer.transform(matrix, spec.time_frames, spec.mel_bins)
-
-    previous_threads = torch.get_num_threads()
-    previous_deterministic = torch.are_deterministic_algorithms_enabled()
-    previous_warn_only = torch.is_deterministic_algorithms_warn_only_enabled()
-    try:
-        torch.set_num_threads(spec.cpu_threads)
-        torch.use_deterministic_algorithms(True)
-        model.eval()
-        embeddings: list[np.ndarray] = []
-        with torch.no_grad():
-            tensor = torch.from_numpy(standardized)
-            for start in range(0, tensor.shape[0], spec.batch_size):
-                _, embedding = model(tensor[start : start + spec.batch_size])
-                embeddings.append(embedding.detach().cpu().numpy().astype(np.float64))
-        stacked = np.concatenate(embeddings, axis=0)
-    finally:
-        torch.set_num_threads(previous_threads)
-        torch.use_deterministic_algorithms(previous_deterministic, warn_only=previous_warn_only)
-
-    if stacked.shape != (matrix.shape[0], spec.embedding_dimension):
-        raise ValueError("Encoder produced an unexpected embedding shape")
-    if not np.all(np.isfinite(stacked)):
-        raise ValueError("Encoder produced non-finite embeddings")
-
-    window_scores = score_known_sections(
-        stacked, sections, references, spec.embedding_dimension
-    )
-
     position = {
         (window.record_id, window.window_index): index
         for index, window in enumerate(windows)
@@ -161,6 +128,110 @@ def score_arm(
         sections=tuple(recording_sections),
         labels=tuple(recording_labels),
         scores=recording_scores,
+    )
+
+
+def _extract_deterministic_embeddings(
+    *,
+    model: torch.nn.Module | None,
+    embed_fn: Callable[[np.ndarray, int], np.ndarray] | None,
+    standardized: np.ndarray,
+    spec: CompactCnnSpec,
+) -> np.ndarray:
+    if (model is None) == (embed_fn is None):
+        raise ValueError("Provide exactly one of `model` or `embed_fn`")
+    if embed_fn is not None:
+        stacked = np.asarray(embed_fn(standardized, spec.batch_size), dtype=np.float64)
+    else:
+        assert model is not None
+        previous_threads = torch.get_num_threads()
+        previous_deterministic = torch.are_deterministic_algorithms_enabled()
+        previous_warn_only = torch.is_deterministic_algorithms_warn_only_enabled()
+        try:
+            torch.set_num_threads(spec.cpu_threads)
+            torch.use_deterministic_algorithms(True)
+            model.eval()
+            embeddings: list[np.ndarray] = []
+            with torch.no_grad():
+                tensor = torch.from_numpy(standardized)
+                for start in range(0, tensor.shape[0], spec.batch_size):
+                    out = model(tensor[start : start + spec.batch_size])
+                    embedding = out[1] if isinstance(out, tuple) else out
+                    embeddings.append(embedding.detach().cpu().numpy().astype(np.float64))
+            stacked = np.concatenate(embeddings, axis=0)
+        finally:
+            torch.set_num_threads(previous_threads)
+            torch.use_deterministic_algorithms(
+                previous_deterministic, warn_only=previous_warn_only
+            )
+
+    if stacked.shape != (standardized.shape[0], spec.embedding_dimension):
+        raise ValueError("Encoder produced an unexpected embedding shape")
+    if not np.all(np.isfinite(stacked)):
+        raise ValueError("Encoder produced non-finite embeddings")
+    return stacked
+
+
+def score_arm(
+    *,
+    model: torch.nn.Module,
+    standardizer: SpectralStandardizer,
+    references: Sequence[SectionReference],
+    spec: CompactCnnSpec,
+    windows: Sequence[EvaluationWindow],
+    features: np.ndarray,
+    aggregation: str = "mean",
+) -> ArmScoreSummary:
+    """Score one frozen Mahalanobis arm and average its five window distances per recording."""
+
+    if aggregation not in SUPPORTED_AGGREGATIONS:
+        raise ValueError(f"Unsupported aggregation: {aggregation!r}")
+    matrix = _validate_windows(windows, features, spec)
+    record_order, grouped = _group_records(windows)
+
+    sections = np.asarray([SECTION_TO_CLASS[window.section] for window in windows], dtype=np.int64)
+    standardized = standardizer.transform(matrix, spec.time_frames, spec.mel_bins)
+    stacked = _extract_deterministic_embeddings(
+        model=model, embed_fn=None, standardized=standardized, spec=spec
+    )
+    window_scores = score_known_sections(
+        stacked, sections, references, spec.embedding_dimension
+    )
+    return _aggregate_recording_scores(
+        windows, record_order, grouped, window_scores
+    )
+
+
+def score_arm_cosine_knn(
+    *,
+    standardizer: SpectralStandardizer,
+    neighbor_bank: SectionNeighborScorer,
+    spec: CompactCnnSpec,
+    windows: Sequence[EvaluationWindow],
+    features: np.ndarray,
+    model: torch.nn.Module | None = None,
+    embed_fn: Callable[[np.ndarray, int], np.ndarray] | None = None,
+    aggregation: str = "mean",
+) -> ArmScoreSummary:
+    """Score one frozen Cosine 5-NN arm (FP32, ONNX FP32, or Static INT8 + FP32/INT8 Bank)."""
+
+    if aggregation not in SUPPORTED_AGGREGATIONS:
+        raise ValueError(f"Unsupported aggregation: {aggregation!r}")
+    matrix = _validate_windows(windows, features, spec)
+    record_order, grouped = _group_records(windows)
+
+    sections = np.asarray([SECTION_TO_CLASS[window.section] for window in windows], dtype=np.int64)
+    standardized = standardizer.transform(matrix, spec.time_frames, spec.mel_bins)
+    stacked = _extract_deterministic_embeddings(
+        model=model, embed_fn=embed_fn, standardized=standardized, spec=spec
+    )
+    window_scores = np.asarray(neighbor_bank.scores(stacked, sections), dtype=np.float64)
+    if window_scores.shape != (matrix.shape[0],) or not np.all(np.isfinite(window_scores)):
+        raise ValueError("Cosine neighbor bank produced invalid window scores")
+    if np.any(window_scores < -1.0e-8):
+        raise ValueError("Cosine neighbor distances cannot be negative")
+    return _aggregate_recording_scores(
+        windows, record_order, grouped, np.maximum(window_scores, 0.0)
     )
 
 

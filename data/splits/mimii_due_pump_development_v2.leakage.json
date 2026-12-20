@@ -1,0 +1,125 @@
+{
+  "builder": {
+    "command": "python scripts/check_leakage.py",
+    "config_path": "configs/leakage/mimii_due_pump_development_v2.toml",
+    "config_sha256": "b0f836aed3bd883b0660f82f56fcd94e67c13386bc893a26e18b522de0bf5d84",
+    "deterministic_runtime_timestamp_omitted": true,
+    "module_path": "src/argus/data/leakage.py",
+    "module_sha256": "a2771e0aef4c51229b3785ee8230d746962bdbe9c5a220076ffe8504f7b62a03"
+  },
+  "check_results": [
+    {
+      "check": "recording_id_exclusivity",
+      "evidence_count": 4209,
+      "status": "pass"
+    },
+    {
+      "check": "exact_byte_identity_exclusivity",
+      "evidence_count": 4209,
+      "status": "pass"
+    },
+    {
+      "check": "role_and_access_class_inheritance",
+      "evidence_count": 4209,
+      "status": "pass"
+    },
+    {
+      "check": "known_parent_lineage_single_role",
+      "evidence_count": 0,
+      "status": "not_evaluable_all_lineage_unknown"
+    },
+    {
+      "check": "section_identity_separation",
+      "policy": "stratification_and_reporting_only_not_verified_machine_identity",
+      "status": "not_required_by_primary_protocol"
+    },
+    {
+      "check": "operation_permission_matrix",
+      "evidence_count": 12,
+      "status": "pass"
+    }
+  ],
+  "evidence_type": "leakage_guard_report",
+  "future_artifact_state": {
+    "real_derivative_rows_checked": 0,
+    "real_experiment_records_checked": 0,
+    "real_operation_records_checked": 0,
+    "status": "validators_ready_no_real_derivatives_or_experiments_yet",
+    "test_module": "tests/leakage/test_leakage_guard.py"
+  },
+  "guard_id": "argus-leakage-guard-v2",
+  "known_limitations": [
+    "parent-recording lineage is unknown and cannot be proven disjoint",
+    "sections are not verified physical-machine identities",
+    "unequal file hashes do not exclude re-encodings, excerpts, or near duplicates",
+    "future-artifact guards are tested with deliberate fixtures until real artifacts exist"
+  ],
+  "operation_policy": {
+    "development_policy_id": "argus-development-access-v2",
+    "final_access_operations": [],
+    "matrix_sha256": "a8a0b6ec8f8a05ddb6dbd3049816f9925f4ea3f913b20e2567e63582b6a5a6f1",
+    "operation_count": 12,
+    "operations": [
+      "development_cache_write",
+      "feature_selection",
+      "feature_transform_fitting",
+      "hyperparameter_selection",
+      "model_comparison",
+      "model_fitting",
+      "normal_only_threshold_fitting",
+      "normalization_fitting",
+      "reference_fitting",
+      "threshold_diagnostics",
+      "training_augmentation_input",
+      "training_diagnostics"
+    ]
+  },
+  "overall_status": "pass_with_known_lineage_limitation",
+  "recording_checks": {
+    "final_test_recording_count": 960,
+    "known_lineage": {
+      "cross_role_group_count": 0,
+      "known_lineage_group_count": 0,
+      "known_lineage_row_count": 0
+    },
+    "role_counts": {
+      "final_source_test": 360,
+      "final_target_test": 600,
+      "model_selection_source": 120,
+      "model_train_source_normal": 2700,
+      "normal_validation_source": 300,
+      "reserved_target_adaptation_normal": 9,
+      "threshold_calibration_source": 120
+    },
+    "row_count": 4209,
+    "unique_file_id_count": 4209,
+    "unique_file_sha256_count": 4209,
+    "unique_relative_path_count": 4209
+  },
+  "schema_version": 1,
+  "scope_guard": {
+    "audio_windowed": false,
+    "augmentation_performed": false,
+    "derivative_inheritance_validator_created": true,
+    "experiment_provenance_validator_created": true,
+    "features_extracted": false,
+    "final_test_accessed": false,
+    "model_scores_calculated": false,
+    "model_trained": false,
+    "normalization_fitted": false,
+    "operation_permissions_created": true,
+    "recording_split_revalidated": true,
+    "threshold_fitted": false
+  },
+  "source": {
+    "audio_audit_csv_path": "data/manifests/mimii_due_pump_audio_audit_v1.csv",
+    "audio_audit_csv_sha256": "49d22cd93c68444acb2dd16edb5d23bebfc0a1b326be3a2604225af0c90ee5f8",
+    "manifest_csv_path": "data/manifests/mimii_due_pump_recordings_v1.csv",
+    "manifest_csv_sha256": "999a2072415fe29d4e8b5f92d863f40edee93148bce2595fd5fbe74b93fb2d39",
+    "split_csv_path": "data/splits/mimii_due_pump_primary_v1.csv",
+    "split_csv_sha256": "80325ac404ba4989bb526a8e48ccd172e175f2a867cbca44566a95aa2db2bb8e",
+    "split_metadata_path": "data/splits/mimii_due_pump_primary_v1.meta.json",
+    "split_metadata_sha256": "e26c0a273c20b1e8d9369a68d08ab58a2ab1eda46d9cb65ba77e6627ae20369d"
+  },
+  "split_id": "mimii-due-pump-primary-v1"
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="57 157 398 198" width="398" height="198" role="img" aria-labelledby="title desc">
+  <title id="title">Argus</title>
+  <desc id="desc">An eye whose pupil is an audio waveform: acoustic anomaly detection.</desc>
+
+  <!-- Eye outline -->
+  <path d="M76 256 Q256 96 436 256 Q256 416 76 256 Z"
+        fill="none" stroke="#0F2A4A" stroke-width="18"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Pupil ring -->
+  <circle cx="256" cy="256" r="70"
+          fill="none" stroke="#0F2A4A" stroke-width="14"/>
+
+  <!-- Audio waveform inside the pupil -->
+  <g fill="#00A6C7">
+    <rect x="202" y="244" width="13" height="24" rx="6.5"/>
+    <rect x="226" y="228" width="13" height="56" rx="6.5"/>
+    <rect x="250" y="214" width="13" height="84" rx="6.5"/>
+    <rect x="274" y="228" width="13" height="56" rx="6.5"/>
+    <rect x="298" y="244" width="13" height="24" rx="6.5"/>
+  </g>
+</svg>

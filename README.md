@@ -1,234 +1,109 @@
 # Argus
 
-The [paired B5 fit runner](docs/b5_paired_fit_runner.md) fits and freezes the
-six encoder, reference and threshold states before the reserved evaluation
-stage. The fit launcher prints the exact scope for approval, and generated
-tests exercise scoring from its verified freeze with noise paired within
-each seed.
+**Noise-Robust and Domain-Generalised Acoustic Anomaly Detection for Low-Cost Edge Machine Monitoring**
 
-The approved [training-noise verification batch](docs/audits/b5_training_noise_verification_v1/closure.json)
-verified 160 DEMAND training parents across 10 archives on November 27, 2026.
-Its allowance is spent and the execution seal is closed. The
-[paired comparison plan](docs/b5_training_noise_and_paired_comparison.md) binds
-the adopted B5 recipe and requires the trained batch freeze before reserved
-evaluation-noise audio access.
+Undergraduate Computer Systems Engineering Final Year Project at **Mehran University of Engineering and Technology (MUET), Jamshoro** (`DGNR-AAD-PSD-001` v3.0 / `ADR-009`; learning handbook subtitle: *PumpGuard Edge*).
 
-The [B5 v3 metadata batch](docs/audits/b5_input_admission_v3_2026_11_27/closure.json)
-completed on November 27, 2026. It admitted the machine and noise metadata
-packages with one content open per input. The single allowance is spent and
-the execution seal is closed. The [restricted package consumer](docs/b5_admitted_package_consumer.md)
-binds supplied metadata to the closure and checks supplied machine waveform
-hashes and sample bounds. The approved
-[waveform verification batch](docs/audits/b5_machine_waveform_verification_v1/closure.json)
-verified 2,880 source machine parents and 14,400 sample windows on November 27,
-2026. Its allowance is spent and the execution seal is closed. The
-[reviewed scope](docs/b5_machine_waveform_verification_scope.md) records the
-four admission artifacts and machine cohort boundaries.
-The [producer path fix](docs/b5_machine_path_fix_v3.md) documents the generated
-manifest-to-reader verification behind this batch.
+Argus is a **plug-and-play Raspberry Pi live industrial acoustic anomaly monitor** backed by completed, frozen offline model-selection evidence (`B0`–`B5`, `PANNs`, `Cosine 5-NN`, and matched `DEMAND` noise robustness). Offline ML experimentation is frozen (`ADR-009`); active development focuses on live `16 kHz` microphone capture, 2-second sliding anomaly scoring, 30–60s on-device "Learn Normal" calibration for any rotating machine, PyTorch-free ONNX Runtime INT8 execution on Raspberry Pi, and a live auto-updating operator dashboard.
 
-The [B5 v2 execution package](docs/b5_input_admission_v2_execution_package.md)
-records the approved two-file metadata scope, source-bound wrapper and generated
-producer integration. The batch has been invoked; its allowance is spent and
-execution is sealed. Further real access requires a separate scope.
+The permitted operational claim is strictly bounded:
 
-The [B5 input reader v2](docs/b5_input_admission_reader_v2.md) carries fixed typed
-rejection codes into retained failure outcomes and preserves one-attempt debit,
-sequential stop and atomic publication rules. Generated fixtures verify the
-kernel; real metadata execution remains disabled.
+> **The observed machine sound is unusual relative to learned normal behaviour; inspection is recommended.**
 
-The [two-file B5 metadata activation](docs/b5_matched_reference_input_activation.md)
-records Habib's November 19 approval of one administrative batch. That batch
-has been invoked and its allowance is spent. Execution is sealed in both source
-copies; the original preparation and approval snapshots remain unchanged.
-The [diagnostics v2](docs/b5_input_admission_diagnostics_v2.md) now have a versioned
-reader integration. The next empirical prerequisite is a separately reviewed
-metadata scope and execution wrapper; the restricted package and authorized-buffer
-adapter remains subsequent source work. Real metadata access, audio and model
-experiments require their own batch scope.
+Argus does **not** claim exact mechanical fault diagnosis, remaining useful life (RUL) prediction, guaranteed failure prevention, or industrial safety certification.
 
-The approved B5 metadata stage completed on 2026-11-18. Both the administrative
-export and selection-only read allowances are spent. The
-[readiness guide](docs/b5_selection_readiness.md) links the private findings and
-the research disposition. Independent-unit inference is not ready; Habib
-[adopted the descriptive comparison](docs/audits/b5_selection_readiness_2026_11_18_v1/descriptive_amendment_decision.md).
-The November 19 metadata grant is separate; real model execution remains pending.
+---
 
-The [single-attempt B5 metadata reader](docs/b5_selection_metadata_reader.md)
-now has a fixed source admission binding, same-buffer hash verification and
-durable failure/no-retry accounting. Its historical scope review cannot renew
-the allowance. Real B5 execution remains disabled.
+## Verified Research & Engineering Standing (December 2026)
 
-The [generated B5 metadata boundary](docs/b5_generated_metadata_boundary.md)
-validates declared selection lineage, reports unknowns and contradictory
-groups, and connects complete generated support to feasibility arithmetic.
-It accepts no real metadata and leaves research/access decisions pending.
+1. **Zero-Leakage Data Governance (`MIMII DUE Pump` + `DEMAND`):**
+   - **MIMII DUE Pump** (`10.5281/zenodo.4740355`, CC BY-NC-SA 4.0): 4,209 mono 16 kHz 10 s PCM WAV files verified by SHA-256 and partitioned in `data/splits/mimii_due_pump_primary_v1.csv` (`2,700` train normal, `120` selection, `120` calibration). All four protected roles (`normal_validation_source` [300], `reserved_target_adaptation_normal` [9], `final_source_test` [360], `final_target_test` [600]) remain **100% sealed and unaccessed** under `argus-development-access-v2` (`data/splits/mimii_due_pump_development_v2.leakage.json`).
+   - **DEMAND Environmental Noise** (`10.5281/zenodo.1227121`): 17 archives (272 channels) partitioned at the archive level into 10 training archives (160 channels) and 7 disjoint evaluation archives (112 channels).
 
-The [B5 metadata and resampling feasibility packet](docs/b5_metadata_and_resampling_review.md)
-defines the proposed metadata scope and checks missing-cell risk using generated
-group structures. The completed structural read does not establish independent
-units; later metadata access and experiment decisions remain pending.
+2. **Source-Development Empirical Results (120-Recording Common Panel, 3 Paired Seeds):**
+   - **Classical & Pretrained Baselines (`docs/day41_review.md`, `docs/panns_source_comparison.md`):**
+     - `B0` 6-Feature Distance: `0.6267` macro ROC-AUC, `0.5658` pAUC@0.10, `10.00%` FPR, `26.67%` recall.
+     - `B1` 166-Feature RBF OCSVM: `0.5925` macro ROC-AUC, `0.5833` pAUC@0.10, **`3.33%` FPR**, `23.33%` recall (low-false-alarm classical reference).
+     - `B2` Shrinkage Mahalanobis: `0.6392` macro ROC-AUC, `0.5570` pAUC@0.10, `8.33%` FPR, `18.33%` recall.
+     - `B3` Dense Autoencoder (23.6k params): `0.6258` macro ROC-AUC, `0.5439` pAUC@0.10, `8.33%` FPR, `15.00%` recall.
+     - `B4` Frozen AudioSet PANNs MobileNetV1: `0.6108` macro ROC-AUC, `0.5746` pAUC@0.10 (`0.6100` after section fine-tuning; `0.6033` with 64-D PCA).
+     - `B5` Compact Depthwise-Separable CNN (45,131 params, 7.83 MMACs/window) + Mahalanobis: `0.6475` clean / `0.6706` noise-trained macro ROC-AUC (`0.5819` / `0.5673` pAUC@0.10).
+   - **Negative Ablations Faithfully Retained:** Non-mean temporal pooling (`max`, `top_2_mean`), per-section score standardisation (`results/experiments/b5_scoring_ablation_v1/`), and `Model P` section-center compactness (`docs/model_p_compactness_source_v1.md`) did not outperform the `mean:none` B5 control.
+   - **Primary Breakthrough — Parent-Distinct Cosine 5-NN & Matched DEMAND Augmentation (`docs/b5_cosine_5nn_comparison.md`, `docs/b5_knn_noise_comparison.md`):**
+     - Replacing unimodal Mahalanobis with parent-distinct Cosine 5-NN on the **exact same frozen clean B5 embeddings** raised clean ROC-AUC from `0.6475` to **`0.6978`** and pAUC@0.10 from `0.5819` to **`0.6447`** (`9.44%` FPR, `35.56%` recall).
+     - Across the 4 unseen DEMAND noise tiers (`+12, +6, 0, -6 dB`), **DEMAND noise-trained B5 + Cosine 5-NN** raised mean noisy ROC-AUC from `0.6613` to **`0.7099`**, mean noisy pAUC@0.10 from `0.6115` to **`0.6367`**, and reduced mean noisy FPR from `35.00%` to **`24.86%`** (`53.47%` recall; clean AUC **`0.7300`**, clean pAUC **`0.6550`**).
 
-The [B5 uncertainty and data-admission review draft](docs/b5_uncertainty_admission_contract.md)
-preserves adopted criteria and proposes simultaneous bounds for research review.
-A validator lists unresolved stage decisions; generated-only group resampling
-checks preserve complete paired recording vectors. Real-data execution remains
-disabled.
+3. **Edge Compression, Streaming Runtime & Monitoring MVP (`src/argus/edge/`, `src/argus/api/`):**
+   - **Laptop Timing (`docs/b5_knn_deployment_v1.md`):** `13.83 ms` warm p50 end-to-end per 10-second recording on single-thread CPU.
+   - **5-Variant ONNX / Static INT8 Compression Engine (`src/argus/edge/onnx_int8_deployment.py`, `scripts/run_b5_onnx_int8_parity.py`):** Compresses BN-folded B5 weights (>3.5×) and the 6.59 MiB FP32 Cosine 5-NN reference bank **4.00× to 1.65 MiB** (`QuantizedNormalNeighborBank`) with metric-drift verification ($\le 0.02$).
+   - **Streaming Agent, Offline Outbox & Dashboard (`src/argus/edge/agent.py`, `src/argus/api/service.py`):** 16 kHz mono ring buffer with sequence-gap invalidation, $k$-of-$n$ episode debouncer (`false_alarms_per_hour`), crash-safe SQLite WAL outbox with exponential backoff, REST ingestion API (stdlib HTTP + native FastAPI mode), claim-boundary guard, and inline-SVG operator dashboard.
 
-The [generated B5 noisy-selection evaluator](docs/matched_reference_noisy_selection.md)
-now verifies the complete paired condition/section grid with frozen clean
-references and thresholds. Research uncertainty and real-data execution remain
-pending.
+---
 
-The shared development-data boundary and prospective B5 source/environment/
-commit preflight are documented in [development access policy v2](docs/development_access_policy_v2.md).
-Protected recording roles remain excluded and real-data B5 execution remains
-disabled.
+## Authoritative Governance & Audit Ledger
 
-**Argus: Noise-Robust and Domain-Generalised Acoustic Anomaly Detection for Low-Cost Edge Machine Monitoring**
+- [`docs/project_specification.md`](docs/project_specification.md) — authoritative PSD v3.0 contract (Edge Deployment Pivot)
+- [`docs/decisions/ADR-009-edge-deployment-pivot.md`](docs/decisions/ADR-009-edge-deployment-pivot.md) — decision record freezing offline research and focusing on live Raspberry Pi deployment
+- [`docs/roadmap_4month_edge_completion.md`](docs/roadmap_4month_edge_completion.md) — active 4-month week-by-week edge completion plan (`2026-12-20` to `2027-04-19`)
+- [`docs/final_evaluation_protocol.md`](docs/final_evaluation_protocol.md) — prospective single-shot Gate 6 source/target evaluation plan (`NOT AUTHORISED / NOT EXECUTED`)
+- [`docs/audits/provenance_day7_day8_day12_builder_drift_2026_12_14_v1/disposition.md`](docs/audits/provenance_day7_day8_day12_builder_drift_2026_12_14_v1/disposition.md) — historical receipt preservation & v2 development leakage sealing
+- [`docs/dcase_task2_completion_plan.md`](docs/dcase_task2_completion_plan.md) — DCASE Task 2 literature mapping & completion roadmap
+- [`docs/learning/PumpGuard_Edge_Complete_Project_Learning_Handbook.md`](docs/learning/PumpGuard_Edge_Complete_Project_Learning_Handbook.md) — 40-chapter study & viva handbook
+- [`docs/requirements_traceability_matrix.md`](docs/requirements_traceability_matrix.md), [`docs/decision_log.md`](docs/decision_log.md), [`project/issues.json`](project/issues.json)
+- Closed B5 admission & verification receipts: [`b5_input_admission_v3`](docs/audits/b5_input_admission_v3_2026_11_27/closure.json), [`b5_machine_waveform_verification_v1`](docs/audits/b5_machine_waveform_verification_v1/closure.json), [`b5_training_noise_verification_v1`](docs/audits/b5_training_noise_verification_v1/closure.json), [`b5_paired_fit_runner`](docs/b5_paired_fit_runner.md).
 
-Argus is the repository codename for a MUET Computer Systems Engineering Final
-Year Project investigating whether noise augmentation, normal-only
-domain-generalized representation learning, and model compression can produce
-a useful acoustic anomaly detector for low-cost edge machine monitoring. The
-MIMII DUE pump data is the primary early benchmark, not the project title or
-the limit of its research scope.
+---
 
-The permitted system claim is deliberately narrow:
-
-> The observed machine sound is unusual; inspection is recommended.
-
-Argus does not claim exact fault diagnosis, remaining useful life, guaranteed
-failure prevention, or safety certification.
-
-## Current status
-
-MIMII DUE pump is the primary research benchmark, as specified by the PSD.
-The official DUE dataset provides source and target domains with differing
-operating/environmental conditions. DCASE 2020 MIMII remains an optional,
-secondary code path and is not replacing the active DUE study. See
-[`docs/decisions/ADR-008-mimii-due-primary.md`](docs/decisions/ADR-008-mimii-due-primary.md)
-and [`docs/due_demand_experiment_plan.md`](docs/due_demand_experiment_plan.md).
-
-Day 27 acquired all 17 Day 26-governed DEMAND 16 kHz archives and verified
-their published MD5 values, local SHA-256 values, ZIP CRC/path inventories and
-272 extracted-file CRC/SHA identities. Day 28 then reverified every candidate
-against its receipt-listed size, CRC32 and SHA-256 and decoded all 272 as
-16-bit PCM WAV: measured 16,000 Hz, one channel per file and 300.004 seconds
-per file. No exact full-file duplicates were observed. Four files hit a digital
-endpoint and nine are near-full-scale review candidates; these flags do not
-prove physical clipping. Day 28's unchanged committed-builder replay passed;
-the identity/readability audit is accepted, but its candidate manifest does
-not assign an augmentation role or admit audio. Day 29 keeps all 272 files
-unassigned pending the documented manual gates. No channel was selected, no real noise was mixed, no model or
-metric was run, no protected pump role was accessed, and no robustness claim
-was made.
-
-## Current governance
-
-- [`docs/project_specification.md`](docs/project_specification.md) — current
-  authoritative prospective specification through May 2027
-- [`docs/charter/Argus_Project_Charter_v1.0.pdf`](docs/charter/Argus_Project_Charter_v1.0.pdf)
-  — frozen historical charter evidence
-- [`docs/project_charter.md`](docs/project_charter.md)
-- [`docs/decision_log.md`](docs/decision_log.md)
-- [`docs/definition_of_done.md`](docs/definition_of_done.md)
-- [`docs/issue_tracker.md`](docs/issue_tracker.md)
-- [`docs/noise_augmentation_experiment_protocol.md`](docs/noise_augmentation_experiment_protocol.md)
-- [`project/issues.json`](project/issues.json)
-
-## Execution model
-
-The department-registered delivery model is a three-student team with the
-data/evaluation, modelling/research, and edge/systems roles defined in the PSD.
-Habib is the technical lead and current primary implementer, so technical work
-does not wait silently for an inactive contributor. Principal final results
-still require documented cross-review or reproduction by a non-author team
-member; no such review is claimed until evidence exists. Exact role acceptance
-and the department's assessment expectations are tracked as a manual
-supervisor-confirmation action.
-
-## Research order
-
-1. Evaluation validity
-2. Dataset and split correctness
-3. Reproducibility
-4. Baselines
-5. Domain-shift measurement
-6. Noise robustness
-7. Main model
-8. Edge deployment
-9. Backend and dashboard
-10. Extra features
-
-## Repository layout
+## Repository Layout
 
 ```text
-configs/             Versioned data, preprocessing, model, and experiment settings
-data/                Local data areas, manifests, and split definitions
-docs/                Charter, decisions, protocols, data governance, and reports
-outputs/             Ignored generated audits, figures, experiments, and reports
-project/             Repository-local issue tracker and scope labels
-scripts/             Reproducible command-line entry points
-src/argus/           Project Python package
-tests/               Unit, data, evaluation, and leakage tests
+configs/             Hash-pinned TOML/JSON data, model, leakage, and experiment specs
+data/                Local raw audio (gitignored), manifests, and frozen split v1 + v2 receipts
+docs/                PSD v2.1, ADRs, daily gate reviews, audit closures, and viva handbook
+outputs/             Gitignored local caches, frozen .npz states, banks, and SQLite DBs
+project/             Repository-local issue tracker (ARGUS-001 .. ARGUS-045)
+results/             Tracked JSON/CSV/SVG experiment receipts and baseline tables
+scripts/             Reproducible CLI entry points for experiments, parity checks, and servers
+src/argus/           Production package (audio, data, features, models, evaluation, edge, api, governance)
+tests/               Unit, integration, leakage, provenance, compression, and API contract tests
 ```
 
-Raw datasets, extracted audio, caches, model weights, and generated outputs
-must not be committed.
+Raw datasets, extracted audio, binary caches, model weights (`.onnx`, `.pt`, `.npz`), and runtime databases must never be committed (`configs/repository_policy.toml`).
 
-## Repository acceptance
+---
 
-Run the governance checker before every daily commit:
+## Repository Acceptance & Quick Commands
+
+Run the repository governance checker and test suite:
 
 ```powershell
 python scripts/check_repository.py
-python -m unittest discover -s tests -v
+python -m pytest -q
 ```
 
-The machine-readable boundary is `configs/repository_policy.toml`. Detailed
-rules are in `docs/data_governance.md`, `docs/repository_policy.md`, and
-`docs/configuration_policy.md`.
+Key reproducible CLI entry points:
+
+```powershell
+# 1. Audit Gate 6 preconditions (refuses protected access by default)
+python scripts/run_final_evaluation.py
+
+# 2. Run 5-variant B5 + Cosine 5-NN ONNX/INT8 compression parity check
+python scripts/run_b5_onnx_int8_parity.py
+
+# 3. Run 60-second end-to-end Edge Stream -> Static INT8 B5+5NN -> Outbox -> Dashboard smoke
+python scripts/run_edge_stream_demo.py
+
+# 4. Launch live Monitoring API & Operator Web Dashboard on http://127.0.0.1:8000
+python scripts/run_monitoring_server.py --host 127.0.0.1 --port 8000
+```
+
+---
 
 ## Python environment
 
-The student's Day 1 environment evidence records Python 3.12.10 and a passing
-53-test run. The frozen Day 14 core remains NumPy 2.3.5, Pillow 12.3.0 and
-scikit-learn 1.9.0. Day 22 adds CPU PyTorch 2.7.1 through the separate
-`requirements-day22-cnn-lock.txt` environment so the historical Day 14 lock
-remains reproducible. Pillow renders deterministic diagnostics; scikit-learn
-supplies classical models and covariance scoring; PyTorch supplies the compact
-CNN.
+The Day 1 and Day 14 reproducibility baseline pins Python 3.12.10 with NumPy 2.3.5, Pillow 12.3.0, and scikit-learn 1.9.0 (`requirements-lock.txt`), extended on Day 22 with CPU PyTorch 2.7.1 (`requirements-day22-cnn-lock.txt`). See [`docs/development_test_environment.md`](docs/development_test_environment.md).
 
-For the restored workspace-local Python 3.12.10 environment, pinned test tooling
-and the verified synthetic repair command, see
-[development test environment](docs/development_test_environment.md).
-
-The [matched-reference B5 contract](docs/matched_reference_b5_contract.md)
-provides a separate synthetic-tested clean-reference and scoring component.
-Its configuration keeps real-data execution disabled.
-
-The [three-cohort comparison smoke](docs/matched_reference_comparison_smoke.md)
-adds pairwise training/calibration/selection isolation checks and a reproducible
-synthetic CLI. Its focused suite passed 88 tests; encoder training and real-data
-execution remain disabled.
-
-The [paired training parity check](docs/matched_reference_training_parity.md)
-connects the B5 trainer to that controller using generated fixtures. It compares
-the clean-cache path with an identity epoch-feature hook under the same seeds
-and normalizer, with real-data execution still disabled.
-
-The [generated waveform augmentation bridge](docs/matched_reference_augmentation_bridge.md)
-adds verified in-memory WAV parents and full-parent noise mixing to paired B5
-training, retaining clean reference/calibration inputs. The
-[D4/D5 follow-through](docs/audits/d4_d5_followthrough_2026_11_11_v1/review.md)
-records the newly adopted recipe and criteria; uncertainty and real-data execution
-remain pending.
-
-Run these steps inside the intended project virtual environment, not the
-system Python. Install the locked runtime and CPU CNN distributions, then
-register this `src/`-layout project in the same interpreter without allowing
-pip to resolve transitive versions again:
+Run these steps inside the intended project virtual environment, not the system Python. Install the locked runtime and CPU CNN distributions, then register this `src/`-layout project in the same interpreter without allowing pip to resolve transitive versions again:
 
 ```powershell
 python -m pip install -r requirements-lock.txt -r requirements-day22-cnn-lock.txt
@@ -236,10 +111,7 @@ python -m pip install --no-deps -e .
 python -m pip check
 ```
 
-Do not substitute `python -m pip install -e ".[cnn]"` for the lock files: the
-editable extra can select newer transitive versions (for example, `joblib`)
-than the verified environment. Use the same active Python for installation
-and testing.
+Do not substitute `python -m pip install -e ".[cnn]"` for the lock files: the editable extra can select newer transitive versions (for example, `joblib`) than the verified environment. Use the same active Python for installation and testing.
 
 Run the suite only after installing the package and locked environment:
 
@@ -247,30 +119,11 @@ Run the suite only after installing the package and locked environment:
 python -m unittest discover -s tests -v
 ```
 
-## Active gate
+## Active Focus (4-Month Edge Completion Plan — Dec 2026 to Apr 2027)
 
-Day 27 acquisition, Day 28 waveform audit and Day 29 admission-prerequisite
-review are retained as historical gates. Day 30/31 validated the SNR and B5
-software path with generated fixtures only; they are not dataset results and
-make no augmentation-benefit claim. The 2026-10-04 project-owner decision
-reaffirms MIMII DUE pump as primary and keeps DCASE 2020 as a secondary,
-fixture-tested software path. DEMAND has project-owner authorization for
-controlled private use; this is not an independent legal finding and does not
-permit redistribution.
+Offline model selection (`B0`–`B5`, `PANNs`, `Model P`, `Cosine 5-NN`, and matched `DEMAND` noise comparison) is **frozen** (`ADR-009`). Active milestones follow [`docs/roadmap_4month_edge_completion.md`](docs/roadmap_4month_edge_completion.md):
 
-For the DUE path, the source-only waveform adapter, deterministic 10-train/7-
-held-out DEMAND archive assignment, and hash-pinned prospective B5 comparison
-are implemented. The initial schedule is fixed prospectively at three paired
-seeds and training augmentation probability 0.5 with SNRs 0, 6, and 12 dB; it
-has not been tuned or evaluated on real data. Nine generated-fixture tests
-cover the adapter and split safeguards. Day 36 adds a tested feature-level
-bridge: each epoch's augmented full-parent waveform is framed using the frozen
-window lineage, converted with the existing log-mel implementation, then
-passed through the unchanged B5 trainer hook. Exact clean-feature parity and
-rejection of invalid roles/shapes are tested. The real DUE manifest/split/cache
-orchestration and paired clean-versus-augmented experiment driver remain
-unfinished, so the experiment stays disabled. No real DUE+DEMAND mix,
-augmentation training run, or target-test score exists. The original split is
-unchanged, target final data remain protected, and parent/session lineage
-remains unknown. See ADR-008, `docs/day36_review.md`, and
-`docs/due_demand_experiment_plan.md`. Edge/dashboard work remains deferred.
+1. **Month 1 (Gate E1 — Live Audio & Calibration):** Machine-agnostic 2-second sliding scoring, 30–60s on-device "Learn Normal" calibration, and live microphone capture verified on laptop.
+2. **Month 2 (Gate E2 — Pure ONNX & Live Dashboard):** PyTorch-free `onnxruntime` + `numpy` INT8 edge runner and auto-updating live operator web dashboard with offline outbox resync.
+3. **Month 3 (Gate E3 — Raspberry Pi Deployment & Soak):** Standalone Raspberry Pi + USB mic `systemd` appliance, measured laptop-vs-Pi latency/RAM/CPU/thermal benchmarks, and 2–4 hour unattended soak test.
+4. **Month 4 (Gates E4 & E5 — Real-Machine Validation & Defense):** Real running machine normal-operation stability and live disturbance-response traces, thesis finalization from saved receipts, backup demo video, and viva defense readiness.

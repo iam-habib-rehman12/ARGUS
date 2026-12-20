@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title desc">
+  <title id="title">Argus app icon</title>
+  <desc id="desc">Rounded square icon with an eye whose pupil is an audio waveform.</desc>
+
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="#0F2A4A"/>
+
+  <g transform="translate(256 256) scale(0.72) translate(-256 -256)">
+    <path d="M76 256 Q256 96 436 256 Q256 416 76 256 Z"
+          fill="none" stroke="#F2F6FA" stroke-width="20"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="256" cy="256" r="70"
+            fill="none" stroke="#F2F6FA" stroke-width="15"/>
+    <g fill="#00C2E0">
+      <rect x="202" y="244" width="13" height="24" rx="6.5"/>
+      <rect x="226" y="228" width="13" height="56" rx="6.5"/>
+      <rect x="250" y="214" width="13" height="84" rx="6.5"/>
+      <rect x="274" y="228" width="13" height="56" rx="6.5"/>
+      <rect x="298" y="244" width="13" height="24" rx="6.5"/>
+    </g>
+  </g>
+</svg>
