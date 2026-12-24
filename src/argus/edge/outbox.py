@@ -18,6 +18,8 @@ from dataclasses import dataclass
 import json
 from pathlib import Path
 import sqlite3
+import threading
+import time
 from typing import Any, Callable, Mapping
 import urllib.error
 import urllib.request
@@ -66,7 +68,8 @@ class EdgeSQLiteOutbox:
         self.base_backoff_seconds = float(base_backoff_seconds)
         self.max_backoff_seconds = float(max_backoff_seconds)
 
-        self._conn = sqlite3.connect(self.db_path)
+        self._lock = threading.RLock()
+        self._conn = sqlite3.connect(self.db_path, check_same_thread=False)
         self._conn.row_factory = sqlite3.Row
         self._init_schema()
 
@@ -97,7 +100,8 @@ class EdgeSQLiteOutbox:
             )
 
     def close(self) -> None:
-        self._conn.close()
+        with self._lock:
+            self._conn.close()
 
     def enqueue(
         self,
@@ -115,32 +119,33 @@ class EdgeSQLiteOutbox:
 
         serialized = json.dumps(dict(payload), sort_keys=True, separators=(",", ":"), allow_nan=False)
         inserted = False
-        with self._conn:
-            existing = self._conn.execute(
-                "SELECT id, delivered, payload_json FROM outbox_queue WHERE item_uuid = ?",
-                (item_uuid,),
-            ).fetchone()
-            if existing is None:
-                self._conn.execute(
-                    """
-                    INSERT INTO outbox_queue
-                        (item_uuid, kind, payload_json, created_at_utc, attempts, next_attempt_utc, delivered)
-                    VALUES (?, ?, ?, ?, 0, ?, 0)
-                    """,
-                    (item_uuid, kind, serialized, float(now_utc), float(now_utc)),
-                )
-                inserted = True
-            elif kind == "event" and existing["payload_json"] != serialized:
-                # An active anomaly episode updated its end_timestamp / peak_score / status: re-queue update
-                self._conn.execute(
-                    """
-                    UPDATE outbox_queue
-                    SET payload_json = ?, delivered = 0, next_attempt_utc = ?
-                    WHERE item_uuid = ?
-                    """,
-                    (serialized, float(now_utc), item_uuid),
-                )
-            self._enforce_capacity()
+        with self._lock:
+            with self._conn:
+                existing = self._conn.execute(
+                    "SELECT id, delivered, payload_json FROM outbox_queue WHERE item_uuid = ?",
+                    (item_uuid,),
+                ).fetchone()
+                if existing is None:
+                    self._conn.execute(
+                        """
+                        INSERT INTO outbox_queue
+                            (item_uuid, kind, payload_json, created_at_utc, attempts, next_attempt_utc, delivered)
+                        VALUES (?, ?, ?, ?, 0, ?, 0)
+                        """,
+                        (item_uuid, kind, serialized, float(now_utc), float(now_utc)),
+                    )
+                    inserted = True
+                elif kind == "event" and existing["payload_json"] != serialized:
+                    # An active anomaly episode updated its end_timestamp / peak_score / status: re-queue update
+                    self._conn.execute(
+                        """
+                        UPDATE outbox_queue
+                        SET payload_json = ?, delivered = 0, next_attempt_utc = ?
+                        WHERE item_uuid = ?
+                        """,
+                        (serialized, float(now_utc), item_uuid),
+                    )
+                self._enforce_capacity()
         return inserted
 
     def _enforce_capacity(self) -> None:
@@ -166,22 +171,24 @@ class EdgeSQLiteOutbox:
         )
 
     def pending_count(self) -> int:
-        row = self._conn.execute(
-            "SELECT COUNT(*) AS cnt FROM outbox_queue WHERE delivered = 0"
-        ).fetchone()
-        return int(row["cnt"])
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT COUNT(*) AS cnt FROM outbox_queue WHERE delivered = 0"
+            ).fetchone()
+            return int(row["cnt"])
 
     def fetch_ready(self, *, now_utc: float, limit: int = 50) -> tuple[OutboxItem, ...]:
-        rows = self._conn.execute(
-            """
-            SELECT item_uuid, kind, payload_json, created_at_utc, attempts, next_attempt_utc, last_error
-            FROM outbox_queue
-            WHERE delivered = 0 AND next_attempt_utc <= ?
-            ORDER BY CASE WHEN kind = 'event' THEN 0 ELSE 1 END ASC, id ASC
-            LIMIT ?
-            """,
-            (float(now_utc), int(limit)),
-        ).fetchall()
+        with self._lock:
+            rows = self._conn.execute(
+                """
+                SELECT item_uuid, kind, payload_json, created_at_utc, attempts, next_attempt_utc, last_error
+                FROM outbox_queue
+                WHERE delivered = 0 AND next_attempt_utc <= ?
+                ORDER BY CASE WHEN kind = 'event' THEN 0 ELSE 1 END ASC, id ASC
+                LIMIT ?
+                """,
+                (float(now_utc), int(limit)),
+            ).fetchall()
         return tuple(
             OutboxItem(
                 item_uuid=str(r["item_uuid"]),
@@ -215,32 +222,33 @@ class EdgeSQLiteOutbox:
                 ok = False
                 err_msg = f"{type(exc).__name__}: {exc}"[:250]
 
-            with self._conn:
-                if ok:
-                    self._conn.execute(
-                        """
-                        UPDATE outbox_queue
-                        SET delivered = 1, attempts = attempts + 1, last_error = NULL
-                        WHERE item_uuid = ?
-                        """,
-                        (item.item_uuid,),
-                    )
-                    delivered += 1
-                else:
-                    new_attempts = item.attempts + 1
-                    delay = min(
-                        self.base_backoff_seconds * (2 ** (new_attempts - 1)),
-                        self.max_backoff_seconds,
-                    )
-                    self._conn.execute(
-                        """
-                        UPDATE outbox_queue
-                        SET attempts = ?, next_attempt_utc = ?, last_error = ?
-                        WHERE item_uuid = ?
-                        """,
-                        (new_attempts, float(now_utc) + delay, err_msg, item.item_uuid),
-                    )
-                    failed += 1
+            with self._lock:
+                with self._conn:
+                    if ok:
+                        self._conn.execute(
+                            """
+                            UPDATE outbox_queue
+                            SET delivered = 1, attempts = attempts + 1, last_error = NULL
+                            WHERE item_uuid = ?
+                            """,
+                            (item.item_uuid,),
+                        )
+                        delivered += 1
+                    else:
+                        new_attempts = item.attempts + 1
+                        delay = min(
+                            self.base_backoff_seconds * (2 ** (new_attempts - 1)),
+                            self.max_backoff_seconds,
+                        )
+                        self._conn.execute(
+                            """
+                            UPDATE outbox_queue
+                            SET attempts = ?, next_attempt_utc = ?, last_error = ?
+                            WHERE item_uuid = ?
+                            """,
+                            (new_attempts, float(now_utc) + delay, err_msg, item.item_uuid),
+                        )
+                        failed += 1
 
         return SyncBatchResult(
             attempted=len(ready),
@@ -248,6 +256,98 @@ class EdgeSQLiteOutbox:
             failed=failed,
             remaining_pending=self.pending_count(),
         )
+
+
+class BackgroundOutboxSyncer:
+    """Non-blocking background worker thread draining `EdgeSQLiteOutbox` (Day 17).
+
+    Decouples HTTP upload latency and network outages from the real-time audio
+    capture and 2-second scoring loop so slow or dead networks never stall capture.
+    """
+
+    def __init__(
+        self,
+        outbox: EdgeSQLiteOutbox,
+        sender: Callable[[OutboxItem], bool],
+        *,
+        register_fn: Callable[[], bool] | None = None,
+        poll_interval_seconds: float = 0.5,
+        batch_limit: int = 50,
+    ) -> None:
+        if poll_interval_seconds <= 0.0:
+            raise ValueError("poll_interval_seconds must be positive")
+        self.outbox = outbox
+        self.sender = sender
+        self.register_fn = register_fn
+        self.poll_interval_seconds = float(poll_interval_seconds)
+        self.batch_limit = int(batch_limit)
+
+        self._registered = register_fn is None
+        self._online = False
+        self._wake = threading.Event()
+        self._stop = threading.Event()
+        self._latest_clock_utc = 0.0
+        self._thread: threading.Thread | None = None
+
+    @property
+    def is_online(self) -> bool:
+        return bool(self._online and self._registered)
+
+    def start(self) -> None:
+        if self._thread is not None and self._thread.is_alive():
+            return
+        self._stop.clear()
+        self._thread = threading.Thread(
+            target=self._loop, name="argus-outbox-sync", daemon=True
+        )
+        self._thread.start()
+
+    def notify(self, clock_utc: float | None = None) -> None:
+        """Wake the background thread without blocking the audio loop."""
+        if clock_utc is not None and clock_utc > self._latest_clock_utc:
+            self._latest_clock_utc = float(clock_utc)
+        self._wake.set()
+
+    def _step(self) -> SyncBatchResult | None:
+        if not self._registered and self.register_fn is not None:
+            try:
+                self._registered = bool(self.register_fn())
+            except Exception:
+                self._registered = False
+        if not self._registered:
+            self._online = False
+            return None
+
+        now_utc = max(time.time(), self._latest_clock_utc)
+        res = self.outbox.sync_once(
+            self.sender, now_utc=now_utc, batch_limit=self.batch_limit
+        )
+        if res.delivered > 0:
+            self._online = True
+        elif res.failed > 0:
+            self._online = False
+        return res
+
+    def _loop(self) -> None:
+        while not self._stop.is_set():
+            self._wake.wait(timeout=self.poll_interval_seconds)
+            self._wake.clear()
+            if self._stop.is_set():
+                break
+            self._step()
+
+    def stop_and_drain(self, *, timeout_seconds: float = 3.0) -> int:
+        """Stop the background worker and perform one bounded final flush if online."""
+        self._stop.set()
+        self._wake.set()
+        if self._thread is not None:
+            self._thread.join(timeout=timeout_seconds)
+        deadline = time.time() + max(0.2, timeout_seconds)
+        while self.outbox.pending_count() > 0 and time.time() < deadline:
+            res = self._step()
+            if res is None or res.delivered == 0:
+                break
+        return self.outbox.pending_count()
 
 
 def make_http_json_sender(

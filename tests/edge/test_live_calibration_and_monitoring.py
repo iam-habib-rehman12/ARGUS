@@ -25,17 +25,31 @@ from argus.edge.agent import EdgeMonitoringAgent  # noqa: E402
 from argus.edge.calibration import (  # noqa: E402
     LocalMachineNeighborBank,
     calibrate_machine_from_audio,
+    delete_machine_profile,
+    list_saved_machine_profiles,
     load_frozen_b5_encoder,
     load_machine_profile,
     save_machine_profile,
 )
 from argus.edge.mic_capture import (  # noqa: E402
+    AudioStreamDisconnectedError,
+    CapturedAudioChunk,
     _parse_device_arg,
     _resample_linear_mono,
+    iter_reconnecting_audio_chunks,
     iter_wav_chunks,
     measure_audio_level,
 )
-from argus.edge.outbox import EdgeSQLiteOutbox, OutboxItem  # noqa: E402
+from argus.edge.outbox import (  # noqa: E402
+    BackgroundOutboxSyncer,
+    EdgeSQLiteOutbox,
+    OutboxItem,
+)
+from argus.edge.streaming import (  # noqa: E402
+    DEBOUNCE_PRESETS_2S,
+    EpisodeDebouncer,
+    resolve_debounce_preset,
+)
 from argus.features.logmel import load_feature_spec  # noqa: E402
 from argus.models.compact_cnn import (  # noqa: E402
     CompactSectionEncoder,
@@ -410,6 +424,563 @@ class LiveCalibrationAndMonitoringTest(unittest.TestCase):
             finally:
                 server.shutdown()
                 server.server_close()
+                storage.close()
+
+    def test_calibration_outlier_trimming_prevents_transient_bump_from_inflating_threshold(self) -> None:
+        model_spec, feature_spec, encoder, standardizer, state_sha = (
+            self._make_encoder_and_standardizer()
+        )
+        rng = np.random.default_rng(20261228)
+        t_win = np.arange(WINDOW_SAMPLES, dtype=np.float64) / float(SAMPLE_RATE_HZ)
+
+        def normal_win() -> np.ndarray:
+            return (
+                0.22 * np.sin(2.0 * np.pi * 180.0 * t_win)
+                + 0.08 * np.sin(2.0 * np.pi * 360.0 * t_win)
+                + rng.normal(0.0, 0.004, size=t_win.shape)
+            ).astype(np.float32)
+
+        transient_bump = (
+            0.22 * np.sin(2.0 * np.pi * 180.0 * t_win)
+            + 0.55 * np.sin(2.0 * np.pi * 3100.0 * t_win)
+            + rng.normal(0.0, 0.02, size=t_win.shape)
+        ).astype(np.float32)
+
+        # 9 normal windows + 1 loud transient bump in the middle
+        contaminated = np.concatenate(
+            [*(normal_win() for _ in range(4)), transient_bump, *(normal_win() for _ in range(5))]
+        )
+
+        untrimmed = calibrate_machine_from_audio(
+            contaminated,
+            machine_id="bump-untrimmed",
+            display_name="Untrimmed",
+            machine_type="fan",
+            location_label="Lab",
+            hardware="Laptop",
+            microphone="Mic",
+            model_version_id="v1",
+            encoder_state_sha256=state_sha,
+            model_spec=model_spec,
+            feature_spec=feature_spec,
+            standardizer=standardizer,
+            encoder=encoder,
+            calibration_quantile=1.0,
+            outlier_trim_count=0,
+            calibrated_at_utc=1_700_000_000.0,
+        )
+        trimmed = calibrate_machine_from_audio(
+            contaminated,
+            machine_id="bump-trimmed",
+            display_name="Trimmed",
+            machine_type="fan",
+            location_label="Lab",
+            hardware="Laptop",
+            microphone="Mic",
+            model_version_id="v1",
+            encoder_state_sha256=state_sha,
+            model_spec=model_spec,
+            feature_spec=feature_spec,
+            standardizer=standardizer,
+            encoder=encoder,
+            calibration_quantile=1.0,
+            outlier_trim_count=1,
+            calibrated_at_utc=1_700_000_000.0,
+        )
+
+        self.assertEqual(untrimmed.metadata.accepted_normal_windows, 10)
+        self.assertEqual(untrimmed.metadata.trimmed_outlier_windows, 0)
+        self.assertEqual(trimmed.metadata.accepted_normal_windows, 9)
+        self.assertEqual(trimmed.metadata.trimmed_outlier_windows, 1)
+        self.assertLess(trimmed.metadata.threshold, untrimmed.metadata.threshold)
+
+        # Guard: cannot trim below min_accepted_windows (6)
+        clamped = calibrate_machine_from_audio(
+            contaminated,
+            machine_id="bump-clamped",
+            display_name="Clamped",
+            machine_type="fan",
+            location_label="Lab",
+            hardware="Laptop",
+            microphone="Mic",
+            model_version_id="v1",
+            encoder_state_sha256=state_sha,
+            model_spec=model_spec,
+            feature_spec=feature_spec,
+            standardizer=standardizer,
+            encoder=encoder,
+            outlier_trim_count=99,
+            min_accepted_windows=6,
+            calibrated_at_utc=1_700_000_000.0,
+        )
+        self.assertEqual(clamped.metadata.accepted_normal_windows, 6)
+        self.assertEqual(clamped.metadata.trimmed_outlier_windows, 4)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            pdir = Path(tmp) / "bump-trimmed"
+            save_machine_profile(trimmed, pdir)
+            reloaded = load_machine_profile(pdir)
+            self.assertEqual(reloaded.metadata.trimmed_outlier_windows, 1)
+
+    def test_2s_debounce_presets_reject_brief_transients_and_confirm_sustained_shift(self) -> None:
+        self.assertEqual(set(DEBOUNCE_PRESETS_2S), {"responsive", "balanced", "strict"})
+        with self.assertRaises(ValueError):
+            resolve_debounce_preset("nonexistent")
+
+        # Default balanced preset (3-of-4 @ 2s = 6-8s confirmation):
+        # A brief 1-2 slice clap/voice burst must NOT trigger a false alert
+        balanced = resolve_debounce_preset("balanced")
+        deb = EpisodeDebouncer(
+            device_id="bench-fan-01",
+            section="bench-fan-01",
+            model_version_id="b5-local",
+            threshold=0.30,
+            trigger_k=balanced.trigger_k,
+            window_n=balanced.window_n,
+            clear_below_count=balanced.clear_below_count,
+            cooldown_recordings=balanced.cooldown_recordings,
+            recording_hop_seconds=2.0,
+        )
+        # 2 brief spike windows (4s) followed by normal recovery -> 0 false alerts
+        self.assertIsNone(deb.observe(score=0.55, start_timestamp_utc=0.0, end_timestamp_utc=2.0))
+        self.assertIsNone(deb.observe(score=0.52, start_timestamp_utc=2.0, end_timestamp_utc=4.0))
+        self.assertIsNone(deb.observe(score=0.12, start_timestamp_utc=4.0, end_timestamp_utc=6.0))
+        self.assertIsNone(deb.observe(score=0.11, start_timestamp_utc=6.0, end_timestamp_utc=8.0))
+        self.assertEqual(deb.closed_episodes, ())
+        self.assertEqual(deb.false_alarms_per_hour(), 0.0)
+
+        # Sustained 3-slice shift (6s) triggers "open" on the 3rd slice, then closes after 2 normal slices (4s)
+        self.assertIsNone(deb.observe(score=0.60, start_timestamp_utc=8.0, end_timestamp_utc=10.0))
+        self.assertIsNone(deb.observe(score=0.62, start_timestamp_utc=10.0, end_timestamp_utc=12.0))
+        opened = deb.observe(score=0.68, start_timestamp_utc=12.0, end_timestamp_utc=14.0)
+        self.assertIsNotNone(opened)
+        assert opened is not None
+        self.assertEqual(opened.status, "open")
+        self.assertAlmostEqual(opened.start_timestamp_utc, 8.0)
+        self.assertAlmostEqual(opened.end_timestamp_utc, 14.0)
+        self.assertAlmostEqual(opened.peak_score, 0.68)
+
+        self.assertIsNone(deb.observe(score=0.15, start_timestamp_utc=14.0, end_timestamp_utc=16.0))
+        closed = deb.observe(score=0.14, start_timestamp_utc=16.0, end_timestamp_utc=18.0)
+        self.assertIsNotNone(closed)
+        assert closed is not None
+        self.assertEqual(closed.status, "closed")
+        self.assertEqual(closed.event_uuid, opened.event_uuid)
+        self.assertEqual(len(deb.closed_episodes), 1)
+
+        # Responsive preset (2-of-3 @ 2s = 4-6s) triggers faster on 2 consecutive spikes
+        responsive = resolve_debounce_preset("responsive")
+        deb_fast = EpisodeDebouncer(
+            device_id="bench-fan-01",
+            section="bench-fan-01",
+            model_version_id="b5-local",
+            threshold=0.30,
+            trigger_k=responsive.trigger_k,
+            window_n=responsive.window_n,
+            clear_below_count=responsive.clear_below_count,
+            cooldown_recordings=responsive.cooldown_recordings,
+            recording_hop_seconds=2.0,
+        )
+        self.assertIsNone(deb_fast.observe(score=0.55, start_timestamp_utc=0.0, end_timestamp_utc=2.0))
+        fast_open = deb_fast.observe(score=0.58, start_timestamp_utc=2.0, end_timestamp_utc=4.0)
+        self.assertIsNotNone(fast_open)
+        assert fast_open is not None
+        self.assertEqual(fast_open.status, "open")
+
+    def test_multi_profile_cli_list_overwrite_guard_and_delete(self) -> None:
+        import json
+        import subprocess
+
+        rng = np.random.default_rng(20270101)
+        t_cal = np.arange(WINDOW_SAMPLES * 8, dtype=np.float64) / float(SAMPLE_RATE_HZ)
+        normal = (
+            0.25 * np.sin(2.0 * np.pi * 220.0 * t_cal)
+            + rng.normal(0.0, 0.004, size=t_cal.shape)
+        ).astype(np.float32)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            cal_wav = tmp_dir / "cal.wav"
+            profiles_root = tmp_dir / "profiles"
+            _write_pcm16_wav(cal_wav, normal)
+
+            # Calibrate two distinct demo machines
+            for mid, name in (("desk-fan-01", "Desk Fan 01"), ("lab-motor-01", "Lab Motor 01")):
+                subprocess.run(
+                    [
+                        sys.executable,
+                        str(PROJECT_ROOT / "scripts/run_live_monitor.py"),
+                        "calibrate",
+                        "--machine-id",
+                        mid,
+                        "--display-name",
+                        name,
+                        "--wav-files",
+                        str(cal_wav),
+                        "--profiles-root",
+                        str(profiles_root),
+                    ],
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                )
+
+            # Duplicate calibrate without --overwrite must fail safely
+            dup = subprocess.run(
+                [
+                    sys.executable,
+                    str(PROJECT_ROOT / "scripts/run_live_monitor.py"),
+                    "calibrate",
+                    "--machine-id",
+                    "desk-fan-01",
+                    "--wav-files",
+                    str(cal_wav),
+                    "--profiles-root",
+                    str(profiles_root),
+                ],
+                check=False,
+                capture_output=True,
+                text=True,
+            )
+            self.assertNotEqual(dup.returncode, 0)
+
+            # Re-calibrate with --overwrite succeeds
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(PROJECT_ROOT / "scripts/run_live_monitor.py"),
+                    "calibrate",
+                    "--machine-id",
+                    "desk-fan-01",
+                    "--wav-files",
+                    str(cal_wav),
+                    "--profiles-root",
+                    str(profiles_root),
+                    "--overwrite",
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+
+            # list-profiles returns both saved profiles
+            listed_proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(PROJECT_ROOT / "scripts/run_live_monitor.py"),
+                    "list-profiles",
+                    "--profiles-root",
+                    str(profiles_root),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            listed = json.loads(listed_proc.stdout)
+            self.assertEqual(listed["profiles_count"], 2)
+            self.assertEqual(
+                [p["machine_id"] for p in listed["profiles"]],
+                ["desk-fan-01", "lab-motor-01"],
+            )
+
+            # Path-traversal delete is rejected
+            with self.assertRaises(ValueError):
+                delete_machine_profile(profiles_root, "../escape")
+
+            # delete-profile removes desk-fan-01 and leaves lab-motor-01 intact
+            del_proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(PROJECT_ROOT / "scripts/run_live_monitor.py"),
+                    "delete-profile",
+                    "--machine-id",
+                    "desk-fan-01",
+                    "--profiles-root",
+                    str(profiles_root),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(json.loads(del_proc.stdout)["status"], "deleted")
+            remaining = list_saved_machine_profiles(profiles_root)
+            self.assertEqual([p["machine_id"] for p in remaining], ["lab-motor-01"])
+
+    def test_mic_disconnect_reconnects_with_sequence_gap_and_fails_closed_after_budget(self) -> None:
+        from argus.edge.streaming import StreamingAudioBuffer
+
+        half_win = (
+            0.2 * np.sin(2.0 * np.pi * 220.0 * np.arange(WINDOW_SAMPLES // 2) / SAMPLE_RATE_HZ)
+        ).astype(np.float32)
+
+        opens = {"count": 0}
+        disconnect_log: list[tuple[str, int]] = []
+
+        def flaky_stream():
+            opens["count"] += 1
+            if opens["count"] == 1:
+                # Emit half a 2s window, then simulate sudden USB mic unplug
+                yield CapturedAudioChunk(half_win, timestamp_utc=100.0, sequence_index=0)
+                raise AudioStreamDisconnectedError("USB mic unplugged")
+            # After reconnect, emit two clean contiguous half-windows forming a full 2s slice
+            yield CapturedAudioChunk(half_win, timestamp_utc=105.0, sequence_index=0)
+            yield CapturedAudioChunk(half_win, timestamp_utc=106.0, sequence_index=1)
+
+        buf = StreamingAudioBuffer(
+            device_id="pi-mic-01",
+            section="pi-mic-01",
+            recording_samples=WINDOW_SAMPLES,
+            hop_samples=WINDOW_SAMPLES,
+        )
+        emitted_slices = []
+        seq_numbers = []
+        for chunk in iter_reconnecting_audio_chunks(
+            flaky_stream,
+            max_reconnects=2,
+            retry_delay_seconds=0.0,
+            on_disconnect=lambda exc, attempt: disconnect_log.append((str(exc), attempt)),
+        ):
+            seq_numbers.append(chunk.sequence_index)
+            emitted_slices.extend(
+                buf.push_chunk(
+                    chunk.samples_float32,
+                    timestamp_utc=chunk.timestamp_utc,
+                    sequence_index=chunk.sequence_index,
+                )
+            )
+
+        self.assertEqual(opens["count"], 2)
+        self.assertEqual(len(disconnect_log), 1)
+        # Sequence jumps across disconnect (0 -> 2 -> 3) so partial pre-disconnect half-window is discarded
+        self.assertEqual(seq_numbers, [0, 2, 3])
+        self.assertEqual(len(emitted_slices), 1)
+        self.assertAlmostEqual(emitted_slices[0].start_timestamp_utc, 105.0)
+        health = buf.health_snapshot()
+        self.assertGreaterEqual(health.dropped_chunk_gaps, 1)
+        self.assertEqual(health.discarded_gap_samples, WINDOW_SAMPLES // 2)
+
+        # Exceeding max_reconnects raises AudioStreamDisconnectedError cleanly
+        def always_broken():
+            raise OSError("Device unavailable")
+            yield  # pragma: no cover
+
+        with self.assertRaises(AudioStreamDisconnectedError):
+            list(
+                iter_reconnecting_audio_chunks(
+                    always_broken,
+                    max_reconnects=1,
+                    retry_delay_seconds=0.0,
+                    on_disconnect=lambda _e, _a: None,
+                )
+            )
+
+    def test_sliding_window_overlap_1s_vs_2s_hop_preserves_exact_false_alarms_per_hour(self) -> None:
+        from argus.edge.streaming import StreamingAudioBuffer
+
+        model_spec, feature_spec, encoder, standardizer, _ = self._make_encoder_and_standardizer()
+        rng = np.random.default_rng(20270104)
+        bank = LocalMachineNeighborBank.from_fp32_embeddings(
+            rng.normal(size=(8, model_spec.embedding_dimension)).astype(np.float32),
+            k_neighbors=4,
+        )
+        t_10s = np.arange(SAMPLE_RATE_HZ * 10, dtype=np.float64) / float(SAMPLE_RATE_HZ)
+        audio_10s = (0.25 * np.sin(2.0 * np.pi * 220.0 * t_10s)).astype(np.float32)
+
+        # 1. StreamingAudioBuffer geometry: 2.0s hop -> 5 slices; 1.0s hop (50% overlap) -> 9 slices
+        buf_2s = StreamingAudioBuffer(
+            device_id="fan-hop",
+            section="fan-hop",
+            recording_samples=WINDOW_SAMPLES,
+            hop_samples=WINDOW_SAMPLES,
+        )
+        buf_1s = StreamingAudioBuffer(
+            device_id="fan-hop",
+            section="fan-hop",
+            recording_samples=WINDOW_SAMPLES,
+            hop_samples=WINDOW_SAMPLES // 2,
+        )
+        slices_2s = buf_2s.push_chunk(audio_10s, timestamp_utc=1000.0, sequence_index=0)
+        slices_1s = buf_1s.push_chunk(audio_10s, timestamp_utc=1000.0, sequence_index=0)
+        self.assertEqual(len(slices_2s), 5)
+        self.assertEqual(len(slices_1s), 9)
+        self.assertAlmostEqual(slices_1s[1].start_timestamp_utc - slices_1s[0].start_timestamp_utc, 1.0)
+        self.assertAlmostEqual(slices_1s[0].end_timestamp_utc - slices_1s[0].start_timestamp_utc, 2.0)
+        self.assertAlmostEqual(buf_2s.health_snapshot().usable_audio_seconds, 10.0)
+        self.assertAlmostEqual(buf_1s.health_snapshot().usable_audio_seconds, 9.0)
+
+        # 2. EdgeMonitoringAgent with 1.0s hop vs 2.0s hop produces exact expected decision counts & hop seconds
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            outbox_2s = EdgeSQLiteOutbox(tmp_dir / "ob_2s.sqlite3")
+            outbox_1s = EdgeSQLiteOutbox(tmp_dir / "ob_1s.sqlite3")
+            try:
+                agent_2s = EdgeMonitoringAgent(
+                    device_id="fan-2s",
+                    section="fan-2s",
+                    model_version_id="v1",
+                    model_spec=model_spec,
+                    feature_spec=feature_spec,
+                    standardizer=standardizer,
+                    neighbor_bank=bank,
+                    threshold=2.0,
+                    outbox=outbox_2s,
+                    encoder=encoder,
+                    windows_per_slice=1,
+                    hop_samples=WINDOW_SAMPLES,
+                )
+                agent_1s = EdgeMonitoringAgent(
+                    device_id="fan-1s",
+                    section="fan-1s",
+                    model_version_id="v1",
+                    model_spec=model_spec,
+                    feature_spec=feature_spec,
+                    standardizer=standardizer,
+                    neighbor_bank=bank,
+                    threshold=2.0,
+                    outbox=outbox_1s,
+                    encoder=encoder,
+                    windows_per_slice=1,
+                    hop_samples=WINDOW_SAMPLES // 2,
+                )
+                dec_2s = agent_2s.ingest_chunk(audio_10s, timestamp_utc=2000.0, sequence_index=0)
+                dec_1s = agent_1s.ingest_chunk(audio_10s, timestamp_utc=2000.0, sequence_index=0)
+                self.assertEqual(len(dec_2s), 5)
+                self.assertEqual(len(dec_1s), 9)
+                self.assertAlmostEqual(agent_2s.debouncer.recording_hop_seconds, 2.0)
+                self.assertAlmostEqual(agent_1s.debouncer.recording_hop_seconds, 1.0)
+            finally:
+                outbox_2s.close()
+                outbox_1s.close()
+
+        # 3. EpisodeDebouncer false_alarms_per_hour stays exact (1.0 FA/hr) under both 2.0s and 1.0s hops
+        for hop_s, total_steps in ((2.0, 1800), (1.0, 3600)):
+            deb = EpisodeDebouncer(
+                device_id="fan-fa",
+                section="fan-fa",
+                model_version_id="v1",
+                threshold=0.50,
+                trigger_k=2,
+                window_n=3,
+                clear_below_count=2,
+                recording_hop_seconds=hop_s,
+            )
+            deb.observe(score=0.80, start_timestamp_utc=0.0, end_timestamp_utc=2.0)
+            deb.observe(score=0.85, start_timestamp_utc=hop_s, end_timestamp_utc=hop_s + 2.0)
+            for idx in range(2, total_steps):
+                start = idx * hop_s
+                deb.observe(score=0.10, start_timestamp_utc=start, end_timestamp_utc=start + 2.0)
+            self.assertAlmostEqual(deb.usable_hours, 1.0)
+            self.assertAlmostEqual(deb.false_alarms_per_hour(), 1.0)
+
+    def test_background_outbox_syncer_is_non_blocking_and_recovers_after_outage(self) -> None:
+        import time as _time
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            outbox = EdgeSQLiteOutbox(
+                tmp_dir / "bg_outbox.sqlite3",
+                base_backoff_seconds=0.05,
+                max_backoff_seconds=0.2,
+            )
+            storage = MonitoringStorage(tmp_dir / "bg_server.sqlite3")
+            api = MonitoringApp(storage)
+            state = {"online": False, "slow_delay_s": 0.15}
+
+            def register_fn() -> bool:
+                if not state["online"]:
+                    return False
+                c1, _, _ = api.handle(
+                    "POST",
+                    "/api/v1/devices",
+                    json_body={
+                        "device_id": "pi-bg-node",
+                        "display_name": "Pi Background Node",
+                        "machine_type": "pump",
+                        "section": "pi-bg-node",
+                        "location_label": "MUET Bench",
+                        "hardware": "Raspberry Pi 4B",
+                        "microphone": "USB Mic",
+                        "software_version": "0.2.0",
+                        "last_seen_utc": 1000.0,
+                    },
+                )
+                c2, _, _ = api.handle(
+                    "POST",
+                    "/api/v1/models",
+                    json_body={
+                        "model_version_id": "b5-bg-v1",
+                        "model_sha256": "a" * 64,
+                        "config_sha256": "b" * 64,
+                        "training_manifest_sha256": "c" * 64,
+                        "preprocessing_version": "v1",
+                        "scorer_type": "local_int8_5nn",
+                        "quantization_type": "int8",
+                        "threshold": 0.30,
+                        "deployed_at_utc": 1000.0,
+                    },
+                )
+                return c1 == 201 and c2 == 201
+
+            routes = {
+                "score": "/api/v1/scores",
+                "event": "/api/v1/events",
+                "health": "/api/v1/health",
+            }
+
+            def sender(item: OutboxItem) -> bool:
+                if not state["online"]:
+                    raise ConnectionError("Backend offline")
+                if state["slow_delay_s"] > 0:
+                    _time.sleep(state["slow_delay_s"])
+                st, _, _ = api.handle(
+                    "POST",
+                    routes[item.kind],
+                    json_body={"item_uuid": item.item_uuid, **dict(item.payload)},
+                )
+                return 200 <= st < 300
+
+            syncer = BackgroundOutboxSyncer(
+                outbox,
+                sender,
+                register_fn=register_fn,
+                poll_interval_seconds=0.05,
+            )
+            try:
+                syncer.start()
+                # 1. Enqueue while offline: notify() must return immediately (< 50 ms)
+                t0 = _time.perf_counter()
+                outbox.enqueue(
+                    item_uuid="bg-score-1",
+                    kind="score",
+                    payload={
+                        "score_uuid": "bg-score-1",
+                        "device_id": "pi-bg-node",
+                        "model_version_id": "b5-bg-v1",
+                        "timestamp_utc": 1002.0,
+                        "score": 0.12,
+                        "threshold": 0.30,
+                        "preprocessing_ms": 2.1,
+                        "inference_ms": 3.4,
+                    },
+                    now_utc=1002.0,
+                )
+                syncer.notify(clock_utc=1002.0)
+                elapsed_ms = (_time.perf_counter() - t0) * 1000.0
+                self.assertLess(elapsed_ms, 50.0)
+                self.assertFalse(syncer.is_online)
+                self.assertEqual(outbox.pending_count(), 1)
+
+                # 2. Bring server online and verify background drain delivers cleanly
+                state["online"] = True
+                state["slow_delay_s"] = 0.0
+                syncer.notify(clock_utc=1010.0)
+                remaining = syncer.stop_and_drain(timeout_seconds=2.0)
+                self.assertEqual(remaining, 0)
+                self.assertTrue(syncer.is_online)
+                self.assertEqual(len(storage.dashboard_summary()["recent_scores"]), 1)
+            finally:
+                syncer.stop_and_drain(timeout_seconds=0.5)
+                outbox.close()
                 storage.close()
 
 

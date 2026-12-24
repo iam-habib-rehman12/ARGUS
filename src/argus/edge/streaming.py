@@ -38,6 +38,56 @@ OPERATOR_RECOMMENDATION = (
 
 
 @dataclass(frozen=True)
+class DebouncePreset:
+    """Named k-of-n debounce configuration tuned for 2-second live monitoring cadence."""
+
+    name: str
+    trigger_k: int
+    window_n: int
+    clear_below_count: int
+    cooldown_recordings: int
+    description: str
+
+
+DEBOUNCE_PRESETS_2S: dict[str, DebouncePreset] = {
+    "responsive": DebouncePreset(
+        name="responsive",
+        trigger_k=2,
+        window_n=3,
+        clear_below_count=2,
+        cooldown_recordings=1,
+        description="4-6s confirmation (2-of-3); fast response for quiet bench demos",
+    ),
+    "balanced": DebouncePreset(
+        name="balanced",
+        trigger_k=3,
+        window_n=4,
+        clear_below_count=2,
+        cooldown_recordings=1,
+        description="6-8s confirmation (3-of-4); rejects 1-2 window claps/voices while catching real shifts",
+    ),
+    "strict": DebouncePreset(
+        name="strict",
+        trigger_k=4,
+        window_n=5,
+        clear_below_count=3,
+        cooldown_recordings=2,
+        description="8-10s confirmation (4-of-5); low false-alarm mode for noisy rooms/workshops",
+    ),
+}
+
+
+def resolve_debounce_preset(name: str) -> DebouncePreset:
+    """Resolve a named 2-second debounce preset (`responsive`, `balanced`, `strict`)."""
+    key = name.strip().lower()
+    if key not in DEBOUNCE_PRESETS_2S:
+        raise ValueError(
+            f"Unknown debounce preset {name!r}; expected one of {sorted(DEBOUNCE_PRESETS_2S)}"
+        )
+    return DEBOUNCE_PRESETS_2S[key]
+
+
+@dataclass(frozen=True)
 class ReadyRecordingSlice:
     """One validated, contiguous 10-second audio slice ready for DSP + B5 scoring."""
 

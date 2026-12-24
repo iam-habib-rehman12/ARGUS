@@ -39,18 +39,27 @@ from argus.edge.agent import EdgeMonitoringAgent  # noqa: E402
 from argus.edge.calibration import (  # noqa: E402
     CalibratedMachineProfile,
     calibrate_machine_from_audio,
+    delete_machine_profile,
+    list_saved_machine_profiles,
     load_frozen_b5_encoder,
     load_machine_profile,
     save_machine_profile,
 )
 from argus.edge.mic_capture import (  # noqa: E402
+    AudioStreamDisconnectedError,
+    iter_reconnecting_audio_chunks,
     iter_wav_chunks,
     list_audio_input_devices,
     measure_audio_level,
     open_live_audio_stream,
     record_audio_duration,
 )
-from argus.edge.outbox import EdgeSQLiteOutbox, make_http_json_sender  # noqa: E402
+from argus.edge.outbox import (  # noqa: E402
+    BackgroundOutboxSyncer,
+    EdgeSQLiteOutbox,
+    make_http_json_sender,
+)
+from argus.edge.streaming import DEBOUNCE_PRESETS_2S, resolve_debounce_preset  # noqa: E402
 from argus.features.logmel import load_feature_spec  # noqa: E402
 from argus.models.compact_cnn import load_compact_cnn_spec  # noqa: E402
 
@@ -181,7 +190,35 @@ def cmd_check_mic(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_list_profiles(args: argparse.Namespace) -> int:
+    profiles = list_saved_machine_profiles(Path(args.profiles_root))
+    print(json.dumps({"profiles_count": len(profiles), "profiles": profiles}, indent=2))
+    return 0
+
+
+def cmd_delete_profile(args: argparse.Namespace) -> int:
+    deleted = delete_machine_profile(Path(args.profiles_root), args.machine_id)
+    print(
+        json.dumps(
+            {
+                "status": "deleted",
+                "machine_id": args.machine_id,
+                "deleted_dir": str(deleted),
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
 def cmd_calibrate(args: argparse.Namespace) -> int:
+    profile_dir = Path(args.profiles_root) / args.machine_id
+    if (profile_dir / "profile.json").is_file() and not args.overwrite:
+        raise FileExistsError(
+            f"Profile {args.machine_id!r} already exists at {profile_dir}. "
+            f"Pass --overwrite or run `delete-profile --machine-id {args.machine_id}` first."
+        )
+
     model_spec = load_compact_cnn_spec(Path(args.model_config), REPOSITORY_ROOT)
     feature_spec = load_feature_spec(Path(args.features_config), REPOSITORY_ROOT)
     frozen = load_frozen_b5_encoder(Path(args.state_npz), model_spec)
@@ -219,6 +256,8 @@ def cmd_calibrate(args: argparse.Namespace) -> int:
         calibration_quantile=args.quantile,
         threshold_margin_factor=args.margin_factor,
         min_threshold_margin=args.min_margin,
+        outlier_trim_count=args.trim_outliers,
+        outlier_trim_fraction=args.trim_fraction,
     )
 
     profile_dir = Path(args.profiles_root) / args.machine_id
@@ -232,6 +271,7 @@ def cmd_calibrate(args: argparse.Namespace) -> int:
                 "profile_json": str(meta_path),
                 "normal_bank_npz": str(bank_path),
                 "accepted_normal_windows": meta.accepted_normal_windows,
+                "trimmed_outlier_windows": meta.trimmed_outlier_windows,
                 "rejected_clipped_windows": meta.rejected_clipped_windows,
                 "rejected_silent_windows": meta.rejected_silent_windows,
                 "bank_bytes": profile.bank.nbytes,
@@ -258,6 +298,19 @@ def cmd_monitor(args: argparse.Namespace) -> int:
     outbox_dir.mkdir(parents=True, exist_ok=True)
     outbox = EdgeSQLiteOutbox(outbox_dir / f"{meta.machine_id}_outbox.sqlite3")
 
+    preset = resolve_debounce_preset(args.debounce_preset)
+    trigger_k = preset.trigger_k if args.trigger_k is None else int(args.trigger_k)
+    window_n = preset.window_n if args.window_n is None else int(args.window_n)
+    clear_below = preset.clear_below_count if args.clear_below is None else int(args.clear_below)
+    cooldown = preset.cooldown_recordings if args.cooldown is None else int(args.cooldown)
+
+    hop_seconds = float(args.hop_seconds)
+    hop_samples = int(round(hop_seconds * float(SAMPLE_RATE_HZ)))
+    if hop_samples <= 0 or hop_samples > WINDOW_SAMPLES:
+        raise ValueError(
+            f"--hop-seconds must be in (0.0, 2.0]; got {args.hop_seconds}"
+        )
+
     agent = EdgeMonitoringAgent(
         device_id=meta.machine_id,
         section=meta.machine_id,
@@ -269,40 +322,51 @@ def cmd_monitor(args: argparse.Namespace) -> int:
         threshold=meta.threshold,
         outbox=outbox,
         encoder=frozen.encoder,
-        trigger_k=args.trigger_k,
-        window_n=args.window_n,
-        clear_below_count=args.clear_below,
-        cooldown_recordings=1,
+        trigger_k=trigger_k,
+        window_n=window_n,
+        clear_below_count=clear_below,
+        cooldown_recordings=cooldown,
         windows_per_slice=1,
-        hop_samples=WINDOW_SAMPLES,
+        hop_samples=hop_samples,
     )
 
     sender = make_http_json_sender(args.server_url) if args.server_url else None
-    registered = False
-    if args.server_url:
-        registered = _register_with_server(
-            args.server_url,
-            profile=profile,
-            model_config_path=Path(args.model_config),
+    bg_syncer: BackgroundOutboxSyncer | None = None
+    if sender is not None:
+        bg_syncer = BackgroundOutboxSyncer(
+            outbox,
+            sender,
+            register_fn=lambda: _register_with_server(
+                args.server_url,
+                profile=profile,
+                model_config_path=Path(args.model_config),
+            ),
+            poll_interval_seconds=0.5,
         )
+        bg_syncer.start()
         print(
-            f"[monitor] Backend {args.server_url}: "
-            f"{'registered' if registered else 'unreachable (buffering offline in SQLite outbox)'}"
+            f"[monitor] Background HTTP sync worker started -> {args.server_url} "
+            f"(non-blocking SQLite WAL outbox)"
         )
 
     print(
         f"[monitor] Live monitoring {meta.display_name!r} ({meta.machine_id}) | "
-        f"update=2.0s | threshold={meta.threshold:.4f} | bank={profile.bank.window_count} windows "
-        f"({profile.bank.nbytes} B). Press Ctrl+C to stop."
+        f"window=2.0s hop={hop_seconds:.1f}s | threshold={meta.threshold:.4f} | "
+        f"debounce={trigger_k}/{window_n} clear={clear_below} ({preset.name}) | "
+        f"bank={profile.bank.window_count} windows ({profile.bank.nbytes} B). Press Ctrl+C to stop."
     )
 
     if args.wav_files:
         stream = iter_wav_chunks(args.wav_files, realtime=args.realtime)
     else:
-        stream = open_live_audio_stream(
-            backend=args.backend,
-            device=args.mic_device,
-            duration_seconds=args.duration,
+        stream = iter_reconnecting_audio_chunks(
+            lambda: open_live_audio_stream(
+                backend=args.backend,
+                device=args.mic_device,
+                duration_seconds=args.duration,
+            ),
+            max_reconnects=args.mic_reconnects,
+            retry_delay_seconds=args.mic_retry_delay,
         )
 
     slices_seen = 0
@@ -336,21 +400,20 @@ def cmd_monitor(args: argparse.Namespace) -> int:
                         cpu_percent=cpu,
                         ram_mb=ram,
                         storage_free_mb=free_mb,
-                        connectivity_status="online" if registered else "offline_buffered",
+                        connectivity_status=(
+                            "online"
+                            if (bg_syncer is not None and bg_syncer.is_online)
+                            else "offline_buffered"
+                        ),
                     )
-                if sender is not None:
-                    if not registered:
-                        registered = _register_with_server(
-                            args.server_url,
-                            profile=profile,
-                            model_config_path=Path(args.model_config),
-                        )
-                    if registered:
-                        sync_now = max(time.time(), dec.end_timestamp_utc)
-                        agent.sync_outbox(sender, now_utc=sync_now, batch_limit=50)
+                if bg_syncer is not None:
+                    bg_syncer.notify(clock_utc=dec.end_timestamp_utc)
     except KeyboardInterrupt:
         print()
         print("[monitor] Stopping live monitor cleanly...")
+    except AudioStreamDisconnectedError as exc:
+        print(f"[monitor] ERROR: {exc}", file=sys.stderr)
+        return 2
     finally:
         final_ev = agent.debouncer.flush()
         now = time.time()
@@ -367,15 +430,17 @@ def cmd_monitor(args: argparse.Namespace) -> int:
             cpu_percent=cpu,
             ram_mb=ram,
             storage_free_mb=free_mb,
-            connectivity_status="online" if registered else "offline_buffered",
+            connectivity_status=(
+                "online"
+                if (bg_syncer is not None and bg_syncer.is_online)
+                else "offline_buffered"
+            ),
         )
-        if sender is not None and registered:
-            sync_now = max(now, last_slice_end_ts)
-            while outbox.pending_count() > 0:
-                res = agent.sync_outbox(sender, now_utc=sync_now, batch_limit=100)
-                if res.delivered == 0:
-                    break
-        pending = outbox.pending_count()
+        if bg_syncer is not None:
+            bg_syncer.notify(clock_utc=max(now, last_slice_end_ts))
+            pending = bg_syncer.stop_and_drain(timeout_seconds=3.0)
+        else:
+            pending = outbox.pending_count()
         outbox.close()
         print(
             f"[monitor] Done. Scored {slices_seen} x 2s slices | "
@@ -389,6 +454,13 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     sub.add_parser("list-devices", help="List available microphone input devices.")
+
+    p_lp = sub.add_parser("list-profiles", help="List saved calibrated machine profiles.")
+    p_lp.add_argument("--profiles-root", default=str(DEFAULT_PROFILES_ROOT))
+
+    p_dp = sub.add_parser("delete-profile", help="Delete a saved calibrated machine profile.")
+    p_dp.add_argument("--machine-id", required=True, help="Machine ID to delete.")
+    p_dp.add_argument("--profiles-root", default=str(DEFAULT_PROFILES_ROOT))
 
     p_chk = sub.add_parser(
         "check-mic",
@@ -420,6 +492,23 @@ def build_parser() -> argparse.ArgumentParser:
     p_cal.add_argument("--quantile", type=float, default=0.95)
     p_cal.add_argument("--margin-factor", type=float, default=1.25)
     p_cal.add_argument("--min-margin", type=float, default=0.015)
+    p_cal.add_argument(
+        "--trim-outliers",
+        type=int,
+        default=0,
+        help="Drop top N highest-LOO-score transient windows during calibration (e.g., cough or bump).",
+    )
+    p_cal.add_argument(
+        "--trim-fraction",
+        type=float,
+        default=0.0,
+        help="Optional fraction [0.0, 0.5) of highest-LOO-score windows to trim during calibration.",
+    )
+    p_cal.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="Allow overwriting an existing calibrated profile for --machine-id.",
+    )
     p_cal.add_argument("--state-npz", default=str(DEFAULT_FROZEN_STATE))
     p_cal.add_argument("--model-config", default=str(DEFAULT_MODEL_CONFIG))
     p_cal.add_argument("--features-config", default=str(DEFAULT_FEATURES_CONFIG))
@@ -432,12 +521,37 @@ def build_parser() -> argparse.ArgumentParser:
     p_mon.add_argument("--server-url", default="http://127.0.0.1:8000", help="Monitoring server URL (empty to run offline).")
     p_mon.add_argument("--backend", default="auto", choices=("auto", "sounddevice", "arecord"))
     p_mon.add_argument("--mic-device", default=None, help="Input device index or ALSA name.")
+    p_mon.add_argument(
+        "--mic-reconnects",
+        type=int,
+        default=3,
+        help="Max automatic reconnect attempts if USB mic disconnects/stalls (default 3).",
+    )
+    p_mon.add_argument(
+        "--mic-retry-delay",
+        type=float,
+        default=2.0,
+        help="Delay in seconds before reopening a disconnected mic stream (default 2.0s).",
+    )
     p_mon.add_argument("--duration", type=float, default=None, help="Optional max monitoring duration in seconds.")
     p_mon.add_argument("--wav-files", nargs="*", default=None, help="Optional 16kHz mono WAV files to replay.")
     p_mon.add_argument("--realtime", action="store_true", help="Pace WAV replay in real time.")
-    p_mon.add_argument("--trigger-k", type=int, default=2, help="k-of-n episode trigger count.")
-    p_mon.add_argument("--window-n", type=int, default=3, help="k-of-n episode trigger window.")
-    p_mon.add_argument("--clear-below", type=int, default=2, help="Consecutive normal slices to close episode.")
+    p_mon.add_argument(
+        "--hop-seconds",
+        type=float,
+        default=2.0,
+        help="Sliding window hop in seconds (default 2.0s non-overlapping; use 1.0s for 50%% overlap).",
+    )
+    p_mon.add_argument(
+        "--debounce-preset",
+        default="balanced",
+        choices=tuple(DEBOUNCE_PRESETS_2S.keys()),
+        help="2s cadence debounce preset (default: balanced = 3-of-4 slices, 6-8s confirmation).",
+    )
+    p_mon.add_argument("--trigger-k", type=int, default=None, help="Override k-of-n episode trigger count.")
+    p_mon.add_argument("--window-n", type=int, default=None, help="Override k-of-n episode trigger window.")
+    p_mon.add_argument("--clear-below", type=int, default=None, help="Override consecutive normal slices to close episode.")
+    p_mon.add_argument("--cooldown", type=int, default=None, help="Override cooldown slices before opening a new episode.")
     p_mon.add_argument("--state-npz", default=str(DEFAULT_FROZEN_STATE))
     p_mon.add_argument("--model-config", default=str(DEFAULT_MODEL_CONFIG))
     p_mon.add_argument("--features-config", default=str(DEFAULT_FEATURES_CONFIG))
@@ -452,6 +566,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "list-devices":
         print(json.dumps(list_audio_input_devices(), indent=2))
         return 0
+    if args.command == "list-profiles":
+        return cmd_list_profiles(args)
+    if args.command == "delete-profile":
+        return cmd_delete_profile(args)
     if args.command == "check-mic":
         return cmd_check_mic(args)
     if args.command == "calibrate":

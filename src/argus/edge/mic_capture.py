@@ -14,8 +14,9 @@ from dataclasses import dataclass
 import queue
 import shutil
 import subprocess
+import sys
 import time
-from typing import Iterator
+from typing import Callable, Iterator
 import wave
 
 import numpy as np
@@ -24,6 +25,11 @@ from argus.audio.matched_reference_waveform_buffers import SAMPLE_RATE_HZ
 
 
 DEFAULT_CHUNK_SAMPLES = 8_000  # 0.5 s chunks at 16 kHz for responsive Ctrl+C & low latency
+DEFAULT_STALL_TIMEOUT_SECONDS = 6.0
+
+
+class AudioStreamDisconnectedError(RuntimeError):
+    """Raised when a live microphone stream disconnects, stalls, or exits unexpectedly."""
 
 
 @dataclass(frozen=True)
@@ -133,13 +139,20 @@ def iter_sounddevice_chunks(
     device: int | str | None = None,
     duration_seconds: float | None = None,
     max_queue_chunks: int = 32,
+    stall_timeout_seconds: float = DEFAULT_STALL_TIMEOUT_SECONDS,
+    poll_timeout_seconds: float = 1.0,
 ) -> Iterator[CapturedAudioChunk]:
     """Yield continuous mono float32 chunks from a live microphone using `sounddevice`.
 
     Prefers native `sample_rate_hz` (16 kHz); if the hardware driver only supports its
     default rate (e.g. 44.1 kHz / 48 kHz), automatically captures at that rate and
-    resamples deterministically to `sample_rate_hz`.
+    resamples deterministically to `sample_rate_hz`. Raises
+    `AudioStreamDisconnectedError` if the input stream stalls or disconnects, and
+    increments `sequence_index` across callback/driver overruns so downstream ring
+    buffers discard partial pre-gap windows.
     """
+    if stall_timeout_seconds <= 0.0 or poll_timeout_seconds <= 0.0:
+        raise ValueError("stall_timeout_seconds and poll_timeout_seconds must be positive")
     try:
         import sounddevice as sd
     except ImportError as exc:
@@ -189,6 +202,8 @@ def iter_sounddevice_chunks(
         else None
     )
     samples_emitted = 0
+    max_empty_polls = max(1, int(round(float(stall_timeout_seconds) / float(poll_timeout_seconds))))
+    consecutive_empty = 0
 
     with sd.InputStream(
         samplerate=capture_rate_hz,
@@ -197,15 +212,33 @@ def iter_sounddevice_chunks(
         blocksize=capture_blocksize,
         device=resolved_device,
         callback=_callback,
-    ):
+    ) as active_stream:
         while total_samples_target is None or samples_emitted < total_samples_target:
             try:
-                mono, ts, overflow = chunk_queue.get(timeout=2.0)
+                mono, ts, overflow = chunk_queue.get(timeout=poll_timeout_seconds)
+                consecutive_empty = 0
             except queue.Empty:
+                consecutive_empty += 1
+                if not getattr(active_stream, "active", True) or consecutive_empty >= max_empty_polls:
+                    raise AudioStreamDisconnectedError(
+                        f"Microphone input stream stalled or disconnected for >= {stall_timeout_seconds:.1f}s "
+                        f"(device={resolved_device!r})"
+                    ) from None
                 continue
             if dropped_in_callback > 0:
+                print(
+                    f"[mic] Warning: audio queue overrun dropped {dropped_in_callback} chunk(s); "
+                    f"advancing sequence index to invalidate partial window.",
+                    file=sys.stderr,
+                )
                 seq += dropped_in_callback
                 dropped_in_callback = 0
+            if overflow:
+                print(
+                    "[mic] Warning: hardware input overflow detected; advancing sequence index.",
+                    file=sys.stderr,
+                )
+                seq += 1
             if capture_rate_hz != sample_rate_hz:
                 mono = _resample_linear_mono(
                     mono,
@@ -267,6 +300,17 @@ def iter_arecord_chunks(
         while total_samples_target is None or samples_emitted < total_samples_target:
             raw = proc.stdout.read(bytes_per_chunk)
             if not raw:
+                ret = proc.poll()
+                if ret not in (None, 0) and (
+                    total_samples_target is None or samples_emitted < total_samples_target
+                ):
+                    err_text = ""
+                    if proc.stderr is not None:
+                        err_text = proc.stderr.read().decode("utf-8", errors="replace").strip()
+                    raise AudioStreamDisconnectedError(
+                        f"`arecord` exited unexpectedly (code={ret}): "
+                        f"{err_text or 'USB audio device disconnected'}"
+                    )
                 break
             usable = len(raw) - (len(raw) % 2)
             if usable <= 0:
@@ -289,6 +333,59 @@ def iter_arecord_chunks(
             proc.wait(timeout=2.0)
         except subprocess.TimeoutExpired:
             proc.kill()
+
+
+def iter_reconnecting_audio_chunks(
+    stream_factory: Callable[[], Iterator[CapturedAudioChunk]],
+    *,
+    max_reconnects: int = 3,
+    retry_delay_seconds: float = 2.0,
+    on_disconnect: Callable[[Exception, int], None] | None = None,
+) -> Iterator[CapturedAudioChunk]:
+    """Wrap a live audio chunk iterator with bounded reconnect & monotonic sequence gaps.
+
+    Whenever `stream_factory()` raises `AudioStreamDisconnectedError` or `OSError`,
+    logs the disconnect, waits `retry_delay_seconds`, and reopens the stream while
+    advancing `sequence_index` by +1 across the reconnect boundary so `StreamingAudioBuffer`
+    discards any incomplete pre-disconnect audio instead of stitching across the outage.
+    """
+    if max_reconnects < 0 or retry_delay_seconds < 0.0:
+        raise ValueError("max_reconnects and retry_delay_seconds must be non-negative")
+
+    attempts = 0
+    global_seq = 0
+    while True:
+        prev_local_seq: int | None = None
+        try:
+            for chunk in stream_factory():
+                if prev_local_seq is not None:
+                    delta = max(1, chunk.sequence_index - prev_local_seq)
+                    global_seq += delta
+                prev_local_seq = chunk.sequence_index
+                yield CapturedAudioChunk(
+                    samples_float32=chunk.samples_float32,
+                    timestamp_utc=chunk.timestamp_utc,
+                    sequence_index=global_seq,
+                    overflowed=chunk.overflowed,
+                )
+            return
+        except (AudioStreamDisconnectedError, OSError) as exc:
+            attempts += 1
+            if on_disconnect is not None:
+                on_disconnect(exc, attempts)
+            else:
+                print(
+                    f"[mic] Disconnect/stall detected (attempt {attempts}/{max_reconnects}): {exc}",
+                    file=sys.stderr,
+                )
+            if attempts > max_reconnects:
+                raise AudioStreamDisconnectedError(
+                    f"Microphone failed to recover after {max_reconnects} reconnect attempt(s): {exc}"
+                ) from exc
+            # Leave an explicit +2 sequence gap across the disconnect so partial buffers are invalidated
+            global_seq += 2
+            if retry_delay_seconds > 0.0:
+                time.sleep(retry_delay_seconds)
 
 
 def iter_wav_chunks(

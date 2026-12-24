@@ -54,30 +54,34 @@
 - **Day 8 (27 Dec) — Test Calibration Duration Sensitivity (20s vs. 45s vs. 60s):**
   - Calibrate the same running machine with `20s`, `45s`, and `60s` durations and compare LOO median/p95 spread and live score stability.
   - Lock the recommended default calibration duration (e.g. `45s`).
-- **Day 9 (28 Dec) — Outlier Trimming During Calibration:**
-  - Add optional calibration outlier rejection in `calibration.py` (drop top 1–2 anomalous LOO windows during calibration in case someone coughed or dropped a pen while learning normal).
-  - Add unit tests confirming a transient bump during calibration does not ruin the threshold.
+- **Day 9 (28 Dec) — [DONE] Outlier Trimming During Calibration:**
+  - Added optional LOO outlier rejection (`outlier_trim_count` / `outlier_trim_fraction` in `src/argus/edge/calibration.py` and `--trim-outliers` / `--trim-fraction` in `scripts/run_live_monitor.py`) to drop top anomalous windows during calibration in case someone coughed or bumped the bench while learning normal, while clamping to `min_accepted_windows`.
+  - Added `test_calibration_outlier_trimming_prevents_transient_bump_from_inflating_threshold` in `tests/edge/test_live_calibration_and_monitoring.py` confirming a transient bump does not inflate the threshold or pollute the normal bank.
 - **Day 10 (29 Dec) — Threshold Sensitivity & Margin Tuning on Real Audio:**
   - Evaluate `quantile` (`0.95` vs `0.99`) and `margin_factor` (`1.15` vs `1.25` vs `1.35`) on recorded real-machine normal + disturbance WAV clips.
   - Lock a sensible default that avoids false alarms in normal running while still catching clear acoustic changes.
 - **Day 11 (30 Dec) — Ambient Noise False-Alarm Stress Test:**
   - Run live monitoring next to the calibrated machine for 15–20 minutes while normal room activity happens (talking, footsteps, phone notifications, door closing).
   - Record which transient noises spike a single window vs. trigger a full `k`-of-`n` debounced episode.
-- **Day 12 (31 Dec) — Debouncer Tuning for 2-Second Cadence:**
-  - Tune default `trigger_k / window_n / clear_below_count` for 2-second slices (e.g., `2-of-3` = 4–6s confirmation vs `3-of-4` = 6–8s confirmation) so brief 1-second claps/voices never raise a false alert.
-  - Add unit tests for the 2-second debounce timing.
-- **Day 13 (01 Jan) — Multi-Profile Management CLI:**
-  - Add `list-profiles` and `delete-profile` (or overwrite confirmation) helpers to `scripts/run_live_monitor.py` so switching between 2–3 demo machines (e.g., `desk-fan-01`, `lab-motor-01`) takes one flag.
+- **Day 12 (31 Dec) — [DONE] Debouncer Tuning for 2-Second Cadence:**
+  - Added named 2-second cadence debounce presets (`DEBOUNCE_PRESETS_2S` + `resolve_debounce_preset` in `src/argus/edge/streaming.py`: `responsive` = 2-of-3 [4–6s], `balanced` = 3-of-4 [6–8s, new CLI default], `strict` = 4-of-5 [8–10s]) and wired `--debounce-preset` + optional manual overrides into `scripts/run_live_monitor.py`.
+  - Added `test_2s_debounce_presets_reject_brief_transients_and_confirm_sustained_shift` in `tests/edge/test_live_calibration_and_monitoring.py`.
+- **Day 13 (01 Jan) — [DONE] Multi-Profile Management CLI:**
+  - Added `list_saved_machine_profiles` and path-safe `delete_machine_profile` in `src/argus/edge/calibration.py`, plus `list-profiles`, `delete-profile`, and accidental-overwrite protection (`--overwrite`) in `scripts/run_live_monitor.py`.
+  - Added `test_multi_profile_cli_list_overwrite_guard_and_delete` in `tests/edge/test_live_calibration_and_monitoring.py`.
 - **Day 14 (02 Jan) — Week 2 Review & Checkpoint Commit:**
   - Verify all calibration + debouncing unit tests pass and commit clean changes.
 
 #### Week 3 (03 Jan – 09 Jan): Live Capture Hardening & Offline Resilience
-- **Day 15 (03 Jan) — Mic Disconnect & Overrun Handling:**
-  - Harden `src/argus/edge/mic_capture.py` so USB mic unplugging, audio stream stalls, or buffer overflows log clearly and fail/recover gracefully instead of hanging silently.
-- **Day 16 (04 Jan) — Sliding Window Overlap Option (2s Window / 1s Hop vs 2s Hop):**
-  - Verify `StreamingAudioBuffer` and `EdgeMonitoringAgent` with both `2.0s` hop (non-overlapping) and `1.0s` hop (50% overlap) and confirm `false_alarms_per_hour` stays exact under both.
-- **Day 17 (05 Jan) — Background Non-Blocking HTTP Sync Thread:**
-  - Decouple HTTP outbox upload from the audio-scoring loop in `scripts/run_live_monitor.py` (background sync thread) so a slow or dead network NEVER stalls audio capture or drops mic chunks.
+- **Day 15 (03 Jan) — [DONE] Mic Disconnect & Overrun Handling:**
+  - Hardened `src/argus/edge/mic_capture.py` with `AudioStreamDisconnectedError`, stream-stall detection (`stall_timeout_seconds`), driver/callback overrun logging + sequence-gap advancement, non-zero `arecord` exit diagnostics, and bounded auto-reconnect (`iter_reconnecting_audio_chunks`) wired into `scripts/run_live_monitor.py` (`--mic-reconnects`, `--mic-retry-delay`).
+  - Added `test_mic_disconnect_reconnects_with_sequence_gap_and_fails_closed_after_budget` in `tests/edge/test_live_calibration_and_monitoring.py`.
+- **Day 16 (04 Jan) — [DONE] Sliding Window Overlap Option (2s Window / 1s Hop vs 2s Hop):**
+  - Added `--hop-seconds` (`default=2.0s` non-overlapping; `1.0s` for 50% overlap) with range validation `(0.0, 2.0]` to `scripts/run_live_monitor.py`.
+  - Added `test_sliding_window_overlap_1s_vs_2s_hop_preserves_exact_false_alarms_per_hour` in `tests/edge/test_live_calibration_and_monitoring.py` verifying `StreamingAudioBuffer`, `EdgeMonitoringAgent`, and exact `1.0 FA/hr` accounting under both `2.0s` and `1.0s` hops.
+- **Day 17 (05 Jan) — [DONE] Background Non-Blocking HTTP Sync Thread:**
+  - Made `EdgeSQLiteOutbox` thread-safe (`threading.RLock`, `check_same_thread=False`), added `BackgroundOutboxSyncer` in `src/argus/edge/outbox.py`, and wired it into `scripts/run_live_monitor.py` so slow or dead networks never block live audio capture or drop mic chunks.
+  - Added `test_background_outbox_syncer_is_non_blocking_and_recovers_after_outage` in `tests/edge/test_live_calibration_and_monitoring.py`.
 - **Day 18 (06 Jan) — Live Offline-Outage & Recovery Drill:**
   - Run live monitoring for 5 minutes → kill `run_monitoring_server.py` for 2 minutes → trigger a sound disturbance while offline → restart server → verify all buffered scores and the anomaly episode backfill onto the dashboard with zero duplicates.
 - **Day 19 (07 Jan) — Operator Event Acknowledgement Endpoint & Button:**
